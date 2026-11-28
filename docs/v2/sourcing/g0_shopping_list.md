@@ -16,7 +16,7 @@
 
 ## Host lab N8R8
 
-**PENDING_INSTRUCTOR_CONFIRMATION.** Nếu được dùng DevKit trong lab, cần 1 board với ESP32-S3-WROOM-1-N8R8, anten PCB, 8 MB Quad flash và 8 MB Octal PSRAM. Kiểm ảnh tem module và khả năng nạp ở đúng biến thể N8R8, tránh nhầm N8, N8R2 hoặc 1U. Khi lab có board đúng mã và được phép dùng, chi phí mua host bằng 0. [Espressif, bảng ordering code](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide.html)
+**PENDING_INSTRUCTOR_CONFIRMATION.** Nếu được dùng DevKit trong lab, cần 1 board với ESP32-S3-WROOM-1-N8R8, anten PCB, 8 MB Quad flash và 8 MB Octal PSRAM. Kiểm ảnh tem module và khả năng nạp ở đúng biến thể N8R8, tránh nhầm N8, N8R2 hoặc 1U. Khi lab có board đúng mã và được phép dùng, chi phí mua host bằng 0. [Espressif, bảng ordering code](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html#ordering-information)
 
 Ba kênh dưới đây là khảo sát DevKit theo yêu cầu, nằm ngoài hai CSV nguồn. Giỏ chính dùng nguồn đã có trong hai CSV. Các kênh này chờ xác nhận của giảng viên và giá giao thực tế.
 
