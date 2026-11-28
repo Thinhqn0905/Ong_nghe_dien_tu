@@ -1,0 +1,52 @@
+# 08 · ICD pin map và cartridge V2
+
+**Phiên bản** V2 draft 2 · **Owner** w2-icd / Codex-E · **Đầu vào** D28–D36, schematic V1, datasheet hãng, w1-fw, w1-mech, reference netlist w1-afe · **Điểm mở** `PENDING_C1` review, rail 5 V, mẫu connector/carrier và trace I²S · **Ngày** 2026-11-29
+
+Giao diện tham chiếu `CONDITIONAL` cho ESP32-S3-WROOM-1-N8R8. Cùng một cổng trên main cho hai cartridge, mỗi lần lắp một cartridge khi đã tắt mọi nguồn. Digital GPIO4/5/6 và preset analog GPIO4/5/6/8 có bằng chứng `FIRMWARE_BUILD`. Đầu nối và dây là `DESIGN_ASSUMPTION`, fit và tín hiệu điện `PENDING_HARDWARE`. [Firmware w1-fw](../../reports/handoff/v2_w1-fw.md)
+
+## J_CART · đầu nối đề xuất
+
+Main dùng header có vỏ định hướng JST XH **B8B-XH-A(LF)(SN)**, top entry, 8 chân bước 2,50 mm. Bó dây cartridge dùng housing **XHP-8** và terminal **SXH-001T-P0.6**, dự kiến dây AWG26 có OD cách điện 0,9–1,9 mm phù hợp dải terminal. XH giữ bằng gờ ma sát, cần giữ dây riêng tại gá. J_CART là tên đề xuất cho V2. J2 sáu chân thuộc schematic V1. [JST XH, tr. 1, 3–5](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf) · [Kiểu khóa JST](https://www.jst-mfg.com/product/index.php?lang=en&series=277)
+
+Số chân là **No. 1 circuit** theo bản vẽ JST ở cả header và housing. Đánh dấu pin 1 trên main và dây, theo đúng số hốc khi bấm cos. Hai mặt ghép nhìn trực diện có thứ tự phản chiếu. Xác nhận 1→1, …, 8→8 trên jig đối chiếu, hoặc kiểm từng hốc tới pad cartridge nếu đầu kia hàn trực tiếp. Chiều bên dưới nhìn từ main.
+
+| Chân | Net / WROOM | Chiều / mức danh định | Cartridge INMP441 | Cartridge ICS-40730 + AFE + PCM1808 |
+|---|---|---|---|---|
+| 1 | 3V3_CART / rail main | Main → cartridge · 3,3 V | VDD mic (IC chân 7), CHIPEN (chân 8) lên VDD tại mic nếu đưa ra | VDD PCM1808 chân 4 và VDD ICS-40730 chân 1 theo A1 |
+| 2 | GND_PWR | Hồi nguồn · 0 V | GND chung của mic | Hồi nguồn 3,3 V/5 V, AGND PCM1808 chân 2 qua mass cục bộ |
+| 3 | BCLK / GPIO4, pad 4 | Ra · logic 3,3 V · 1,024 MHz | SCK chân 1 | BCK chân 8, input ở slave |
+| 4 | WS / GPIO5, pad 5 | Ra · logic 3,3 V · 16 kHz | WS chân 3 | LRCK chân 7, input ở slave |
+| 5 | GND_IO | Hồi tín hiệu · 0 V | GND chung, đường hồi clock/SD | DGND PCM1808 chân 5 qua mass cục bộ, đường hồi clock/DOUT |
+| 6 | DIN / GPIO6, pad 6 | Vào · logic 3,3 V | SD chân 2 | DOUT chân 9 |
+| 7 | MCLK / GPIO8, pad 12 | Ra ở preset analog · logic 3,3 V · 4,096 MHz | Hốc bỏ cos, NC. Firmware digital đặt MCLK unused | SCKI chân 6, đồng bộ với BCK và LRCK |
+| 8 | 5V_ANA | Main → cartridge · 5,0 V danh định | Hốc bỏ cos, NC. Rail tắt với fixture digital | VCC PCM1808 chân 3 và VDD MCP6022 chân 8 theo A1. Cần rail 5 V đã được duyệt và đo dưới tải |
+
+GND_PWR và GND_IO là hai dây hồi của cùng một GND main. Nối cả hai ở cartridge. Với PCM1808, nối trực tiếp AGND và DGND dưới IC như TI §10.1.2, giữ dòng hồi clock tránh đường mic/bias. Bó dây mẫu dùng hai dây hồi GND, không có dây shield riêng. Đường analog mic → AFE → ADC ở cùng cartridge. [PCM1808 tr. 3–4, 21](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
+
+## Chế độ và chân cục bộ
+
+- **INMP441.** ESP cấp clock, mic ở slave. Philips I²S, 24 bit MSB trước, trễ một BCLK, hai slot 32 bit. L/R (chân 4) nối GND trên cartridge để lấy slot trái lúc WS thấp. Nối các chân GND 5/6/9 và decouple VDD sát IC. Đặt pull-down SD 100 kΩ trên bus tại main theo phương án V1 R4, kiểm breakout trước khi cộng thêm điện trở. Các số chân IC tra theo datasheet, thứ tự header HS1271V cần đo continuity trên mẫu D27. [INMP441 Rev. 1.1, tr. 4–5, 8, 10–12](https://product.tdk.cn/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf)
+- **PCM1808 tham chiếu.** Strap **MD0 chân 10, MD1 chân 11 và FMT chân 12 xuống DGND tại cartridge**, mỗi chân qua 10 kΩ theo A1, cố định trước cấp nguồn. PCM1808 slave, Philips I²S 24 bit, 64 BCK/frame, ESP master 16 kHz, SCKI = 256 × Fs. AFE vào VINL chân 13 qua tụ A1 C7 2,2 µF, preset đọc slot 0. VINR chân 14 bỏ kênh, ghép AC về AGND qua A1 C8 2,2 µF để giữ bias DC nội, cần xác nhận A-B01. VREF chân 1 chỉ decouple về AGND theo TI. VDD số 2,7–3,6 V, VCC analog 4,5–5,5 V tại chân chip, danh định 3,3 V và 5 V. [PCM1808 tr. 3–4, 7, 14–17, 19, 21](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
+- **ICS-40730 A1.** VDD chân 1 dùng 3V3_CART trong dải 1,5–3,63 V, chân 4 về GND. OUT+ chân 2 tới MCP6022 qua tụ ghép A1 C2, OUT− chân 3 để NC. MCP6022 gain 10× tham chiếu dùng 5V_ANA và tạo VBIAS cục bộ. **`PENDING_C1`** cho handoff/review bản chốt, schematic/ERC, power tree 5 V và module ADC thực. Bảng A1 đang ở worktree `w1-afe`, tệp `docs/v2/afe/reference_netlist.md`. [ICS-40730 DS-000139 Rev. 1.1, tr. 3, 6, 8](https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-03/DS-000139-ICS-40730-v1.1.pdf?VersionId=IVQKr8vz7woyQPI5EBsWrZWWRALQNIAC)
+- **Điểm cần C/D review.** Bản A1 đề xuất GPIO7 và số chân header analog riêng. ICD dùng **GPIO8** theo preset đã build vì GPIO7 đã dành cho LED tùy chọn V1, và dùng số chân **J_CART** chung ở trên. Với fixture theo header A1, dùng dây chuyển theo tên net, đầu A1 khác cơ cấu ghép J_CART và kiểm continuity từng chân trước cấp điện. Đánh dấu hai đầu dây chuyển `J_CART` và `A1`.
+
+## Kiểm xung đột WROOM-1-N8R8
+
+Tập GPIO cartridge **4, 5, 6, 8** có bốn pad riêng **4, 5, 6, 12**. So với Bảng 3-1 và §4 của datasheet WROOM v1.8, giao của tập này với từng nhóm giữ riêng dưới đây đều rỗng. GPIO8 có chức năng phụ TOUCH8/ADC1_CH7/SUBSPICS1. D28, schematic V1 và preset hiện tại cho phép thử GPIO8 làm I²S MCLK ở V2 analog. Review lại nếu đổi variant, sơ đồ main hoặc preset. [WROOM v1.8, Bảng 1-1 tr. 3, Bảng 3-1 tr. 11–12, §4 tr. 13–15](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
+
+| Chức năng giữ riêng | GPIO / pad | Xử lý |
+|---|---|---|
+| Strap | GPIO0 / 27, GPIO3 / 15, GPIO45 / 26, GPIO46 / 16 | Giữ BOOT, JTAG, VDD_SPI và ROM/boot theo cấu hình module. GPIO3 theo eFuse và mạch strap của main. |
+| Octal PSRAM N8R8 | GPIO35–37 / 28–30 | Dành cho PSRAM theo chú thích Bảng 3-1. |
+| Native USB | GPIO19–20 / 13–14 | D−/D+ hai chiều qua R9/R8, U5 tại J3. Shield J3 về GND. |
+| UART | GPIO43 / 37, GPIO44 / 36, GPIO17 / 10 | UART0 TX/RX J4 chân 2/3, chân 1 GND. UART1 TX J5 chân 1, chân 2 GND, 921600 baud 8N1. Logic 3,3 V với mass chung, để hở VCC USB–UART. |
+| Đo VBAT | GPIO1 / 39 | Analog vào ADC1_CH0, 160 kΩ/51 kΩ + 100 nF, chờ 30 ms. Dừng dưới 4,0 V. |
+| LED, EN và nguồn MCU | GPIO7 / 7, EN / 3, VDD / 2, GND / 1, 40, EPAD 41 | LED tùy chọn. EN RC 10 kΩ/1 µF + nút reset, brownout 2,98 V theo D35. VDD/GND theo hướng dẫn module. |
+
+## Dây, trình tự lắp và điểm đo
+
+- **Chiều dài dây điện `DESIGN_ASSUMPTION`.** Mẫu đầu 50 mm, giới hạn thử ban đầu 100 mm, đo theo đường dây từ đầu header main tới đầu hàn hoặc đầu nối trên cartridge. Giữ dây clock và đường hồi gần nhau, cố định bó dây, tránh đường mic/bias và antenna. Chừa vị trí R series tại nguồn phát clock trên main và tại nguồn phát DIN trên cartridge để tinh chỉnh theo trace. [Ghi chú gá và khe dây PROVISIONAL](11_connector_mechanical.md)
+- **Lắp nguội.** Dừng capture, tắt SW1, ngắt AA, USB, nguồn bench và adapter USB–UART đang cấp điện. Xác nhận 3V3_CART và 5V_ANA đã về 0 V trước khi tháo. Tháo cartridge cũ, chọn preset tương ứng, kiểm cực tính và continuity hai GND, kiểm cách ly rail/clock, strap và pin 1, rồi lắp đến hết gờ giữ. Dùng duy nhất một cartridge, một nguồn phát DIN, **cấm hot-swap và cấm dây Y/DIN song song**.
+- **Cấp nguồn và thu.** Chọn AA hoặc USB cho baseline digital theo SW1. Analog chỉ chạy khi đã cấp được rail VDD và VCC đúng tại ADC, chung GND, kiểm chống cấp ngược và trình tự rail trước khi phát clock. Gate nguồn `PENDING_HARDWARE`. Nguồn 3×AA/VIN/USB thô chưa được duyệt làm 5V_ANA. Với bench, rail 5 V điều chỉnh chỉ đi qua đường nguồn fixture đã kiểm cách ly, tránh cấp đồng thời qua module ADC và J_CART. Digital dùng warm-up 512 ms của preset. Analog preset discard 1,12 s cho ADC, đề xuất A1 loại dữ liệu trước 3,5 s tính từ khi hai rail và clock ổn định để kiểm thêm settling AFE. C/D đối chiếu bằng trace trước khi chốt. [Nguồn và giới hạn](09_power_budget.md) · [Firmware w1-fw](../../reports/handoff/v2_w1-fw.md)
+- **Điểm đo V2 đề xuất.** Trên main đo 3V3_CART, 5V_ANA, GND, EN, BCLK, WS, DIN và MCLK. Trên cartridge đo rail tại chân IC, GND gần tín hiệu, SCK/BCK, WS/LRCK và SD/DOUT. A1 thêm SCKI, AGND/DGND, MIC_P, AFE_IN, VMID, VBIAS, AMP_OUT, ADC_L và ADC_VREF. Dùng probe điện dung thấp và đường mass ngắn. Trace clock tại đầu nhận, DIN tại MCU. Kiểm rail dưới tải, biên độ/overshoot, 64 BCLK/frame, trễ một bit, slot trái, đồng bộ SCKI và setup/hold theo datasheet. Cáp, pad và probe đều đóng góp vào tải DOUT, TI đặc tả tải 20 pF. Đo ở chiều dài mẫu và chiều dài tối đa dự kiến, ghi LA/scope/raw cùng chiều dài và preset trước khi chốt dây. [PCM1808 tr. 4, 7, 21](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
+- **Đối chiếu V1.** J2 chân 1–6 lần lượt 3V3_MIC, GND, SCK, WS, SD, GND cho L/R. TP1–7 lần lượt VIN, 3V3, EN, GND, SCK, WS, SD. Dùng sơ đồ J2 V1 cho fixture cũ và Bảng J_CART cho bó V2. [Netlist V1](../schematic/stethoscope_v1/check_netlist.py) · [Điểm đo V1](test_points_bringup.md) · [Dây bench](../breadboard/wiring.md)

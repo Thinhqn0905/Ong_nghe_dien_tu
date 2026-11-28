@@ -16,16 +16,16 @@
 | 05_calculations.md | [05_calculations.md](05_calculations.md) | C / kỹ sư |
 | 06_simulation_summary.md | [06_simulation_summary.md](06_simulation_summary.md) | C / reviewer |
 | 07_bom.csv | [bom_candidates.csv](bom_candidates.csv), [số lượng/chi phí](bom_v1_summary.csv), [nguồn mua và MOQ](bom_sourcing_vn.csv) | A / E |
-| 08_pin_map_icd.md | [pinmap.md](pinmap.md), [test point](test_points_bringup.md) | C / D / E |
+| 08_pin_map_icd.md | [ICD và pin map](08_pin_map_icd.md), [test point](test_points_bringup.md) | C / D / E |
 | 09_power_budget.md | [09_power_budget.md](09_power_budget.md) | C / kỹ sư |
 | 10_pcb_constraints.md | [10_pcb_constraints.md](10_pcb_constraints.md), [checklist kỹ sư](../REVIEW_CHECKLIST.md) | C / kỹ sư |
-| 11_mechanical_interface/ | [handoff CAD V2](../../reports/handoff/v2_w1-mech.md), [G0](../../mechanical/measurement_checklist.md), [lắp](../../mechanical/assembly_guide.md), [chế thử](../../mechanical/print_specification.md) | E / owner |
+| 11_mechanical_interface/ | [Đầu nối và khe dây](11_connector_mechanical.md), [handoff CAD V2](../../reports/handoff/v2_w1-mech.md), [G0](../../mechanical/measurement_checklist.md), [lắp](../../mechanical/assembly_guide.md), [chế thử](../../mechanical/print_specification.md) | E / owner |
 | 12_firmware_handoff.md | [12_firmware_handoff.md](12_firmware_handoff.md) | D / coordinator |
 | 13_bench_phantom_test.md | [13_bench_phantom_test.md](13_bench_phantom_test.md), [test_points_bringup.md](test_points_bringup.md), [bench V2](../breadboard/README.md) | Owner / E |
 | 14_OPEN_ISSUES.md | [14_OPEN_ISSUES.md](14_OPEN_ISSUES.md), [dẫn đường tên V1](open_questions.md), [vấn đề V1](../HANDOFF_V1.md) | Owner theo từng mục |
 | 15_release_checklist.md | [15_release_checklist.md](15_release_checklist.md), [checklist review](../REVIEW_CHECKLIST.md) | Coordinator / kỹ sư |
 
-`PENDING_C1` chờ Codex-C giao thiết kế analog. `PENDING_SOURCING` chờ Codex-A giao nguồn mua và carrier. `PENDING_FW` chờ Codex-D và coordinator tích hợp firmware theo pin/rail đã review. Điểm mở và người nhận có trong mục 14. Kỹ sư phụ trách review điện, layout, DFM và chế tạo khi đủ đầu vào.
+`PENDING_C1` chờ review thiết kế analog và schematic/ERC. `PENDING_SOURCING` chờ xác nhận nguồn mua và carrier. `PENDING_FW` chờ Codex-D và coordinator review pin/rail và đối chiếu preset với phần cứng. Điểm mở và người nhận có trong mục 14. Kỹ sư phụ trách review điện, layout, DFM và chế tạo khi đủ đầu vào.
 
 ## HISTORY
 
