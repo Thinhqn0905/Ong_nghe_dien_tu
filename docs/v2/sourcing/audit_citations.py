@@ -24,14 +24,18 @@ import pymupdf
 WORKTREE = Path(__file__).resolve().parents[3]
 FT801_SPECS = 'mechanical/references/ft801_verified_specs.md'
 SCOPE = (
-    'docs/v2', 'hardware/handoff', 'hardware/HANDOFF_V1.md',
-    'hardware/REVIEW_CHECKLIST.md', 'mechanical', 'reports/handoff', 'decisions/DECISIONS.md',
+    'docs/v2', 'hardware/handoff', 'hardware/HANDOFF_V1.md', 'hardware/HANDOFF_V2.md',
+    'hardware/REVIEW_CHECKLIST.md', 'hardware/breadboard', 'hardware/schematic',
+    'mechanical', 'reports/handoff', 'reports/review', 'decisions/DECISIONS.md',
 )
 REFERENCE_DIRS = ('datasheets', 'papers', 'samples', 'upstream', 'vendor_models', 'notes', 'digitized')
-TEXT_TYPES = {'.md', '.json', '.csv', '.py', '.txt', '.yaml', '.yml', '.rst', '.html'}
+TEXT_TYPES = {
+    '.md', '.json', '.csv', '.py', '.txt', '.yaml', '.yml', '.rst', '.html',
+    '.kicad_sch', '.kicad_sym', '.kicad_mod', '.net', '.rpt',
+}
 URL = re.compile(r'''https?://[^\s<>"'`\[\]|\\]+''', re.I)
 MARKDOWN_TARGET = re.compile(r'\]\(\s*(?:<([^>]+)>|([^\s)]+))|^\s*\[[^]]+\]:\s*(?:<([^>]+)>|(\S+))')
-FILE_EXT = r'(?:pdf|txt|md|json|csv|tsv|log|py|m|ps1|c|h|wav|flac|zip|png|svg|kicad_(?:sch|pro|net)|step|stl|fcstd|cir|raw|lib|asc|yml|yaml|bin)'
+FILE_EXT = r'(?:pdf|txt|md|json|csv|tsv|log|py|m|ps1|c|h|wav|flac|zip|png|svg|kicad_(?:sch|pro|net|sym|mod)|net|rpt|step|stl|fcstd|cir|raw|lib|asc|yml|yaml|bin)'
 PATH = re.compile(
     rf'(?<![\w.%/\\-])(?:[A-Za-z]:[/\\])?(?:[\w.*%+-]+[/\\])*'
     rf'[\w*%+-][\w.*%+-]*\.{FILE_EXT}(?![\w/])(?:#[-\w=.]+)?', re.I,
@@ -41,10 +45,21 @@ LOCATOR = re.compile(
     r'hình|h\.|fig(?:ure)?\.?|§)\s*\d+(?:[.-]\d+)*(?:\s*[-–—,/]\s*\d+(?:[.-]\d+)*)*'
     r'|#(?:page=\d+|L\d+(?:-L\d+)?)', re.I,
 )
-OLD = re.compile(
-    r'\b(?:120|47)\s*k(?:\s*Ω)?(?!\w)|\b3[,.]9\s*V\b|MAX809T|TL431|GPIO[ _-]*7\b|'
-    r'(?<!\d)28\s*[-–]?\s*(?:pin|chân)|\bTSSOP[ -]?28\b', re.I,
-)
+OLD_PATTERNS = {
+    'vbat_divider': r'\b(?:120\s*k(?:\s*(?:Ω|ohm))?|47\s*k\s*(?:Ω|ohm)|(?:VIN\s*\*)?47\s*/\s*167|120\s*/\s*47\s*k)(?!\w)|\b(?:120000|47000)\b',
+    'vbat_stop': r'(?<!\d)3[,.]9(?:0)?\s*(?:V\b|[–—-]\s*4[,.]0)|\b3900\b',
+    'vbat_wait': r'(?<!\d)20\s*(?:ms\b|e[−+-]?3\b)|\bCAPTURE_VBAT_SETTLE_MS\b',
+    'reset': r'MAX809T|TL431',
+    'mclk': r'\bGPIO[ _-]*7\b|\b(?:MCLK|SCKI)\w*\s*[=:]\s*7\b',
+    'pcm186x_package': r'(?<!\d)28\s*[-–]?\s*(?:pins?\b|chân)|\bTSSOP[ -]?28\b',
+    'discard': r'(?<!\d)1[,.]12(?:0)?\s*(?:s\b|giây)|\b(?:1120|17920|17[.,]920)\b',
+    'fixture': r'dây\s+chuyển|khác\s+J_CART',
+    'straps': r'nối\s+cứng|hard[ -]?strap',
+    'f1_100ma': r'(?<!\d)100\s*mA\b|MF-NSMF010\w*',
+    'j_cart_refdes': r'\bJ_CART\b',
+    'xh2_suffix': r'\bB2B-XH-A(?![\w]|\s*\(LF\)\(SN\))',
+    'missing_series_r': r'chưa\s+(?:có|thêm|đặt|chừa)\s+(?:R\b|điện\s+trở)|(?:MCLK|DIN|DOUT).{0,100}(?:no|without)\s+(?:series\s+)?resistor',
+}
 HEX = re.compile(r'^[a-f0-9]{64}$', re.I)
 
 
@@ -127,6 +142,25 @@ def citation_lines(file, data):
                     yield f'{node.lineno}:url', prefixes[node.left.id] + node.right.value
 
 
+def old_values(revision):
+    # Giữ hit thô để người review phân loại HISTORY và khớp giả.
+    hits = []
+    for key, pattern in OLD_PATTERNS.items():
+        result = subprocess.run(
+            ['git', '-C', str(WORKTREE), 'grep', '-I', '-n', '-z', '-P', '-i', pattern,
+             revision, '--', ':!reports/**', ':!docs/v2/sourcing/audit_citations.py',
+             ':!docs/v2/sourcing/citation_audit.md'],
+            capture_output=True, check=False,
+        )
+        if result.returncode not in {0, 1}:
+            result.check_returncode()
+        rows = result.stdout.decode('utf-8', errors='replace').split('\n')
+        for row in filter(None, rows):
+            path, line, context = row.split('\0', 2)
+            hits.append(dict(file=path.split(':', 1)[1], site=int(line), pattern=key, context=context.strip()))
+    return sorted(hits, key=lambda row: (row['file'], row['site'], row['pattern']))
+
+
 def records(node):
     if isinstance(node, list):
         for item in node:
@@ -136,6 +170,9 @@ def records(node):
         for filename, checksum in ((name, node.get('sha256')), (node.get('pdf_path'), node.get('pdf_sha256'))):
             if isinstance(filename, str) and isinstance(checksum, str) and HEX.fullmatch(checksum):
                 yield filename, checksum.lower()
+        if isinstance(node.get('run'), str) and isinstance(node.get('run_manifest_sha256'), str):
+            if HEX.fullmatch(node['run_manifest_sha256']):
+                yield str(Path(node['run']) / 'manifest.json'), node['run_manifest_sha256'].lower()
         for key, value in node.items():
             if isinstance(value, str) and HEX.fullmatch(value) and re.search(rf'\.{FILE_EXT}$', key, re.I):
                 yield key, value.lower()
@@ -184,11 +221,18 @@ def checksum_index(main, citations, tracked_metadata, extra_metadata):
     for path, data in sorted(documents.items()):
         consumed[str(path)] = sha256(data).hexdigest()
         try:
-            document = json.loads(data.decode('utf-8-sig'))
+            source = data.decode('utf-8-sig')
+            if path.suffix == '.md':
+                entries = re.findall(
+                    r'`((?:references/)?(?:datasheets|vendor_models|papers)/[\w./-]+)`[^\n]*?\b([a-fA-F0-9]{64})\b',
+                    source,
+                )
+            else:
+                entries = records(json.loads(source))
         except (ValueError, UnicodeError) as error:
             errors[str(path)] = str(error)
             continue
-        for name, checksum in records(document):
+        for name, checksum in entries:
             candidate = Path(name)
             if not candidate.parts:
                 continue
@@ -281,7 +325,7 @@ def main():
         not file.startswith(('mechanical/', 'reports/handoff/')) or
         (file.startswith('mechanical/') and file.count('/') == 1 and file.endswith('.md')) or
         (file.startswith('reports/handoff/v2_') and file.endswith('.md')))]
-    citations, old_hits, inputs, metadata = [], [], {}, {}
+    citations, inputs, metadata = [], {}, {}
     skipped = []
     for file in files:
         data = git('show', f'{revision}:{file}')
@@ -289,15 +333,13 @@ def main():
         suffix = Path(file).suffix.lower()
         if suffix not in TEXT_TYPES | {'.pdf'}:
             skipped.append(file)
-        if suffix == '.json':
+        if suffix == '.json' or file in {'docs/v2/sourcing/source_audit.md', 'hardware/HANDOFF_V1.md'}:
             metadata[WORKTREE / file] = data
         for site, line in citation_lines(file, data):
             citation = scan(file, site, line)
             if citation:
                 citations.append(citation)
-            matches = list(dict.fromkeys(match.group() for match in OLD.finditer(line))) if suffix in {'.md', '.csv', '.json'} else []
-            if matches:
-                old_hits.append(dict(file=file, site=site, matches=matches, context=line.strip()))
+    old_hits = old_values(revision)
     missing_metadata = [str(path) for path in args.provenance if not path.is_file()]
     if missing_metadata:
         parser.error(f'Manifest bổ sung không tồn tại: {", ".join(missing_metadata)}')
@@ -313,15 +355,20 @@ def main():
     pinned_refs = [dict(target=str(path), sources=sorted(index[path]),
                         **audit_path('', str(path), root, index, cache, basenames))
                    for path in sorted(index) if path.is_relative_to(root / 'references')]
+    pinned_runs = [dict(target=str(path), sources=sorted(index[path]),
+                        **audit_path('', str(path), root, index, cache, basenames))
+                   for path in sorted(index) if path.is_relative_to(root / 'runs') and path.name == 'manifest.json']
     url_targets = sorted({urldefrag(url)[0] for row in citations for url in row['urls']})
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         online = list(pool.map(lambda url: probe(url, args.timeout), url_targets))
     summary = dict(files=len(files), citations=len(citations), old_hits=len(old_hits),
                    local=dict(Counter(row['status'] for row in local)),
                    pinned_refs=dict(Counter(row['status'] for row in pinned_refs)),
+                   pinned_runs=dict(Counter(row['status'] for row in pinned_runs)),
                    urls=dict(Counter(row['status'] for row in online)))
     outputs = {'citations.json': citations, 'local.json': local, 'http.json': online,
-               'old_values.json': old_hits, 'pinned_refs.json': pinned_refs, 'summary.json': summary}
+               'old_values.json': old_hits, 'pinned_refs.json': pinned_refs,
+               'pinned_runs.json': pinned_runs, 'summary.json': summary}
     run = root / 'runs' / f'{started:%Y%m%dT%H%M%SZ}_V2-W5A_citations'
     run.mkdir(parents=True)
     for name, data in outputs.items():
