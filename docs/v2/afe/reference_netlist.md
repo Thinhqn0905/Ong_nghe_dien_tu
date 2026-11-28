@@ -62,6 +62,6 @@ Nguồn đối chiếu từng chân: SLES177B tr.3 bảng Pin Functions; mode tr
 
 Header analog riêng 8 chân: 1 GND; 2 +3V3; 3 +5VA; 4 BCLK; 5 WS; 6 ADC_DOUT; 7 MCLK; 8 GND. Connector/MPN/cable do Wave 2 review. Không tương thích cách cắm header digital 6 chân; cần key/nhãn chống cắm sai. Dây analog mic→AFE càng ngắn càng tốt (đặt cùng cartridge); dây clock/digital bench đề xuất ≤10 cm, là giả định cần scope.
 
-MCLK đề xuất **GPIO7**, chưa freeze. D28 đã dùng GPIO4/5/6 cho BCLK/WS/DIN; GPIO7 không thuộc các chân cần tránh được ghi ở D28. D phải đối chiếu GPIO matrix/board thực, conflict với phần khác và scope tại ADC. V1 không phát MCLK, không đổi pin map V1. Tháo cartridge khi tắt nguồn; chỉ một DOUT nối GPIO6.
+MCLK **GPIO8 (D-V2-09, coordinator chốt 2026-11-29: firmware Gate D và ICD đã dùng GPIO8; GPIO8 là đề xuất ban đầu của C)**. D28 đã dùng GPIO4/5/6 cho BCLK/WS/DIN; GPIO8 không thuộc các chân cần tránh được ghi ở D28. D phải đối chiếu GPIO matrix/board thực, conflict với phần khác và scope tại ADC. V1 không phát MCLK, không đổi pin map V1. Tháo cartridge khi tắt nguồn; chỉ một DOUT nối GPIO6.
 
 Testpoint: MIC_P, AFE_IN, VMID, VBIAS, AMP_OUT, ADC_L, ADC_VREF, +5VA, +3V3, GND, SCKI/BCK/LRCK/DOUT. Wave 2 phải thêm schematic KiCad, kiểm pin/footprint độc lập, ERC và nguồn5 V; bảng này không thay ERC.

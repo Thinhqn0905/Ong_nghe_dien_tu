@@ -23,7 +23,7 @@ Ngày 2026-11-29 · kiểm trong phạm vi w1-afe. PASS bên dưới chỉ là k
 | Supply5VA/3V3D | PCM tr.4/21 | netlist; final rail5V BLOCKED, không đổi power V1 |
 | Startup/mute/clock halt | PCM tr.7/16/17 | 0,25ms+560ms+fade, discard3,5s provisional; PENDING_HARDWARE |
 | Unused ADC channel | PCM tr.19/21 chỉ yêu cầu AC coupling, không có chỉ thị riêng unused | C8 AC-ground, không direct DC-ground; DESIGN_ASSUMPTION |
-| GPIO MCLK đề xuất, không freeze | D28/master §6.3 | GPIO7 cho D review; CONDITIONAL |
+| GPIO MCLK đề xuất, không freeze | D28/master §6.3 | GPIO8 (D-V2-09, coordinator chốt 2026-11-29: firmware Gate D và ICD đã dùng GPIO8; GPIO8 là đề xuất ban đầu của C); CONDITIONAL |
 | ANA_SIM01 DC min/typ/max rail | Master §6.4 | 4,5/5/5,5V + offset/nhiệt; MODEL_SIM |
 | ANA_SIM02 Bode/corners | Master §6.4 | AC1–100kHz/4gain, upper corner ngoài sweep ghi lowerbound; MODEL_SIM |
 | ANA_SIM03 noise integration | Master §6.4 | LT.noise + Python white cross-check + assumptions sweep; MODEL_SIM |

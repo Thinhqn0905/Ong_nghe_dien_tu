@@ -49,3 +49,5 @@ Các quyết định D01–D08 nằm trong mục 13 của đề bài. Mốc 16 k
 | D-V2-05 | AFE/ADC: so A1/A2/A3; MCLK ứng viên GPIO8/GPIO18 (chưa freeze) | CONDITIONAL, chờ Gate C1 |
 | D-V2-06 | Giữ AP2112 + RC/brownout + D31–D36; power tree riêng cho analog (5 V nếu ADC cần) | CONDITIONAL |
 | D-V2-07 | Adapter V2: đế chung + cartridge riêng; barb Ø5 mm tham chiếu | DESIGN_ASSUMPTION, G0 pending |
+| D-V2-08 | AFE primary: A1 — ICS-40730 OUT+ → MCP6022 gain 10× → PCM1808 (5 V analog / 3,3 V digital); coupling Cin/Cout 2,2 µF (hiệu dụng ≥ 1,1 µF). Gain 20×/40× clip ở 110 dB SPL (giữ FAIL). Cross-check độc lập (default) khớp | CONDITIONAL — Gate C1; noise thực, PSRR, 5 V, sourcing còn mở |
+| D-V2-09 | MCLK PCM1808 = **GPIO8** (256 Fs = 4,096 MHz), FMT/MD0/MD1 = 0/0/0, PCM1808 slave; BCLK/WS/DIN giữ GPIO4/5/6 | Coordinator chốt: firmware Gate D và ICD đã dùng GPIO8; CONDITIONAL đến khi đo scope/LA |

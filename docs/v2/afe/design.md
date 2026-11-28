@@ -11,7 +11,7 @@ Nguồn hãng được kiểm `%PDF`/SHA256, URL, revision, ngày truy cập tro
 | Mic sensitivity | −38 dBV/Pa, 12,589 mV/Pa | −32 dBV/Pa, 25,119 mV/Pa | −32 dBV/Pa |
 | Noise | Mic vẫn74 dBA SNR; ADC quy input bị bất lợi6 dB vì signal nhỏ hơn. Model white AFE+ADC/mic≈0,67 tạiG10 | Signal gấp đôi, có thể giảm đóng góp tương đối ADC/op-amp; R và noise gain phải tính lại | PGA/ADC tích hợp; SNR103/110 dB của PCM1860/61 ở điều kiện hãng, không phải noise mic low-band |
 | CMRR | Không có rejection vi sai ở dây mic; CMRR op-amp không thay được | Có lợi nếu hai nhánh cân bằng; ratio R, C, trở nguồn180/250Ω và input loading giới hạn | Nhận diff trực tiếp; vẫn kiểm CM/input impedance theo PGA và layout |
-| Lõi analog thêm ngoài ADC, bỏ decoupling/strap | 6R+4C, 2 amplifier trong1 MCP6022 | Ước tính7R+5C, 2 amplifier gồm buffer bias; cần mạng ratio0,1% và coupling matched; chưa là BOM | Bỏ op-amp ngoài, cần coupling hai nhánh và cấu hình28-pin; count chính xác chờ topology/MPN |
+| Lõi analog thêm ngoài ADC, bỏ decoupling/strap | 6R+4C, 2 amplifier trong1 MCP6022 | Ước tính7R+5C, 2 amplifier gồm buffer bias; cần mạng ratio0,1% và coupling matched; chưa là BOM | Bỏ op-amp ngoài, cần coupling hai nhánh và cấu hình TSSOP-30 (PCM1860/1861DBT); count chính xác chờ topology/MPN |
 | Supply | Mic3,3 V; op-amp5 V; ADC5 V+3,3 V | Như A1 | Mic3,3 V; ADC3,3 V; đơn giản hơn về rail |
 | Sourcing | Có lead PCM1808/MCP6022 trong master; chưa xác nhận mua được/package/module thực | Thêm matching part chưa xác nhận | Chưa qua sourcing; không thay ADC primary khi chưa review |
 | Độ phức tạp | Phù hợp bring-up từng khối; reference rõ | Nhạy mismatch input LF, trở nguồn, CMRR; cần review riêng | Phần mềm/hardware config và nguồn mua cần làm rõ; HW PGA0/12/32dB không đúng sweep1/10/20/40× liên tục |
@@ -64,7 +64,7 @@ A2 CMRR chỉ do worst4R độc lập: gain10≈48,63dB với1%,68,77dB với0,1
 
 PCM1808 slave được phépFs16kHz, SCKI256Fs=4,096MHz theo SLES177B tr.14 bảng1/tr.16 bảng2; không cần mặc định48kHz. MD1=MD0=0,FMT=0. ESP32 master cấp đồng bộMCLK/BCLK/WS từ cùng clocktree, BCLK64Fs=1,024MHz,2slot32bit, mỗi slot24bit có nghĩa, Philips1bit delay, leftWS=low. Không dùng32BCLK/frame;48BCLK chỉ cho384Fs. Không dùngBCLK thaySCKI.
 
-MCLK period244,14ns, half122,07ns đạt high/low≥8ns và duty40–60%; BCLK half488,28ns≥1,5MCLKperiod366,21ns (tr.7). Scope xác minh rise/fall≤20ns, LRCKsetup50ns/hold10ns trước BCK rising; DOUTvalid≤40ns sauBCK falling. Timing số từ datasheet không thay build/LA. ChọnMCLK GPIO7 **đề xuất chưa freeze**, giữGPIO4/5/6 theoD28. Tắt/ tháo digital cartridge tránh contention.
+MCLK period244,14ns, half122,07ns đạt high/low≥8ns và duty40–60%; BCLK half488,28ns≥1,5MCLKperiod366,21ns (tr.7). Scope xác minh rise/fall≤20ns, LRCKsetup50ns/hold10ns trước BCK rising; DOUTvalid≤40ns sauBCK falling. Timing số từ datasheet không thay build/LA. ChọnMCLK GPIO8 **đề xuất chưa freeze**, giữGPIO4/5/6 theoD28. Tắt/ tháo digital cartridge tránh contention.
 
 Startup tr.16/17: reset1024SCKI=0,25ms, DOUTvalid sau8960/Fs=560ms, fade-in48/fin=2,4s cho20Hz; trường hợp khôngzero-cross timeout8192/Fs rồi48/Fs. Đề xuất discard≥3,5s sau hai rail ổn và clock liên tục; không ghi mặc định chỉ30ms (30ms là VBAT D36). Clock halt≥4µs gây reset, sync loss cần bỏ dữ liệu/đánh dấu discontinuity, chờ lại ổn. D phải verify alignment/sign extension/rawint32, kênh phải vẫn clock nhưng bỏ ở monooutput, lưugain/calibration/nativeFs. Group delay digital nominal17,4/Fs=1,0875ms, khác startup.
 
