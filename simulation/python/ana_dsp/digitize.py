@@ -1,16 +1,20 @@
 """ANA_DSP01: trích Figure 3 vector từ DS-000139 Rev 1.1."""
 
+import argparse
 import csv
 import hashlib
 import json
 import platform
 import shutil
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import LogLocator
+from matplotlib.transforms import blended_transform_factory
 import numpy as np
 import pdfplumber
 import pymupdf
@@ -38,6 +42,12 @@ def sample_curve(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=CSV.parent)
+    args = parser.parse_args()
+    output = args.output_dir.resolve()
+    csv_path = output / CSV.name
+    meta_path = output / META.name
     if PDF.read_bytes()[:4] != b"%PDF":
         raise ValueError("Nguồn không phải PDF")
     with pdfplumber.open(PDF) as doc:
@@ -61,8 +71,8 @@ def main():
             raise ValueError("Checkpoint ngoài nét vector")
         gain_1k = (np.interp(x, p[:, 0], p[:, 1])-y0)/pt_per_db
         gain_100 = gain_1k - gain_1k[np.where(hz == 100)[0][0]]
-        CSV.parent.mkdir(parents=True, exist_ok=True)
-        with CSV.open("w", newline="", encoding="utf-8") as f:
+        output.mkdir(parents=True, exist_ok=True)
+        with csv_path.open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f); w.writerow(["frequency_hz", "source_gain_db_re_1khz", "relative_to_100hz_db", "read_uncertainty_db"])
             w.writerows(zip(hz, np.round(gain_1k, 4), np.round(gain_100, 4), [0.35]*len(hz)))
     meta = {
@@ -79,25 +89,31 @@ def main():
                              "basis": "Ước lượng đọc hình gồm nửa nét, tọa độ grid làm tròn và nội suy; không phải tolerance sản phẩm."},
         "normalization": "Figure 3: dB re 1 kHz; cột thứ ba trừ giá trị nội suy 100 Hz.",
         "absolute_1khz": "Table 1 p.3: -32 dBV differential / -38 dBV single-ended at 94 dB SPL, 1 kHz, typical; không cộng vào CSV relative.",
-        "csv_sha256": digest(CSV), "coverage_hz": [int(hz[0]), int(hz[-1])]
+        "csv_sha256": digest(csv_path), "coverage_hz": [int(hz[0]), int(hz[-1])]
     }
-    META.write_text(json.dumps(meta, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     fig, ax = plt.subplots(figsize=(9, 4.5)); ax.semilogx(hz, gain_100, "o-", label="ICS-40730 Fig. 3 (số hóa)")
     f = np.geomspace(20, 20000, 500)
     h = 20*np.log10(f/np.hypot(f, 20)); h -= 20*np.log10(100/np.hypot(100, 20))
     ax.semilogx(f, h, "--", label="HPF fc=20 Hz (giả định)")
-    ax.axvspan(20, 60, alpha=.08); ax.set(xlabel="Tần số (Hz)", ylabel="dB so với 100 Hz", title="ICS-40730: hình hãng và mô hình đơn giản")
+    ax.axvspan(20, 60, color="#1f77b4", alpha=.10)
+    ax.set_xticks([20, 60, 100, 1000, 10000], labels=["20", "60", "100", "1.000", "10.000"])
+    ax.xaxis.set_minor_locator(LogLocator(base=10, subs=np.arange(2, 10)))
+    ax.text(np.sqrt(20*60), .06, "20–60 Hz", ha="center", color="#164667",
+            transform=blended_transform_factory(ax.transData, ax.transAxes))
+    ax.set(xlabel="Tần số (Hz)", ylabel="dB so với 100 Hz", title="ICS-40730: hình hãng và mô hình đơn giản")
     ax.grid(True, which="both", alpha=.3); ax.legend(); fig.tight_layout()
-    fig.savefig(CSV.parent / "ics40730_fig3.png", dpi=300); fig.savefig(CSV.parent / "ics40730_fig3.pdf")
+    fig.savefig(output / "ics40730_fig3.png", dpi=300)
+    fig.savefig(output / "ics40730_fig3.pdf", metadata={"CreationDate": None})
     plt.close(fig)
     started = datetime.now(timezone.utc)
     run = MAIN / "runs" / f"{started:%Y%m%dT%H%M%SZ}_ANA_DSP01_fig3"
     run.mkdir(parents=True, exist_ok=False)
     for name in ("ics40730_fig3.csv","ics40730_fig3.json","ics40730_fig3.png","ics40730_fig3.pdf"):
-        shutil.copy2(CSV.parent/name, run/name)
+        shutil.copy2(output/name, run/name)
     outputs = [{"path":p.name,"sha256":digest(p)} for p in sorted(run.iterdir())]
     manifest = {"run_id":run.name,"test_id":"ANA_DSP01","started_utc":started.isoformat(),
-        "evidence_level":"SOURCE_REPORTED + MODEL_SIM","command":"py -3.10 simulation/python/ana_dsp/digitize.py",
+        "evidence_level":"SOURCE_REPORTED + MODEL_SIM","command": [sys.executable, *sys.argv],
         "tool_versions":{"python":platform.python_version(),"numpy":np.__version__,"pdfplumber":pdfplumber.__version__},
         "inputs":[{"path":str(PDF),"sha256":digest(PDF)},{"path":str(Path(__file__)),"sha256":digest(__file__)}],
         "parameters":{"pdf_page":7,"figure":3,"reference_hz":100,"read_uncertainty_db":0.35},

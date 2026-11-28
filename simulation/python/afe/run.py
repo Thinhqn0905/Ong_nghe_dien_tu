@@ -15,6 +15,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import numpy as np
 import scipy
 from scipy.integrate import trapezoid
@@ -155,9 +156,13 @@ def budget(out):
         hh,pp=transfer(f,g); ax[0].semilogx(f,20*np.log10(abs(hh*pp)),label=f"G={g}")
     ax[0].set(xlabel="Frequency (Hz)",ylabel="Electrical gain (dB)",xlim=(1,1e5));ax[0].legend()
     h,hp=transfer(f)
-    ax[1].semilogx(f,20*np.log10(abs(h*hp)/(abs(transfer(100)[0]*transfer(100)[1]))))
+    ax[1].semilogx(f,20*np.log10(abs(h*hp)/(abs(transfer(100)[0]*transfer(100)[1]))),
+                   color="C1", label="G = 10 · điện tử danh định")
     ax[1].set(xlabel="Frequency (Hz)",ylabel="Relative to 100 Hz (dB)",xlim=(10,3000),ylim=(-1.5,.2))
-    ax[1].axhline(-1,color="r",ls="--")
+    ax[1].set_xticks([10, 20, 100, 1000], labels=["10", "20", "100", "1000"])
+    ax[1].axhline(-1,color="r",ls="--",label="Tiêu chí tại 20 Hz: ≥ −1 dB")
+    ax[1].axvline(20,color=".4",ls=":")
+    ax[1].legend(loc="lower right")
     for a in ax:a.grid(True,which="both",alpha=.3)
     f1.suptitle("A1 electrical budget / MODEL_SIM / excludes microphone LF response")
     f1.tight_layout();f1.savefig(out/"budget.png",dpi=160);plt.close(f1)
@@ -207,6 +212,68 @@ def cases():
     return result
 
 
+def plot_settling(out, name, kind, time, signal, target, settle):
+    fig, (full, zoom) = plt.subplots(2, 1, figsize=(10, 7), layout="constrained")
+    description = "Phục hồi sau burst" if kind == 1 else "Nạp tụ khi cấp nguồn"
+    fig.suptitle(f"{name} / MODEL_SIM / {description}")
+    full.plot(time, signal)
+    band = f"Dải ổn định: {target:g} V ± 10 mV"
+    full.axhspan(target-.01, target+.01, color="tab:red", alpha=.2, label=band)
+    full.set(xlabel="Thời gian (s)", ylabel="Đầu vào ADC AC (V)" if kind == 1 else "Ngõ ra op-amp (V)")
+    full.legend(loc="lower left", bbox_to_anchor=(0, 1))
+    zoom.plot(time, (signal-target)*1000)
+    zoom.axhspan(-10, 10, color="tab:red", alpha=.2, label="Ngưỡng ±10 mV")
+    for limit in (-10, 10):
+        zoom.axhline(limit, color="tab:red", ls="--", lw=.8)
+    zoom.axvline(settle, color=".3", ls=":", label=f"Mẫu cuối ngoài dải: {settle:.4f} s")
+    window = time[-1]*.15
+    zoom.set(xlabel="Thời gian (s)", ylabel="Sai lệch so với đích (mV)", ylim=(-35, 35),
+             xlim=(max(0, settle-window), min(time[-1], settle+window)))
+    zoom.legend(loc="lower left", bbox_to_anchor=(0, 1), ncols=2)
+    for panel in (full, zoom):
+        panel.grid(True, alpha=.3)
+    fig.savefig(out/(name+'.png'), dpi=160)
+    plt.close(fig)
+
+
+def finish_case_axes(test, axes, parameters, overloads):
+    a, b = axes
+    if test == 'ANA_SIM01':
+        for ax in axes:
+            ax.set(xlabel="VCC (V)", xticks=[p['VCC'] for p in parameters])
+    elif test == 'ANA_SIM05':
+        labels = [f"{p['TEMP']:+g}\n{p['CIN']*1e6:g}\n{p['VOS']*1000:+g}" for p in parameters]
+        for ax in axes:
+            ax.set_xticks([collection.get_offsets()[0, 0] for collection in ax.collections], labels)
+            ax.set_xlabel("Từ trên xuống: nhiệt độ (°C), Cin = Cout (µF), offset (mV)")
+    elif test == 'ANA_SIM04':
+        full_scale = .3*parameters[0]['VCC']
+        for limit in (-full_scale, full_scale):
+            a.axhline(limit, color=".3", ls=":", lw=1.3)
+        b.axhline(full_scale, color=".3", ls=":", lw=1.3,
+                  label="Full-scale danh định: 1,5 V đỉnh (VCC = 5 V)")
+        for freq in sorted({freq for _, freq, _ in overloads}):
+            at_freq = [(gain, peak) for gain, tone, peak in overloads if tone == freq]
+            gains = ", ".join(str(gain) for gain, _ in at_freq)
+            b.annotate(f"G = {gains} · 110 dB SPL · {freq:g} Hz",
+                       (freq, max(peak for _, peak in at_freq)), (-10, 0), textcoords="offset points",
+                       ha="right", va="center", fontsize=9)
+        colors = [f'C{idx}' for idx in range(len(GAINS))]
+        legend = [Line2D([], [], color=color, label=f"G={gain}") for gain, color in zip(GAINS, colors)]
+        legend.extend([
+            Line2D([], [], color=".25", marker="o", label="1 mV đỉnh tại mic · 20–2.000 Hz"),
+            Line2D([], [], color=".25", ls="--", marker="D", label="110 dB SPL · 1 kHz · −36 dBV/Pa"),
+        ])
+        a.legend(handles=legend, loc="lower left", bbox_to_anchor=(0, 1), ncols=3, fontsize=9)
+        b.legend(loc="lower left", bbox_to_anchor=(0, 1), fontsize=9)
+        a.set_ylabel("Điện áp vào mô hình ADC\nso với 2,5 V (V)")
+        b.set_ylabel("Đỉnh tuyệt đối (V)")
+        b.set_xticks(TONES, [str(tone) for tone in TONES])
+    elif test in ('ANA_SIM06', 'ANA_SIM07'):
+        a.legend(loc='lower left', bbox_to_anchor=(0, 1), ncols=2 if test=='ANA_SIM06' else 4,
+                 fontsize=8)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--label",default="a1")
@@ -220,13 +287,14 @@ def main():
     manifest={"run_id":out.name,"test_id":"ANA_SIM01-07","evidence_level":"MODEL_SIM",
               "started_utc":datetime.now(timezone.utc).isoformat(),"command":[sys.executable,*sys.argv],
               "baseline_commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
-              "tools":{"python":sys.version,"numpy":np.__version__,"scipy":scipy.__version__},
+              "tools":{"python":sys.version,"numpy":np.__version__,"scipy":scipy.__version__,
+                       "matplotlib":matplotlib.__version__},
               "opamp_model":args.opamp,
               "assumptions":["Mic LF 20 Hz first-order not a measured response", "ADC is loading+clip model; HPF applied in Python budget only",
                              "ADC noise PSD proxy not specified at Fs16k", "No switching regulator model; ripple is injected at 5 V"],
               "limitations":["No transistor-level ADC, RF/EMI, bench, acoustic validation, process corners or credible THD"],
               "inputs":[],"outcome":"BLOCKED","ltspice_commands":[]}
-    results=[]; checks=[]; figures={};axes={}
+    results=[]; checks=[]; figures={};axes={};parameters={};overloads=[]
     try:
         sources=json.loads((ROOT/"docs/v2/afe/sources.json").read_text(encoding="utf-8"))
         for row in sources:
@@ -299,13 +367,15 @@ def main():
             if test not in figures:
                 fig,axs=plt.subplots(2,1,figsize=(10,7));figures[test]=fig;axes[test]=axs
                 fig.suptitle(test+' / MODEL_SIM / A1 '+args.opamp+' op-amp + behavioral ADC')
+            parameters.setdefault(test, []).append(p)
             a,b=axes[test]
             if test in ['ANA_SIM01','ANA_SIM05']:
                 for n in ['bias','inp','out','adc']:
                     value=v(n)[-1];margin=min(value-.3,p['VCC']-.3-value)
                     metric(n+'_dc',value,'V','0.3..VCC-0.3 (design margin)','PASS' if margin>=0 else 'FAIL')
-                a.scatter(idx,v('out')[-1],s=12);b.scatter(idx,v('bias')[-1],s=12)
-                a.set(xlabel='Case index',ylabel='Output DC (V)');b.set(xlabel='Case index',ylabel='Bias DC (V)')
+                case_x = p['VCC'] if test=='ANA_SIM01' else idx
+                a.scatter(case_x,v('out')[-1],s=18,c='C0');b.scatter(case_x,v('bias')[-1],s=18,c='C0')
+                a.set(ylabel='Output DC (V)');b.set(ylabel='Bias DC (V)')
                 if test=='ANA_SIM05':b.set_ylim(2.45,2.55)
             elif test=='ANA_SIM02':
                 h=d[:,names.index('V(adc)')]
@@ -373,22 +443,26 @@ def main():
                         bb.plot(x*1e6,v('out')-v('bias'))
                         aa.set(xlabel='Time (us)',ylabel='ADC AC (V)');bb.set(xlabel='Time (us)',ylabel='Op-amp AC (V)');aa.legend()
                     else:
-                        a.plot(x*1000,y,label=f"C={p['CL']:.0e}, rail={p['RIPPLE']}Vpk, ref={p['REFAMP']}Vpk")
+                        capacitance = f"{p['CL']*1e9:g} nF" if p['CL']<1e-6 else f"{p['CL']*1e6:g} µF"
+                        a.plot(x*1000,y,label=f"C={capacitance} · nguồn {p['RIPPLE']*1000:g} mVpk · Vref {p['REFAMP']*1000:g} mVpk")
                         b.plot(x*1000,v('out')-v('bias'))
-                        a.legend(fontsize=7,loc='upper right')
                     a.set(xlabel='Time (ms)',ylabel='ADC AC (V)');b.set(xlabel='Time (ms)',ylabel='Op-amp AC (V)')
                 else:
                     if p['KIND'] in [1,2]:
-                        fig, special=plt.subplots(figsize=(10,4))
-                        special.plot(x,signal)
-                        special.axhline(target+.01,color='r',ls='--');special.axhline(target-.01,color='r',ls='--')
-                        special.set(xlabel='Time (s)',ylabel='ADC AC (V)' if p['KIND']==1 else 'Op-amp output (V)',
-                                    title=name+' / MODEL_SIM / '+('burst recovery' if p['KIND']==1 else 'power-on charging'))
-                        special.grid(True,alpha=.3);fig.tight_layout();fig.savefig(out/(name+'.png'),dpi=160);plt.close(fig)
+                        plot_settling(out, name, p['KIND'], x, signal, target, settle)
+                    elif test=='ANA_SIM04':
+                        color = f"C{GAINS.index(p['GAIN'])}"
+                        overload = p['AMP'] != .001
+                        a.plot(x*p['FREQ'],y,color=color,ls='--' if overload else '-',
+                               alpha=.9 if overload else .45)
+                        marker_size = 64 - 12*GAINS.index(p['GAIN']) if overload else 15
+                        b.scatter(p['FREQ'],peak,s=marker_size,color=color,
+                                  marker='D' if overload else 'o')
+                        if overload and peak > .3*p['VCC']:
+                            overloads.append((p['GAIN'], p['FREQ'], peak))
                     else:
-                        a.plot(x*p['FREQ'],y,alpha=.5,label=f"{p['FREQ']} Hz, G{p['GAIN']}" if test=='ANA_SIM07' else None)
+                        a.plot(x*p['FREQ'],y,alpha=.5,label=f"{p['FREQ']} Hz, G{p['GAIN']}")
                         b.scatter(p['FREQ'],peak,s=12)
-                        if test=='ANA_SIM07':a.legend(fontsize=7,ncol=2)
                     a.set(xlabel='Cycles',ylabel='ADC AC (V)')
                     b.set(xlabel='Tone frequency (Hz)',ylabel='Peak (V)');b.set_xscale('log')
                     if test=='ANA_SIM07':
@@ -401,6 +475,7 @@ def main():
                              'adc_hpf_applied':False,'mic_lf_applied':True,'quantization_only':True})
             print(name+' OK',flush=True)
         for test,fig in figures.items():
+            finish_case_axes(test, axes[test], parameters.get(test, ()), overloads)
             for a in axes[test]:a.grid(True,which='both',alpha=.3)
             fig.tight_layout();fig.savefig(out/(test+'.png'),dpi=160);plt.close(fig)
         manifest['outcome']='CONDITIONAL' if all(r[-1]=='PASS' for r in checks) else 'FAIL'
