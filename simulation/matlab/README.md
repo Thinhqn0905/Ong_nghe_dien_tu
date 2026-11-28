@@ -17,3 +17,13 @@ New-Item -ItemType Directory -Path $out -ErrorAction Stop | Out-Null
 ```
 
 Lệnh MATLAB lưu `response_matlab.csv` và `matlab_version.json`. Dùng [runner DSP01 Python](../python/README.md) để xuất bộ đối chiếu và manifest đầy đủ. Hai triển khai đã khớp trong dung sai đặc tả ở mức `MODEL_SIM`. Đáp tuyến lắp thật cần T04. [Handoff DSP01](../../reports/handoff/wave1_dsp01.md)
+
+## Đối chiếu DSP04 và DSP02/03
+
+Chạy từ gốc worktree với Python 3.10 và MATLAB R2025a + Signal Processing Toolbox.
+
+```powershell
+py -3.10 -B simulation/matlab/run_xcheck.py
+```
+
+Runner tạo thư mục `runs/<UTC>_DSP_MATLAB_xcheck` trong repo chính và gọi MATLAB `-batch` tại đó. MATLAB tính từ cấu hình và WAV gốc. Python chỉ mở CSV đối chiếu và các WAV replay tham chiếu sau khi MATLAB thoát. Mặc định dùng run DSP04 mới nhất. Dùng `--dsp04-run <thư-mục-run>` để cố định baseline. [Handoff DSP04 và DSP02/03](../../reports/handoff/wave3_matlab-xcheck.md)
