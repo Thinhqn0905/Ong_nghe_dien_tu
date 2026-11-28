@@ -206,7 +206,7 @@ def root(children):
         x=126+((i-1)%7)*28; y=145+((i-1)//7)*43
         p=s.symbol("Connector:TestPoint",f"TP{i}",net,x,y,fields=((0,-11),(0,-8)),
                    footprint="TestPoint:TestPoint_Pad_D1.5mm",note="PROVISIONAL, probe điện dung thấp")[1]
-        s.wire(p,(x,y+9),(x+6,y+9)); s.label(net,(x+6,y+9),left=True)
+        s.wire(p,(x,y+9),(x+14,y+9)); s.label(net,(x+14,y+9),left=True)
     for net,x in [("3V3_CART",127),("5V_ANA",186),("GND",245)]:
         s.supply("PWR_FLAG",(x,123)); s.wire((x,123),(x+9,123)); s.label(net,(x+9,123))
     s.note("ICD 08: 1=3V3, 2=GND, 3=BCLK, 4=WS, 5=GND, 6=DIN, 7=MCLK GPIO8, 8=5V.\n"

@@ -20,7 +20,7 @@ WORKTREE = HERE.parents[2]
 KICAD = Path("C:/Users/ADMIN/AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe")
 MAIN_REPO = Path("E:/PROJECTS/ong_nghe_dien_tu")
 DATASHEETS = ("AP2112.pdf", "ESP32-S3-WROOM-1.pdf", "INMP441.pdf", "GCT_USB4105.pdf",
-              "AO3401A.pdf")
+              "AO3401A.pdf", "USBLC6-2_ST.pdf")
 DPI = 150
 
 
