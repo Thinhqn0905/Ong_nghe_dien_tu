@@ -7,6 +7,9 @@ import zlib
 FS = 16000
 PACKET_SAMPLES = 256
 MAGIC = b"I2S1"
+POWER_MAGIC = b"PWR1"
+POWER_BOOT = 1 << 8
+POWER_STATES = ("NORMAL", "WARN", "STOP")
 HEADER = struct.Struct("<4sIIII")
 PACKET_BYTES = HEADER.size + 4 * PACKET_SAMPLES
 U32_MASK = (1 << 32) - 1
@@ -27,6 +30,7 @@ def receive(source, wire, raw, packet_target, timeout, live):
         "dma_overflow_events_since_boot": None,
         "sample_count": 0,
         "sequence_gaps": [],
+        "power_events": [],
         "stream_error": None,
     }
     buffer = bytearray()
@@ -43,21 +47,49 @@ def receive(source, wire, raw, packet_target, timeout, live):
             wire.write(chunk)
             buffer.extend(chunk)
             while not end_seen:
-                marker = buffer.find(MAGIC)
-                if marker < 0:
+                markers = [offset for magic in (MAGIC, POWER_MAGIC)
+                           if (offset := buffer.find(magic)) >= 0]
+                if not markers:
                     discard = max(0, len(buffer) - len(MAGIC) + 1)
                     stats["discarded_bytes"] += discard
                     if stats["first_sequence"] is not None:
                         stats["discarded_bytes_after_sync"] += discard
                     del buffer[:discard]
                     break
+                marker = min(markers)
                 stats["discarded_bytes"] += marker
                 if stats["first_sequence"] is not None:
                     stats["discarded_bytes_after_sync"] += marker
                 del buffer[:marker]
                 if len(buffer) < HEADER.size:
                     break
-                _, sequence, count, overflows, crc = HEADER.unpack_from(buffer)
+                magic, sequence, count, overflows, crc = HEADER.unpack_from(buffer)
+                if magic == POWER_MAGIC:
+                    if zlib.crc32(buffer[:16]) != crc:
+                        stats["crc_errors"] += 1
+                        del buffer[0]
+                        continue
+                    status = overflows & ~POWER_BOOT
+                    if status >= len(POWER_STATES) or (count == U32_MASK and status != 2):
+                        stats["invalid_headers"] += 1
+                        del buffer[:HEADER.size]
+                        continue
+                    event = {
+                        "state": POWER_STATES[status],
+                        "vbat_mv": None if count == U32_MASK else count,
+                        "next_sequence": sequence,
+                        "boot": bool(overflows & POWER_BOOT),
+                    }
+                    stats["power_events"].append(event)
+                    del buffer[:HEADER.size]
+                    if event["state"] == "STOP":
+                        reason = "ADC không có số đo hợp lệ" if event["vbat_mv"] is None else f'VBAT {count} mV'
+                        stats["stream_error"] = f"Firmware báo STOP ({reason})."
+                        end_seen = True
+                    elif event["boot"] and stats["first_sequence"] is not None:
+                        stats["stream_error"] = "Firmware khởi động lại trong cửa sổ thu."
+                        end_seen = True
+                    continue
                 if count != PACKET_SAMPLES:
                     stats["invalid_headers"] += 1
                     del buffer[0]

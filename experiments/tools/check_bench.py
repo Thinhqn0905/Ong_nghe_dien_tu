@@ -38,6 +38,11 @@ def wire_frame(sequence, samples, overflows=0):
     return head + struct.pack("<I", zlib.crc32(head + payload)) + payload
 
 
+def power_frame(sequence, mv, flags):
+    head = struct.pack("<4sIII", b"PWR1", sequence, mv, flags)
+    return head + struct.pack("<I", zlib.crc32(head))
+
+
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -201,6 +206,52 @@ def check(run, config):
         empty = read_json(capture("empty", silent, PACKET, expected=2))
         assert empty["sample_count"] is None and empty["dropped_frames"] is None
 
+        power = fixture / "power.wire"
+        power.write_bytes(b"\0" * 4094 + power_frame(0, 4201, 0x100) +
+                          wire_frame(0, other_block) + power_frame(1, 4000, 1) +
+                          power_frame(1, 4050, 0) + wire_frame(1, other_block) +
+                          power_frame(2, 3899, 2) + wire_frame(2, other_block))
+        power_meta = capture("power_stop", power, 3 * PACKET, expected=1)
+        power_info = read_json(power_meta)
+        assert power_info["power_events"] == [
+            {"state": "NORMAL", "vbat_mv": 4201, "next_sequence": 0, "boot": True},
+            {"state": "WARN", "vbat_mv": 4000, "next_sequence": 1, "boot": False},
+            {"state": "NORMAL", "vbat_mv": 4050, "next_sequence": 1, "boot": False},
+            {"state": "STOP", "vbat_mv": 3899, "next_sequence": 2, "boot": False},
+        ]
+        assert power_info["missing_frames_at_end"] == 1
+        assert power_info["discarded_bytes_after_sync"] == power_info["crc_errors"] == 0
+        assert Path(power_info["raw_file"]).read_bytes() == dma(other_block) * 2
+        run.metric("vbat_events_and_stop", 4, "events", "= 4", "PASS", power_meta)
+
+        boot = fixture / "power_boot_fault.wire"
+        boot.write_bytes(power_frame(0, 0xFFFFFFFF, 0x102) + wire_frame(0, other_block))
+        boot_meta = capture("power_boot_fault", boot, PACKET, expected=2)
+        boot_info = read_json(boot_meta)
+        assert boot_info["power_events"] == [
+            {"state": "STOP", "vbat_mv": None, "next_sequence": 0, "boot": True},
+        ]
+        assert boot_info["sample_count"] is None and Path(boot_info["raw_file"]).stat().st_size == 0
+        run.metric("vbat_boot_adc_fault", 1, "event", "= 1", "PASS", boot_meta)
+
+        corrupt_power = fixture / "power_bad_crc.wire"
+        false_stop = bytearray(power_frame(1, 3899, 2))
+        false_stop[-1] ^= 1
+        corrupt_power.write_bytes(wire_frame(0, other_block) + false_stop + wire_frame(1, other_block))
+        crc_meta = capture("power_bad_crc", corrupt_power, 2 * PACKET, expected=1)
+        crc_info = read_json(crc_meta)
+        assert crc_info["crc_errors"] == 1 and not crc_info["power_events"]
+        assert crc_info["sample_count"] == 2 * PACKET
+        run.metric("vbat_crc_detected", 1, "event", "= 1", "PASS", crc_meta)
+
+        power_reboot = fixture / "power_reboot.wire"
+        power_reboot.write_bytes(wire_frame(0xFFFFFFFF, other_block) + power_frame(0, 4100, 0x100) +
+                                 wire_frame(0, other_block))
+        reboot_meta = capture("power_reboot", power_reboot, 2 * PACKET, expected=1)
+        reboot_info = read_json(reboot_meta)
+        assert reboot_info["sample_count"] == PACKET and "khởi động lại" in reboot_info["stream_error"]
+        run.metric("vbat_boot_during_capture_detected", 1, "event", "= 1", "PASS", reboot_meta)
+
         def simulated_raw(name, test_id, values, **fields):
             path = fixture / f"{name}.bin"
             path.write_bytes(dma(values))
@@ -308,7 +359,9 @@ if __name__ == "__main__":
     try:
         run.input(Path(__file__))
         for path in sorted((WORKTREE / "firmware/capture_i2s").rglob("*")):
-            if path.is_file() and path.name in {"capture.c", "CMakeLists.txt", "sdkconfig.defaults", "Kconfig.projbuild"}:
+            if path.is_file() and path.name in {"capture.c", "battery_adc.c", "battery_adc.h",
+                                               "battery_state.c", "battery_state.h", "CMakeLists.txt",
+                                               "sdkconfig.defaults", "Kconfig.projbuild"}:
                 run.input(path)
         probe(run)
         check(run, baseline(run))
