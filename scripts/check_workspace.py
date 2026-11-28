@@ -2,6 +2,7 @@
 import hashlib
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -92,8 +93,11 @@ def main():
             print(f"FOUND {package} {version(package)}")
         except PackageNotFoundError:
             print(f"OPEN Python package: {package}")
-    for name in ("matlab", "LTspice"):
-        print(f"PATH {name}: {shutil.which(name) or 'unresolved'}")
+    # LTspice is not on PATH; registry points to a stale D:/AnalogDesign path
+    ltspice = os.environ.get("LTSPICE_EXE", "D:/Subject_ProjectClass/AnalogDesign/LTspice.exe")
+    for name, fallback in (("matlab", None), ("LTspice", ltspice)):
+        found = shutil.which(name) or (fallback if fallback and os.path.isfile(fallback) else None)
+        print(f"PATH {name}: {found or 'unresolved'}")
     print("TOOL_CHECK: workspace structure and downloaded reference hashes verified")
 
 
