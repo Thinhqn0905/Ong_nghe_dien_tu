@@ -1,0 +1,25 @@
+PWR_SIM05V_05 - J6 CC hot reverse / forward candidates (MODEL_SIM)
+* Tham so do hot_reverse.py chen; model sinh tu j6_5v_behavioral.inc.
+* Nguon mot quadrant: CC tuc thoi, COUT nam ngoai vong CC.
+BCC lab 0 I=if({FORWARD},limit((V(lab)-{VIN})/{RSOURCE},-{ICC},0),limit((V(lab)+5)/{RSOURCE},0,{ICC}))
+RLEAK lab 0 1G
+RESR lab cap 0.1
+CLAB cap 0 {COUT+1f}
+VCONTACT contact 0 PWL(0 {FORWARD} 120u {FORWARD} 120.02u 1)
+SJ6 lab sense contact 0 CONTACT
+.model CONTACT SW(Ron=1m Roff=1T Vt=0.5)
+VJ6 sense vin 0
+* Khoi tao bang diem lam viec: rail 4.9 V, VMID 2.45 V.
+* Ngat nguon nap truoc khi dong J6; khong ep .ic len ky sinh.
+VPRE pre 0 4.9
+VPCTRL prectrl 0 PWL(0 {1-FORWARD} 119.96u {1-FORWARD} 119.98u 0)
+SPRE pre ana prectrl 0 CONTACT
+VSTEP step 0 PULSE(0 1 2m 1u 1u 1m 10m)
+.include j6_variant.inc
+.nodeset V(lab)={if(FORWARD,VIN,-5)} V(cap)={if(FORWARD,VIN,-5)} V(ana)=4.9 V(source)=4.9 V(fused)=4.9 V(vmid)=2.45
+.tran 0 {STOP} 0 {MAXSTEP}
+.meas TRAN rail_min MIN V(ana) FROM {START} TO {STOP}
+.meas TRAN input_peak MAX abs(I(VJ6)) FROM {START} TO {STOP}
+.meas TRAN source_cc_peak MAX abs(I(BCC)) FROM {START} TO {STOP}
+.save I(BCC) V(lab) V(cap) V(prectrl) V(contact) I(BPCM) I(BMCP) I(BCLPCM) I(BCLMCP)
+.end

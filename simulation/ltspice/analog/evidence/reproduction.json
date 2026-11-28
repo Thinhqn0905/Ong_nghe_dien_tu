@@ -1,0 +1,440 @@
+{
+  "status": "PASS",
+  "evidence_level": "MODEL_SIM",
+  "runs": [
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173642Z_ANA_SIM_release1",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2"
+  ],
+  "compared_files": [
+    {
+      "file": "a2_matching.csv",
+      "sha256": "0624e2dc9d437c42cec88a8775805509c1fa298bd31b21ffd083b53c9d34651b"
+    },
+    {
+      "file": "ANA_SIM01.png",
+      "sha256": "80e601ef85bb2b2fcd8e2d81ba87082ca5f3ab2f86f3af0e313d0df9520dd060"
+    },
+    {
+      "file": "ANA_SIM01_001.csv",
+      "sha256": "0f28aff1241ae3b201a9ff95886f4889d298ecd89da4cb45d51807e183fa3ca8"
+    },
+    {
+      "file": "ANA_SIM01_002.csv",
+      "sha256": "1d5ad48113922a20003cc37ba93dbe8cfd41d5f81274c5440fefc4873b06a526"
+    },
+    {
+      "file": "ANA_SIM01_003.csv",
+      "sha256": "a57706fc470d3765ecdff2c6edc8c70d333acbecaca88d01a3d1dbc3741d95c2"
+    },
+    {
+      "file": "ANA_SIM02.png",
+      "sha256": "0509489b32610bbf7585677b40f1503d6b3eadbef6e7c3d7ad3d31ec57f3ec0b"
+    },
+    {
+      "file": "ANA_SIM02_004.csv",
+      "sha256": "6ed6b8416a5d8829bb54fe1feda561d6ebbd7147798cb9958a8362eefa5b98cd"
+    },
+    {
+      "file": "ANA_SIM02_005.csv",
+      "sha256": "534b0ec9dbd20d41ded3b33acbdb9795ed86c19b85bc1455b88f28017775cb38"
+    },
+    {
+      "file": "ANA_SIM02_006.csv",
+      "sha256": "54ac8e1259f90de189ece51ab948de285f945f773964d57b24ce696e25502fda"
+    },
+    {
+      "file": "ANA_SIM02_007.csv",
+      "sha256": "e94bd2012ef0756f5ef923acacf2307c7be5225c76a0e1f36ed2bbafaa0b1b6a"
+    },
+    {
+      "file": "ANA_SIM03.png",
+      "sha256": "1b40ee73819da6ecb1ba2dd217733561a8dfab5f48ea4bc2932ece4721808a7d"
+    },
+    {
+      "file": "ANA_SIM03_008.csv",
+      "sha256": "b1c60d610a8401a10f2e5b4194cb981b14a61d45b3a770fbb34907d0b55a4c7d"
+    },
+    {
+      "file": "ANA_SIM03_009.csv",
+      "sha256": "7e4b4359c3e8f606f3292863dc53398457afc517e25aa3767d80d3932bd296b1"
+    },
+    {
+      "file": "ANA_SIM03_010.csv",
+      "sha256": "784ccd4baffb4c7e44034398d635712f164ff27b0d0db670d709ef49204f3f46"
+    },
+    {
+      "file": "ANA_SIM04.png",
+      "sha256": "43ce90b0f0ef26fe2b9806273d0237cef040147678ea3612de60e461bb7303b0"
+    },
+    {
+      "file": "ANA_SIM04_011.csv",
+      "sha256": "bd42495aae55ad19c2b4437bd4fd69046e07afea5b1d7868933e67ef17fcf8dc"
+    },
+    {
+      "file": "ANA_SIM04_012.csv",
+      "sha256": "a72535829c75e91088aab5005341244cadebf35be6a4d1ae32681af6839e434a"
+    },
+    {
+      "file": "ANA_SIM04_013.csv",
+      "sha256": "c9013ad9b6312df56d163c34cea32a849e14d96a9e5ccba5dd3ec944eeeff7fa"
+    },
+    {
+      "file": "ANA_SIM04_014.csv",
+      "sha256": "78add5549db4e6b41b41b7a5854bb3310927f5da9e76b2552fc9117b47b17993"
+    },
+    {
+      "file": "ANA_SIM04_015.csv",
+      "sha256": "61ed87701537cb8586493dcaaec6cdb4a5c0f5a53345cd65f5ff00e359c87488"
+    },
+    {
+      "file": "ANA_SIM04_016.csv",
+      "sha256": "997ec8a4c501ac5d0780f61fba7e0ce6ae89a08e36ceeaac1e5551a0e74c6f40"
+    },
+    {
+      "file": "ANA_SIM04_017.csv",
+      "sha256": "2aee291ff504a4d2ba23c2cf4a0be1a5e119b5998dfd750189082b616f8d916f"
+    },
+    {
+      "file": "ANA_SIM04_018.csv",
+      "sha256": "4e93fb55a3e73214110cc01f036d54b0c09b9fa03b2f669f0897b2ab05dcf321"
+    },
+    {
+      "file": "ANA_SIM04_019.csv",
+      "sha256": "620686d1ad5b9e79374589ec10df65db3ee698b0dba2574c3237996bb0627b69"
+    },
+    {
+      "file": "ANA_SIM04_020.csv",
+      "sha256": "086231aa0c928c60fff443cbe49ca2fdfbfe6fcaa7794369f351496307f6fcd6"
+    },
+    {
+      "file": "ANA_SIM04_021.csv",
+      "sha256": "d8a442e142c100f08c8c1558ef46c63927b03aa83c6d044a387b495f957358fc"
+    },
+    {
+      "file": "ANA_SIM04_022.csv",
+      "sha256": "085ae0e1ae1c71eb54a39752fc8f5790ea04a800a21bbb640016b6c92c61bc34"
+    },
+    {
+      "file": "ANA_SIM04_023.csv",
+      "sha256": "32f4ebc3d22a3920b69b4939ed336b40eb0294638b6f6e5145263fd583c17e78"
+    },
+    {
+      "file": "ANA_SIM04_024.csv",
+      "sha256": "a59f66b12ccb8aeb13ba8234ad8af5ae786312fc11b362c71d9ff956abae0216"
+    },
+    {
+      "file": "ANA_SIM04_025.csv",
+      "sha256": "bcec581c18c0e68580f1a9062ae32ff76d2d8b87ff5f839bb35f006069700972"
+    },
+    {
+      "file": "ANA_SIM04_026.csv",
+      "sha256": "69b61f669a01423593a2aa9badf34d9444bcd0c3a0613ccc213c83b872c130ee"
+    },
+    {
+      "file": "ANA_SIM04_027.csv",
+      "sha256": "190d24ed1eb8c9e53a960071973c81dd5f6d29820cd5ae7c83e6049d960bffe0"
+    },
+    {
+      "file": "ANA_SIM04_028.csv",
+      "sha256": "4d7d5fbe868b9d0b550f5f3adf5a2645fe3ca54a57f700362a5d3a2efadf0144"
+    },
+    {
+      "file": "ANA_SIM04_029.csv",
+      "sha256": "7c151ae7891cf4d019fb2e0423a82d3bb36d0cdcd9418d88fede9f6cb6295a5a"
+    },
+    {
+      "file": "ANA_SIM04_030.csv",
+      "sha256": "a8f1d7c229ccbe39986d3bc31d54563eac7e60df9687baf57a4b3b271244440b"
+    },
+    {
+      "file": "ANA_SIM04_031.csv",
+      "sha256": "4956c246fd7b0e595cee739df0641774028442241df1ca02d3524506054fe56a"
+    },
+    {
+      "file": "ANA_SIM04_032.csv",
+      "sha256": "b8eb96a16477494dab5563e13eb0bd424b15e79b6d49e169a70ef9e62130a924"
+    },
+    {
+      "file": "ANA_SIM04_033.csv",
+      "sha256": "2cdf5b6fb52bcd0fd09b66c5ac3fa42f7292c7b010b0887999d1e7edf8b9b8ee"
+    },
+    {
+      "file": "ANA_SIM04_034.csv",
+      "sha256": "a811d34135fc714a1a202344d6051ca7170289064686380c4990d80eea8d853c"
+    },
+    {
+      "file": "ANA_SIM04_035.csv",
+      "sha256": "1133d502f54d2c226a1b0aedf849298df2dff3df0aa76ebfccc24cb3e3447758"
+    },
+    {
+      "file": "ANA_SIM04_036.csv",
+      "sha256": "cbceabe5fab986dcdfc5617815173ce2cd042457429de189bdab82e86887b7b1"
+    },
+    {
+      "file": "ANA_SIM04_037.csv",
+      "sha256": "2569adc8b2532f1856e1084278e321b9131d8828f6ba264a54fd6bd5d6828db7"
+    },
+    {
+      "file": "ANA_SIM04_038.csv",
+      "sha256": "c47a76468d36d9d72688c72188a74b6ef56d53df5b6f1dc4feac45bdefe285fc"
+    },
+    {
+      "file": "ANA_SIM04_039.csv",
+      "sha256": "871fa24027c72cec9373593693fb647d249afbb7afe17e192a024368e35b3f76"
+    },
+    {
+      "file": "ANA_SIM04_040.csv",
+      "sha256": "568909c13218132a98628454754d53a8d9e292545ce391785e7f7f4ef7584290"
+    },
+    {
+      "file": "ANA_SIM04_041.csv",
+      "sha256": "3f401fc6888192e02d980255e1b2719c3a11d1420fe30ace1d5e38bd71fc1cb5"
+    },
+    {
+      "file": "ANA_SIM04_042.csv",
+      "sha256": "fb8f12a4d2092c2826f5d285e8ef5603cc20c2404cf7c4e0e8da25b2ac5d478d"
+    },
+    {
+      "file": "ANA_SIM04_043.csv",
+      "sha256": "f5ac97a1d63fef5e0f236bdaa07aef642b7c35c91b48e2db06f253693bbe38b2"
+    },
+    {
+      "file": "ANA_SIM04_044.csv",
+      "sha256": "5b04cc7f6ddaddd851e994ee42a35c12c7ea45b30e74ea720e710aa9b75fe028"
+    },
+    {
+      "file": "ANA_SIM04_045.csv",
+      "sha256": "3bd7413365a4d4963744b12e7ec7c2348c28899bd94b45b6489a28358038cbfb"
+    },
+    {
+      "file": "ANA_SIM04_046.csv",
+      "sha256": "b46d26976afb9014445796a73e00feaaf723149e4c6c5b8e0af79624df4a1006"
+    },
+    {
+      "file": "ANA_SIM04_047.csv",
+      "sha256": "62c38167053b8ac0709c754ff8a1c30c23c7037242d0e75c639d88bdfef7515b"
+    },
+    {
+      "file": "ANA_SIM04_047.png",
+      "sha256": "c7403ff7bcaa78da92fb161922b69d91f1d4a487ffbb6177940f415f69023e9e"
+    },
+    {
+      "file": "ANA_SIM04_048.csv",
+      "sha256": "e5fc372650a4b3aca4561910702a3676e67a7d87ed5be0424949cbf09f2f2882"
+    },
+    {
+      "file": "ANA_SIM04_048.png",
+      "sha256": "52e39d654378d4dff94877f01a947cdd7603c1d27fc1295e24a63185c420c4bb"
+    },
+    {
+      "file": "ANA_SIM05.png",
+      "sha256": "82c0fdffd855001d332cab32f9180a80516dc0e8bbb29e755bf8229a18bd5a42"
+    },
+    {
+      "file": "ANA_SIM05_049.csv",
+      "sha256": "e1f4fd5d55cc17fb909f85b8321119f3ebfaf1c8f49f79c4a114a9044c84dd44"
+    },
+    {
+      "file": "ANA_SIM05_050.csv",
+      "sha256": "c3e755769e171ea6fc3bec219a8a019e22ba7ab370f6e14c4af70ff5b313d2a5"
+    },
+    {
+      "file": "ANA_SIM05_051.csv",
+      "sha256": "cca6cfab9cac0454c3116b3a236e39b461c22c88244f8549080e84c949309d74"
+    },
+    {
+      "file": "ANA_SIM05_052.csv",
+      "sha256": "cf22ec8dc04cf5a70938f13ede7067c3eb5d0669de39e4a1bda276a6e2634f67"
+    },
+    {
+      "file": "ANA_SIM05_053.csv",
+      "sha256": "e1f4fd5d55cc17fb909f85b8321119f3ebfaf1c8f49f79c4a114a9044c84dd44"
+    },
+    {
+      "file": "ANA_SIM05_054.csv",
+      "sha256": "c3e755769e171ea6fc3bec219a8a019e22ba7ab370f6e14c4af70ff5b313d2a5"
+    },
+    {
+      "file": "ANA_SIM05_055.csv",
+      "sha256": "cca6cfab9cac0454c3116b3a236e39b461c22c88244f8549080e84c949309d74"
+    },
+    {
+      "file": "ANA_SIM05_056.csv",
+      "sha256": "cf22ec8dc04cf5a70938f13ede7067c3eb5d0669de39e4a1bda276a6e2634f67"
+    },
+    {
+      "file": "ANA_SIM05_057.csv",
+      "sha256": "e1f4fd5d55cc17fb909f85b8321119f3ebfaf1c8f49f79c4a114a9044c84dd44"
+    },
+    {
+      "file": "ANA_SIM05_058.csv",
+      "sha256": "c3e755769e171ea6fc3bec219a8a019e22ba7ab370f6e14c4af70ff5b313d2a5"
+    },
+    {
+      "file": "ANA_SIM05_059.csv",
+      "sha256": "cca6cfab9cac0454c3116b3a236e39b461c22c88244f8549080e84c949309d74"
+    },
+    {
+      "file": "ANA_SIM05_060.csv",
+      "sha256": "cf22ec8dc04cf5a70938f13ede7067c3eb5d0669de39e4a1bda276a6e2634f67"
+    },
+    {
+      "file": "ANA_SIM06.png",
+      "sha256": "0b5e43926519efd915d3d44bcee22e3e0e65196a1475ef051852761a6aff0155"
+    },
+    {
+      "file": "ANA_SIM06_061.csv",
+      "sha256": "077bcc36fd1121140aab01c2e695717aa1cf88e8b799b0ae89c3cdf8a2e9a5a7"
+    },
+    {
+      "file": "ANA_SIM06_062.csv",
+      "sha256": "22b0116e01fc01bd4ef3328984d512d29c3d1be99bcb5f78a01a3ba5743f234b"
+    },
+    {
+      "file": "ANA_SIM06_063.csv",
+      "sha256": "0dc1953a3b47dca0eb4fa34f322572769aaf2613f89f314960fe501523bd2050"
+    },
+    {
+      "file": "ANA_SIM06_064.csv",
+      "sha256": "eb2a8b34f411611a9d62ff21ee7da4cc6eb9cb5a2433595d113747be207107b6"
+    },
+    {
+      "file": "ANA_SIM06_065.csv",
+      "sha256": "e7c0cc70025ba25c63add8c1fb052fdb3fa6a0a76b041af2517969723b01323a"
+    },
+    {
+      "file": "ANA_SIM06_066.csv",
+      "sha256": "b1ebe3f43090efcb11b3a64182aa2f84f5f7bb956b6530085d1b7b5be0cb0c18"
+    },
+    {
+      "file": "ANA_SIM06_067.csv",
+      "sha256": "04d602c70a72c208d5a37e7c86b399c76cfd12f8fd95b4c4f6d26c7f0f6221e2"
+    },
+    {
+      "file": "ANA_SIM06_068.csv",
+      "sha256": "eb2c2dd9f7b06d8464177f9c6693811d4584d8c60e294a997784d2354dfdaffe"
+    },
+    {
+      "file": "ANA_SIM06_069.csv",
+      "sha256": "5de6cc0ca2b7b85e328c5803638f801e86576db455516a203dc9b1b00e2d95d2"
+    },
+    {
+      "file": "ANA_SIM06_070.csv",
+      "sha256": "a5620d13f5e94a8a5b3ea160e1c6228a5eaf3f428050ada25c8b75dd0f54e363"
+    },
+    {
+      "file": "ANA_SIM06_step.png",
+      "sha256": "ee8662963b4642edfc070cc6acd802441b67f5b5d189c8d4c239998cf79de90b"
+    },
+    {
+      "file": "ANA_SIM07.png",
+      "sha256": "195f4f6dab0c2f1f2fc1b2e7963f3680b049c57cd13f51390766d37b9fd13654"
+    },
+    {
+      "file": "ANA_SIM07_071.csv",
+      "sha256": "a2105c0e3c0164026366b775b67ada81efa2d528ecde4e40523ec89b447de87a"
+    },
+    {
+      "file": "ANA_SIM07_071_adc24.csv",
+      "sha256": "0cec887b4712a87bd0959fa5303b89b51b29af3945525fde7bda92db56893fd8"
+    },
+    {
+      "file": "ANA_SIM07_072.csv",
+      "sha256": "7593913f69bd81669038c5e3d4ac957437f8aec3c98d01d22fb342e8badf8e43"
+    },
+    {
+      "file": "ANA_SIM07_072_adc24.csv",
+      "sha256": "f4234714d0cf6da4d943c95e4a404a27d23d90bb36306e6896266d3a79dfb86b"
+    },
+    {
+      "file": "ANA_SIM07_073.csv",
+      "sha256": "e4ed8d2970f4049ceafde36abbb6aaecf901f533fe81a071dea836ce272393f8"
+    },
+    {
+      "file": "ANA_SIM07_073_adc24.csv",
+      "sha256": "858cfcafbc77c712969144dfb0bbb625182ef2df99c0c01ae87d7909352e62a9"
+    },
+    {
+      "file": "ANA_SIM07_074.csv",
+      "sha256": "e8a50d2a64aa12abfbdb411b8aa91c786234bc536e31e0648011ae8b91d45de4"
+    },
+    {
+      "file": "ANA_SIM07_074_adc24.csv",
+      "sha256": "13b7a23501871b0678d38d0933465d8d9e500ccf7078d56dbe899321877323b0"
+    },
+    {
+      "file": "ANA_SIM07_075.csv",
+      "sha256": "387209978ca246647641b19a49ca442abc160c90c3b23d2be3eb313e7a7fd190"
+    },
+    {
+      "file": "ANA_SIM07_075_adc24.csv",
+      "sha256": "11baada5b150655eee71c409e5339d022c609500f273b902780bc0bbf6c20aa2"
+    },
+    {
+      "file": "ANA_SIM07_076.csv",
+      "sha256": "cb41688d7c77f90349018ec597cbc1c57f0d5fbb8bd64ad977349822f5b10a57"
+    },
+    {
+      "file": "ANA_SIM07_076_adc24.csv",
+      "sha256": "6771f4928a9555cfc0a70484e759677689cc8ca74cebd20c4ab1be8bb0aa45e7"
+    },
+    {
+      "file": "ANA_SIM07_077.csv",
+      "sha256": "a4d8de827af9dbcb9059e15b2679ecf55bdf55ee9c7f4ef5540de8d1812df0a9"
+    },
+    {
+      "file": "ANA_SIM07_077_adc24.csv",
+      "sha256": "1ff88b69ef4b52e14f935f67d9204e909efd46bf673ab1a540f1ea1d2024a35a"
+    },
+    {
+      "file": "ANA_SIM07_078.csv",
+      "sha256": "189ff65c69726b2529d62863cb47aefe16c99aef6e4b66e6f1b6d9c370eff10c"
+    },
+    {
+      "file": "ANA_SIM07_078_adc24.csv",
+      "sha256": "e073de79e1652b36afd18a7f7fae903cc5663660c60d5935d043c558a2c0c2d3"
+    },
+    {
+      "file": "budget.png",
+      "sha256": "90a8bfec387b3fb14ff411a18523eb0152601fc886f0c13643e884efce71c985"
+    },
+    {
+      "file": "budget_summary.json",
+      "sha256": "4d1f5fa6b449cb5b0dd043aad98a90d9ac2689bc32e9a6022d18510d7ff1c665"
+    },
+    {
+      "file": "cases.json",
+      "sha256": "4d99aaa97c4a2863b69a0bda8a45dbebf574d99d8b868e28b21d66f3c9abf4eb"
+    },
+    {
+      "file": "checks.csv",
+      "sha256": "1361994f0d91f6a003cdd4c305bf88a028897a157f89f13d36a9dffdea7317b3"
+    },
+    {
+      "file": "coupling_corners.csv",
+      "sha256": "26eb5b3ec222cc1e3b3a8bcf8727e83fe6b66d16cb38d9ebee6459e88a65e129"
+    },
+    {
+      "file": "headroom.csv",
+      "sha256": "2d33d7f6d260ea5ac9a2f3ded7bf8af3bd7536c02080e95120485494b9de8769"
+    },
+    {
+      "file": "metrics.csv",
+      "sha256": "d28d49ccd20c670b9332fb1c98ee1618634f88a36cb27cf523d286545c573b20"
+    },
+    {
+      "file": "noise_budget.csv",
+      "sha256": "44bbf220d5fa23165c89448f2d1c259d45f7dd4225b10970817848555df26a07"
+    },
+    {
+      "file": "transfer.csv",
+      "sha256": "3986d438f7953d2e5d27afe4c423a3d3b2751e43bc94bc1d6cae82cd5a6695c2"
+    }
+  ],
+  "csv_png_json_count": 106,
+  "checks": 13,
+  "case_count": 78,
+  "manifest_output_hashes_verified": true,
+  "script_hash_identical": true,
+  "limits": "Không so raw header timestamp; CSV trích xuất so byte-identical. Không phải bench."
+}

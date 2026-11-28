@@ -1,0 +1,112 @@
+{
+  "task_id": "V2-W4-CAP-APPLY",
+  "status": "CONDITIONAL",
+  "evidence_level": "DESIGN_ASSUMPTION",
+  "outcome": "PASS",
+  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220735Z_V2-W2C_schematic",
+  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220608Z_V2-W2C_schematic",
+  "run_manifest_sha256": "8b103727f337c0c14ef6ebcbdfec648c38eef6534a7d01f47f3ee69091c2598b",
+  "review_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220916Z_V2-W4-CAP-APPLY_audit",
+  "visual_review": "Đã xem đủ 4 trang A3 ở 150 dpi, 5 vùng tụ ở 225 dpi và ảnh footprint mic.",
+  "metrics": [
+    {
+      "metric": "erc_errors",
+      "case": "A1",
+      "value": "0",
+      "unit": "lỗi",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "erc_warnings",
+      "case": "A1",
+      "value": "0",
+      "unit": "cảnh báo",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "nets",
+      "case": "A1",
+      "value": "21",
+      "unit": "net",
+      "limit": "21",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "parts_bom_footprints",
+      "case": "A1",
+      "value": "42",
+      "unit": "linh kiện",
+      "limit": "42",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "NC",
+      "case": "A1",
+      "value": "1",
+      "unit": "chân",
+      "limit": "1",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "pin_audit",
+      "case": "A1",
+      "value": "34",
+      "unit": "chân",
+      "limit": "34",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "negative_controls",
+      "case": "A1",
+      "value": "9",
+      "unit": "case",
+      "limit": "9",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "header_icd_schematic",
+      "case": "A1",
+      "value": "8",
+      "unit": "chân",
+      "limit": "8",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "versioned_nets_match",
+      "case": "A1",
+      "value": "21",
+      "unit": "net",
+      "limit": "21",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "pdf_pages",
+      "case": "A1",
+      "value": "4",
+      "unit": "trang",
+      "limit": "4",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "render_dpi",
+      "case": "A1",
+      "value": "150",
+      "unit": "dpi",
+      "limit": "150",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    }
+  ]
+}

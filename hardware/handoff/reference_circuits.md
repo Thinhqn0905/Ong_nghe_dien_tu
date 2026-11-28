@@ -1,5 +1,17 @@
 # Mạch kết nối tham khảo
 
+**Phiên bản** V2 draft 5 · **Owner** C / kỹ sư · **Đầu vào** KiCad main V2/A1, D32/D35/D36, D-V2-16/20/22, review D · **Điểm mở** review F02/F04, fixture hai rail, kiểm mẫu · **Ngày** 2026-11-29
+
+[KiCad main và lệnh tái tạo V1](../schematic/stethoscope_v1/README.md) · [Schematic PDF theo revision source](../schematic/stethoscope_v1/stethoscope_v1.pdf) · [Đối chiếu netlist](../schematic/stethoscope_v1/check_netlist.py) · [Review độc lập V1](../../reports/handoff/wave3_sch-review.md) · [Đóng điểm review theo D35](../../reports/handoff/wave3_hw-handoff.md)
+
+Snapshot digital V1 ghi ERC 0, 25 net đối chiếu và 62/62 footprint (TOOL_CHECK). [Source KiCad digital](../schematic/stethoscope_v1/README.md) · [Review độc lập V1](../../reports/handoff/wave3_sch-review.md)
+
+**Cartridge A1 · CONDITIONAL.** Schematic dùng ba strap 10 kΩ theo D-V2-12. Bản hiện hành gồm R28 và tụ đã áp MPN theo D-V2-20/22. Run `20261128T220735Z_V2-W2C_schematic` ghi ERC 0/0 và đối chiếu 21 net. J1 nối 1:1 theo số circuit của J_CART, với chân 3 là BCLK và 5 V chỉ ở chân 8. Kiểm continuity và đo từng hốc theo ICD trước khi cấp điện. Fit, rail và timing trên mẫu còn `PENDING_HARDWARE`. [Source KiCad A1](../schematic/analog_v2/) · [PDF 4 trang](../schematic/analog_v2/analog_v2.pdf) · [Netlist XML](../schematic/analog_v2/analog_v2.net) · [Kết quả kiểm](../schematic/analog_v2/verification.json) · [ICD](08_pin_map_icd.md)
+
+**Main V2 · CONDITIONAL.** [PDF 9 trang](../schematic/stethoscope_v1/stethoscope_v1.pdf) và [kết quả kiểm hiện hành](../schematic/stethoscope_v1/verification.json) theo D-V2-16/20. J6 nhận CH2 5,00 V / 30 mA. J6.1 đi qua F1 Bourns MF-NSMF020X-2 (PTC 1206, giữ 200 mA tại 23 °C) và Q2 AO3401A đến J_CART.8/TP9. J6.2 về GND, R26 10 kΩ kéo gate Q2 xuống GND. Theo D-V2-20, GPIO8 WROOM pad 12 → MAIN.R27 → `MCLK` tại MAIN.TP8/J7.7. A1.U3.9 → A1.R28 → `ADC_DOUT` tại A1.TP7/J1.6 → `I2S_SD` tại MAIN.J7.6/GPIO6. Cả hai vị trí 0603 lắp 0 Ω mặc định. DNP mở đường tín hiệu. Thử 22–33 Ω sau khi đo ringing tại chân nhận. Rail 3V3 cartridge đến từ AP2112 qua R5, hoặc từ TP2 khi cấp trực tiếp 3,30 V và đã cách ly LDO. Kiểm trình tự cấp rail, inrush, backfeed và timing trên mẫu. [Nguồn lab và nguồn pin](09_power_budget.md) · [Điểm mở](14_OPEN_ISSUES.md) · [Review độc lập](../../reports/review/v2_prerelease_by_D.md)
+
+Sheet 06 ghi chờ **30 ms theo D36** (đã đồng bộ firmware và script C07). [Điểm mở Q11](14_OPEN_ISSUES.md)
+
 Tên net theo [requirements](requirements.md) và [pin map](pinmap.md). Giá trị dưới đây phục vụ schematic review và thử mẫu. Kỹ sư phần cứng chọn linh kiện, footprint, giá trị lắp và bố trí theo mẫu thực tế.
 
 ## Nguồn, tách USB và pin · PWR-01–06
@@ -62,7 +74,7 @@ VBAT (VIN sau SW1) ──┬── TP_VBAT (TP1)
 ```
 
 - D32 cho `VADC = VBAT × 51/211`. Tại 5,5 V, với R11 thấp 1% và R12 cao 1%, `VADC,max = 5,5 × 51,51/(158,4+51,51) ≈ 1,34965 V`, còn khoảng 50,35 mV đến trần 1,4 V. Giữ trần này trong 5 ms đầu sau khi EN đạt 0,75×VDD ở mỗi lần khởi động. Phép tính DC giả định tải ADC và rò bằng 0, giới hạn VIN khảo sát là 5,5 V. Kiểm bằng trace VIN/ADC/EN, kể cả power-cycle và dòng chích khi MCU tắt. [Espressif mục ADC](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#adc)
-- Danh định `Rth = R11∥R12 ≈ 38,67 kΩ`, `τ ≈ 3,87 ms`, `fc ≈ 41,15 Hz`, `5τ ≈ 19,34 ms`. Dòng cầu chia tại 5 V khoảng 23,70 µA. C10 đặt sát chân ADC. Chờ ≥20 ms là mốc thử. Bước 5,5 V với C10 ban đầu 0 V còn khoảng 31 mV sai số quy về VIN sau 20 ms với R/C danh định. Đo settling, lấy mẫu động và sụt ngắn với scope.
+- Danh định `Rth = R11∥R12 ≈ 38,67 kΩ`, `τ ≈ 3,87 ms`, `fc ≈ 41,15 Hz`. Dòng cầu chia tại 5 V khoảng 23,70 µA. C10 đặt sát chân ADC. Chờ 30 ms trước lần đọc đầu theo D36. Bound bảo thủ 117,1 mV tại 4,0 V. Đo settling, lấy mẫu động và sụt ngắn với scope. [Ngân sách C07](../schematic/reset_power_notes/C07_adc_error_budget.md)
 - D31 dùng VIN có tải ở LDO khi chọn AA. Dừng thu <4,0 V, cảnh báo 4,0–4,1 V (gồm hai đầu), bình thường >4,1 V. Hai mốc danh định tương ứng 0,96682 V và 0,99100 V tại ADC. D26 yêu cầu kiểm khi khởi động và giữ dừng qua rebound. Xác minh debounce, hysteresis, log, flush và cách nhận biết AA trên firmware.
 - Khảo sát 6 dB (ATTEN2), curve fitting và hiệu chuẩn hai điểm quanh cửa sổ với DMM. Riêng ±10 mV tại ADC theo điều kiện hãng tương đương ±41,37 mV tại VIN. C07 cần cập nhật ngân sách tổng theo D32, gồm dung sai, tải ADC, nhiễu và settling. Ngân sách và phép đo trên mẫu vẫn **PENDING_HARDWARE**. Mốc 3,8 V thuộc kiểm nguồn có tải. [ADC-01–02](requirements.md) · [Handoff D32](../../reports/handoff/wave3_sch-divider.md)
 

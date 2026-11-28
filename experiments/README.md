@@ -1,4 +1,32 @@
-# Thu và phân tích bench Phase 1
+# Thu và phân tích bench
+
+## Bench V2
+
+| Công cụ | Vai trò |
+|---|---|
+| [`bench.py`](tools/bench.py) và [`bench_wire.py`](tools/bench_wire.py) | Thu UART hoặc replay wire, giữ DMA gốc và metadata, kiểm CRC/gap và packing, xuất WAV PCM24/PCM16 |
+| [`bench_v2.py`](tools/bench_v2.py) | Đọc plan và dữ liệu capture hoặc số đo tham chiếu cho A-B01/A-B02/A-B03, G2/G3 |
+| [`check_bench_v2.py`](tools/check_bench_v2.py), [`check_capture_v2.py`](tools/check_capture_v2.py) | Smoke `SYNTHETIC_TEST` và replay fixture C từ hai build Gate D |
+
+Dùng [sơ đồ và phiếu bench](../hardware/breadboard/README.md), [firmware V2](../firmware/README.md) và [hợp đồng capture](../docs/v2/fw/capture_contract.md) để tạo setup, proof LA và plan. `COM7` là ví dụ cổng thu. Điền đường dẫn JSON từ capture vào lệnh inspect và dùng shift đã kiểm trên cùng trace. V2 phân tích trên PCM24 hoặc raw đã giải mã, lưu PCM16 để nghe. Phép đo vật lý còn `PENDING_HARDWARE`.
+
+```powershell
+$env:PYTHONIOENCODING = 'utf-8'
+py -3.10 experiments/tools/bench.py capture --test-id A-B03 --case mic1000 --port COM7 --setup setup.json --stem 20261129_A-B03_mic1000_run01
+py -3.10 experiments/tools/bench.py inspect --test-id A-B03 --case mic1000_packing --metadata "<capture-run>/20261129_A-B03_mic1000_run01.json" --packing-shift 8 --packing-proof proof.json
+py -3.10 experiments/tools/bench_v2.py --test-id A-B03 --case mic_check --plan mic-plan.json
+```
+
+Kiểm pipeline host từ gốc worktree bằng các lệnh bàn giao. [Fixture và tiêu chí](../reports/handoff/v2_w3-fix-bench.md)
+
+```powershell
+py -3.10 experiments/tools/check_bench_v2.py --case scalingrelease1
+py -3.10 experiments/tools/check_bench.py
+```
+
+## Phase 1 · luồng V1
+
+Phần này dùng quy trình T01–T06 và mô tả wire `I2S1` của bản ghi V1. Preset V2 dùng wire `I2S2` như ở mục trên.
 
 | Tệp hoặc thư mục | Vai trò |
 |---|---|

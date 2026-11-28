@@ -1,0 +1,103 @@
+{
+  "task_id": "V2-W4-SERIES-R",
+  "status": "CONDITIONAL",
+  "evidence_level": "DESIGN_ASSUMPTION",
+  "outcome": "PASS",
+  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T202002Z_HW_SCH_v2_main",
+  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T201820Z_HW_SCH_v2_main",
+  "run_manifest_sha256": "2c7449dc40fac7532090ff4e1d9bf9898ac8e41936f7fe8b20ea6094b7e61963",
+  "review_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T202142Z_V2-W4-SERIES-R_netdiff_replay",
+  "visual_review": "?? xem ?? c?c trang; trang 4 thay ??i.",
+  "metrics": [
+    {
+      "metric": "erc_errors",
+      "case": "v2_main",
+      "value": "0",
+      "unit": "lỗi",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "erc.rpt"
+    },
+    {
+      "metric": "erc_warnings",
+      "case": "v2_main",
+      "value": "0",
+      "unit": "cảnh báo",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "erc.rpt"
+    },
+    {
+      "metric": "footprints_exist",
+      "case": "v2_main",
+      "value": "50",
+      "unit": "linh kiện",
+      "limit": "50",
+      "status": "PASS",
+      "source_file": "stethoscope_v1.net"
+    },
+    {
+      "metric": "nets_checked",
+      "case": "v2_main",
+      "value": "31",
+      "unit": "net",
+      "limit": "31",
+      "status": "PASS",
+      "source_file": "stethoscope_v1.net"
+    },
+    {
+      "metric": "no_connects",
+      "case": "v2_main",
+      "value": "28",
+      "unit": "chân",
+      "limit": "28",
+      "status": "PASS",
+      "source_file": "stethoscope_v1.net"
+    },
+    {
+      "metric": "dnp_parts",
+      "case": "v2_main",
+      "value": "0",
+      "unit": "linh kiện",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "stethoscope_v1.net"
+    },
+    {
+      "metric": "pdf_pages",
+      "case": "v2_main",
+      "value": "9",
+      "unit": "trang",
+      "limit": "9",
+      "status": "PASS",
+      "source_file": "stethoscope_v1.pdf"
+    },
+    {
+      "metric": "v1_nets_preserved",
+      "case": "v2_main",
+      "value": "25",
+      "unit": "net",
+      "limit": "25",
+      "status": "PASS",
+      "source_file": "stethoscope_v1.net"
+    },
+    {
+      "metric": "negative_controls",
+      "case": "v2_main",
+      "value": "3",
+      "unit": "case",
+      "limit": "3",
+      "status": "PASS",
+      "source_file": "*.log"
+    },
+    {
+      "metric": "repeat_png_match",
+      "case": "v2_main",
+      "value": "9",
+      "unit": "trang",
+      "limit": "9",
+      "status": "PASS",
+      "source_file": "page-*.png"
+    }
+  ]
+}

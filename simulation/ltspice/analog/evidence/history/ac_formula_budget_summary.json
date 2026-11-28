@@ -1,0 +1,14 @@
+{
+  "lf20_relative100_db": -0.021467006476850292,
+  "corner_lf_worst_db": -0.25695013859765226,
+  "adc_fullscale_vrms": 1.0606601717798212,
+  "input_pole_hz": 0.7221317224082803,
+  "adc_coupling_pole_hz_approx": 1.203713077385383,
+  "adc_internal_hpf_hz": 0.304,
+  "aa_unloaded_hz": 159154.94309189534,
+  "startup_reset_s": 0.00025,
+  "startup_valid_s": 0.56,
+  "fade20_s": 2.4,
+  "assumed_discard_s": 3.5,
+  "clipping_rows": 80
+}

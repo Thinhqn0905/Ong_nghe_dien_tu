@@ -1,0 +1,13 @@
+LTspice 24.0.12 for Windows
+Circuit: * A1 ICS40730 OUT+ / MCP6022 / PCM1808 loading
+Start Time: Sun Nov 29 00:38:15 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 25
+temp = 27
+method = Gear
+gmin = 1e-13
+AsciiRawFile = 1
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 0.027 seconds.
+

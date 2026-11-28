@@ -6,7 +6,7 @@ import math
 RT, RB, C, TOL, CTOL = 160e3, 51e3, 100e-9, 0.01, 0.20
 ADC_MV = 10.0          # ±10 mV ATTEN2 after calibration (ESP32-S3 datasheet v2.2 p.66)
 LEAK_A = 50e-9         # pad leakage sensitivity (datasheet p.65, digital pad, not an analog bound)
-T_WAIT = 20e-3         # firmware settle wait (D23)
+T_WAIT = 30e-3         # firmware settle wait (D36; 20 ms gave a 166.5 mV bound)
 k = RB / (RT + RB)
 
 
@@ -30,6 +30,7 @@ if __name__ == "__main__":
     # self-check: the formula reproduces the published D23 bound (129.53 mV at 4.0 V) when k=47/167
     RT, RB = 120e3, 47e3
     k = RB / (RT + RB)
+    T_WAIT = 20e-3  # the published D23 bound used a 20 ms wait
     assert abs(budget(4.0)["bound"] - 129.53) < 0.05, budget(4.0)["bound"]
     print("k=51/211 =", round(51 / 211, 6))
     for r in rows:

@@ -1,0 +1,2 @@
+# Giữ byte gốc để SHA256 của evidence không đổi qua checkout.
+evidence/** -text whitespace=-blank-at-eof,cr-at-eol

@@ -156,7 +156,8 @@ def check(run, config):
         with wave.open(str(clean_analysis / clean_meta.with_suffix(".wav").name), "rb") as wav:
             assert (wav.getnchannels(), wav.getsampwidth(), wav.getframerate(), wav.getnframes()) == (1, 2, FS, 480000)
             pcm16 = np.frombuffer(wav.readframes(480001), dtype="<i2")
-        np.testing.assert_array_equal(pcm16, np.floor_divide(signal, 256))
+        scale = np.where(signal < 0, 32768, 32767) / 8388608
+        np.testing.assert_array_equal(pcm16, np.rint(signal * scale).astype("<i2"))
         run.metric("wav_sample_rate", FS, "Hz", "= 16000 (header WAV)", "PASS", clean_analysis)
         run.metric("wav_sample_width", 16, "bits", "= 16", "PASS", clean_analysis)
         measured = metrics(clean_analysis / "metrics.csv")

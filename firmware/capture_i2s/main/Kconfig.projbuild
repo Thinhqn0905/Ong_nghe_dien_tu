@@ -1,17 +1,71 @@
 menu "Bench capture"
 
+choice CAPTURE_BACKEND
+    prompt "Capture backend"
+    default CAPTURE_BACKEND_INMP441
+
+config CAPTURE_BACKEND_INMP441
+    bool "INMP441_I2S"
+
+config CAPTURE_BACKEND_ICS40730
+    bool "ICS40730_ADC_I2S (PCM1808)"
+
+endchoice
+
+if CAPTURE_BACKEND_ICS40730
+
+config CAPTURE_PCM1808_MCLK_GPIO
+    int "PCM1808 SCKI GPIO (D-V2-09)"
+    range 8 8
+    default 8
+
+config CAPTURE_PCM1808_CHANNEL
+    int "PCM1808 capture slot (0 = VINL, D-V2-08)"
+    range 0 0
+    default 0
+
+config CAPTURE_PCM1808_SETTLING_MS
+    int "PCM1808 startup discard after I2S start (ms)"
+    range 3500 60000
+    default 3500
+    help
+        Includes ADC initialization and AFE settling. Rounded up to a
+        whole DMA block. Confirm both rails and settling on the bench.
+
+config CAPTURE_PCM1808_GAIN_MDB
+    int "Analog front-end gain setting (millidecibels)"
+    range -100001 100000
+    default 20000
+    help
+        20000 describes nominal AFE gain 10x (D-V2-08).
+        Enter the measured gain and calibration ID for absolute comparisons.
+        -100001 means unknown. This value is metadata only.
+
+endif
+
+config CAPTURE_CALIBRATION_ID
+    int "Capture calibration profile ID (0 = uncalibrated)"
+    range 0 2147483647
+    default 0
+    help
+        For absolute analog bench comparisons, use the nonzero ID
+        of the measured calibration profile for the selected gain.
+
 config CAPTURE_BCLK_GPIO
     int "I2S BCLK GPIO"
+    range 4 4 if CAPTURE_BACKEND_ICS40730
     range 0 48
     default 4
 
 config CAPTURE_WS_GPIO
     int "I2S WS GPIO"
+    range 5 5 if CAPTURE_BACKEND_ICS40730
     range 0 48
     default 5
 
 config CAPTURE_SD_GPIO
     int "I2S SD input GPIO"
+    range 6 6 if CAPTURE_BACKEND_ICS40730
     range 0 48
     default 6
 
@@ -24,6 +78,17 @@ config CAPTURE_VBAT_GPIO
     int "VBAT ADC1_CH0 GPIO"
     range 1 1
     default 1
+
+config CAPTURE_VBAT_BENCH_BYPASS
+    bool "Bypass VBAT lockout for direct 3.3 V bench supply"
+    depends on CAPTURE_BACKEND_ICS40730
+    default n
+    help
+        Use only on a fixture powered by a current-limited lab supply,
+        with the battery and onboard regulator isolated (FT-2R at TP2).
+        Capture continues with low or invalid VBAT. The ADC remains
+        active, UART0 warns at boot, and I2S4 carries VBAT and a bypass flag.
+        Keep disabled for battery operation. Brownout remains active.
 
 config CAPTURE_VBAT_R_TOP_KOHM
     int "VBAT divider upper resistor (kohm)"

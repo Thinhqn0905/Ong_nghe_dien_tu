@@ -610,16 +610,18 @@ def render(run):
         panel.set_ylabel("Z (mm)")
     ax.autoscale_view()
     ax.set_title("Cụm lắp · mặt cắt X–Z", loc="left", fontsize=12, weight="bold")
-    ax.annotate("PVC từ đầu nghe", xy=(0, p["BarbBottom"]-p["TubeShownLength"]+0.3),
+    tube_wall = (p["TubeOd"] + p["TubeFitId"])/4
+    label_box = {"facecolor": "white", "edgecolor": "none", "pad": 2}
+    ax.annotate("PVC từ đầu nghe", xy=(tube_wall, p["BarbBottom"]-p["TubeShownLength"]+0.3),
                 xytext=(p["TubeOd"]*1.5, p["BarbBottom"]-p["TubeShownLength"]+0.9),
-                arrowprops={"arrowstyle": "->", "color": "#1d3040"}, fontsize=9)
+                arrowprops={"arrowstyle": "->", "color": "#1d3040"}, fontsize=9, bbox=label_box)
     detail.set_xlim(-p["PocketDia"]*0.96, p["PocketDia"]*1.31)
     detail.set_ylim(-p["BaseT"]*0.8, p["BoardTop"]+p["ChipH"]+1.05)
     detail.set_title("Chi tiết  ·  hốc, gioăng và lỗ PCB", loc="left", fontsize=12, weight="bold")
     detail.annotate(f"Ø {p['BoreDia']:g} mm", xy=(p["BoreDia"]/2, -p["BaseT"]*0.55),
                     xytext=(p["PocketDia"]*0.48, -p["BaseT"]*0.56),
                     arrowprops={"arrowstyle": "->", "color": "white"},
-                    color="white", fontsize=9, ha="left")
+                    fontsize=9, ha="left", bbox=label_box)
     detail.annotate(f"PCB Ø {p['PCBPort']:g} mm", xy=(0, p["BoardGap"]+p["PCBT"]/2),
                     xytext=(-p["PocketDia"]*0.76, p["BoardTop"]+p["ChipH"]+0.34),
                     arrowprops={"arrowstyle": "->", "color": "#253847"}, fontsize=9)

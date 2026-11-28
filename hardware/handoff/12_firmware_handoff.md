@@ -1,0 +1,17 @@
+# Firmware bench và giao diện capture
+
+**Phiên bản** V2 draft 3 · **Owner** Codex-D / coordinator · **Đầu vào** Gate D, w3-fix-bench, D-V2-09/10/11/17 · **Điểm mở** flash, rail, proof LA và nguồn pin analog · **Ngày** 2026-11-29
+
+**V1 trong worktree hiện tại.** ESP-IDF v6.1.1, ESP32-S3, build INMP441 BUILD_PASS kế thừa. Từ `firmware/capture_i2s` chạy `idf.py set-target esp32s3` rồi `idf.py build` sau khi export SDK theo [README firmware](../../firmware/README.md). D28 GPIO4/5/6, Philips, 16 kHz, hai slot 32 bit, lấy trái, BCLK 1,024 MHz, không xuất MCLK. D35/D36 đi với D31/D32. [BUILD_PASS và cấu hình](../../reports/handoff/wave3_fw-power.md) · [Test ngưỡng](../../reports/handoff/wave3_fw-thresh.md)
+
+**V2 đã merge.** Gate D tại `31f1265` có FIRMWARE_BUILD hai preset và SYNTHETIC_TEST 480.000 mẫu/preset, 0 gap ở ca sạch, 54/54 bước VBAT/preset và regression I2S1/PWR1. Manifest `20261128T171008Z_D_GATE_fw_replay1` và `20261128T171052Z_D_GATE_fw_replay2`. Wave 3 sửa S01–S04 và replay hai backend, kiểm PCM24, peak/RMS, proof cùng raw và điều kiện hiệu chuẩn. Những kết quả này thuộc revision nguồn từng run. [Gate D](../../reports/handoff/v2_w1-fw.md) · [Wave 3](../../reports/handoff/v2_w3-fix-bench.md)
+
+| Preset · FIRMWARE_BUILD | Bus và cấu hình |
+|---|---|
+| INMP441 | GPIO4/5/6, BCLK 1,024 MHz, WS 16 kHz, 2×32 bit, Philips slot trái, bỏ 512 ms. |
+| PCM1808 A1 | ESP32-S3 master, PCM1808 slave Philips I²S (FMT/MD0/MD1 = 0/0/0). GPIO8 MCLK 4,096 MHz (256 Fs), BCLK/WS/DIN GPIO4/5/6, VINL/slot 0 mặc định, discard mặc định 3,5 s = 56.064 mẫu (D-V2-11). Mốc A1 ≥3,5 s là DESIGN_ASSUMPTION để kiểm settling. Clock/rail/packing PENDING_HARDWARE. |
+| PCM1808 FT-2R | Cùng pin/clock/settling A1. D-V2-17 bật bypass lockout VBAT, vẫn lấy mẫu sense GPIO1 và giữ brownout. Chỉ dùng với CH1 3,30 V giới hạn dòng cấp thẳng MAIN.TP2, pin và VOUT U2 đã cách ly, CH2 5,00 V / 30 mA cấp qua MAIN.J6. Thu trên mẫu PENDING_HARDWARE. |
+
+Build bằng ESP-IDF v6.1.1. Sau khi export SDK, chạy `powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File firmware/capture_i2s/tests/build_gate_d.ps1 -Run <thư_mục_run_mới>` từ root để build ba preset với SDKCONFIG riêng. Dùng `py -3.10 experiments/tools/check_capture_v2.py <thư_mục_run>` để replay theo manifest. Với PCM1808, ghi slot, gain đã hiệu chuẩn và ID calibration vào config/metadata. Hai preset chuẩn dừng dưới 4,0 V khi theo dõi pin. Ngưỡng pin analog D-V2-10 chờ đo. [Cấu hình và lệnh capture](../../docs/v2/fw/capture_contract.md) · [Build/replay FT-2R](../../reports/handoff/v2_w4-fw-bench-bypass.md)
+
+UART1 TX GPIO17, 921600 baud 8N1, UART0 console riêng (FIRMWARE_BUILD). INMP441 chuẩn phát I2S2, PCM1808 chuẩn phát I2S3 (header 64 byte), FT-2R phát I2S4 (header 72 byte). Với FT-2R, lưu cảnh báo VBAT BYPASS trên UART0 và metadata `vbat_bypass=1`, `vbat_mv` tại ngõ sense trước LDO. Nạp lại preset chuẩn trước khi dùng pin. Payload giữ từ DMA 32 bit, mẫu hữu ích dự kiến 24 bit tại [31:8]. Xác nhận Philips trễ một bit, slot và shift bằng hai mẫu trái dấu, trace/hash cùng capture. Giữ DMA cùng sidecar, xuất PCM24 để đo, dùng Fs đo cho tone/PSD. PCM16 sau DSP dùng để nghe và giao diện BLE/APP phase cuối. S02 dùng peak dBFS để đối chiếu độ nhạy INMP441. Sine peak cao hơn rms 3,0103 dB (SYNTHETIC_TEST). [Hợp đồng capture và proof](../../docs/v2/fw/capture_contract.md) · [Pipeline](../../experiments/README.md) · [Lệnh build FT-2R](../breadboard/fixture_two_rail.md#firmware-thu-cho-ft-2r)

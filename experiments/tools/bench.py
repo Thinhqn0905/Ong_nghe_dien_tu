@@ -19,12 +19,16 @@ import scipy
 from scipy.signal import periodogram
 import serial
 
-from bench_wire import FS, PACKET_SAMPLES, U32_MASK, receive
+from bench_wire import COUNTER_NAMES, FS, LEGACY_METADATA, PACKET_SAMPLES, STREAM_BAUD, U32_MASK, receive
 
 MAIN_REPO = Path("E:/PROJECTS/ong_nghe_dien_tu")
 WORKTREE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(WORKTREE))
+from dsp.stetho_dsp.pipeline import pcm16 as dsp_pcm16
+
 BASELINE = WORKTREE / "configs/phase1.json"
 DEFAULT_SAMPLES = 30 * FS
+V2_BENCH_IDS = ("A-B01", "A-B02", "A-B03", "G2", "G3")
 FULL_SCALE = 1 << 23
 METADATA_FIELDS = (
     "sensor_id", "mic_lot", "pcb_rev", "firmware_commit", "gain", "mode",
@@ -32,7 +36,9 @@ METADATA_FIELDS = (
     "environment", "power_source", "fixture_id", "contact_force_n",
     "contact_point", "source_distance_mm",
 )
-MATCH_FIELDS = tuple(key for key in METADATA_FIELDS if key != "reference_level")
+MATCH_FIELDS = tuple(key for key in METADATA_FIELDS if key != "reference_level") + (
+    "backend_id", "adc_mpn", "channel", "gain_mdb", "calibration_id", "vbat_bypass",
+)
 LIMITATIONS = {
     "capture": [
         "Cửa sổ bắt đầu ở frame hợp lệ đầu tiên. Mất dữ liệu trước đó không định lượng được.",
@@ -131,7 +137,7 @@ class Run:
                     capture_output=True, text=True, check=False,
                 ).stdout.strip() or None,
                 "sha256": {name: sha256(Path(__file__).with_name(name))
-                           for name in ("bench.py", "bench_wire.py")},
+                     for name in ("bench.py", "bench_wire.py", *getattr(self, "extra_sources", ()))},
             },
             "inputs": [{"path": str(path), "sha256": digest} for path, digest in self.inputs.items()],
             "parameters": self.parameters,
@@ -156,6 +162,8 @@ def baseline(run):
 
 
 def capture(args, run, _config):
+    if args.wire_file and args.test_id in V2_BENCH_IDS:
+        run.evidence = "SYNTHETIC_TEST"
     if args.samples <= 0 or args.samples % PACKET_SAMPLES or args.samples // PACKET_SAMPLES >= (1 << 31):
         raise ValueError(f"--samples phải là bội dương của {PACKET_SAMPLES}, dưới 2^31 frame.")
     if args.test_id in ("T02", "T03") and args.samples != DEFAULT_SAMPLES and args.port:
@@ -166,15 +174,17 @@ def capture(args, run, _config):
     if set(METADATA_FIELDS) - info.keys() or any(info[key] in (None, "") for key in METADATA_FIELDS):
         raise ValueError("Thiếu thông tin setup/fixture bắt buộc.")
     target = args.samples // PACKET_SAMPLES
-    run.parameters.update(baud=921600, serial_format="8N1", expected_frames=target,
+    run.parameters.update(baud=STREAM_BAUD, serial_format="8N1", expected_frames=target,
                           sample_window_s=args.samples / FS)
     raw_path = run.path / f"{args.stem}.bin"
     wire_path = run.path / f"{args.stem}.wire"
     source = run.input(args.wire_file).open("rb") if args.wire_file else serial.Serial(
-        args.port, 921600, timeout=0.2, xonxoff=False, rtscts=False, dsrdtr=False,
+        args.port, STREAM_BAUD, timeout=0.2, xonxoff=False, rtscts=False, dsrdtr=False,
     )
     with source, raw_path.open("xb") as raw, wire_path.open("xb") as wire:
         stats = receive(source, wire, raw, target, args.timeout_s, live=bool(args.port))
+    metadata = stats["stream_metadata"]
+    counters = COUNTER_NAMES if metadata and metadata["wire_version"] >= 2 else COUNTER_NAMES[:1]
     outcomes = []
     for key, expected, unit in (
         ("sample_count", args.samples, "samples"),
@@ -184,24 +194,28 @@ def capture(args, run, _config):
         ("crc_errors", 0, "errors"),
         ("invalid_headers", 0, "headers"),
         ("discarded_bytes_after_sync", 0, "bytes"),
-        ("dma_overflow_events_since_boot", 0, "events"),
+        *((key, 0, "events") for key in counters),
     ):
         value = stats[key] if stats["first_sequence"] is not None else None
         status = "BLOCKED" if value is None else ("PASS" if value == expected else "FAIL")
         run.metric(key, value, unit, f"= {expected}", status, raw_path)
         outcomes.append(status)
+    wrong_version = args.test_id in V2_BENCH_IDS and metadata and metadata["wire_version"] == 1
     outcome = "BLOCKED" if stats["first_sequence"] is None else (
-        "FAIL" if "FAIL" in outcomes or stats["stream_error"] else "PASS"
+        "FAIL" if "FAIL" in outcomes or stats["stream_error"] or wrong_version else "PASS"
     )
+    if wrong_version:
+        stats["stream_error"] = "ID Wave 3 yêu cầu I2S2, I2S3 hoặc I2S4."
     if args.port and stats["first_sequence"] is not None:
         run.evidence = "BENCH_MEASURED"
     if stats["first_sequence"] is None:
         stats["sample_count"] = None
     info.update(stats)
+    info.update(metadata or dict.fromkeys(LEGACY_METADATA))
     info.update({
         "run_id": run.path.name, "test_id": args.test_id, "evidence_level": run.evidence,
-        "fs_hz": FS, "expected_samples": args.samples, "expected_duration_s": args.samples / FS,
-        "channel": "left", "representation": "dma_i32le", "payload_bits": 24,
+        "expected_samples": args.samples, "expected_duration_s": args.samples / FS,
+        "payload_bits": 24,
         "slot_bits": 32, "raw_file": str(raw_path), "raw_sha256": sha256(raw_path),
         "wire_file": str(wire_path), "wire_sha256": sha256(wire_path),
         "packing_shift": None, "packing_verified": False, "packing_proof": None,
@@ -228,12 +242,14 @@ def capture(args, run, _config):
 
 def read_capture(run, metadata, shift):
     data_path = run.input(metadata)
-    info = run.json_input(data_path)
+    info = {**LEGACY_METADATA, **run.json_input(data_path)}
     packing = info["packing_shift"] if shift is None else shift
     if not isinstance(packing, int) or not 0 <= packing <= 8:
         raise ValueError(f"Cần shift 0–8 bit có căn cứ cho {data_path}.")
-    if (info["fs_hz"], info["representation"], info["channel"], info["payload_bits"]) != (
-        FS, "dma_i32le", "left", 24,
+    if (info["fs_hz"], info["representation"], info["payload_bits"]) != (FS, "dma_i32le", 24):
+        raise ValueError(f"Representation không phù hợp tại {data_path}.")
+    if info["channel"] != "left" and (info["channel"], info.get("backend_id")) != (
+        "right", "ICS40730_ADC_I2S",
     ):
         raise ValueError(f"Representation không phù hợp tại {data_path}.")
     raw = run.input(data_path.parent / info["raw_file"])
@@ -298,11 +314,42 @@ def clipping(samples):
     return int(np.count_nonzero((samples == -FULL_SCALE) | (samples == FULL_SCALE - 1)))
 
 
-def write_wav(path, samples):
-    pcm = (samples >> 8).astype("<i2")
+def pcm16(samples):
+    """Phép cắt bit cũ để đối chiếu regression scaling."""
+    return np.clip(samples >> 8, -32768, 32767).astype("<i2")
+
+
+def write_wav(path, samples, *, dither_seed=None):
+    return write_listening_wav(path, np.asarray(samples, dtype=np.float64) / FULL_SCALE,
+                               dither_seed=dither_seed)
+
+
+def write_listening_wav(path, samples, *, dither_seed=None):
+    metadata = {"file": path.name, "encoding": "mono_pcm_s16le", "purpose": "listening",
+                "quantization": "nearest_ties_to_even_saturate", "dither": "none",
+                "counts_per_full_scale_negative": 32768, "counts_per_full_scale_positive": 32767}
+    if dither_seed is not None:
+        rng = np.random.default_rng(dither_seed)
+        samples = samples + (rng.random(samples.shape) - rng.random(samples.shape)) / 32768
+        metadata.update(dither="TPDF", dither_seed=dither_seed, dither_peak_fs=2**-15)
+    pcm = dsp_pcm16(samples)
     with wave.open(str(path), "wb") as output:
         output.setparams((1, 2, FS, 0, "NONE", "not compressed"))
         output.writeframes(pcm.tobytes())
+    return metadata
+
+
+def write_raw_wav(path, samples, shift):
+    words = np.asarray(samples, dtype="<i4")
+    if np.any((words < -FULL_SCALE) | (words >= FULL_SCALE)):
+        raise ValueError("Mẫu raw ngoài miền signed 24 bit.")
+    pcm = words.view(np.uint8).reshape(-1, 4)[:, :3]
+    with wave.open(str(path), "wb") as output:
+        output.setparams((1, 3, FS, 0, "NONE", "not compressed"))
+        output.writeframes(pcm.tobytes())
+    return {"file": path.name, "encoding": "mono_pcm_s24le", "purpose": "measurement",
+            "quantization": "none", "dither": "none", "full_scale_counts": FULL_SCALE,
+            "packing_shift": shift}
 
 
 def inspect(args, run, _config):
@@ -315,17 +362,20 @@ def inspect(args, run, _config):
         raise ValueError("Cần trace và đối chiếu raw để xác nhận shift bench.")
     if proof is not None:
         verify_packing(run, proof, args.packing_shift, info, raw, words)
-    run.assumptions.append("WAV PCM16 lấy 16 bit cao của mẫu đã giải mã signed 24 bit.")
+    run.input(WORKTREE / "dsp/stetho_dsp/pipeline.py")
+    run.assumptions.append("WAV PCM24 giữ mẫu đã unpack; WAV PCM16 nghe dùng lượng tử hóa DSP.")
     clip_count = clipping(samples)
     stable = info["transport_status"] == "PASS"
     stem = Path(args.metadata).stem
     wav = run.path / f"{stem}.wav"
-    write_wav(wav, samples)
+    listening = write_wav(wav, samples, dither_seed=getattr(args, "pcm16_dither_seed", None))
+    decoded = write_raw_wav(run.path / f"{stem}_raw.wav", samples, args.packing_shift)
     info.update({
         "analysis_run_id": run.path.name, "raw_file": str(raw), "packing_shift": args.packing_shift,
         "packing_verified": proof is not None, "packing_proof": str(proof) if proof else None,
         "packing_proof_sha256": run.inputs.get(proof), "clipped_samples": clip_count,
         "wav_file": wav.name, "wav_encoding": "mono_pcm_s16le", "wav_lsb_full_scale": 2**-15,
+        "wav_fs_hz": FS, "wav_exports": {"raw": decoded, "listening": listening},
         "first_raw_words_hex": [f"{word:08x}" for word in words[:8]],
         "first_decoded_samples": samples[:8].tolist(),
     })
@@ -508,8 +558,8 @@ def parse_args():
     parser.add_argument("--repo-root", type=Path, default=MAIN_REPO)
     actions = parser.add_subparsers(dest="action", required=True)
     test_ids = {
-        "capture": ("T02", "T03", "T04", "T05", "T06"),
-        "inspect": ("T02", "T03", "T04", "T05", "T06"),
+        "capture": ("T02", "T03", "T04", "T05", "T06", *V2_BENCH_IDS),
+        "inspect": ("T02", "T03", "T04", "T05", "T06", *V2_BENCH_IDS),
         "sweep": ("T04",),
         "snr": ("T05", "T06"),
     }
@@ -528,10 +578,14 @@ def parse_args():
     sub["inspect"].add_argument("--metadata", type=Path, required=True)
     sub["inspect"].add_argument("--packing-shift", type=int, choices=range(9), required=True)
     sub["inspect"].add_argument("--packing-proof", type=Path)
+    sub["inspect"].add_argument("--pcm16-dither-seed", type=int,
+                                help="Seed không âm cho dither TPDF của WAV nghe.")
     sub["sweep"].add_argument("--table", type=Path, required=True)
     sub["snr"].add_argument("--on", type=Path, required=True)
     sub["snr"].add_argument("--off", type=Path, required=True)
     args = parser.parse_args()
+    if getattr(args, "pcm16_dither_seed", None) is not None and args.pcm16_dither_seed < 0:
+        sub["inspect"].error("--pcm16-dither-seed phải không âm.")
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}", args.case):
         parser.error("--case phải có 1–64 ký tự chữ/số/gạch.")
     if args.action == "capture" and not re.fullmatch(
