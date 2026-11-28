@@ -1,5 +1,43 @@
 menu "Bench capture"
 
+choice CAPTURE_BACKEND
+    prompt "Capture backend"
+    default CAPTURE_BACKEND_INMP441
+
+config CAPTURE_BACKEND_INMP441
+    bool "INMP441_I2S"
+
+config CAPTURE_BACKEND_ICS40730
+    bool "ICS40730_ADC_I2S (PCM1808, provisional)"
+
+endchoice
+
+if CAPTURE_BACKEND_ICS40730
+
+config CAPTURE_PCM1808_MCLK_GPIO
+    int "PCM1808 SCKI from ESP32-S3 (provisional GPIO)"
+    range 0 48
+    default 8
+
+config CAPTURE_PCM1808_CHANNEL
+    int "PCM1808 capture slot (0 = left, 1 = right)"
+    range 0 1
+    default 0
+
+config CAPTURE_PCM1808_GAIN_MDB
+    int "Analog front-end gain setting (millidecibels)"
+    range -100001 100000
+    default -100001
+    help
+        -100001 means unknown. This value is metadata only.
+
+endif
+
+config CAPTURE_CALIBRATION_ID
+    int "Capture calibration profile ID (0 = uncalibrated)"
+    range 0 2147483647
+    default 0
+
 config CAPTURE_BCLK_GPIO
     int "I2S BCLK GPIO"
     range 0 48
