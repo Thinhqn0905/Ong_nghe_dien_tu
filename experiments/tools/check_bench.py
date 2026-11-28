@@ -101,23 +101,66 @@ def check(run, config):
         assert saved["first_sequence"] == 0xFFFFFFFE and saved["last_sequence"] == 1872
         assert Path(saved["raw_file"]).read_bytes() == dma(signal)
         trace = fixture / "synthetic_trace.txt"
-        trace.write_text("Các cặp mẫu tổng hợp, không thu qua logic analyzer.\n", encoding="utf-8")
+        trace.write_text("sequence,sample_index,la_signed24\n4294967294,4,1500000\n0,12,-1500000\n",
+                         encoding="utf-8")
         proof = fixture / "packing.json"
-        write_json(proof, {"firmware_commit": "synthetic", "trace_file": trace.name,
-                           "trace_sha256": sha256(trace),
-                           "pairs": [{"dma_word_hex": "123456a5", "la_signed24": 0x123456},
-                                     {"dma_word_hex": "fedcbaa5", "la_signed24": -0x12346}]})
+        pairs = [
+            {"raw_byte_offset": 4 * 4, "sequence": 0xFFFFFFFE,
+             "dma_word_hex": "16e360a5", "la_signed24": 1500000},
+            {"raw_byte_offset": 4 * (2 * PACKET + 12), "sequence": 0,
+             "dma_word_hex": "e91ca0a5", "la_signed24": -1500000},
+        ]
+        proof_data = {"firmware_commit": "synthetic", "capture_run_id": saved["run_id"],
+                      "raw_sha256": saved["raw_sha256"], "trace_file": trace.name,
+                      "trace_sha256": sha256(trace), "pairs": pairs}
+        write_json(proof, proof_data)
         clean_analysis = cli("inspect", "T03", "tool_clean_wav", metadata=clean_meta,
                              packing_shift=8, packing_proof=proof)
         cli("inspect", "T03", "tool_bad_shift", code=2, metadata=clean_meta, packing_shift=7,
             packing_proof=proof)
+        other = fixture / "other.wire"
+        other_block = signal[:PACKET].copy()
+        other_block[0] = 1
+        other.write_bytes(wire_frame(0xFFFFFFFE, other_block) +
+                          wire_frame(0xFFFFFFFF, signal[PACKET:2 * PACKET]) +
+                          wire_frame(0, signal[2 * PACKET:3 * PACKET]))
+        other_meta = capture("other", other, 3 * PACKET)
+        rejected = cli("inspect", "T03", "tool_other_proof", code=2, metadata=other_meta,
+                       packing_shift=8, packing_proof=proof)
+        assert "SHA256 raw hoặc run ID" in read_json(rejected / "manifest.json")["detail"]
+        assert not list(rejected.glob("*.wav"))
+        run.metric("foreign_packing_proof", 1, "proof", "từ chối proof capture khác", "PASS",
+                   rejected / "manifest.json")
+        for field, bad_value, reason in (
+            ("raw_byte_offset", 20, "Từ DMA tại offset"),
+            ("raw_byte_offset", 17, "Offset raw"),
+            ("sequence", 0xFFFFFFFF, "Sequence của cặp packing"),
+        ):
+            bad_proof = fixture / f"packing_bad_{field}_{bad_value}.json"
+            write_json(bad_proof, {**proof_data, "pairs": [{**pairs[0], field: bad_value}, pairs[1]]})
+            invalid = cli("inspect", "T03", f"tool_{bad_proof.stem}", code=2, metadata=clean_meta,
+                          packing_shift=8, packing_proof=bad_proof)
+            assert reason in read_json(invalid / "manifest.json")["detail"]
+            run.metric(bad_proof.stem, 1, "proof", "từ chối proof sai", "PASS", invalid / "manifest.json")
+
+        clean_info = read_json(clean_analysis / clean_meta.name)
+        assert clean_info["packing_verified"]
+        assert clean_info["first_decoded_samples"] == signal[:8].tolist()
+        assert clean_info["wav_encoding"] == "mono_pcm_s16le"
+        assert clean_info["wav_lsb_full_scale"] == 2**-15
+        with wave.open(str(clean_analysis / clean_meta.with_suffix(".wav").name), "rb") as wav:
+            assert (wav.getnchannels(), wav.getsampwidth(), wav.getframerate(), wav.getnframes()) == (1, 2, FS, 480000)
+            pcm16 = np.frombuffer(wav.readframes(480001), dtype="<i2")
+        np.testing.assert_array_equal(pcm16, np.floor_divide(signal, 256))
+        run.metric("wav_sample_rate", FS, "Hz", "= 16000 (header WAV)", "PASS", clean_analysis)
+        run.metric("wav_sample_width", 16, "bits", "= 16", "PASS", clean_analysis)
         measured = metrics(clean_analysis / "metrics.csv")
         assert float(measured["tone_peak"]["value"]) == 1000
         assert abs(float(measured["fft_resolution"]["value"]) - 1 / 30) < 1e-12
         run.metric("clean_samples", saved["sample_count"], "samples", "= 480000", "PASS", clean_meta)
         run.metric("tone_peak", float(measured["tone_peak"]["value"]), "Hz", "= 1000",
                    "PASS", clean_analysis / "metrics.csv")
-        run.metric("packing_shift", read_json(clean_analysis / clean_meta.name)["packing_shift"],
+        run.metric("packing_shift", clean_info["packing_shift"],
                    "bits", "= 8 và bác bỏ 7", "PASS", proof)
 
         damaged = fixture / "damaged.wire"
@@ -138,12 +181,20 @@ def check(run, config):
         assert wav_metrics["clipped_samples"]["value"] == "6"
         assert wav_metrics["tone_peak"]["status"] == "BLOCKED"
         with wave.open(str(bad_analysis / damaged_meta.with_suffix(".wav").name), "rb") as wav:
-            assert (wav.getnchannels(), wav.getsampwidth(), wav.getframerate(), wav.getnframes()) == (1, 3, FS, 768)
-            assert wav.readframes(2) == bytes.fromhex("000080ffff7f")
+            assert (wav.getnchannels(), wav.getsampwidth(), wav.getframerate(), wav.getnframes()) == (1, 2, FS, 768)
+            assert wav.readframes(2) == struct.pack("<hh", -32768, 32767)
         for key in ("dropped_frames", "missing_frames_at_end", "crc_errors", "dma_overflow_events_since_boot"):
             run.metric(key, bad[key], "count", "lỗi cài trước", "PASS", damaged_meta)
         run.metric("clipped_samples", int(wav_metrics["clipped_samples"]["value"]), "samples", "= 6",
                    "PASS", bad_analysis / "metrics.csv")
+
+        restarted = fixture / "restarted.wire"
+        restarted.write_bytes(wire_frame(41, other_block) + wire_frame(0, other_block))
+        restarted_meta = capture("restarted", restarted, 2 * PACKET, expected=1)
+        restarted_info = read_json(restarted_meta)
+        assert restarted_info["sample_count"] == PACKET
+        assert "Sequence hoặc bộ đếm DMA lùi" in restarted_info["stream_error"]
+        run.metric("sequence_rewind_detected", 1, "event", "= 1", "PASS", restarted_meta)
 
         silent = fixture / "empty.wire"
         silent.write_bytes(b"")
@@ -223,41 +274,23 @@ def check(run, config):
 
 
 def probe(run):
-    candidates = [Path("C:/Espressif"), Path.home() / ".espressif", Path("E:/Espressif"), Path("E:/esp")]
     idf_root = os.environ.get("IDF_PATH")
-    idf = shutil.which("idf.py")
-    found = [str(path) for root in candidates if root.is_dir() for path in root.rglob("idf.py")]
-    if idf_root and (Path(idf_root) / "tools/idf.py").is_file():
-        found.insert(0, str(Path(idf_root) / "tools/idf.py"))
+    idf = shutil.which("idf.py") or (str(Path(idf_root) / "tools/idf.py") if idf_root else None)
+    idf_python = shutil.which("python") or sys.executable
+    idf_probe = None
     if idf:
-        found.insert(0, idf)
-    handle = subprocess.run(["where.exe", "idf.py"], capture_output=True, text=True, check=False)
-    probes = []
-    working_version = False
-    for name in dict.fromkeys(found):
-        command = [sys.executable, name, "--version"]
-        result = subprocess.run(command, capture_output=True, text=True, check=False, timeout=30)
-        transcript = result.stdout + result.stderr
-        probes.append({"command": command, "exit_code": result.returncode, "log": transcript})
-        working_version |= result.returncode == 0 and "v5.4.2" in transcript
-        sdk = Path(name).resolve().parents[1]
-        tool_dir = sdk.parent / "tools"
-        export = sdk / "export.ps1"
-        if result.returncode != 0 and export.is_file() and tool_dir.is_dir():
-            command = ["powershell.exe", "-NoProfile", "-File", str(export)]
-            env = {**os.environ, "IDF_TOOLS_PATH": str(tool_dir)}
-            result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=30)
-            probes.append({"command": command, "idf_tools_path": str(tool_dir),
-                           "exit_code": result.returncode, "log": result.stdout + result.stderr})
-    compiler = shutil.which("xtensa-esp-elf-gcc") or shutil.which("xtensa-esp32s3-elf-gcc")
+        command = [idf_python, idf, "--version"]
+        try:
+            result = subprocess.run(command, capture_output=True, text=True, check=False, timeout=30)
+            idf_probe = {"command": command, "exit_code": result.returncode,
+                         "log": result.stdout + result.stderr}
+        except (OSError, subprocess.TimeoutExpired) as error:
+            idf_probe = {"command": command, "error": str(error)}
+    compiler = shutil.which("xtensa-esp-elf-gcc")
     write_json(run.path / "environment.json", {
-        "idf_candidates": found, "searched": [str(path) for path in candidates], "idf_path": idf_root,
-        "where_command": ["where.exe", "idf.py"], "where_exit_code": handle.returncode,
-        "where_output": handle.stdout + handle.stderr, "idf_probes": probes, "compiler_on_path": compiler,
+        "idf_path": idf_root, "idf_probe": idf_probe, "compiler_on_path": compiler,
         "serial_ports": [{"port": port.device, "description": port.description} for port in list_ports.comports()],
     })
-    run.metric("firmware_build", None, "", "ESP-IDF v5.4.2",
-               "NOT_RUN" if working_version and compiler else "BLOCKED", run.path / "environment.json")
 
 
 if __name__ == "__main__":

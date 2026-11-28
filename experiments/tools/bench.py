@@ -19,7 +19,7 @@ import scipy
 from scipy.signal import periodogram
 import serial
 
-from bench_wire import FS, PACKET_SAMPLES, receive
+from bench_wire import FS, PACKET_SAMPLES, U32_MASK, receive
 
 MAIN_REPO = Path("E:/PROJECTS/ong_nghe_dien_tu")
 WORKTREE = Path(__file__).resolve().parents[2]
@@ -250,22 +250,46 @@ def unpack24(words, packing):
     return (payload ^ FULL_SCALE) - FULL_SCALE
 
 
-def verify_packing(run, proof_path, shift, firmware_commit):
+def verify_packing(run, proof_path, shift, info, raw, words):
     proof = run.json_input(proof_path)
-    if proof["firmware_commit"] != firmware_commit:
+    if proof["firmware_commit"] != info["firmware_commit"]:
         raise ValueError("Firmware của đối chiếu packing khác capture.")
+    if proof.get("raw_sha256") != run.inputs[raw] or proof.get("capture_run_id") != info["run_id"]:
+        raise ValueError("SHA256 raw hoặc run ID của đối chiếu packing khác capture.")
     trace = run.input(proof_path.parent / proof["trace_file"])
     if proof.get("trace_sha256") != run.inputs[trace]:
         raise ValueError("SHA256 trace packing không khớp.")
-    pairs = proof["pairs"]
-    wire_values = [int(pair["dma_word_hex"], 16) for pair in pairs]
-    expected = [pair["la_signed24"] for pair in pairs]
+    first = info["first_sequence"]
+    last_frame = (info["last_sequence"] - first) & U32_MASK
+    gaps = [((gap["first_missing_sequence"] - first) & U32_MASK, gap["frames"])
+            for gap in info["sequence_gaps"]]
+    matched = []
+    expected = []
+    for pair in proof["pairs"]:
+        offset = pair["raw_byte_offset"]
+        sequence = pair["sequence"]
+        if type(offset) is not int or not 0 <= offset < words.nbytes or offset % 4:
+            raise ValueError("Offset raw phải theo biên từ 4 byte và nằm trong capture.")
+        if type(sequence) is not int or not 0 <= sequence <= U32_MASK:
+            raise ValueError("Sequence phải nằm trong miền uint32.")
+        frame = (sequence - first) & U32_MASK
+        raw_frame = offset // (4 * PACKET_SAMPLES)
+        if (frame > last_frame
+                or any(start <= frame < start + count for start, count in gaps)
+                or raw_frame != frame - sum(count for start, count in gaps if start < frame)):
+            raise ValueError("Sequence của cặp packing không khớp offset raw.")
+        word = words[offset // 4]
+        if int(word) != int(pair["dma_word_hex"], 16):
+            raise ValueError(f"Từ DMA tại offset {offset} không khớp proof.")
+        la_sample = pair["la_signed24"]
+        if type(la_sample) is not int or not -FULL_SCALE <= la_sample < FULL_SCALE:
+            raise ValueError("Giá trị LA ngoài miền signed 24 bit.")
+        matched.append(word)
+        expected.append(la_sample)
     if not expected or not min(expected) < 0 < max(expected):
         raise ValueError("Cần cả mẫu dương và âm trong đối chiếu packing.")
-    if any(value < 0 or value > 0xFFFFFFFF for value in wire_values):
-        raise ValueError("Giá trị DMA ngoài miền uint32.")
-    words = np.asarray(wire_values, dtype="<u4")
-    shifts = [option for option in range(9) if unpack24(words, option).tolist() == expected]
+    matched_words = np.asarray(matched, dtype="<u4")
+    shifts = [option for option in range(9) if unpack24(matched_words, option).tolist() == expected]
     if shifts != [shift]:
         raise ValueError(f"Đối chiếu LA không xác nhận duy nhất shift {shift}: {shifts}.")
 
@@ -275,10 +299,10 @@ def clipping(samples):
 
 
 def write_wav(path, samples):
-    pcm = samples.astype("<i4").view(np.uint8).reshape(-1, 4)[:, :3].tobytes()
+    pcm = (samples >> 8).astype("<i2")
     with wave.open(str(path), "wb") as output:
-        output.setparams((1, 3, FS, 0, "NONE", "not compressed"))
-        output.writeframes(pcm)
+        output.setparams((1, 2, FS, 0, "NONE", "not compressed"))
+        output.writeframes(pcm.tobytes())
 
 
 def inspect(args, run, _config):
@@ -290,8 +314,8 @@ def inspect(args, run, _config):
     if run.evidence == "BENCH_MEASURED" and proof is None:
         raise ValueError("Cần trace và đối chiếu raw để xác nhận shift bench.")
     if proof is not None:
-        verify_packing(run, proof, args.packing_shift, info["firmware_commit"])
-    run.assumptions.append("Giải mã 24 bit theo shift đã khai báo; WAV PCM24 giữ nguyên thang ADC.")
+        verify_packing(run, proof, args.packing_shift, info, raw, words)
+    run.assumptions.append("WAV PCM16 lấy 16 bit cao của mẫu đã giải mã signed 24 bit.")
     clip_count = clipping(samples)
     stable = info["transport_status"] == "PASS"
     stem = Path(args.metadata).stem
@@ -301,7 +325,7 @@ def inspect(args, run, _config):
         "analysis_run_id": run.path.name, "raw_file": str(raw), "packing_shift": args.packing_shift,
         "packing_verified": proof is not None, "packing_proof": str(proof) if proof else None,
         "packing_proof_sha256": run.inputs.get(proof), "clipped_samples": clip_count,
-        "wav_file": wav.name, "wav_encoding": "mono_pcm_s24le",
+        "wav_file": wav.name, "wav_encoding": "mono_pcm_s16le", "wav_lsb_full_scale": 2**-15,
         "first_raw_words_hex": [f"{word:08x}" for word in words[:8]],
         "first_decoded_samples": samples[:8].tolist(),
     })
@@ -335,7 +359,7 @@ def inspect(args, run, _config):
 
 
 def validated_signal(run, metadata, test_id):
-    info, raw, _, samples = read_capture(run, metadata, None)
+    info, raw, words, samples = read_capture(run, metadata, None)
     if info["test_id"] != test_id or info["transport_status"] != "PASS":
         raise ValueError(f"Capture sai ID hoặc transport lỗi tại {metadata}.")
     if info["evidence_level"] == "BENCH_MEASURED":
@@ -344,7 +368,7 @@ def validated_signal(run, metadata, test_id):
         proof = run.input(info["packing_proof"])
         if run.inputs[proof] != info["packing_proof_sha256"]:
             raise ValueError(f"SHA256 đối chiếu packing khác metadata tại {proof}.")
-        verify_packing(run, proof, info["packing_shift"], info["firmware_commit"])
+        verify_packing(run, proof, info["packing_shift"], info, raw, words)
     elif info["evidence_level"] != "TOOL_CHECK":
         raise ValueError(f"Mức bằng chứng capture không hợp lệ tại {metadata}.")
     if clipping(samples):

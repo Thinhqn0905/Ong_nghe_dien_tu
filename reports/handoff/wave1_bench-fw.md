@@ -2,7 +2,7 @@
 
 ## Đã triển khai
 
-- `firmware/capture_i2s/` có project ESP32-S3 cho ESP-IDF v5.4.2. RX chạy Philips master, 16 kHz và hai slot 32 bit trên bus. Firmware gửi từ DMA slot trái qua UART1 ở 921600 baud. Header `I2S1` mang sequence, số mẫu, bộ đếm tràn DMA và CRC. GPIO4/5/6 và TX GPIO17 là mặc định tạm trong Kconfig, chờ G0.
+- `firmware/capture_i2s/` có project cho ESP32-S3. Phiên bản toolchain của lần build nằm ở mục lượt 2. RX chạy Philips master, 16 kHz và hai slot 32 bit trên bus. Firmware gửi từ DMA slot trái qua UART1 ở 921600 baud. Header `I2S1` mang sequence, số mẫu, bộ đếm tràn DMA và CRC. GPIO4/5/6 và TX GPIO17 là mặc định tạm trong Kconfig, chờ G0.
 - `experiments/tools/bench.py` thu wire và raw có manifest/metadata, giải mã signed 24 bit theo cặp LA/DMA, xuất PCM24 WAV, kiểm cửa sổ tone và lỗi transport. T04 tính tỷ số RMS mic/tham chiếu rồi quy chiếu về 100 Hz theo từng lần gá. T05/T06 tích phân PSD trong dải rồi tính `10 log10((P_on-P_noise)/P_noise)` khi `P_on > P_noise > 0`.
 - [Quy trình bench](../../experiments/README.md) ghi cách đo T01/T02, cấu hình UART, metadata, tên file §13 và lệnh T02–T06. Capture thật lưu thêm bản raw/JSON ở `experiments/raw/<run_id>/` của repo chính.
 
@@ -16,7 +16,7 @@ python experiments/tools/check_bench.py
 
 - Run chính `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T122441Z_TOOL_CHECK_bench_fw/`. Xem [manifest](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T122441Z_TOOL_CHECK_bench_fw/manifest.json>), [metrics](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T122441Z_TOOL_CHECK_bench_fw/metrics.csv>), [các run con](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T122441Z_TOOL_CHECK_bench_fw/child_runs.json>) và [kiểm tra môi trường](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T122441Z_TOOL_CHECK_bench_fw/environment.json>).
 - Kiểm tra Python đạt. Run được tạo trước commit, nên đối chiếu phiên bản triển khai bằng SHA256 của từng file trong manifest. Các giá trị dưới đây làm tròn từ metrics của run.
-- Build chờ ESP-IDF có môi trường hoạt động. Máy có `E:/Espressif/esp-idf-v6.1.1/tools/idf.py` ngoài PATH. Gọi trực tiếp báo thiếu `rich_click`, còn `export.ps1` báo thiếu môi trường Python của IDF. Lệnh build cho phiên bản chọn là `idf.py -C firmware/capture_i2s build` sau khi kích hoạt ESP-IDF v5.4.2.
+- Ở lượt 1, build bị chặn do thiếu môi trường Python của ESP-IDF. Gọi `idf.py` trực tiếp báo thiếu `rich_click` và `export.ps1` báo thiếu môi trường Python. Xem mục lượt 2 để tái lập với ESP-IDF v6.1.1.
 
 | ID | Giá trị | Đơn vị | Evidence level | Kết quả |
 |---|---:|---|---|---|
@@ -44,3 +44,9 @@ python experiments/tools/check_bench.py
 1. Cập nhật `STATUS.md`, checklist và trạng thái phiên với run trên, ghi công cụ host đạt `TOOL_CHECK`, build `BLOCKED`, T01–T06 bench `NOT_RUN`.
 2. Xác nhận G0 và pin map thực tế. Sau khi build và flash được, ghi version IDF, revision firmware, cấu hình build và adapter UART thực tế. Đo rail/EN ở T01 rồi đo BCLK/WS/SD và chốt packing ở T02. Lặp cửa sổ T03 để kiểm timing, thông lượng, clipping và tràn DMA thực tế.
 3. Thu T04 trên ba lần gá độc lập có tham chiếu trong vùng 20–60 Hz. Thu cặp ON/OFF và đánh giá waveform lặp lại cho T05/T06. Đề xuất chỉ cập nhật quyết định D06 sau khi có trace/packing, và trình G2 sau khi đủ dữ liệu phantom T04–T06.
+
+## Lượt 2 · Sửa B1/B2 trong Wave 3
+
+- B1 đã sửa. Proof gắn với SHA256 raw, ID lượt thu, offset byte và sequence. Test xác nhận proof đúng và từ chối proof của capture khác cùng firmware. WAV xuất PCM16 mono 16 kHz, với raw DMA 32 bit lưu riêng.
+- B2 đạt BUILD_PASS trên target `esp32s3` với ESP-IDF v6.1.1. `capture_i2s.bin` có 225.648 byte và SHA256 `ac550a790586f591128ebf6b0ee5141a9044f7a6d49253605ad1bee187f5bfe3`. [Manifest build](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T131700Z_TOOL_CHECK_fw_build/manifest.json>).
+- `python experiments/tools/check_bench.py` đạt TOOL_CHECK. T01–T06 phần cứng vẫn NOT_RUN, chờ fixture G0 và trace LA. Lệnh clean build, thông tin phiên bản và bảng kết quả nằm trong [handoff Wave 3](wave3_bench-fw.md). [Manifest test host](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T132106Z_TOOL_CHECK_bench_fw/manifest.json>).
