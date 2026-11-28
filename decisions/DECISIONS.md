@@ -22,3 +22,4 @@ Các quyết định D01–D08 nằm trong mục 13 của đề bài. Mốc 16 k
 | D19 | Không dùng profile `.codex-E`; phần Hardware System Design giao profile default | Chỉ đạo người dùng |
 | D20 | Bỏ R03 khỏi danh mục cần tải; R02 và bản IEEE R04 do người dùng cung cấp tại `references/papers/` | Người dùng |
 | D21 | Schematic/PCB do kỹ sư phần cứng có kinh nghiệm thực hiện. Nhóm hiện tại dừng ở gói bàn giao `hardware/handoff/` (yêu cầu, pin map, mạch tham khảo, BOM ứng viên, test point, câu hỏi mở) | Người dùng, 2026-11-28 |
+| D22 | Supervisor đổi sang MAX809T theo đề xuất người dùng (ngõ ra push-pull, cần kiểm cách nối với nút reset/auto-program). AP2112K-3.3TRG1 có bán trên Shopee. Nguồn mua ưu tiên: hshop.vn, thegioiic.com, icdayroi.com, Shopee | Người dùng, 2026-11-28; chờ xác minh datasheet và LTspice |
