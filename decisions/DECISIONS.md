@@ -21,3 +21,4 @@ Các quyết định D01–D08 nằm trong mục 13 của đề bài. Mốc 16 k
 | D18 | Mất ~77% năng lượng 20–60 Hz (a0001, MODEL_SIM) chưa đủ để đổi cảm biến; electret chỉ là dự phòng theo G2 phantom | Chờ T04–T06 |
 | D19 | Không dùng profile `.codex-E`; phần Hardware System Design giao profile default | Chỉ đạo người dùng |
 | D20 | Bỏ R03 khỏi danh mục cần tải; R02 và bản IEEE R04 do người dùng cung cấp tại `references/papers/` | Người dùng |
+| D21 | Schematic/PCB do kỹ sư phần cứng có kinh nghiệm thực hiện. Nhóm hiện tại dừng ở gói bàn giao `hardware/handoff/` (yêu cầu, pin map, mạch tham khảo, BOM ứng viên, test point, câu hỏi mở) | Người dùng, 2026-11-28 |
