@@ -1,0 +1,14 @@
+PWR_SIM05V_01 - DC va buoc tai 5V_ANA (MODEL_SIM)
+VJ6 vin 0 {VIN}
+VSTEP step 0 PULSE(0 1 5m 1u 1u {PWIDTH} 10m)
+.include j6_5v_behavioral.inc
+.tran 0 8m 0 10u
+.meas TRAN static_min MIN V(ana) FROM 2m TO 3m
+.meas TRAN static_max MAX V(ana) FROM 2m TO 3m
+.meas TRAN pulse_min MIN V(ana) FROM 5m TO 6m
+.meas TRAN rail_max MAX V(ana) FROM 2m TO 8m
+.meas TRAN drop_f1 AVG V(j6,fused) FROM 2m TO 3m
+.meas TRAN drop_q2 AVG V(fused,source) FROM 2m TO 3m
+.meas TRAN pulse_drop_f1 MAX V(j6,fused) FROM 5m TO 6m
+.meas TRAN pulse_drop_q2 MAX V(fused,source) FROM 5m TO 6m
+.end

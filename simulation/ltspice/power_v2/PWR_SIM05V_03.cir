@@ -1,0 +1,12 @@
+PWR_SIM05V_03 - J6 nguoc cuc, rail ban dau 0 V (MODEL_SIM)
+VJ6 vin 0 PWL(0 0 100u 0 110u {-VIN} 5m {-VIN})
+VSTEP step 0 0
+.include j6_5v_behavioral.inc
+.tran 0 5m 0 2u uic
+.meas TRAN reverse_dc MAX abs(I(VJ6)) FROM 4m TO 5m
+.meas TRAN reverse_peak MAX abs(I(VJ6)) FROM 0 TO 5m
+.meas TRAN rail_min MIN V(ana) FROM 0 TO 5m
+.meas TRAN rail_max MAX V(ana) FROM 0 TO 5m
+.meas TRAN vgs_min MIN V(gate,source) FROM 0 TO 5m
+.meas TRAN vgs_max MAX V(gate,source) FROM 0 TO 5m
+.end
