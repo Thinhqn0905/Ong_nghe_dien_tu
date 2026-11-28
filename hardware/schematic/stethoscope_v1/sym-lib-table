@@ -1,5 +1,6 @@
 (sym_lib_table
   (lib (name "Device") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym") (options "") (descr "KiCad standard"))
+  (lib (name "Diode") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/Diode.kicad_sym") (options "") (descr "KiCad standard"))
   (lib (name "Switch") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym") (options "") (descr "KiCad standard"))
   (lib (name "Connector") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym") (options "") (descr "KiCad standard"))
   (lib (name "RF_Module") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/RF_Module.kicad_sym") (options "") (descr "KiCad standard"))
