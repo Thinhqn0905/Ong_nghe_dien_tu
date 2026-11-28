@@ -667,7 +667,7 @@ TITLES = [
 
 
 def cartridge(s):
-    j = s.symbol("Stetho:J_CART_8", "J_CART", "B8B-XH-A(LF)(SN)", 236,72,
+    j = s.symbol("Stetho:J_CART_8", "J7", "J_CART", 236,72,
                  fields=((0,-36),(0,-33)), mpn="B8B-XH-A(LF)(SN)",
                  datasheet="https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
                  footprint="Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical")

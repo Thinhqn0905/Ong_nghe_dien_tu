@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T185042Z_HW_SCH_v2_main\\source\\stethoscope_v1.kicad_sch")
-		(date "2026-11-29T01:51:06")
+		(source "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T185944Z_HW_SCH_v2_main\\source\\stethoscope_v1.kicad_sch")
+		(date "2026-11-29T02:00:21")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -3490,8 +3490,8 @@
 			)
 		)
 		(comp
-			(ref "J_CART")
-			(value "B8B-XH-A(LF)(SN)")
+			(ref "J7")
+			(value "J_CART")
 			(footprint "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical")
 			(datasheet "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf")
 			(fields
@@ -3533,7 +3533,7 @@
 				(names "/08_Cartridge_V2/")
 				(tstamps "/9f98ff3b-fbac-5903-9ad4-71a5aaf24b0f/")
 			)
-			(tstamps "0d50892e-cc30-5456-803c-d97881ab70ed")
+			(tstamps "e3a35d6d-b228-5de8-a189-c751d4930179")
 			(units
 				(unit
 					(name "A")
@@ -5026,7 +5026,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J_CART")
+				(ref "J7")
 				(pin "1")
 				(pinfunction "3V3_1")
 				(pintype "passive")
@@ -5118,7 +5118,7 @@
 			(name "/08_Cartridge_V2/5V_ANA")
 			(class "Default")
 			(node
-				(ref "J_CART")
+				(ref "J7")
 				(pin "8")
 				(pinfunction "5V_ANA_8")
 				(pintype "passive")
@@ -5305,13 +5305,13 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J_CART")
+				(ref "J7")
 				(pin "2")
 				(pinfunction "GND_PWR_2")
 				(pintype "passive")
 			)
 			(node
-				(ref "J_CART")
+				(ref "J7")
 				(pin "5")
 				(pinfunction "GND_IO_5")
 				(pintype "passive")
@@ -5406,7 +5406,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J_CART")
+				(ref "J7")
 				(pin "3")
 				(pinfunction "BCLK_3")
 				(pintype "passive")
@@ -5434,7 +5434,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J_CART")
+				(ref "J7")
 				(pin "6")
 				(pinfunction "DIN_6")
 				(pintype "passive")
@@ -5468,7 +5468,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J_CART")
+				(ref "J7")
 				(pin "4")
 				(pinfunction "WS_4")
 				(pintype "passive")
@@ -5490,7 +5490,7 @@
 			(name "/MCLK")
 			(class "Default")
 			(node
-				(ref "J_CART")
+				(ref "J7")
 				(pin "7")
 				(pinfunction "MCLK_7")
 				(pintype "passive")
