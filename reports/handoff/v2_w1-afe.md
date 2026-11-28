@@ -1,3 +1,5 @@
+> **Đính chính coordinator (2026-11-29):** đề xuất MCLK GPIO7 trong báo cáo này đã được thay bằng **GPIO8** theo D-V2-09; số chân PCM186x là TSSOP-30.
+
 # Bàn giao V2-W1C — AFE/ADC
 
 ## Task ID / Branch / Commit

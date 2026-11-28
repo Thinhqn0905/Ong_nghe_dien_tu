@@ -2,7 +2,8 @@
 > - Cầu chia VBAT là **160 kΩ / 51 kΩ** (D32), không phải 120 k/47 k; chờ **30 ms** (D36); ngưỡng dừng **< 4,0 V**, cảnh báo 4,0–4,1 V (D31), không phải 3,9/4,0 V.
 > - Reset: RC 10 kΩ/1 µF + brownout 2,98 V (D35); supervisor rời TL431+LM393 là HISTORY.
 > - Bảo vệ đầu vào Q1 AO3401A, ESD U5 USBLC6-2SC6 (D33); J4 không 3V3, footprint toàn bộ (D34).
-> - Adapter cơ khí V1 FreeCAD đã có (barb Ø5 mm theo ống binaural FT-801); V2 mở rộng thành base + hai cartridge.
+> - Adapter cơ khí V1 FreeCAD đã có; V2 mở rộng thành base + hai cartridge. Barb Ø5 mm là **DESIGN_ASSUMPTION**: PDF FT-801 tr. 1 ghi 5 mm cho ống đồng gọng tai (耳金具) và ID 4 mm cho ống PVC Y; OD ống PVC và kích thước shaft không có trong tài liệu, phải đo ở G0.
+> - Mục §10.2 bên dưới (VBAT 120/47 kΩ, chờ 20 ms, dừng 3,9 V) là văn bản gốc đã **superseded** bởi D31/D32/D36; MCLK PCM1808 chốt **GPIO8** (D-V2-09).
 
 # MASTER PROMPT — ỐNG NGHE ĐIỆN TỬ V2
 ## Dual-path: INMP441 (digital) + ICS-40730 (analog)
