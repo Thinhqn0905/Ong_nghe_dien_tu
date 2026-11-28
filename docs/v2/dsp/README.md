@@ -2,6 +2,10 @@
 
 [Hợp đồng DSP và regression một lệnh](regression_contract.md) bổ sung kiểm tra nhanh bằng tín hiệu tổng hợp, độc lập với replay đầy đủ bên dưới.
 
+[Mô hình nhánh analog](../../../simulation/python/ana_dsp/README.md) · [Runner A/B](../../../simulation/python/ab_dsp/README.md) · [Kiểm hợp đồng và scaling](../../../simulation/python/tests_dsp/README.md) · [Review scaling](review_scaling.md)
+
+Từ commit `2992aae`, `regress_all.py` tự nạp `afe_profile.json` đã merge khi file có sẵn. Lệnh có `--afe-json` bên dưới ghim profile tường minh. [Kiểm lại smoke mặc định](../../../reports/handoff/v2_w5-handoff-fill.md)
+
 **Trạng thái:** `MODEL_SIM`; `PENDING_HARDWARE` cho so sánh âm học thực. Chỉ có `INMP441` và `ICS-40730`.
 
 ## Nguồn và cách đọc
