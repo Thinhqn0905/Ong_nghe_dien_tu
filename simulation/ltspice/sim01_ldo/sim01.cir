@@ -1,0 +1,19 @@
+* SIM01 behavioral AP2112, NOT vendor model
+.param VIN_DC=3.8 COUT=10u ESR=0.02 RDROP=0.416666667 IHI=0.4
+.include ../models/ap2112_behavioral.lib
+Vin in 0 {VIN_DC}
+Xldo in out AP2112_APPROX RDROP={RDROP}
+Cout out 0 {COUT} Rser={ESR}
+Csmall out 0 100n Rser=0.02
+Iload out 0 PULSE(0.05 {IHI} 2m 1u 1u 1m 4m)
+.tran 0 5m 0 200n
+.options plotwinsize=0
+.save V(in) V(out) I(Vin) I(Iload)
+.meas tran rail_min MIN V(out) FROM 1m TO 5m
+.meas tran rail_max MAX V(out) FROM 1m TO 5m
+.meas tran ripple PP V(out) FROM 2.8m TO 2.9m
+.meas tran load_high AVG I(Iload) FROM 2.8m TO 2.9m
+.meas tran pin_peak MAX (-V(in)*I(Vin)) FROM 1m TO 5m
+.meas tran ploss_peak MAX ((V(in)-V(out))*(-I(Vin)-55u)+V(in)*55u) FROM 1m TO 5m
+.meas tran headroom_min MIN (V(in)-V(out)-RDROP*I(Iload)) FROM 1m TO 5m
+.end

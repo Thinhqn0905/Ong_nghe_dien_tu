@@ -1,0 +1,578 @@
+{
+  "evidence_level": "TOOL_CHECK",
+  "checked_utc": "2026-11-28T12:31:43.047187+00:00",
+  "command": "self-check + SHA256 all final manifests + final parser recheck all .log/.raw",
+  "self_check_command": [
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "simulation/ltspice/tools/run.py",
+    "self-check"
+  ],
+  "self_check_stdout": "SELF_CHECK PASS: real/complex RAW, .meas WHEN/aggregate/missing, RC, crossing\n",
+  "tool": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]"
+  },
+  "inputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\ltspice\\simulation\\ltspice\\tools\\run.py",
+      "sha256": "07fde5d1065c05cb27355b6a38441f4e670aa4263d9db0533a787bd9056dbc77"
+    },
+    {
+      "path": "D:\\Subject_ProjectClass\\AnalogDesign\\LTspiceHelp\\linductor.htm",
+      "sha256": "5c71b28fd06acc8fbdea8f0be6e7b440b3e5429633b7aba55ada1455ea95a994"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "20261128T122108Z_SMOKE_wave1",
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122108Z_SMOKE_wave1",
+      "manifest": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122108Z_SMOKE_wave1\\manifest.json",
+        "sha256": "4a5acf6a3a576481e03903191f7aa6d219d3ca5d67def1d6e0f184c1ed968652"
+      },
+      "outcome": "COMPLETED",
+      "case_count": 1,
+      "raw_points": 4054,
+      "verified_output_hashes": 13,
+      "verified_input_hashes": 12,
+      "status": "PASS",
+      "metrics": {
+        "t63": {
+          "min": 0.0100005,
+          "min_case": "case001",
+          "max": 0.0100005,
+          "max_case": "case001",
+          "unit": "s",
+          "status_counts": {
+            "RECORDED": 1
+          }
+        },
+        "t63_error": {
+          "min": 0.0,
+          "min_case": "case001",
+          "max": 0.0,
+          "max_case": "case001",
+          "unit": "s",
+          "status_counts": {
+            "PASS": 1
+          }
+        }
+      }
+    },
+    {
+      "run_id": "20261128T122559Z_SIM01_wave1",
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122559Z_SIM01_wave1",
+      "manifest": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122559Z_SIM01_wave1\\manifest.json",
+        "sha256": "a8286f2a17a31a13f198888b082baf1681e385cd7c4465fc9744483ca4547ab6"
+      },
+      "outcome": "COMPLETED",
+      "case_count": 25,
+      "raw_points": 626139,
+      "verified_output_hashes": 157,
+      "verified_input_hashes": 12,
+      "status": "PASS",
+      "metrics": {
+        "rail_min": {
+          "min": 3.2967,
+          "min_case": "case025",
+          "max": 3.29736,
+          "max_case": "case001",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 25
+          }
+        },
+        "rail_max": {
+          "min": 3.29967,
+          "min_case": "case001",
+          "max": 3.29967,
+          "max_case": "case001",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 25
+          }
+        },
+        "ripple": {
+          "min": 0.0,
+          "min_case": "case001",
+          "max": 0.0,
+          "max_case": "case001",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 25
+          }
+        },
+        "load_high": {
+          "min": 0.4,
+          "min_case": "case001",
+          "max": 0.5,
+          "max_case": "case025",
+          "unit": "A",
+          "status_counts": {
+            "RECORDED": 25
+          }
+        },
+        "pin_peak": {
+          "min": 1.52021,
+          "min_case": "case007",
+          "max": 2.50031,
+          "max_case": "case025",
+          "unit": "W",
+          "status_counts": {
+            "RECORDED": 25
+          }
+        },
+        "ploss_peak": {
+          "min": 0.201265,
+          "min_case": "case007",
+          "max": 0.851936,
+          "max_case": "case025",
+          "unit": "W",
+          "status_counts": {
+            "RECORDED": 25
+          }
+        },
+        "headroom_min": {
+          "min": 0.235822,
+          "min_case": "case006",
+          "max": 1.53596,
+          "max_case": "case017",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 25
+          }
+        },
+        "rail_5pct": {
+          "min": 3.2967,
+          "min_case": "case025",
+          "max": 3.29736,
+          "max_case": "case001",
+          "unit": "V",
+          "status_counts": {
+            "PASS": 25
+          }
+        },
+        "static_equation_error": {
+          "min": 2.1758150836603818e-10,
+          "min_case": "case025",
+          "max": 2.1762680546544289e-10,
+          "max_case": "case001",
+          "unit": "V",
+          "status_counts": {
+            "PASS": 25
+          }
+        },
+        "settling_1pct_after_load_edge": {
+          "min": 0.0,
+          "min_case": "case001",
+          "max": 0.0,
+          "max_case": "case001",
+          "unit": "s",
+          "status_counts": {
+            "RECORDED": 25
+          }
+        }
+      }
+    },
+    {
+      "run_id": "20261128T122117Z_SIM02_wave1",
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122117Z_SIM02_wave1",
+      "manifest": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122117Z_SIM02_wave1\\manifest.json",
+        "sha256": "1af9d085a5ae1636d3827dded96467e08eb4bf2c92551f18f7163af6a0516efd"
+      },
+      "outcome": "COMPLETED_WITH_FAILURES",
+      "case_count": 36,
+      "raw_points": 722484,
+      "verified_output_hashes": 260,
+      "verified_input_hashes": 12,
+      "status": "PASS",
+      "metrics": {
+        "t_low": {
+          "min": 0.00113972,
+          "min_case": "case001",
+          "max": 0.0227679,
+          "max_case": "case036",
+          "unit": "s",
+          "status_counts": {
+            "RECORDED": 36
+          }
+        },
+        "t_high": {
+          "min": 0.00549023,
+          "min_case": "case001",
+          "max": 0.0494145,
+          "max_case": "case036",
+          "unit": "s",
+          "status_counts": {
+            "RECORDED": 36
+          }
+        },
+        "rail_2v8": {
+          "min": 8.48485e-07,
+          "min_case": "case001",
+          "max": 0.0424242,
+          "max_case": "case002",
+          "unit": "s",
+          "status_counts": {
+            "RECORDED": 36
+          }
+        },
+        "reset_fall": {
+          "min": 0.120006,
+          "min_case": "case001",
+          "max": 0.120017,
+          "max_case": "case011",
+          "unit": "s",
+          "status_counts": {
+            "RECORDED": 36
+          }
+        },
+        "reset_rise": {
+          "min": 0.126136,
+          "min_case": "case001",
+          "max": 0.128475,
+          "max_case": "case035",
+          "unit": "s",
+          "status_counts": {
+            "RECORDED": 36
+          }
+        },
+        "reset_release": {
+          "min": 0.130486,
+          "min_case": "case001",
+          "max": 0.14179,
+          "max_case": "case035",
+          "unit": "s",
+          "status_counts": {
+            "RECORDED": 36
+          }
+        },
+        "reset_min": {
+          "min": 0.00326409,
+          "min_case": "case025",
+          "max": 0.00332997,
+          "max_case": "case001",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 36
+          }
+        },
+        "analytic_max_error": {
+          "min": 6.420640241699971e-08,
+          "min_case": "case012",
+          "max": 6.265901055790835e-07,
+          "max_case": "case001",
+          "unit": "V",
+          "status_counts": {
+            "PASS": 36
+          }
+        },
+        "startup_low_margin": {
+          "min": -0.04002499911191833,
+          "min_case": "case002",
+          "max": 0.0034863590339001584,
+          "max_case": "case035",
+          "unit": "s",
+          "status_counts": {
+            "PASS": 18,
+            "FAIL": 18
+          }
+        },
+        "startup_high_margin": {
+          "min": -0.026898264852287766,
+          "min_case": "case002",
+          "max": 0.016801538954801427,
+          "max_case": "case035",
+          "unit": "s",
+          "status_counts": {
+            "PASS": 21,
+            "FAIL": 15
+          }
+        },
+        "reset_low_width": {
+          "min": 0.0061299999999999966,
+          "min_case": "case001",
+          "max": 0.008458000000000007,
+          "max_case": "case035",
+          "unit": "s",
+          "status_counts": {
+            "PASS": 36
+          }
+        }
+      },
+      "checkpoints": {
+        "count": 36,
+        "max_delta_s": 4.8654674612153004e-08
+      }
+    },
+    {
+      "run_id": "20261128T122544Z_SIM03_wave1",
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1",
+      "manifest": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\manifest.json",
+        "sha256": "a03b6715a23b561048ec8a5c6dc9ad8b2ee08597072a7c0a3081b584ce52a73f"
+      },
+      "outcome": "COMPLETED",
+      "case_count": 2,
+      "raw_points": 1402,
+      "verified_output_hashes": 20,
+      "verified_input_hashes": 12,
+      "status": "PASS",
+      "metrics": {
+        "z_peak": {
+          "min": 0.13629659302193606,
+          "min_case": "case002",
+          "max": 62.831872117179046,
+          "max_case": "case001",
+          "unit": "ohm",
+          "status_counts": {
+            "RECORDED": 2
+          }
+        },
+        "z_1k": {
+          "min": 0.09998042994189532,
+          "min_case": "case002",
+          "max": 0.10000230261160267,
+          "max_case": "case001",
+          "unit": "ohm",
+          "status_counts": {
+            "RECORDED": 2
+          }
+        },
+        "z_peak_frequency": {
+          "min": 100000000.0,
+          "min_case": "case001",
+          "max": 100000000.0,
+          "max_case": "case001",
+          "unit": "Hz",
+          "status_counts": {
+            "RECORDED": 2
+          }
+        },
+        "impedance_analytic_relative_error": {
+          "min": 1.2225679977907787e-15,
+          "min_case": "case001",
+          "max": 3.762180608307205e-15,
+          "max_case": "case002",
+          "unit": "ratio",
+          "status_counts": {
+            "PASS": 2
+          }
+        }
+      }
+    },
+    {
+      "run_id": "20261128T122333Z_SIM04_wave1",
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122333Z_SIM04_wave1",
+      "manifest": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122333Z_SIM04_wave1\\manifest.json",
+        "sha256": "f8dbd1216fe213382c92eddecdd3db9ae121f79743a9dc7acfc2972006e6c6f1"
+      },
+      "outcome": "COMPLETED",
+      "case_count": 6,
+      "raw_points": 135805,
+      "verified_output_hashes": 43,
+      "verified_input_hashes": 12,
+      "status": "PASS",
+      "metrics": {
+        "rx_max": {
+          "min": 3.29985,
+          "min_case": "case005",
+          "max": 5.51997,
+          "max_case": "case002",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 6
+          }
+        },
+        "rx_min": {
+          "min": -2.19959,
+          "min_case": "case002",
+          "max": 0.0,
+          "max_case": "case005",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 6
+          }
+        },
+        "high_pp": {
+          "min": 0.0,
+          "min_case": "case003",
+          "max": 0.877373,
+          "max_case": "case002",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 6
+          }
+        },
+        "overshoot": {
+          "min": 0.0,
+          "min_case": "case005",
+          "max": 2.21997,
+          "max_case": "case002",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 6
+          }
+        },
+        "undershoot": {
+          "min": 0.0,
+          "min_case": "case005",
+          "max": 2.19959,
+          "max_case": "case002",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 6
+          }
+        },
+        "ringing_settling_5pct": {
+          "min": 5.388196587807392e-10,
+          "min_case": "case003",
+          "max": 3.02319529290161e-08,
+          "max_case": "case002",
+          "unit": "s",
+          "status_counts": {
+            "RECORDED": 6
+          }
+        }
+      }
+    },
+    {
+      "run_id": "20261128T122627Z_SIM05_wave1",
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122627Z_SIM05_wave1",
+      "manifest": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122627Z_SIM05_wave1\\manifest.json",
+        "sha256": "4adb7d954b7f53ce45edc29715fe4ac1c6c01cdf2b03694a22ac78299804423b"
+      },
+      "outcome": "COMPLETED_WITH_FAILURES",
+      "case_count": 27,
+      "raw_points": 270923,
+      "verified_output_hashes": 169,
+      "verified_input_hashes": 12,
+      "status": "PASS",
+      "metrics": {
+        "aa_rail": {
+          "min": 2.16347,
+          "min_case": "case009",
+          "max": 3.29967,
+          "max_case": "case010",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 27
+          }
+        },
+        "aa_vin": {
+          "min": 2.30005,
+          "min_case": "case009",
+          "max": 4.48248,
+          "max_case": "case019",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 27
+          }
+        },
+        "aa_current": {
+          "min": 0.0475024,
+          "min_case": "case007",
+          "max": 0.499501,
+          "max_case": "case012",
+          "unit": "A",
+          "status_counts": {
+            "RECORDED": 27
+          }
+        },
+        "aa_loss": {
+          "min": 0.00111373,
+          "min_case": "case007",
+          "max": 0.51395,
+          "max_case": "case021",
+          "unit": "W",
+          "status_counts": {
+            "RECORDED": 27
+          }
+        },
+        "aa_headroom": {
+          "min": -1.06808e-07,
+          "min_case": "case001",
+          "max": 1.16198,
+          "max_case": "case019",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 27
+          }
+        },
+        "switch_min": {
+          "min": 1.52227,
+          "min_case": "case009",
+          "max": 3.29967,
+          "max_case": "case019",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 27
+          }
+        },
+        "usb_rail": {
+          "min": 3.2967,
+          "min_case": "case003",
+          "max": 3.29967,
+          "max_case": "case001",
+          "unit": "V",
+          "status_counts": {
+            "RECORDED": 27
+          }
+        },
+        "usb_loss": {
+          "min": 0.0846567,
+          "min_case": "case001",
+          "max": 0.788684,
+          "max_case": "case003",
+          "unit": "W",
+          "status_counts": {
+            "RECORDED": 27
+          }
+        },
+        "aa_rail_in_spec": {
+          "min": 2.16347,
+          "min_case": "case009",
+          "max": 3.29967,
+          "max_case": "case010",
+          "unit": "V",
+          "status_counts": {
+            "PASS": 18,
+            "FAIL": 9
+          }
+        },
+        "usb_rail_in_spec": {
+          "min": 3.2967,
+          "min_case": "case003",
+          "max": 3.29967,
+          "max_case": "case001",
+          "unit": "V",
+          "status_counts": {
+            "PASS": 27
+          }
+        },
+        "switch_min_in_spec": {
+          "min": 1.52227,
+          "min_case": "case009",
+          "max": 3.29967,
+          "max_case": "case019",
+          "unit": "V",
+          "status_counts": {
+            "PASS": 9,
+            "FAIL": 18
+          }
+        }
+      }
+    }
+  ],
+  "status": "PASS",
+  "missing_input_check": {
+    "status": "PASS",
+    "expected": "BLOCKED manifest when required reference missing",
+    "actual": "BLOCKED",
+    "reason": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\ADMIN\\\\AppData\\\\Local\\\\Temp\\\\tmp4esi1c1o\\\\references\\\\datasheets\\\\AP2112.pdf'",
+    "evidence_level": "TOOL_CHECK"
+  }
+}

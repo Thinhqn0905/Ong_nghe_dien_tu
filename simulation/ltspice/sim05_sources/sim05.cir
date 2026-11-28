@@ -1,0 +1,31 @@
+* SIM05: source selector ideal break-before-make; independent AA/USB
+.param VBAT=4.5 RI=0.3 ILOAD_DC=0.4
+.include ../models/ap2112_behavioral.lib
+Vbat bat 0 {VBAT}
+Rbat bat batt {RI}
+Vusb usb 0 5
+Rusb usb usb_in 0.2
+Vbctl bc 0 PWL(0 1 10m 1 10.001m 0)
+Vuctl uc 0 PWL(0 0 10.101m 0 10.102m 1)
+Sbatt batt in bc 0 SELECT
+Susb usb_in in uc 0 SELECT
+.model SELECT SW(Ron=0.05 Roff=1e12 Vt=0.5 Vh=0)
+Cin in 0 10u Rser=0.03
+Xldo in out AP2112_APPROX
+Cout out 0 10u Rser=0.03
+Cmodule out 0 22u Rser=0.04
+Csmall out 0 100n Rser=0.02
+* Resistive load avoids an unphysical ideal sink on an unpowered rail.
+Rload out 0 {3.3/ILOAD_DC}
+.tran 0 20m 0 2u
+.options plotwinsize=0
+.save V(in) V(out) I(Vbat) I(Vusb) I(Rload)
+.meas tran aa_rail AVG V(out) FROM 8m TO 9m
+.meas tran aa_vin AVG V(in) FROM 8m TO 9m
+.meas tran aa_current AVG I(Rload) FROM 8m TO 9m
+.meas tran aa_loss AVG ((V(in)-V(out))*I(Rload)+55u*V(in)) FROM 8m TO 9m
+.meas tran aa_headroom AVG (V(in)-V(out)-0.416666667*I(Rload)) FROM 8m TO 9m
+.meas tran switch_min MIN V(out) FROM 10m TO 11m
+.meas tran usb_rail AVG V(out) FROM 18m TO 19m
+.meas tran usb_loss AVG ((V(in)-V(out))*I(Rload)+55u*V(in)) FROM 18m TO 19m
+.end
