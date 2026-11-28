@@ -1,0 +1,28 @@
+ERC report (2026-11-29T01:38:41, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+
+***** Sheet /01_Power_Input/
+
+***** Sheet /02_Reset_EN/
+
+***** Sheet /03_ESP32_S3/
+
+***** Sheet /04_INMP441/
+
+***** Sheet /05_USB_Programming/
+
+***** Sheet /06_Battery_Monitor/
+
+***** Sheet /07_Testpoints_Connectors/
+
+***** Sheet /08_Cartridge_V2/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

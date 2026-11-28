@@ -46,6 +46,22 @@ NC = {"U2:4", "J3:A8", "J3:B8"} | {
     - {1, 2, 3, 4, 5, 6, 10, 13, 14, 27, 36, 37, 39, 40, 41}
 }
 
+# ICD08/D-V2-09/10: chỉ thêm đầu chân, giữ nguyên 25 net V1.
+V2_EXPECTED = dict(EXPECTED)
+for net, pins in {
+    "3V3_MIC": "J_CART:1", "GND": "J_CART:2 J_CART:5 J6:2 R26:2",
+    "I2S_SCK": "J_CART:3", "I2S_WS": "J_CART:4", "I2S_SD": "J_CART:6",
+}.items():
+    V2_EXPECTED[net] += " " + pins
+V2_EXPECTED.update({
+    "MCLK": "U1:12 J_CART:7 TP8:1",
+    "5V_LAB_RAW": "J6:1 F1:1",
+    "5V_LAB_FUSED": "F1:2 Q2:3",
+    "Q2_GATE": "Q2:1 R26:1",
+    "5V_ANA": "Q2:2 J_CART:8 TP9:1",
+})
+V2_NC = NC - {"U1:12"}
+
 
 VALUES = {
     "R6": "5.1k", "R7": "5.1k", "R10": "10k", "R11": "160k 1%", "R12": "51k 1%",
@@ -58,6 +74,13 @@ FOOTPRINTS = {
     "U5": "Package_TO_SOT_SMD:SOT-23-6",
 }
 DNP = set()
+V2_VALUES = {"J_CART": "B8B-XH-A(LF)(SN)", "J6": "5V LAB", "Q2": "AO3401A",
+             "R26": "10k", "F1": "100mA", "TP8": "TP_MCLK", "TP9": "TP_5V_ANA"}
+V2_FOOTPRINTS = {
+    "J_CART": "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical",
+    "J6": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+    "Q2": "Package_TO_SOT_SMD:SOT-23", "F1": "Fuse:Fuse_1206_3216Metric",
+}
 
 
 def components(path: Path) -> dict[str, str]:
@@ -86,21 +109,24 @@ def read_netlist(path: Path) -> tuple[dict[str, set[str]], set[str]]:
     return nets, nc
 
 
-def check(path: Path) -> None:
+def check(path: Path, case: str = "v2_main") -> None:
     nets, nc = read_netlist(path)
-    expected = {name: set(pins.split()) for name, pins in EXPECTED.items()}
+    table, wanted_nc = (V2_EXPECTED, V2_NC) if case == "v2_main" else (EXPECTED, NC)
+    values = VALUES | (V2_VALUES if case == "v2_main" else {})
+    footprints = FOOTPRINTS | (V2_FOOTPRINTS if case == "v2_main" else {})
+    expected = {name: set(pins.split()) for name, pins in table.items()}
     failures = []
     for name in sorted(nets.keys() | expected.keys()):
         actual, wanted = nets.get(name, set()), expected.get(name, set())
         if actual != wanted:
             failures.append(f"{name}: thiếu {sorted(wanted - actual)}, thừa {sorted(actual - wanted)}")
-    if nc != NC:
-        failures.append(f"NC: thiếu {sorted(NC - nc)}, thừa {sorted(nc - NC)}")
+    if nc != wanted_nc:
+        failures.append(f"NC: thiếu {sorted(wanted_nc - nc)}, thừa {sorted(nc - wanted_nc)}")
     parts = components(path)
-    for ref, wanted in VALUES.items():
+    for ref, wanted in values.items():
         if f'(value "{wanted}")' not in parts.get(ref, ""):
             failures.append(f"{ref}: kỳ vọng giá trị {wanted!r}")
-    for ref, wanted in FOOTPRINTS.items():
+    for ref, wanted in footprints.items():
         if f'(footprint "{wanted}")' not in parts.get(ref, ""):
             failures.append(f"{ref}: kỳ vọng footprint {wanted!r}")
     dnp = {ref for ref, part in parts.items() if '(name "dnp")' in part}
@@ -109,10 +135,12 @@ def check(path: Path) -> None:
     if failures:
         raise SystemExit("\n".join(failures))
     print(f"PASS: {len(expected)} net ({sum(map(len, expected.values()))} đầu chân), {len(nc)} NC, "
-          f"{len(VALUES)} giá trị, {len(FOOTPRINTS)} footprint, {len(dnp)} DNP")
+          f"{len(values)} giá trị, {len(footprints)} footprint, {len(dnp)} DNP")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("netlist", type=Path)
-    check(parser.parse_args().netlist)
+    parser.add_argument("--case", choices=("v1", "v2_main"), default="v2_main")
+    args = parser.parse_args()
+    check(args.netlist, args.case)

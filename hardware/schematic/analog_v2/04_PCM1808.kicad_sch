@@ -352,6 +352,145 @@
 			)
 		)
 		(embedded_fonts no)
+	) (symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
 	))
   (symbol (lib_id "Stetho:PCM1808") (at 247.6500 127.0000 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "U3" (at 247.6500 29.2100 0) (effects (font (size 1.27 1.27)))) (property "Value" "PCM1808PWR" (at 247.6500 33.0200 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm" (at 247.6500 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/pcm1808.pdf" (at 247.6500 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "PCM1808PWR" (at 247.6500 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "SLES177B tr.3,16,17,19,21; slave" (at 247.6500 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "397ff40b-8be1-56ca-9b4a-e26140c2d039") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/965324d4-b2d5-5b70-9356-783513b2c8a8" (reference "U3") (unit 1)))))
 (wire (pts (xy 219.7100 66.0400) (xy 196.8500 66.0400)) (stroke (width 0) (type default)) (uuid "a19ad620-df0b-5068-9cef-bc855ec4f306"))
@@ -414,7 +553,9 @@
 (wire (pts (xy 120.6500 175.2600) (xy 120.6500 200.6600)) (stroke (width 0) (type default)) (uuid "7f372e02-3acb-528d-91b1-54216b2fda40"))
 (wire (pts (xy 120.6500 200.6600) (xy 120.6500 220.9800)) (stroke (width 0) (type default)) (uuid "5abd6834-36a3-5f35-b2b5-5a6b5807000b"))
 (wire (pts (xy 120.6500 220.9800) (xy 203.2000 220.9800)) (stroke (width 0) (type default)) (uuid "c0bd83ea-ce8c-583b-949b-839f87871757"))
-(wire (pts (xy 203.2000 220.9800) (xy 349.2500 220.9800)) (stroke (width 0) (type default)) (uuid "a1fd8fa6-ea1b-5980-9b63-1659dfc4e423"))
+(wire (pts (xy 203.2000 220.9800) (xy 323.8500 220.9800)) (stroke (width 0) (type default)) (uuid "6f31c0a5-b88b-5dd6-bfb6-f272283b230a"))
+(wire (pts (xy 323.8500 220.9800) (xy 355.6000 220.9800)) (stroke (width 0) (type default)) (uuid "66b5bb5b-0715-5ef4-9711-49ae31fc7176"))
+(wire (pts (xy 355.6000 220.9800) (xy 387.3500 220.9800)) (stroke (width 0) (type default)) (uuid "08742890-c6c4-53f2-a1f0-8bae937586aa"))
 (wire (pts (xy 219.7100 198.1200) (xy 203.2000 198.1200)) (stroke (width 0) (type default)) (uuid "4cc65792-2e86-5de8-ab6b-5303fc53546d"))
 (wire (pts (xy 203.2000 198.1200) (xy 203.2000 208.2800)) (stroke (width 0) (type default)) (uuid "1ecc5e13-d89e-5e39-af3e-25e93d0eacf6"))
 (wire (pts (xy 203.2000 208.2800) (xy 219.7100 208.2800)) (stroke (width 0) (type default)) (uuid "e759e371-8244-55f0-93ac-f8b7af5fa800"))
@@ -433,16 +574,23 @@
 (hierarchical_label "WS" (shape passive) (at 307.3400 109.2200 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3f5b74b4-3d31-5bf2-a242-665f2166238c"))
 (wire (pts (xy 275.5900 119.3800) (xy 307.3400 119.3800)) (stroke (width 0) (type default)) (uuid "6e1f4750-9976-52eb-9c32-cda69aa7c0dc"))
 (hierarchical_label "ADC_DOUT" (shape passive) (at 307.3400 119.3800 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "19114a1c-0547-5525-b07e-129bbc9b9a7a"))
-(wire (pts (xy 275.5900 139.7000) (xy 349.2500 139.7000)) (stroke (width 0) (type default)) (uuid "e87583d0-c214-5b13-af60-12267f2626af"))
-(junction (at 349.2500 139.7000) (diameter 0) (color 0 0 0 0) (uuid "6a9c8fac-0437-5add-89cb-9ad10e7db803"))
-(wire (pts (xy 275.5900 149.8600) (xy 349.2500 149.8600)) (stroke (width 0) (type default)) (uuid "b3753edd-97c1-54cb-819b-db28ddf76473"))
-(junction (at 349.2500 149.8600) (diameter 0) (color 0 0 0 0) (uuid "fcb1dbce-a1c0-5b82-abae-9cd0f8d1b489"))
-(wire (pts (xy 275.5900 160.0200) (xy 349.2500 160.0200)) (stroke (width 0) (type default)) (uuid "6f583ee9-76cd-545b-82eb-4354773b409b"))
-(junction (at 349.2500 160.0200) (diameter 0) (color 0 0 0 0) (uuid "c1fab51d-7164-5f67-a234-0e35119677fb"))
-(wire (pts (xy 349.2500 139.7000) (xy 349.2500 149.8600)) (stroke (width 0) (type default)) (uuid "8907d7ac-79b5-5eea-afbc-393e56db5312"))
-(wire (pts (xy 349.2500 149.8600) (xy 349.2500 160.0200)) (stroke (width 0) (type default)) (uuid "0eea9edd-cc5d-5a52-9ceb-344887574d9d"))
-(wire (pts (xy 349.2500 160.0200) (xy 349.2500 220.9800)) (stroke (width 0) (type default)) (uuid "bc7a7d17-4a34-5d34-8ffa-da7349be8212"))
-(junction (at 349.2500 220.9800) (diameter 0) (color 0 0 0 0) (uuid "43feaa25-9cf1-571d-a136-1ae88668ca07"))
-(text "FMT/MD0/MD1 = 0/0/0 nối cứng GND. Slave, Philips I2S, 24 bit / slot 32 bit.\nSCKI/MCLK GPIO8 =4,096 MHz; BCK GPIO4 =1,024 MHz; LRCK GPIO5 =16 kHz.\nDOUT -> GPIO6, slot trái. 64 BCK/frame; SLES177B tr.14/16/17.\nVREF chỉ decouple C13/C14; không tải làm VBIAS. VCC 5 V, VDD 3,3 V (tr.19 Fig26).\nAGND/DGND cùng GND, nối dưới IC; tụ sát chân theo tr.21 §10.1.2.\nVINR ghép AC xuống GND bằng C8: DESIGN_ASSUMPTION, cần test A-B01; không short DC." (at 43.1800 241.3000 0) (effects (font (size 1.35 1.35)) (justify left top)) (uuid "7efe611c-ce35-53eb-9ad4-ed7c9c338dc3"))
+(symbol (lib_id "Device:R") (at 323.8500 190.5000 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R7" (at 336.5500 189.2300 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 1%" (at 336.5500 193.0400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 323.8500 190.5000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 323.8500 190.5000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 323.8500 190.5000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 323.8500 190.5000 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "47b27f28-f412-525a-8b20-31efaf3d073a") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/965324d4-b2d5-5b70-9356-783513b2c8a8" (reference "R7") (unit 1)))))
+(wire (pts (xy 275.5900 139.7000) (xy 323.8500 139.7000)) (stroke (width 0) (type default)) (uuid "0e13a426-0ee8-597c-ba0c-fcbb8c5a7198"))
+(wire (pts (xy 323.8500 139.7000) (xy 323.8500 186.6900)) (stroke (width 0) (type default)) (uuid "2337b0bd-3daa-54d3-a6d0-5ba165bc39ca"))
+(label "MD0" (at 323.8500 139.7000 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b115f694-d542-5950-8147-a4c088da211c"))
+(wire (pts (xy 323.8500 194.3100) (xy 323.8500 220.9800)) (stroke (width 0) (type default)) (uuid "7f151237-1380-59f0-801f-f1933dc04dfa"))
+(symbol (lib_id "Device:R") (at 355.6000 190.5000 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R8" (at 368.3000 189.2300 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 1%" (at 368.3000 193.0400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 355.6000 190.5000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 355.6000 190.5000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 355.6000 190.5000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 355.6000 190.5000 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "ebfa592d-d764-5104-b758-5e137651e75c") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/965324d4-b2d5-5b70-9356-783513b2c8a8" (reference "R8") (unit 1)))))
+(wire (pts (xy 275.5900 149.8600) (xy 355.6000 149.8600)) (stroke (width 0) (type default)) (uuid "199d8add-34c2-5bd9-8f93-09170622f78d"))
+(wire (pts (xy 355.6000 149.8600) (xy 355.6000 186.6900)) (stroke (width 0) (type default)) (uuid "ab1231a7-de9d-5262-ae75-010a7d7401af"))
+(label "MD1" (at 355.6000 149.8600 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4a6d9402-5aae-50bb-9c7a-2c587958fa5c"))
+(wire (pts (xy 355.6000 194.3100) (xy 355.6000 220.9800)) (stroke (width 0) (type default)) (uuid "128cc99a-8b7d-5946-a4ca-ed93a8169dcd"))
+(symbol (lib_id "Device:R") (at 387.3500 190.5000 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R9" (at 400.0500 189.2300 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 1%" (at 400.0500 193.0400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 387.3500 190.5000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 387.3500 190.5000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 387.3500 190.5000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 387.3500 190.5000 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "fdaa79c2-70d7-5b5b-aff3-0abbe9963725") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/965324d4-b2d5-5b70-9356-783513b2c8a8" (reference "R9") (unit 1)))))
+(wire (pts (xy 275.5900 160.0200) (xy 387.3500 160.0200)) (stroke (width 0) (type default)) (uuid "702bd9db-2561-5371-880f-2da7edc729c7"))
+(wire (pts (xy 387.3500 160.0200) (xy 387.3500 186.6900)) (stroke (width 0) (type default)) (uuid "7be297a6-152b-5efa-aa7f-bfc916685f3f"))
+(label "FMT" (at 387.3500 160.0200 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f57326ef-7295-51e3-9bf1-0f9a665f3c86"))
+(wire (pts (xy 387.3500 194.3100) (xy 387.3500 220.9800)) (stroke (width 0) (type default)) (uuid "9d35ebb5-7ce7-559b-8716-ba6f42a22927"))
+(junction (at 323.8500 220.9800) (diameter 0) (color 0 0 0 0) (uuid "ca46e910-ec4b-53f5-a5f0-bc62afb9d34d"))
+(junction (at 355.6000 220.9800) (diameter 0) (color 0 0 0 0) (uuid "7c124b9b-8846-52b4-83aa-7717fe07e9aa"))
+(text "FMT/MD0/MD1 = 0/0/0 qua R9/R7/R8, mỗi chân 10 kΩ xuống DGND (SLES177B tr.20 §8.2.2.1).\nSlave, Philips I2S 24 bit / slot 32. MCLK GPIO8 =4,096 MHz; BCK GPIO4 =1,024 MHz; LRCK GPIO5 =16 kHz.\nDOUT -> GPIO6, slot trái. 64 BCK/frame; SLES177B tr.14/16/17.\nVREF chỉ decouple C13/C14; không tải làm VBIAS. VCC 5 V, VDD 3,3 V (tr.19 Fig26).\nAGND/DGND cùng GND, nối dưới IC; tụ sát chân theo tr.21 §10.1.2.\nVINR ghép AC xuống GND bằng C8: DESIGN_ASSUMPTION, cần test A-B01; không short DC." (at 43.1800 241.3000 0) (effects (font (size 1.35 1.35)) (justify left top)) (uuid "7efe611c-ce35-53eb-9ad4-ed7c9c338dc3"))
   (embedded_fonts no)
 )

@@ -41,7 +41,7 @@ def run(repeat_of):
     manifest = dict(run_id=directory.name, test_id='V2-W2C', evidence_level='DESIGN_ASSUMPTION',
                     started_utc=started.isoformat(), command=[], tools={'Python':sys.version}, inputs={},
                     parameters={'render_dpi':150,'pages':4,'gain_v_v':10,'MCLK_hz':4096000},
-                    assumptions=['A1/D-V2-08/09; strap 000 nối cứng; ICD08',
+                    assumptions=['A1/D-V2-08/09; strap 000 qua 3 x 10k; ICD08',
                                  'Footprint và J1 fixture cartridge PROVISIONAL'],
                     limitations=['ERC/netlist là kiểm CAD, không đo điện/noise/fit',
                                  'Nguồn 5 V, procurement và VINR termination cần bench'],outcome='FAIL')
@@ -123,7 +123,8 @@ def run(repeat_of):
             path=(source/'AnalogV2.pretty' if lib=='AnalogV2' else LIBROOT/'footprints'/f'{lib}.pretty')/(name+'.kicad_mod')
             assert path.is_file(), path
             manifest['inputs'][str(path)]=digest(path)
-        for case in ['swap_connector_1_8','swap_connector_3_8','wrong_gain','ground_out_minus']:
+        for case in ['swap_connector_1_8','swap_connector_3_8','wrong_gain','ground_out_minus',
+                     'hard_strap_md0','wrong_strap_value']:
             tree=ET.parse(net)
             if case.startswith('swap_connector_'):
                 first=case.split('_')[-2]
@@ -132,6 +133,14 @@ def run(repeat_of):
                         node.set('pin',{first:'8','8':first}[node.attrib['pin']])
             elif case=='wrong_gain':
                 next(c for c in tree.findall('components/comp') if c.attrib['ref']=='R2').find('value').text='19k 0.1%'
+            elif case=='wrong_strap_value':
+                next(c for c in tree.findall('components/comp') if c.attrib['ref']=='R7').find('value').text='0R'
+            elif case=='hard_strap_md0':
+                nets=tree.find('nets')
+                md0=next(n for n in nets if n.attrib['name'].rsplit('/',1)[-1]=='MD0')
+                gnd=next(n for n in nets if n.attrib['name'].rsplit('/',1)[-1]=='GND')
+                node=next(n for n in md0.findall('node') if n.attrib['ref']=='U3')
+                md0.remove(node); gnd.append(node)
             else:
                 nets=tree.find('nets'); nc=next(n for n in nets if n.attrib['name'].startswith('unconnected-'))
                 gnd=next(n for n in nets if n.attrib['name'].rsplit('/',1)[-1]=='GND')
@@ -154,10 +163,10 @@ def run(repeat_of):
             for page in directory.glob('page-*.png'): assert digest(page)==digest(repeat_of/page.name), page
             assert digest(directory/'mic-footprint.png')==digest(repeat_of/'mic-footprint.png')
             manifest['repeat_of']=str(repeat_of)
-        for name,value,unit in [('erc_errors',0,'lỗi'),('erc_warnings',0,'cảnh báo'),('nets',17,'net'),
-                                ('parts_bom_footprints',38,'linh kiện'),('NC',1,'chân'),('pin_audit',34,'chân'),
-                                ('negative_controls',4,'case'),('header_icd_schematic',8,'chân'),
-                                ('baseline_nets_unchanged',17,'net'),('pdf_pages',4,'trang'),('render_dpi',150,'dpi')]:
+        for name,value,unit in [('erc_errors',0,'lỗi'),('erc_warnings',0,'cảnh báo'),('nets',20,'net'),
+                                ('parts_bom_footprints',41,'linh kiện'),('NC',1,'chân'),('pin_audit',34,'chân'),
+                                ('negative_controls',6,'case'),('header_icd_schematic',8,'chân'),
+                                ('versioned_nets_match',20,'net'),('pdf_pages',4,'trang'),('render_dpi',150,'dpi')]:
             metrics.append([name,'A1',value,unit,value,'PASS','erc.rpt / check.log / pin_audit.json'])
         manifest['outcome']='PASS'
         manifest['visual_review']='PENDING: cần xem page-1..4.png và mic-footprint.png, ghi handoff'

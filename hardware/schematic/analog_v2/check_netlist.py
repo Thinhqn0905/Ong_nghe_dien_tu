@@ -10,7 +10,10 @@ EXPECTED = {
     "3V3_CART": "J1:1 U1:1 C1:1 U3:4 C11:1 C12:1 TP9:1",
     "5V_ANA": "J1:8 U2:8 R4:1 C4:1 C5:1 U3:3 C9:1 C10:1 TP8:1",
     "GND": ("J1:2 J1:5 U1:4 C1:2 U2:4 R5:2 C3:2 C4:2 C5:2 C6:2 "
-            "U3:2 U3:5 U3:10 U3:11 U3:12 C8:2 C9:2 C10:2 C11:2 C12:2 C13:2 C14:2 TP10:1"),
+            "U3:2 U3:5 R7:2 R8:2 R9:2 C8:2 C9:2 C10:2 C11:2 C12:2 C13:2 C14:2 TP10:1"),
+    "MD0": "U3:10 R7:1",
+    "MD1": "U3:11 R8:1",
+    "FMT": "U3:12 R9:1",
     "MIC_P": "U1:2 C2:1 TP11:1",
     "AFE_IN": "C2:2 R1:1 U2:3 TP12:1",
     "VMID": "R4:2 R5:1 C3:1 U2:5 TP13:1",
@@ -32,6 +35,7 @@ VALUES = {
     "J1": "B8B-XH-A(LF)(SN)",
     "R1": "100k 1%", "R2": "9k 0.1%", "R3": "1k 0.1%",
     "R4": "10k 1%", "R5": "10k 1%", "R6": "100R 1%",
+    "R7": "10k 1%", "R8": "10k 1%", "R9": "10k 1%",
     **{f"C{i}": value for i, value in enumerate([
         "100nF", "2.2uF >=10V", "47uF 10V", "100nF", "1uF 10V", "10nF C0G",
         "2.2uF >=10V", "2.2uF >=10V", "100nF", "10uF 10V", "100nF",
@@ -78,7 +82,7 @@ def check(path: Path, bom: Path) -> None:
         assert parts[ref].findtext("value") == value, ref
     with bom.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
-    assert len(rows) == len(parts) == 38
+    assert len(rows) == len(parts) == 41
     assert {r["ref"] for r in rows} == parts.keys()
     for row in rows:
         ref = row["ref"]
@@ -88,12 +92,12 @@ def check(path: Path, bom: Path) -> None:
         if ref in FOOTPRINTS:
             assert row["footprint"] == FOOTPRINTS[ref], ref
         assert not any(p.attrib.get("name") == "dnp" for p in parts[ref].findall("property")), ref
-    print(f"PASS: {len(nets)} net, {sum(map(len, nets.values()))} chân nối, 1 NC; 38/38 BOM/footprint; gain 10x; strap cứng 000")
+    print(f"PASS: {len(nets)} net, {sum(map(len, nets.values()))} chân nối, 1 NC; 41/41 BOM/footprint; gain 10x; strap 000 qua 3 x 10k")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("netlist", type=Path)
-    parser.add_argument("--bom", type=Path, default=Path(__file__).resolve().parents[3] / "docs/v2/afe/bom_analog.csv")
+    parser.add_argument("--bom", type=Path, default=Path(__file__).resolve().parent / "bom_analog.csv")
     args = parser.parse_args()
     check(args.netlist, args.bom)
