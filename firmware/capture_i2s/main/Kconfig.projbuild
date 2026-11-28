@@ -58,16 +58,19 @@ config CAPTURE_VBAT_DEBOUNCE_READS
 config CAPTURE_VBAT_STOP_MV
     int "VBAT below this value stops capture (mV)"
     range 3000 4500
-    default 3900
+    default 4000
 
 config CAPTURE_VBAT_WARN_MV
     int "Upper warning boundary, inclusive (mV)"
     range 3000 4500
-    default 4000
+    default 4100
 
 config CAPTURE_VBAT_HYSTERESIS_MV
     int "VBAT margin for recovering from WARN (mV)"
     range 1 250
     default 50
+    help
+        Recovery requires VBAT at or above the upper warning boundary
+        plus this margin (4150 mV with the defaults).
 
 endmenu

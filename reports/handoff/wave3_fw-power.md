@@ -1,5 +1,7 @@
 # Handoff Wave 3 · fw-power
 
+Các lệnh tái lập và kết quả dưới đây thuộc phiên bản D24 tại thời điểm bàn giao fw-power. Cấu hình D31 hiện hành và cách chạy kiểm tra host với `sdkconfig.h` sinh từ bản build sạch nằm trong [handoff fw-thresh](wave3_fw-thresh.md).
+
 Firmware ESP32-S3 kiểm tra VBAT trước khi bật I²S và trong lúc thu. Khi xác nhận STOP, firmware dừng I²S, gửi trạng thái qua UART1 và kết thúc tác vụ thu. Hồi áp trong cùng phiên cấp nguồn không chạy lại tác vụ. C07 vẫn **PENDING_HARDWARE** vì chốt STOP chỉ có hiệu lực trong RAM. Khi MCU reset, firmware đánh giá VBAT lại từ đầu.
 
 ## Đối chiếu yêu cầu
