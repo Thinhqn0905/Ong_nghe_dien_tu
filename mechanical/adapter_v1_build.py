@@ -29,7 +29,7 @@ INPUTS = (
     ("TubeFitId", "=TubeNominalId", "Giá trị dựng thử · thay bằng ID đầu cắt đo được"),
     ("TubeOd", "6 mm", "Giá trị dựng thử · OD đầu cắt"),
     ("TipRelief", "0.15 mm", "Giá trị dựng thử · giảm đường kính đầu dẫn"),
-    ("BarbInterference", "0.2 mm", "Giá trị dựng thử · tăng đường kính đỉnh barb"),
+    ("BarbInterference", "1 mm", "Đỉnh barb Ø5 mm = ống binaural FT-801 Ø5 mm mà ống PVC ID 4 mm vốn lồng lên (Matsuyoshi tr.1) · PROVISIONAL chờ đo"),
     ("BarbLength", "7 mm", "Giá trị dựng thử · đánh dấu độ ngập"),
     ("BarbRamp", "4.5 mm", "Giá trị dựng thử · chiều dài côn dẫn"),
     ("TubeShownLength", "8 mm", "Đoạn PVC minh họa dưới đầu barb"),
