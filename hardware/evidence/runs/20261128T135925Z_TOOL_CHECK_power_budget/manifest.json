@@ -1,0 +1,89 @@
+{
+  "run_id": "20261128T135925Z_TOOL_CHECK_power_budget",
+  "test_id": "TOOL_CHECK",
+  "evidence_level": "TOOL_CHECK",
+  "started_utc": "2026-11-28T13:59:25Z",
+  "finished_utc": "2026-11-28T14:05:23.128570+00:00",
+  "command": [
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\verify.py"
+  ],
+  "tool": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]"
+  },
+  "inputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\hardware\\schematic\\reset_power_notes\\C06_ap2112_thermal_limits.md",
+      "sha256": "7455c4248fad6e1f7ae64888d473419394a8778cbcee763c451afceb55c0a7fb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\hardware\\schematic\\reset_power_notes\\C07_adc_error_budget.md",
+      "sha256": "06e3413caadad6cf081682f182ab311e9ed4bc0f9986d05381a9b48931a03d8d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\reports\\handoff\\wave3_power-budget.md",
+      "sha256": "141e5c537c6018d84c1f5a1281e4f9b95234d490a8bbfce8e122fcee3b2f7273"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\reports\\handoff\\wave3_power-budget_verification.json",
+      "sha256": "05757eb9088d14e26ae91c28d06a94ab6013351febf1bb5d4f528857ca797890"
+    }
+  ],
+  "parameters": {
+    "source_runs": [
+      "20261128T135314Z_SIM05_power_budget",
+      "20261128T135613Z_SIM05_power_budget",
+      "20261128T135821Z_SIM05_power_budget"
+    ],
+    "pdf_pages_visually_reviewed": 6
+  },
+  "assumptions": [
+    "Source snapshots are accepted only on an exact SHA256 match."
+  ],
+  "limitations": [
+    "Integrity/numerical/visual checks only; no hardware acceptance."
+  ],
+  "outcome": "TOOL_CHECK_PASS",
+  "outputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\adc_calibration.html",
+      "sha256": "36d65745884ff53ff845ff546884cf1fa85300dd05724203117c6fcca795c1f6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\adc_settling_sag_first_pdf_render.png",
+      "sha256": "f7046288d2d83ddf6bbe3366e432e72550a445c11b438d4f8dafc6326bf58b1b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\attempt01.txt",
+      "sha256": "30587e2e94a85ea2485a899e4299084628ed1a70a4a13fb6c43933725550d18e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\document_checks.json",
+      "sha256": "04be5b9cf977d6f94d88ef1b276d0cf4561eadf01df1423bc7a791a457704a4e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\online_sources.json",
+      "sha256": "921f76a37aeb1cea4b1bc4ffd5bb2b08bd0f446c0846d99b9e350c7cc2a7c51b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\schematic_checklist.html",
+      "sha256": "6316656a4a72fbc4d3c39ac9d6336cadda03a57eb25a4758bee43429593ce2f3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\thermal_limits_first_pdf_render.png",
+      "sha256": "d47a6ba8832db17d6fc0346fceaf53203ccfa9ba0503e82dfebef029038c6f21"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\verification.json",
+      "sha256": "05757eb9088d14e26ae91c28d06a94ab6013351febf1bb5d4f528857ca797890"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\verify.py",
+      "sha256": "012495a54dfb1baa88f642f11d88df0fcf83e32b702eff143d1845bc45e18d7a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\verify_attempt01.py",
+      "sha256": "a1b2986ba9d57db24c34c368cbeb456577b426af61958ed8d9a5aa4dec0cb740"
+    }
+  ]
+}

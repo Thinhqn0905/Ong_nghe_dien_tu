@@ -1,0 +1,3 @@
+metric,case,value,unit,limit,status,source_file,evidence_level
+t63,case001,0.0100005,s,,RECORDED,case001.log,TOOL_CHECK
+t63_error,case001,0.0,s,<=2e-6,PASS,case001.log,TOOL_CHECK

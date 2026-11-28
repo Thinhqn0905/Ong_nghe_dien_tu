@@ -1,0 +1,414 @@
+{
+  "run_id": "20261128T135821Z_SIM05_power_budget",
+  "test_id": "SIM05",
+  "case": "power_budget",
+  "evidence_level": [
+    "DERIVED",
+    "CIRCUIT_SIM"
+  ],
+  "started_utc": "2026-11-28T13:58:21.617256+00:00",
+  "command": [
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "simulation/ltspice/tools/power_budget.py"
+  ],
+  "source_commit": "2565143dba42a63f3575debdb782ee5c0bab4dd5",
+  "tool": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "2.0.2",
+    "matplotlib": "3.10.8",
+    "pymupdf": "1.28.2",
+    "ltspice": "NOT_RUN; đọc raw LTspice 24.0.12 của Rev.B"
+  },
+  "parameters": {
+    "r_top_ohm": 120000.0,
+    "r_bottom_ohm": 47000.0,
+    "r_tolerance_fraction": 0.01,
+    "c_filter_f": 1e-07,
+    "c_tolerance_fraction_assumed": 0.2,
+    "wait_s": 0.02,
+    "theta_ja_degC_per_W": 184,
+    "tj_target_degC": 125,
+    "tj_absolute_degC": 150,
+    "iq_assumed_A": 8e-05,
+    "vout_conservative_V": 3.135,
+    "power_reserve_fraction": 0.2,
+    "fresh_ocv_assumed_V": 4.95
+  },
+  "assumptions": [
+    "Csample là sweep giả định, không phải thông số Espressif.",
+    "50 nA là rò digital pad ở 25°C, không bảo đảm rò ADC trên toàn nhiệt độ.",
+    "4.95 V là max khảo sát Rev.B, không phải giới hạn pack được hãng bảo đảm.",
+    "Source commit là parent; snapshot/hash nhận diện script lúc chạy."
+  ],
+  "limitations": [
+    "BLOCKED bảo đảm tổng sai số <=0.1V: thiếu ADC acquisition, nhiệt độ, PCB và profile tải.",
+    "BLOCKED nghiệm thu nhiệt PCB: theta và IQ tại tải chưa đo; không có thermal transient.",
+    "Không chạy LTspice mới, firmware hoặc bench. Giữ nguyên bảy FAIL Rev.B."
+  ],
+  "outcome": "COMPLETED_WITH_OPEN_ITEMS",
+  "inputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\simulation\\ltspice\\tools\\power_budget.py",
+      "sha256": "9a58c9a217ccc3b53c4f86f39c2b49753f81de2f8b573119236f143b02d52280"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\simulation\\ltspice\\tools\\run.py",
+      "sha256": "6e74d8b84b040498cfb01d06fcbc7991cd0e55e14679209ebb3d8ea35be7e1ef"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\simulation\\ltspice\\tools\\revb.py",
+      "sha256": "d30076afb6bed1d78e17928b6ce600853aa118727543b7a84e2a8d9b3ac77287"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\decisions\\DECISIONS.md",
+      "sha256": "fe56deb283987c7c1ba191f26cb0e7c6c0eb1bcf2e704aa005fa3dbbbacc5643"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\flow\\wave3\\power-budget.md",
+      "sha256": "0a4fef38abf35887832272fa0b432c5f23ac7fd80b84816432c42e5b2931d7b0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\flow\\wave3\\WAVE3_BRIEF.md",
+      "sha256": "5dae21da5645ff282dc4d28a82ce69ef2dd75b4540a779274604b95bf4bd8e16"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\docs\\02_output_contract.md",
+      "sha256": "c336f42b65175f84a27742b52c8478b1fb85d3bfd1634f69f1fc93eb79e7d252"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\Instruction\\Evidence_Integrity.md",
+      "sha256": "6cef64228bdfa079ac7b90157b83f918e5a02044c5900ef03ed87d7c7df972a6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\reports\\handoff\\wave3_power-reset.md",
+      "sha256": "43b74c0d5c182da9b8fff204f5b54a697292b9a8547b2e4970764a8357e0fbc4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\manifest.json",
+      "sha256": "96a5fcae46fea025c5ad2298342b3ca26ffb8e2fbc68d0e726fe0e345e4b377a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\summary.json",
+      "sha256": "177322c1a60962bfe0bed62f69475f661ee9d8e9a12e33deca8d17662a76f03f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\cases.json",
+      "sha256": "50d06390cde09382907587fd935898600cf8082c3016c8e3413f513fd2377ece"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case179.raw",
+      "sha256": "fb9eff23676dd1bbec30b739e66fb43ea35158d7bb95ff29a2b8188fde8b413e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case179.log",
+      "sha256": "fc4a97af220324a45f5fa9b4ffe9cc298aa7e7e6a315e45c4e8aa0706af714f7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case179.cir",
+      "sha256": "2812d582f723f44065119f20579821597ac388d3661ab6b593ec80a3650c1822"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case219.raw",
+      "sha256": "ca95f99516df2d9b98c654dfc8f8ad84e876b4e7a90411153012be2d8afdc8b1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case219.log",
+      "sha256": "0c3a6efd7cccfc1c5987ed39a67df8f23a782c4373f63920a66a58701032b684"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case219.cir",
+      "sha256": "c6799546adbb0c4ee05c56bd6516631f25683461ed1f713564996af067892d6d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case221.raw",
+      "sha256": "f85cea04dacb3e75198e7ab66a333ddad23cd7f6e99ab2ddd63900a83f48b798"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case221.log",
+      "sha256": "10b26739717747fb1d0201457e4021fb3857308cf7841a0596bd55751d45c228"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case221.cir",
+      "sha256": "0c4c8548cc076f7d32b6aaf5936580bad9153b4c65562631dea009c89407d542"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case233.raw",
+      "sha256": "d3620d1eb1e64801e44aadab538d7844206aace246dfd70b6fbfda14f15d5182"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case233.log",
+      "sha256": "a680b899bee443e4cc8bdd5f74f85d62d80a8dc5090747661f8bdec648596af6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case233.cir",
+      "sha256": "4c151971273cf672ffd1476ca9e89325d0e4492d59ad3f6bbab0b43d55d43c00"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case235.raw",
+      "sha256": "9df970101a8d4bd692755316871e46da60c70dc005c797a70ae2f8d86e3309e9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case235.log",
+      "sha256": "80f8f2317fc1010ea9ff71de5b423cdc9e813665c90e1a68c78fa045bdc67b42"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case235.cir",
+      "sha256": "0e56fe0c35e95da6f29457be5432e4842e194351c98896f359219e615e95bd31"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case261.raw",
+      "sha256": "9ac96a2303a76c0c48240b1df0d923c51d05c37cbdd68cd602655238faf0dccc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case261.log",
+      "sha256": "cdc719d628fcd6acd296d04b20f967dd6584f95a015a5b175f68ed8505f3bc80"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case261.cir",
+      "sha256": "9a928389994254e5286c42e1188fea17bc3ce23a247a8e8b6edb9347b0ee9e12"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case262.raw",
+      "sha256": "1e4f21a7d997f5340d3609bc8e07fcc2ef0ec099fde9365d1ee6cb66e1e61071"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case262.log",
+      "sha256": "8c79248a2e7397309763ad105e2f4c2d68e6b91a33c3d1864ffbf5e44904adf7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case262.cir",
+      "sha256": "aecfce5bb1e970da5659adbb3976684d57f8388e95e917aade42ea6d2ca53acb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\ap2112_revb.lib",
+      "sha256": "ab2a54790e741b0b29f824a90a35048dae26bf02149a87d7317e0d1b1bea0ac5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case180.raw",
+      "sha256": "3888c812b9d23b77543e545160a60d611ff339345af59f08417d822c0a2fe457"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case180.log",
+      "sha256": "b6c1101269c91c14ecf75199706131f7517c782a8c05cfe6c192725c467cba01"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\case180.cir",
+      "sha256": "60b5129f81ece887f3472d5466e455dda42223a8766197981f101bf0a52e719b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\AP2112.pdf",
+      "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ESP32-S3.pdf",
+      "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ESP32-S3_TRM.pdf",
+      "sha256": "4484bf8a69035ec42a731c58c64ada6fbd1f1618c5559409f134d9ea083f444f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\E91NA0426.pdf",
+      "sha256": "9168114bbb994df6e05f22ea4499dab7c78748199969ca002d53736616f1535c"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\adc_budget.csv",
+      "sha256": "eacc54c55cd568d04b79299869bc013f85f6827eff9f30585b24c3e3c0cc42eb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\adc_settling_sag.pdf",
+      "sha256": "e2366ba097aa72e58e6e8ed548fc4b79ad201db9939cc404422291c605810ea7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\adc_settling_sag.png",
+      "sha256": "d42a49779e97d7ca27e60720a1293e7f2b4e88f3895f7e076b2c26350432e99f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\adc_settling_sag_pdf_render.png",
+      "sha256": "f7046288d2d83ddf6bbe3366e432e72550a445c11b438d4f8dafc6326bf58b1b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\ap2112_revb.lib",
+      "sha256": "ab2a54790e741b0b29f824a90a35048dae26bf02149a87d7317e0d1b1bea0ac5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case179.cir",
+      "sha256": "2812d582f723f44065119f20579821597ac388d3661ab6b593ec80a3650c1822"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case179.log",
+      "sha256": "fc4a97af220324a45f5fa9b4ffe9cc298aa7e7e6a315e45c4e8aa0706af714f7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case179.raw",
+      "sha256": "fb9eff23676dd1bbec30b739e66fb43ea35158d7bb95ff29a2b8188fde8b413e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case180.cir",
+      "sha256": "60b5129f81ece887f3472d5466e455dda42223a8766197981f101bf0a52e719b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case180.log",
+      "sha256": "b6c1101269c91c14ecf75199706131f7517c782a8c05cfe6c192725c467cba01"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case180.raw",
+      "sha256": "3888c812b9d23b77543e545160a60d611ff339345af59f08417d822c0a2fe457"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case219.cir",
+      "sha256": "c6799546adbb0c4ee05c56bd6516631f25683461ed1f713564996af067892d6d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case219.log",
+      "sha256": "0c3a6efd7cccfc1c5987ed39a67df8f23a782c4373f63920a66a58701032b684"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case219.raw",
+      "sha256": "ca95f99516df2d9b98c654dfc8f8ad84e876b4e7a90411153012be2d8afdc8b1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case221.cir",
+      "sha256": "0c4c8548cc076f7d32b6aaf5936580bad9153b4c65562631dea009c89407d542"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case221.log",
+      "sha256": "10b26739717747fb1d0201457e4021fb3857308cf7841a0596bd55751d45c228"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case221.raw",
+      "sha256": "f85cea04dacb3e75198e7ab66a333ddad23cd7f6e99ab2ddd63900a83f48b798"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case233.cir",
+      "sha256": "4c151971273cf672ffd1476ca9e89325d0e4492d59ad3f6bbab0b43d55d43c00"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case233.log",
+      "sha256": "a680b899bee443e4cc8bdd5f74f85d62d80a8dc5090747661f8bdec648596af6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case233.raw",
+      "sha256": "d3620d1eb1e64801e44aadab538d7844206aace246dfd70b6fbfda14f15d5182"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case235.cir",
+      "sha256": "0e56fe0c35e95da6f29457be5432e4842e194351c98896f359219e615e95bd31"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case235.log",
+      "sha256": "80f8f2317fc1010ea9ff71de5b423cdc9e813665c90e1a68c78fa045bdc67b42"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case235.raw",
+      "sha256": "9df970101a8d4bd692755316871e46da60c70dc005c797a70ae2f8d86e3309e9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case261.cir",
+      "sha256": "9a928389994254e5286c42e1188fea17bc3ce23a247a8e8b6edb9347b0ee9e12"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case261.log",
+      "sha256": "cdc719d628fcd6acd296d04b20f967dd6584f95a015a5b175f68ed8505f3bc80"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case261.raw",
+      "sha256": "9ac96a2303a76c0c48240b1df0d923c51d05c37cbdd68cd602655238faf0dccc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case262.cir",
+      "sha256": "aecfce5bb1e970da5659adbb3976684d57f8388e95e917aade42ea6d2ca53acb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case262.log",
+      "sha256": "8c79248a2e7397309763ad105e2f4c2d68e6b91a33c3d1864ffbf5e44904adf7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\case262.raw",
+      "sha256": "1e4f21a7d997f5340d3609bc8e07fcc2ef0ec099fde9365d1ee6cb66e1e61071"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\charge_sharing_sensitivity.csv",
+      "sha256": "cf7dea22b64ea1b88772cca2e483b960079a18eb0f359e4d0931970bb82f9b0d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\metrics.csv",
+      "sha256": "074773ddd4abd664eb17540c3bfc5a3de02f5d00400e95b2f5ce4425a3e63adf"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\pulse_sag.csv",
+      "sha256": "53eb645711e4815c2b61fdeedfd6f92d6a2a1a6b2b0c4228c54d9f57538b5742"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\resistor_temperature_sensitivity.csv",
+      "sha256": "ee802218280464ab4da16221a2fb0e521393c116a81f04e89d7a4ca89aa15fd6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\revb_seven_failures.csv",
+      "sha256": "578386ba5c477c741dbe0261e46c7120d610bc926933b0faf6acd460f85ffa11"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\settling.csv",
+      "sha256": "31dad0f1c0207d689f6f4c9de6579fc23200ba62ca46d53b140b1724b0b06e5a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\source\\power_budget.py",
+      "sha256": "9a58c9a217ccc3b53c4f86f39c2b49753f81de2f8b573119236f143b02d52280"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\source\\revb.py",
+      "sha256": "d30076afb6bed1d78e17928b6ce600853aa118727543b7a84e2a8d9b3ac77287"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\source\\run.py",
+      "sha256": "6e74d8b84b040498cfb01d06fcbc7991cd0e55e14679209ebb3d8ea35be7e1ef"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\source_excerpts.txt",
+      "sha256": "572ceb9077f4f9ab5cedf8a72504ec3f56437fefc73ec8e6af60aae12aefec46"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\thermal_limits.csv",
+      "sha256": "ada86fb9df34475f3c9df454014a1756685e326d721fb912fc3378c6cb92744b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\thermal_limits.pdf",
+      "sha256": "d235415091c8dcd08747a718c0b1ce74cfc6cc4821430e7847149eb20313e3ec"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\thermal_limits.png",
+      "sha256": "1ec476743c6990fc206ddefaff9ce390d6337c36e6d81a5ac2c2fbf510c97758"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135821Z_SIM05_power_budget\\thermal_limits_pdf_render.png",
+      "sha256": "d47a6ba8832db17d6fc0346fceaf53203ccfa9ba0503e82dfebef029038c6f21"
+    }
+  ],
+  "original_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb",
+  "source_pages": {
+    "AP2112.pdf": [
+      3,
+      8
+    ],
+    "ESP32-S3.pdf": [
+      65,
+      66,
+      67,
+      68
+    ],
+    "ESP32-S3_TRM.pdf": [
+      1467,
+      1468,
+      1469,
+      1470,
+      1471
+    ],
+    "E91NA0426.pdf": [
+      1
+    ]
+  },
+  "self_check": "PASS: công thức, truy hồi charge, 7 raw/log và status Rev.B",
+  "finished_utc": "2026-11-28T13:58:37.406268+00:00"
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\adc_calibration.html",
+    "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/adc/adc_calibration.html",
+    "sha256": "36d65745884ff53ff845ff546884cf1fa85300dd05724203117c6fcca795c1f6"
+  },
+  {
+    "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T135925Z_TOOL_CHECK_power_budget\\schematic_checklist.html",
+    "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html",
+    "sha256": "6316656a4a72fbc4d3c39ac9d6336cadda03a57eb25a4758bee43429593ce2f3"
+  }
+]

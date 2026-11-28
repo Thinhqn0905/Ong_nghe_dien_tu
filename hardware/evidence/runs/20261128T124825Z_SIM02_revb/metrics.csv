@@ -1,0 +1,598 @@
+metric,case,value,unit,limit,status,source_file,evidence_level
+supervisor_startup_margin,case001,0.13001220603763966,s,>=50e-6,PASS,case001.raw,CIRCUIT_SIM
+all_release_stabilization_min,case001,0.13001220603763966,s,>=50e-6,PASS,case001.raw,CIRCUIT_SIM
+rc_only_startup_margin,case001,0.002237590057604058,s,>=50e-6,PASS,case001.raw,CIRCUIT_SIM
+release_count,case001,1.0,count,see scenario,RECORDED,case001.raw,CIRCUIT_SIM
+assert_count,case001,0.0,count,see scenario,RECORDED,case001.raw,CIRCUIT_SIM
+event_count,case001,1.0,count,1,PASS,case001.raw,CIRCUIT_SIM
+settled_vil_margin,case001,-0.6364285350623641,V,<=0,PASS,case001.raw,CIRCUIT_SIM
+timeout_equation_error,case001,1.0135688349816041e-05,s,<=2*STEP,PASS,case001.raw,CIRCUIT_SIM
+supervisor_startup_margin,case002,0.1300139559157345,s,>=50e-6,PASS,case002.raw,CIRCUIT_SIM
+all_release_stabilization_min,case002,0.1300139559157345,s,>=50e-6,PASS,case002.raw,CIRCUIT_SIM
+rc_only_startup_margin,case002,0.003445831644324075,s,>=50e-6,PASS,case002.raw,CIRCUIT_SIM
+release_count,case002,1.0,count,see scenario,RECORDED,case002.raw,CIRCUIT_SIM
+assert_count,case002,0.0,count,see scenario,RECORDED,case002.raw,CIRCUIT_SIM
+event_count,case002,1.0,count,1,PASS,case002.raw,CIRCUIT_SIM
+settled_vil_margin,case002,-0.6399532685462515,V,<=0,PASS,case002.raw,CIRCUIT_SIM
+timeout_equation_error,case002,9.58688614371983e-06,s,<=2*STEP,PASS,case002.raw,CIRCUIT_SIM
+supervisor_startup_margin,case003,0.2700122060376132,s,>=50e-6,PASS,case003.raw,CIRCUIT_SIM
+all_release_stabilization_min,case003,0.2700122060376132,s,>=50e-6,PASS,case003.raw,CIRCUIT_SIM
+rc_only_startup_margin,case003,0.002237590057604058,s,>=50e-6,PASS,case003.raw,CIRCUIT_SIM
+release_count,case003,1.0,count,see scenario,RECORDED,case003.raw,CIRCUIT_SIM
+assert_count,case003,0.0,count,see scenario,RECORDED,case003.raw,CIRCUIT_SIM
+event_count,case003,1.0,count,1,PASS,case003.raw,CIRCUIT_SIM
+settled_vil_margin,case003,-0.6364285350623641,V,<=0,PASS,case003.raw,CIRCUIT_SIM
+timeout_equation_error,case003,1.0135688323420489e-05,s,<=2*STEP,PASS,case003.raw,CIRCUIT_SIM
+supervisor_startup_margin,case004,0.2700139559157082,s,>=50e-6,PASS,case004.raw,CIRCUIT_SIM
+all_release_stabilization_min,case004,0.2700139559157082,s,>=50e-6,PASS,case004.raw,CIRCUIT_SIM
+rc_only_startup_margin,case004,0.003445831644324075,s,>=50e-6,PASS,case004.raw,CIRCUIT_SIM
+release_count,case004,1.0,count,see scenario,RECORDED,case004.raw,CIRCUIT_SIM
+assert_count,case004,0.0,count,see scenario,RECORDED,case004.raw,CIRCUIT_SIM
+event_count,case004,1.0,count,1,PASS,case004.raw,CIRCUIT_SIM
+settled_vil_margin,case004,-0.6399532685462515,V,<=0,PASS,case004.raw,CIRCUIT_SIM
+timeout_equation_error,case004,9.586886117352034e-06,s,<=2*STEP,PASS,case004.raw,CIRCUIT_SIM
+supervisor_startup_margin,case005,0.13001220603763966,s,>=50e-6,PASS,case005.raw,CIRCUIT_SIM
+all_release_stabilization_min,case005,0.13001220603763966,s,>=50e-6,PASS,case005.raw,CIRCUIT_SIM
+rc_only_startup_margin,case005,0.002237590057604058,s,>=50e-6,PASS,case005.raw,CIRCUIT_SIM
+release_count,case005,1.0,count,see scenario,RECORDED,case005.raw,CIRCUIT_SIM
+assert_count,case005,0.0,count,see scenario,RECORDED,case005.raw,CIRCUIT_SIM
+event_count,case005,1.0,count,1,PASS,case005.raw,CIRCUIT_SIM
+settled_vil_margin,case005,-0.6364285350623641,V,<=0,PASS,case005.raw,CIRCUIT_SIM
+timeout_equation_error,case005,6.36875501650036e-06,s,<=2*STEP,PASS,case005.raw,CIRCUIT_SIM
+supervisor_startup_margin,case006,0.1300139559157345,s,>=50e-6,PASS,case006.raw,CIRCUIT_SIM
+all_release_stabilization_min,case006,0.1300139559157345,s,>=50e-6,PASS,case006.raw,CIRCUIT_SIM
+rc_only_startup_margin,case006,0.003445831644324075,s,>=50e-6,PASS,case006.raw,CIRCUIT_SIM
+release_count,case006,1.0,count,see scenario,RECORDED,case006.raw,CIRCUIT_SIM
+assert_count,case006,0.0,count,see scenario,RECORDED,case006.raw,CIRCUIT_SIM
+event_count,case006,1.0,count,1,PASS,case006.raw,CIRCUIT_SIM
+settled_vil_margin,case006,-0.6399532685462515,V,<=0,PASS,case006.raw,CIRCUIT_SIM
+timeout_equation_error,case006,5.797552810410389e-06,s,<=2*STEP,PASS,case006.raw,CIRCUIT_SIM
+supervisor_startup_margin,case007,0.2700122060376132,s,>=50e-6,PASS,case007.raw,CIRCUIT_SIM
+all_release_stabilization_min,case007,0.2700122060376132,s,>=50e-6,PASS,case007.raw,CIRCUIT_SIM
+rc_only_startup_margin,case007,0.002237590057604058,s,>=50e-6,PASS,case007.raw,CIRCUIT_SIM
+release_count,case007,1.0,count,see scenario,RECORDED,case007.raw,CIRCUIT_SIM
+assert_count,case007,0.0,count,see scenario,RECORDED,case007.raw,CIRCUIT_SIM
+event_count,case007,1.0,count,1,PASS,case007.raw,CIRCUIT_SIM
+settled_vil_margin,case007,-0.6364285350623641,V,<=0,PASS,case007.raw,CIRCUIT_SIM
+timeout_equation_error,case007,6.368754990049297e-06,s,<=2*STEP,PASS,case007.raw,CIRCUIT_SIM
+supervisor_startup_margin,case008,0.2700139559157082,s,>=50e-6,PASS,case008.raw,CIRCUIT_SIM
+all_release_stabilization_min,case008,0.2700139559157082,s,>=50e-6,PASS,case008.raw,CIRCUIT_SIM
+rc_only_startup_margin,case008,0.003445831644324075,s,>=50e-6,PASS,case008.raw,CIRCUIT_SIM
+release_count,case008,1.0,count,see scenario,RECORDED,case008.raw,CIRCUIT_SIM
+assert_count,case008,0.0,count,see scenario,RECORDED,case008.raw,CIRCUIT_SIM
+event_count,case008,1.0,count,1,PASS,case008.raw,CIRCUIT_SIM
+settled_vil_margin,case008,-0.6399532685462515,V,<=0,PASS,case008.raw,CIRCUIT_SIM
+timeout_equation_error,case008,5.797552784014837e-06,s,<=2*STEP,PASS,case008.raw,CIRCUIT_SIM
+supervisor_startup_margin,case009,0.13002592421945747,s,>=50e-6,PASS,case009.raw,CIRCUIT_SIM
+all_release_stabilization_min,case009,0.13002592421945747,s,>=50e-6,PASS,case009.raw,CIRCUIT_SIM
+rc_only_startup_margin,case009,0.001874616111888525,s,>=50e-6,PASS,case009.raw,CIRCUIT_SIM
+release_count,case009,1.0,count,see scenario,RECORDED,case009.raw,CIRCUIT_SIM
+assert_count,case009,0.0,count,see scenario,RECORDED,case009.raw,CIRCUIT_SIM
+event_count,case009,1.0,count,1,PASS,case009.raw,CIRCUIT_SIM
+settled_vil_margin,case009,-0.6364284953486403,V,<=0,PASS,case009.raw,CIRCUIT_SIM
+timeout_equation_error,case009,1.1426888349458375e-05,s,<=2*STEP,PASS,case009.raw,CIRCUIT_SIM
+supervisor_startup_margin,case010,0.13002767409755234,s,>=50e-6,PASS,case010.raw,CIRCUIT_SIM
+all_release_stabilization_min,case010,0.13002767409755234,s,>=50e-6,PASS,case010.raw,CIRCUIT_SIM
+rc_only_startup_margin,case010,0.0030810523322756644,s,>=50e-6,PASS,case010.raw,CIRCUIT_SIM
+release_count,case010,1.0,count,see scenario,RECORDED,case010.raw,CIRCUIT_SIM
+assert_count,case010,0.0,count,see scenario,RECORDED,case010.raw,CIRCUIT_SIM
+event_count,case010,1.0,count,1,PASS,case010.raw,CIRCUIT_SIM
+settled_vil_margin,case010,-0.6399532608326924,V,<=0,PASS,case010.raw,CIRCUIT_SIM
+timeout_equation_error,case010,5.9388861433640194e-06,s,<=2*STEP,PASS,case010.raw,CIRCUIT_SIM
+supervisor_startup_margin,case011,0.2700259242194323,s,>=50e-6,PASS,case011.raw,CIRCUIT_SIM
+all_release_stabilization_min,case011,0.2700259242194323,s,>=50e-6,PASS,case011.raw,CIRCUIT_SIM
+rc_only_startup_margin,case011,0.001874616111888525,s,>=50e-6,PASS,case011.raw,CIRCUIT_SIM
+release_count,case011,1.0,count,see scenario,RECORDED,case011.raw,CIRCUIT_SIM
+assert_count,case011,0.0,count,see scenario,RECORDED,case011.raw,CIRCUIT_SIM
+event_count,case011,1.0,count,1,PASS,case011.raw,CIRCUIT_SIM
+settled_vil_margin,case011,-0.6364284953486403,V,<=0,PASS,case011.raw,CIRCUIT_SIM
+timeout_equation_error,case011,1.1426888324228557e-05,s,<=2*STEP,PASS,case011.raw,CIRCUIT_SIM
+supervisor_startup_margin,case012,0.27002767409752715,s,>=50e-6,PASS,case012.raw,CIRCUIT_SIM
+all_release_stabilization_min,case012,0.27002767409752715,s,>=50e-6,PASS,case012.raw,CIRCUIT_SIM
+rc_only_startup_margin,case012,0.0030810523322756644,s,>=50e-6,PASS,case012.raw,CIRCUIT_SIM
+release_count,case012,1.0,count,see scenario,RECORDED,case012.raw,CIRCUIT_SIM
+assert_count,case012,0.0,count,see scenario,RECORDED,case012.raw,CIRCUIT_SIM
+event_count,case012,1.0,count,1,PASS,case012.raw,CIRCUIT_SIM
+settled_vil_margin,case012,-0.6399532608326924,V,<=0,PASS,case012.raw,CIRCUIT_SIM
+timeout_equation_error,case012,5.938886118161957e-06,s,<=2*STEP,PASS,case012.raw,CIRCUIT_SIM
+supervisor_startup_margin,case013,0.13006592421945748,s,>=50e-6,PASS,case013.raw,CIRCUIT_SIM
+all_release_stabilization_min,case013,0.13006592421945748,s,>=50e-6,PASS,case013.raw,CIRCUIT_SIM
+rc_only_startup_margin,case013,0.001874616111888525,s,>=50e-6,PASS,case013.raw,CIRCUIT_SIM
+release_count,case013,1.0,count,see scenario,RECORDED,case013.raw,CIRCUIT_SIM
+assert_count,case013,0.0,count,see scenario,RECORDED,case013.raw,CIRCUIT_SIM
+event_count,case013,1.0,count,1,PASS,case013.raw,CIRCUIT_SIM
+settled_vil_margin,case013,-0.6364284953486403,V,<=0,PASS,case013.raw,CIRCUIT_SIM
+timeout_equation_error,case013,1.3757555016147283e-05,s,<=2*STEP,PASS,case013.raw,CIRCUIT_SIM
+supervisor_startup_margin,case014,0.13004767409755233,s,>=50e-6,PASS,case014.raw,CIRCUIT_SIM
+all_release_stabilization_min,case014,0.13004767409755233,s,>=50e-6,PASS,case014.raw,CIRCUIT_SIM
+rc_only_startup_margin,case014,0.0030810523322756644,s,>=50e-6,PASS,case014.raw,CIRCUIT_SIM
+release_count,case014,1.0,count,see scenario,RECORDED,case014.raw,CIRCUIT_SIM
+assert_count,case014,0.0,count,see scenario,RECORDED,case014.raw,CIRCUIT_SIM
+event_count,case014,1.0,count,1,PASS,case014.raw,CIRCUIT_SIM
+settled_vil_margin,case014,-0.6399532608326924,V,<=0,PASS,case014.raw,CIRCUIT_SIM
+timeout_equation_error,case014,1.1954447189932438e-05,s,<=2*STEP,PASS,case014.raw,CIRCUIT_SIM
+supervisor_startup_margin,case015,0.2700659242194323,s,>=50e-6,PASS,case015.raw,CIRCUIT_SIM
+all_release_stabilization_min,case015,0.2700659242194323,s,>=50e-6,PASS,case015.raw,CIRCUIT_SIM
+rc_only_startup_margin,case015,0.001874616111888525,s,>=50e-6,PASS,case015.raw,CIRCUIT_SIM
+release_count,case015,1.0,count,see scenario,RECORDED,case015.raw,CIRCUIT_SIM
+assert_count,case015,0.0,count,see scenario,RECORDED,case015.raw,CIRCUIT_SIM
+event_count,case015,1.0,count,1,PASS,case015.raw,CIRCUIT_SIM
+settled_vil_margin,case015,-0.6364284953486403,V,<=0,PASS,case015.raw,CIRCUIT_SIM
+timeout_equation_error,case015,1.375755499094522e-05,s,<=2*STEP,PASS,case015.raw,CIRCUIT_SIM
+supervisor_startup_margin,case016,0.27004767409752717,s,>=50e-6,PASS,case016.raw,CIRCUIT_SIM
+all_release_stabilization_min,case016,0.27004767409752717,s,>=50e-6,PASS,case016.raw,CIRCUIT_SIM
+rc_only_startup_margin,case016,0.0030810523322756644,s,>=50e-6,PASS,case016.raw,CIRCUIT_SIM
+release_count,case016,1.0,count,see scenario,RECORDED,case016.raw,CIRCUIT_SIM
+assert_count,case016,0.0,count,see scenario,RECORDED,case016.raw,CIRCUIT_SIM
+event_count,case016,1.0,count,1,PASS,case016.raw,CIRCUIT_SIM
+settled_vil_margin,case016,-0.6399532608326924,V,<=0,PASS,case016.raw,CIRCUIT_SIM
+timeout_equation_error,case016,1.19544472151345e-05,s,<=2*STEP,PASS,case016.raw,CIRCUIT_SIM
+supervisor_startup_margin,case017,0.1301441060376362,s,>=50e-6,PASS,case017.raw,CIRCUIT_SIM
+all_release_stabilization_min,case017,0.1301441060376362,s,>=50e-6,PASS,case017.raw,CIRCUIT_SIM
+rc_only_startup_margin,case017,-0.004292492709751466,s,>=50e-6,FAIL,case017.raw,CIRCUIT_SIM
+release_count,case017,1.0,count,see scenario,RECORDED,case017.raw,CIRCUIT_SIM
+assert_count,case017,0.0,count,see scenario,RECORDED,case017.raw,CIRCUIT_SIM
+event_count,case017,1.0,count,1,PASS,case017.raw,CIRCUIT_SIM
+settled_vil_margin,case017,-0.636428564012462,V,<=0,PASS,case017.raw,CIRCUIT_SIM
+timeout_equation_error,case017,5.338888346390069e-06,s,<=2*STEP,PASS,case017.raw,CIRCUIT_SIM
+supervisor_startup_margin,case018,0.13018585591573098,s,>=50e-6,PASS,case018.raw,CIRCUIT_SIM
+all_release_stabilization_min,case018,0.13018585591573098,s,>=50e-6,PASS,case018.raw,CIRCUIT_SIM
+rc_only_startup_margin,case018,-0.001747890170846163,s,>=50e-6,FAIL,case018.raw,CIRCUIT_SIM
+release_count,case018,1.0,count,see scenario,RECORDED,case018.raw,CIRCUIT_SIM
+assert_count,case018,0.0,count,see scenario,RECORDED,case018.raw,CIRCUIT_SIM
+event_count,case018,1.0,count,1,PASS,case018.raw,CIRCUIT_SIM
+settled_vil_margin,case018,-0.6399532701971413,V,<=0,PASS,case018.raw,CIRCUIT_SIM
+timeout_equation_error,case018,9.541113859784511e-06,s,<=2*STEP,PASS,case018.raw,CIRCUIT_SIM
+supervisor_startup_margin,case019,0.27014410603762246,s,>=50e-6,PASS,case019.raw,CIRCUIT_SIM
+all_release_stabilization_min,case019,0.27014410603762246,s,>=50e-6,PASS,case019.raw,CIRCUIT_SIM
+rc_only_startup_margin,case019,-0.004292492709751466,s,>=50e-6,FAIL,case019.raw,CIRCUIT_SIM
+release_count,case019,1.0,count,see scenario,RECORDED,case019.raw,CIRCUIT_SIM
+assert_count,case019,0.0,count,see scenario,RECORDED,case019.raw,CIRCUIT_SIM
+event_count,case019,1.0,count,1,PASS,case019.raw,CIRCUIT_SIM
+settled_vil_margin,case019,-0.636428564012462,V,<=0,PASS,case019.raw,CIRCUIT_SIM
+timeout_equation_error,case019,5.338888332595548e-06,s,<=2*STEP,PASS,case019.raw,CIRCUIT_SIM
+supervisor_startup_margin,case020,0.27018585591571737,s,>=50e-6,PASS,case020.raw,CIRCUIT_SIM
+all_release_stabilization_min,case020,0.27018585591571737,s,>=50e-6,PASS,case020.raw,CIRCUIT_SIM
+rc_only_startup_margin,case020,-0.001747890170846163,s,>=50e-6,FAIL,case020.raw,CIRCUIT_SIM
+release_count,case020,1.0,count,see scenario,RECORDED,case020.raw,CIRCUIT_SIM
+assert_count,case020,0.0,count,see scenario,RECORDED,case020.raw,CIRCUIT_SIM
+event_count,case020,1.0,count,1,PASS,case020.raw,CIRCUIT_SIM
+settled_vil_margin,case020,-0.6399532701971413,V,<=0,PASS,case020.raw,CIRCUIT_SIM
+timeout_equation_error,case020,9.541113873412499e-06,s,<=2*STEP,PASS,case020.raw,CIRCUIT_SIM
+supervisor_startup_margin,case021,0.130524106037636,s,>=50e-6,PASS,case021.raw,CIRCUIT_SIM
+all_release_stabilization_min,case021,0.130524106037636,s,>=50e-6,PASS,case021.raw,CIRCUIT_SIM
+rc_only_startup_margin,case021,-0.004292492709751466,s,>=50e-6,FAIL,case021.raw,CIRCUIT_SIM
+release_count,case021,1.0,count,see scenario,RECORDED,case021.raw,CIRCUIT_SIM
+assert_count,case021,0.0,count,see scenario,RECORDED,case021.raw,CIRCUIT_SIM
+event_count,case021,1.0,count,1,PASS,case021.raw,CIRCUIT_SIM
+settled_vil_margin,case021,-0.636428564012462,V,<=0,PASS,case021.raw,CIRCUIT_SIM
+timeout_equation_error,case021,8.64555501284281e-06,s,<=2*STEP,PASS,case021.raw,CIRCUIT_SIM
+supervisor_startup_margin,case022,0.13056585591573086,s,>=50e-6,PASS,case022.raw,CIRCUIT_SIM
+all_release_stabilization_min,case022,0.13056585591573086,s,>=50e-6,PASS,case022.raw,CIRCUIT_SIM
+rc_only_startup_margin,case022,-0.001747890170846163,s,>=50e-6,FAIL,case022.raw,CIRCUIT_SIM
+release_count,case022,1.0,count,see scenario,RECORDED,case022.raw,CIRCUIT_SIM
+assert_count,case022,0.0,count,see scenario,RECORDED,case022.raw,CIRCUIT_SIM
+event_count,case022,1.0,count,1,PASS,case022.raw,CIRCUIT_SIM
+settled_vil_margin,case022,-0.6399532701971413,V,<=0,PASS,case022.raw,CIRCUIT_SIM
+timeout_equation_error,case022,8.474447193262957e-06,s,<=2*STEP,PASS,case022.raw,CIRCUIT_SIM
+supervisor_startup_margin,case023,0.27052410603762284,s,>=50e-6,PASS,case023.raw,CIRCUIT_SIM
+all_release_stabilization_min,case023,0.27052410603762284,s,>=50e-6,PASS,case023.raw,CIRCUIT_SIM
+rc_only_startup_margin,case023,-0.004292492709751466,s,>=50e-6,FAIL,case023.raw,CIRCUIT_SIM
+release_count,case023,1.0,count,see scenario,RECORDED,case023.raw,CIRCUIT_SIM
+assert_count,case023,0.0,count,see scenario,RECORDED,case023.raw,CIRCUIT_SIM
+event_count,case023,1.0,count,1,PASS,case023.raw,CIRCUIT_SIM
+settled_vil_margin,case023,-0.636428564012462,V,<=0,PASS,case023.raw,CIRCUIT_SIM
+timeout_equation_error,case023,8.645554999631155e-06,s,<=2*STEP,PASS,case023.raw,CIRCUIT_SIM
+supervisor_startup_margin,case024,0.2705658559157178,s,>=50e-6,PASS,case024.raw,CIRCUIT_SIM
+all_release_stabilization_min,case024,0.2705658559157178,s,>=50e-6,PASS,case024.raw,CIRCUIT_SIM
+rc_only_startup_margin,case024,-0.001747890170846163,s,>=50e-6,FAIL,case024.raw,CIRCUIT_SIM
+release_count,case024,1.0,count,see scenario,RECORDED,case024.raw,CIRCUIT_SIM
+assert_count,case024,0.0,count,see scenario,RECORDED,case024.raw,CIRCUIT_SIM
+event_count,case024,1.0,count,1,PASS,case024.raw,CIRCUIT_SIM
+settled_vil_margin,case024,-0.6399532701971413,V,<=0,PASS,case024.raw,CIRCUIT_SIM
+timeout_equation_error,case024,8.474447206363589e-06,s,<=2*STEP,PASS,case024.raw,CIRCUIT_SIM
+supervisor_startup_margin,case025,0.13070046967398716,s,>=50e-6,PASS,case025.raw,CIRCUIT_SIM
+all_release_stabilization_min,case025,0.13070046967398716,s,>=50e-6,PASS,case025.raw,CIRCUIT_SIM
+rc_only_startup_margin,case025,-0.040656132946072,s,>=50e-6,FAIL,case025.raw,CIRCUIT_SIM
+release_count,case025,1.0,count,see scenario,RECORDED,case025.raw,CIRCUIT_SIM
+assert_count,case025,0.0,count,see scenario,RECORDED,case025.raw,CIRCUIT_SIM
+event_count,case025,1.0,count,1,PASS,case025.raw,CIRCUIT_SIM
+settled_vil_margin,case025,-0.6364285701160335,V,<=0,PASS,case025.raw,CIRCUIT_SIM
+timeout_equation_error,case025,9.392221667015033e-06,s,<=2*STEP,PASS,case025.raw,CIRCUIT_SIM
+supervisor_startup_margin,case026,0.1309622195520819,s,>=50e-6,PASS,case026.raw,CIRCUIT_SIM
+all_release_stabilization_min,case026,0.1309622195520819,s,>=50e-6,PASS,case026.raw,CIRCUIT_SIM
+rc_only_startup_margin,case026,-0.03811152207927876,s,>=50e-6,FAIL,case026.raw,CIRCUIT_SIM
+release_count,case026,1.0,count,see scenario,RECORDED,case026.raw,CIRCUIT_SIM
+assert_count,case026,0.0,count,see scenario,RECORDED,case026.raw,CIRCUIT_SIM
+event_count,case026,1.0,count,1,PASS,case026.raw,CIRCUIT_SIM
+settled_vil_margin,case026,-0.6399532710295417,V,<=0,PASS,case026.raw,CIRCUIT_SIM
+timeout_equation_error,case026,5.007780539190154e-06,s,<=2*STEP,PASS,case026.raw,CIRCUIT_SIM
+supervisor_startup_margin,case027,0.27070046967402467,s,>=50e-6,PASS,case027.raw,CIRCUIT_SIM
+all_release_stabilization_min,case027,0.27070046967402467,s,>=50e-6,PASS,case027.raw,CIRCUIT_SIM
+rc_only_startup_margin,case027,-0.040656132946072,s,>=50e-6,FAIL,case027.raw,CIRCUIT_SIM
+release_count,case027,1.0,count,see scenario,RECORDED,case027.raw,CIRCUIT_SIM
+assert_count,case027,0.0,count,see scenario,RECORDED,case027.raw,CIRCUIT_SIM
+event_count,case027,1.0,count,1,PASS,case027.raw,CIRCUIT_SIM
+settled_vil_margin,case027,-0.6364285701160335,V,<=0,PASS,case027.raw,CIRCUIT_SIM
+timeout_equation_error,case027,9.39222170448506e-06,s,<=2*STEP,PASS,case027.raw,CIRCUIT_SIM
+supervisor_startup_margin,case028,0.2709622195521198,s,>=50e-6,PASS,case028.raw,CIRCUIT_SIM
+all_release_stabilization_min,case028,0.2709622195521198,s,>=50e-6,PASS,case028.raw,CIRCUIT_SIM
+rc_only_startup_margin,case028,-0.03811152207927876,s,>=50e-6,FAIL,case028.raw,CIRCUIT_SIM
+release_count,case028,1.0,count,see scenario,RECORDED,case028.raw,CIRCUIT_SIM
+assert_count,case028,0.0,count,see scenario,RECORDED,case028.raw,CIRCUIT_SIM
+event_count,case028,1.0,count,1,PASS,case028.raw,CIRCUIT_SIM
+settled_vil_margin,case028,-0.6399532710295417,V,<=0,PASS,case028.raw,CIRCUIT_SIM
+timeout_equation_error,case028,5.007780501331549e-06,s,<=2*STEP,PASS,case028.raw,CIRCUIT_SIM
+supervisor_startup_margin,case029,0.13258046967398646,s,>=50e-6,PASS,case029.raw,CIRCUIT_SIM
+all_release_stabilization_min,case029,0.13258046967398646,s,>=50e-6,PASS,case029.raw,CIRCUIT_SIM
+rc_only_startup_margin,case029,-0.040656132946072,s,>=50e-6,FAIL,case029.raw,CIRCUIT_SIM
+release_count,case029,1.0,count,see scenario,RECORDED,case029.raw,CIRCUIT_SIM
+assert_count,case029,0.0,count,see scenario,RECORDED,case029.raw,CIRCUIT_SIM
+event_count,case029,1.0,count,1,PASS,case029.raw,CIRCUIT_SIM
+settled_vil_margin,case029,-0.6364285701160335,V,<=0,PASS,case029.raw,CIRCUIT_SIM
+timeout_equation_error,case029,5.925554999647309e-06,s,<=2*STEP,PASS,case029.raw,CIRCUIT_SIM
+supervisor_startup_margin,case030,0.13286221955208113,s,>=50e-6,PASS,case030.raw,CIRCUIT_SIM
+all_release_stabilization_min,case030,0.13286221955208113,s,>=50e-6,PASS,case030.raw,CIRCUIT_SIM
+rc_only_startup_margin,case030,-0.03811152207927876,s,>=50e-6,FAIL,case030.raw,CIRCUIT_SIM
+release_count,case030,1.0,count,see scenario,RECORDED,case030.raw,CIRCUIT_SIM
+assert_count,case030,0.0,count,see scenario,RECORDED,case030.raw,CIRCUIT_SIM
+event_count,case030,1.0,count,1,PASS,case030.raw,CIRCUIT_SIM
+settled_vil_margin,case030,-0.6399532710295417,V,<=0,PASS,case030.raw,CIRCUIT_SIM
+timeout_equation_error,case030,3.2555279338986054e-07,s,<=2*STEP,PASS,case030.raw,CIRCUIT_SIM
+supervisor_startup_margin,case031,0.27258046967402655,s,>=50e-6,PASS,case031.raw,CIRCUIT_SIM
+all_release_stabilization_min,case031,0.27258046967402655,s,>=50e-6,PASS,case031.raw,CIRCUIT_SIM
+rc_only_startup_margin,case031,-0.040656132946072,s,>=50e-6,FAIL,case031.raw,CIRCUIT_SIM
+release_count,case031,1.0,count,see scenario,RECORDED,case031.raw,CIRCUIT_SIM
+assert_count,case031,0.0,count,see scenario,RECORDED,case031.raw,CIRCUIT_SIM
+event_count,case031,1.0,count,1,PASS,case031.raw,CIRCUIT_SIM
+settled_vil_margin,case031,-0.6364285701160335,V,<=0,PASS,case031.raw,CIRCUIT_SIM
+timeout_equation_error,case031,5.925555039754116e-06,s,<=2*STEP,PASS,case031.raw,CIRCUIT_SIM
+supervisor_startup_margin,case032,0.2728622195521217,s,>=50e-6,PASS,case032.raw,CIRCUIT_SIM
+all_release_stabilization_min,case032,0.2728622195521217,s,>=50e-6,PASS,case032.raw,CIRCUIT_SIM
+rc_only_startup_margin,case032,-0.03811152207927876,s,>=50e-6,FAIL,case032.raw,CIRCUIT_SIM
+release_count,case032,1.0,count,see scenario,RECORDED,case032.raw,CIRCUIT_SIM
+assert_count,case032,0.0,count,see scenario,RECORDED,case032.raw,CIRCUIT_SIM
+event_count,case032,1.0,count,1,PASS,case032.raw,CIRCUIT_SIM
+settled_vil_margin,case032,-0.6399532710295417,V,<=0,PASS,case032.raw,CIRCUIT_SIM
+timeout_equation_error,case032,3.255528339685121e-07,s,<=2*STEP,PASS,case032.raw,CIRCUIT_SIM
+supervisor_startup_margin,case033,0.1313859242194128,s,>=50e-6,PASS,case033.raw,CIRCUIT_SIM
+all_release_stabilization_min,case033,0.1313859242194128,s,>=50e-6,PASS,case033.raw,CIRCUIT_SIM
+rc_only_startup_margin,case033,-0.08611067437196498,s,>=50e-6,FAIL,case033.raw,CIRCUIT_SIM
+release_count,case033,1.0,count,see scenario,RECORDED,case033.raw,CIRCUIT_SIM
+assert_count,case033,0.0,count,see scenario,RECORDED,case033.raw,CIRCUIT_SIM
+event_count,case033,1.0,count,1,PASS,case033.raw,CIRCUIT_SIM
+settled_vil_margin,case033,-0.6364285708789801,V,<=0,PASS,case033.raw,CIRCUIT_SIM
+timeout_equation_error,case033,4.45888830477581e-06,s,<=2*STEP,PASS,case033.raw,CIRCUIT_SIM
+supervisor_startup_margin,case034,0.13192767409750744,s,>=50e-6,PASS,case034.raw,CIRCUIT_SIM
+all_release_stabilization_min,case034,0.13192767409750744,s,>=50e-6,PASS,case034.raw,CIRCUIT_SIM
+rc_only_startup_margin,case034,-0.08356606788743264,s,>=50e-6,FAIL,case034.raw,CIRCUIT_SIM
+release_count,case034,1.0,count,see scenario,RECORDED,case034.raw,CIRCUIT_SIM
+assert_count,case034,0.0,count,see scenario,RECORDED,case034.raw,CIRCUIT_SIM
+event_count,case034,1.0,count,1,PASS,case034.raw,CIRCUIT_SIM
+settled_vil_margin,case034,-0.6399532711335917,V,<=0,PASS,case034.raw,CIRCUIT_SIM
+timeout_equation_error,case034,4.341113901545901e-06,s,<=2*STEP,PASS,case034.raw,CIRCUIT_SIM
+supervisor_startup_margin,case035,0.27138592421951446,s,>=50e-6,PASS,case035.raw,CIRCUIT_SIM
+all_release_stabilization_min,case035,0.27138592421951446,s,>=50e-6,PASS,case035.raw,CIRCUIT_SIM
+rc_only_startup_margin,case035,-0.08611067437196498,s,>=50e-6,FAIL,case035.raw,CIRCUIT_SIM
+release_count,case035,1.0,count,see scenario,RECORDED,case035.raw,CIRCUIT_SIM
+assert_count,case035,0.0,count,see scenario,RECORDED,case035.raw,CIRCUIT_SIM
+event_count,case035,1.0,count,1,PASS,case035.raw,CIRCUIT_SIM
+settled_vil_margin,case035,-0.6364285708789801,V,<=0,PASS,case035.raw,CIRCUIT_SIM
+timeout_equation_error,case035,4.458888406388972e-06,s,<=2*STEP,PASS,case035.raw,CIRCUIT_SIM
+supervisor_startup_margin,case036,0.27192767409760976,s,>=50e-6,PASS,case036.raw,CIRCUIT_SIM
+all_release_stabilization_min,case036,0.27192767409760976,s,>=50e-6,PASS,case036.raw,CIRCUIT_SIM
+rc_only_startup_margin,case036,-0.08356606788743264,s,>=50e-6,FAIL,case036.raw,CIRCUIT_SIM
+release_count,case036,1.0,count,see scenario,RECORDED,case036.raw,CIRCUIT_SIM
+assert_count,case036,0.0,count,see scenario,RECORDED,case036.raw,CIRCUIT_SIM
+event_count,case036,1.0,count,1,PASS,case036.raw,CIRCUIT_SIM
+settled_vil_margin,case036,-0.6399532711335917,V,<=0,PASS,case036.raw,CIRCUIT_SIM
+timeout_equation_error,case036,4.341113799266605e-06,s,<=2*STEP,PASS,case036.raw,CIRCUIT_SIM
+supervisor_startup_margin,case037,0.13516592421941137,s,>=50e-6,PASS,case037.raw,CIRCUIT_SIM
+all_release_stabilization_min,case037,0.13516592421941137,s,>=50e-6,PASS,case037.raw,CIRCUIT_SIM
+rc_only_startup_margin,case037,-0.08611067437196498,s,>=50e-6,FAIL,case037.raw,CIRCUIT_SIM
+release_count,case037,1.0,count,see scenario,RECORDED,case037.raw,CIRCUIT_SIM
+assert_count,case037,0.0,count,see scenario,RECORDED,case037.raw,CIRCUIT_SIM
+event_count,case037,1.0,count,1,PASS,case037.raw,CIRCUIT_SIM
+settled_vil_margin,case037,-0.6364285708789801,V,<=0,PASS,case037.raw,CIRCUIT_SIM
+timeout_equation_error,case037,1.7525554970004853e-05,s,<=2*STEP,PASS,case037.raw,CIRCUIT_SIM
+supervisor_startup_margin,case038,0.1357276740975059,s,>=50e-6,PASS,case038.raw,CIRCUIT_SIM
+all_release_stabilization_min,case038,0.1357276740975059,s,>=50e-6,PASS,case038.raw,CIRCUIT_SIM
+rc_only_startup_margin,case038,-0.08356606788743264,s,>=50e-6,FAIL,case038.raw,CIRCUIT_SIM
+release_count,case038,1.0,count,see scenario,RECORDED,case038.raw,CIRCUIT_SIM
+assert_count,case038,0.0,count,see scenario,RECORDED,case038.raw,CIRCUIT_SIM
+event_count,case038,1.0,count,1,PASS,case038.raw,CIRCUIT_SIM
+settled_vil_margin,case038,-0.6399532711335917,V,<=0,PASS,case038.raw,CIRCUIT_SIM
+timeout_equation_error,case038,6.325552763641884e-06,s,<=2*STEP,PASS,case038.raw,CIRCUIT_SIM
+supervisor_startup_margin,case039,0.27516592421951824,s,>=50e-6,PASS,case039.raw,CIRCUIT_SIM
+all_release_stabilization_min,case039,0.27516592421951824,s,>=50e-6,PASS,case039.raw,CIRCUIT_SIM
+rc_only_startup_margin,case039,-0.08611067437196498,s,>=50e-6,FAIL,case039.raw,CIRCUIT_SIM
+release_count,case039,1.0,count,see scenario,RECORDED,case039.raw,CIRCUIT_SIM
+assert_count,case039,0.0,count,see scenario,RECORDED,case039.raw,CIRCUIT_SIM
+event_count,case039,1.0,count,1,PASS,case039.raw,CIRCUIT_SIM
+settled_vil_margin,case039,-0.6364285708789801,V,<=0,PASS,case039.raw,CIRCUIT_SIM
+timeout_equation_error,case039,1.7525555076836064e-05,s,<=2*STEP,PASS,case039.raw,CIRCUIT_SIM
+supervisor_startup_margin,case040,0.27572767409761356,s,>=50e-6,PASS,case040.raw,CIRCUIT_SIM
+all_release_stabilization_min,case040,0.27572767409761356,s,>=50e-6,PASS,case040.raw,CIRCUIT_SIM
+rc_only_startup_margin,case040,-0.08356606788743264,s,>=50e-6,FAIL,case040.raw,CIRCUIT_SIM
+release_count,case040,1.0,count,see scenario,RECORDED,case040.raw,CIRCUIT_SIM
+assert_count,case040,0.0,count,see scenario,RECORDED,case040.raw,CIRCUIT_SIM
+event_count,case040,1.0,count,1,PASS,case040.raw,CIRCUIT_SIM
+settled_vil_margin,case040,-0.6399532711335917,V,<=0,PASS,case040.raw,CIRCUIT_SIM
+timeout_equation_error,case040,6.325552871222495e-06,s,<=2*STEP,PASS,case040.raw,CIRCUIT_SIM
+supervisor_startup_margin,case041,0.13690956058317066,s,>=50e-6,PASS,case041.raw,CIRCUIT_SIM
+all_release_stabilization_min,case041,0.13690956058317066,s,>=50e-6,PASS,case041.raw,CIRCUIT_SIM
+rc_only_startup_margin,case041,-0.44974705196900977,s,>=50e-6,FAIL,case041.raw,CIRCUIT_SIM
+release_count,case041,1.0,count,see scenario,RECORDED,case041.raw,CIRCUIT_SIM
+assert_count,case041,0.0,count,see scenario,RECORDED,case041.raw,CIRCUIT_SIM
+event_count,case041,1.0,count,1,PASS,case041.raw,CIRCUIT_SIM
+settled_vil_margin,case041,-0.6364285714893372,V,<=0,PASS,case041.raw,CIRCUIT_SIM
+timeout_equation_error,case041,4.9922217596476415e-06,s,<=2*STEP,PASS,case041.raw,CIRCUIT_SIM
+supervisor_startup_margin,case042,0.13965131046126822,s,>=50e-6,PASS,case042.raw,CIRCUIT_SIM
+all_release_stabilization_min,case042,0.13965131046126822,s,>=50e-6,PASS,case042.raw,CIRCUIT_SIM
+rc_only_startup_margin,case042,-0.4472024368369411,s,>=50e-6,FAIL,case042.raw,CIRCUIT_SIM
+release_count,case042,1.0,count,see scenario,RECORDED,case042.raw,CIRCUIT_SIM
+assert_count,case042,0.0,count,see scenario,RECORDED,case042.raw,CIRCUIT_SIM
+event_count,case042,1.0,count,1,PASS,case042.raw,CIRCUIT_SIM
+settled_vil_margin,case042,-0.6399532712168317,V,<=0,PASS,case042.raw,CIRCUIT_SIM
+timeout_equation_error,case042,9.922195561840041e-07,s,<=2*STEP,PASS,case042.raw,CIRCUIT_SIM
+supervisor_startup_margin,case043,0.2769095605833107,s,>=50e-6,PASS,case043.raw,CIRCUIT_SIM
+all_release_stabilization_min,case043,0.2769095605833107,s,>=50e-6,PASS,case043.raw,CIRCUIT_SIM
+rc_only_startup_margin,case043,-0.44974705196900977,s,>=50e-6,FAIL,case043.raw,CIRCUIT_SIM
+release_count,case043,1.0,count,see scenario,RECORDED,case043.raw,CIRCUIT_SIM
+assert_count,case043,0.0,count,see scenario,RECORDED,case043.raw,CIRCUIT_SIM
+event_count,case043,1.0,count,1,PASS,case043.raw,CIRCUIT_SIM
+settled_vil_margin,case043,-0.6364285714893372,V,<=0,PASS,case043.raw,CIRCUIT_SIM
+timeout_equation_error,case043,4.992221899535743e-06,s,<=2*STEP,PASS,case043.raw,CIRCUIT_SIM
+supervisor_startup_margin,case044,0.27965131046140823,s,>=50e-6,PASS,case044.raw,CIRCUIT_SIM
+all_release_stabilization_min,case044,0.27965131046140823,s,>=50e-6,PASS,case044.raw,CIRCUIT_SIM
+rc_only_startup_margin,case044,-0.4472024368369411,s,>=50e-6,FAIL,case044.raw,CIRCUIT_SIM
+release_count,case044,1.0,count,see scenario,RECORDED,case044.raw,CIRCUIT_SIM
+assert_count,case044,0.0,count,see scenario,RECORDED,case044.raw,CIRCUIT_SIM
+event_count,case044,1.0,count,1,PASS,case044.raw,CIRCUIT_SIM
+settled_vil_margin,case044,-0.6399532712168317,V,<=0,PASS,case044.raw,CIRCUIT_SIM
+timeout_equation_error,case044,9.922196961831276e-07,s,<=2*STEP,PASS,case044.raw,CIRCUIT_SIM
+supervisor_startup_margin,case045,0.15572956058318949,s,>=50e-6,PASS,case045.raw,CIRCUIT_SIM
+all_release_stabilization_min,case045,0.15572956058318949,s,>=50e-6,PASS,case045.raw,CIRCUIT_SIM
+rc_only_startup_margin,case045,-0.44974705196900977,s,>=50e-6,FAIL,case045.raw,CIRCUIT_SIM
+release_count,case045,1.0,count,see scenario,RECORDED,case045.raw,CIRCUIT_SIM
+assert_count,case045,0.0,count,see scenario,RECORDED,case045.raw,CIRCUIT_SIM
+event_count,case045,1.0,count,1,PASS,case045.raw,CIRCUIT_SIM
+settled_vil_margin,case045,-0.6364285714893372,V,<=0,PASS,case045.raw,CIRCUIT_SIM
+timeout_equation_error,case045,9.67444488819691e-06,s,<=2*STEP,PASS,case045.raw,CIRCUIT_SIM
+supervisor_startup_margin,case046,0.15859131046128716,s,>=50e-6,PASS,case046.raw,CIRCUIT_SIM
+all_release_stabilization_min,case046,0.15859131046128716,s,>=50e-6,PASS,case046.raw,CIRCUIT_SIM
+rc_only_startup_margin,case046,-0.4472024368369411,s,>=50e-6,FAIL,case046.raw,CIRCUIT_SIM
+release_count,case046,1.0,count,see scenario,RECORDED,case046.raw,CIRCUIT_SIM
+assert_count,case046,0.0,count,see scenario,RECORDED,case046.raw,CIRCUIT_SIM
+event_count,case046,1.0,count,1,PASS,case046.raw,CIRCUIT_SIM
+settled_vil_margin,case046,-0.6399532712168317,V,<=0,PASS,case046.raw,CIRCUIT_SIM
+timeout_equation_error,case046,5.6744470915415235e-06,s,<=2*STEP,PASS,case046.raw,CIRCUIT_SIM
+supervisor_startup_margin,case047,0.2957295605833295,s,>=50e-6,PASS,case047.raw,CIRCUIT_SIM
+all_release_stabilization_min,case047,0.2957295605833295,s,>=50e-6,PASS,case047.raw,CIRCUIT_SIM
+rc_only_startup_margin,case047,-0.44974705196900977,s,>=50e-6,FAIL,case047.raw,CIRCUIT_SIM
+release_count,case047,1.0,count,see scenario,RECORDED,case047.raw,CIRCUIT_SIM
+assert_count,case047,0.0,count,see scenario,RECORDED,case047.raw,CIRCUIT_SIM
+event_count,case047,1.0,count,1,PASS,case047.raw,CIRCUIT_SIM
+settled_vil_margin,case047,-0.6364285714893372,V,<=0,PASS,case047.raw,CIRCUIT_SIM
+timeout_equation_error,case047,9.674444748197786e-06,s,<=2*STEP,PASS,case047.raw,CIRCUIT_SIM
+supervisor_startup_margin,case048,0.2985913104614272,s,>=50e-6,PASS,case048.raw,CIRCUIT_SIM
+all_release_stabilization_min,case048,0.2985913104614272,s,>=50e-6,PASS,case048.raw,CIRCUIT_SIM
+rc_only_startup_margin,case048,-0.4472024368369411,s,>=50e-6,FAIL,case048.raw,CIRCUIT_SIM
+release_count,case048,1.0,count,see scenario,RECORDED,case048.raw,CIRCUIT_SIM
+assert_count,case048,0.0,count,see scenario,RECORDED,case048.raw,CIRCUIT_SIM
+event_count,case048,1.0,count,1,PASS,case048.raw,CIRCUIT_SIM
+settled_vil_margin,case048,-0.6399532712168317,V,<=0,PASS,case048.raw,CIRCUIT_SIM
+timeout_equation_error,case048,5.674446951431378e-06,s,<=2*STEP,PASS,case048.raw,CIRCUIT_SIM
+supervisor_startup_margin,case049,0.2308216817952399,s,>=50e-6,PASS,case049.raw,CIRCUIT_SIM
+all_release_stabilization_min,case049,0.2308216817952399,s,>=50e-6,PASS,case049.raw,CIRCUIT_SIM
+rc_only_startup_margin,case049,-0.10554962574846603,s,>=50e-6,FAIL,case049.raw,CIRCUIT_SIM
+release_count,case049,1.0,count,see scenario,RECORDED,case049.raw,CIRCUIT_SIM
+assert_count,case049,0.0,count,see scenario,RECORDED,case049.raw,CIRCUIT_SIM
+event_count,case049,1.0,count,1,PASS,case049.raw,CIRCUIT_SIM
+settled_vil_margin,case049,-0.5592856474319275,V,<=0,PASS,case049.raw,CIRCUIT_SIM
+supervisor_startup_margin,case050,0.32630254675271875,s,>=50e-6,PASS,case050.raw,CIRCUIT_SIM
+all_release_stabilization_min,case050,0.32630254675271875,s,>=50e-6,PASS,case050.raw,CIRCUIT_SIM
+rc_only_startup_margin,case050,-0.10495233898927643,s,>=50e-6,FAIL,case050.raw,CIRCUIT_SIM
+release_count,case050,1.0,count,see scenario,RECORDED,case050.raw,CIRCUIT_SIM
+assert_count,case050,0.0,count,see scenario,RECORDED,case050.raw,CIRCUIT_SIM
+event_count,case050,1.0,count,1,PASS,case050.raw,CIRCUIT_SIM
+settled_vil_margin,case050,-0.5608490309231607,V,<=0,PASS,case050.raw,CIRCUIT_SIM
+supervisor_startup_margin,case051,0.42194343167352566,s,>=50e-6,PASS,case051.raw,CIRCUIT_SIM
+all_release_stabilization_min,case051,0.42194343167352566,s,>=50e-6,PASS,case051.raw,CIRCUIT_SIM
+rc_only_startup_margin,case051,-0.10434319066965339,s,>=50e-6,FAIL,case051.raw,CIRCUIT_SIM
+release_count,case051,1.0,count,see scenario,RECORDED,case051.raw,CIRCUIT_SIM
+assert_count,case051,0.0,count,see scenario,RECORDED,case051.raw,CIRCUIT_SIM
+event_count,case051,1.0,count,1,PASS,case051.raw,CIRCUIT_SIM
+settled_vil_margin,case051,-0.5623831686102769,V,<=0,PASS,case051.raw,CIRCUIT_SIM
+supervisor_startup_margin,case052,0.13002592421945747,s,>=50e-6,PASS,case052.raw,CIRCUIT_SIM
+all_release_stabilization_min,case052,0.13002132353236773,s,>=50e-6,PASS,case052.raw,CIRCUIT_SIM
+rc_only_startup_margin,case052,0.001874616111888525,s,>=50e-6,PASS,case052.raw,CIRCUIT_SIM
+release_count,case052,2.0,count,see scenario,RECORDED,case052.raw,CIRCUIT_SIM
+assert_count,case052,1.0,count,see scenario,RECORDED,case052.raw,CIRCUIT_SIM
+event_count,case052,2.0,count,2,PASS,case052.raw,CIRCUIT_SIM
+settled_vil_margin,case052,-0.510559432453272,V,<=0,PASS,case052.raw,CIRCUIT_SIM
+supervisor_startup_margin,case053,0.20004678917681376,s,>=50e-6,PASS,case053.raw,CIRCUIT_SIM
+all_release_stabilization_min,case053,0.20000684968027005,s,>=50e-6,PASS,case053.raw,CIRCUIT_SIM
+rc_only_startup_margin,case053,0.002471899746279734,s,>=50e-6,PASS,case053.raw,CIRCUIT_SIM
+release_count,case053,2.0,count,see scenario,RECORDED,case053.raw,CIRCUIT_SIM
+assert_count,case053,1.0,count,see scenario,RECORDED,case053.raw,CIRCUIT_SIM
+event_count,case053,2.0,count,2,PASS,case053.raw,CIRCUIT_SIM
+settled_vil_margin,case053,-0.6257113231700366,V,<=0,PASS,case053.raw,CIRCUIT_SIM
+supervisor_startup_margin,case054,0.27004767409752717,s,>=50e-6,PASS,case054.raw,CIRCUIT_SIM
+all_release_stabilization_min,case054,0.2700170002261922,s,>=50e-6,PASS,case054.raw,CIRCUIT_SIM
+rc_only_startup_margin,case054,0.0030810523322756644,s,>=50e-6,PASS,case054.raw,CIRCUIT_SIM
+release_count,case054,2.0,count,see scenario,RECORDED,case054.raw,CIRCUIT_SIM
+assert_count,case054,1.0,count,see scenario,RECORDED,case054.raw,CIRCUIT_SIM
+event_count,case054,2.0,count,2,PASS,case054.raw,CIRCUIT_SIM
+settled_vil_margin,case054,-0.5329100925087104,V,<=0,PASS,case054.raw,CIRCUIT_SIM
+supervisor_startup_margin,case055,0.13002592421945747,s,>=50e-6,PASS,case055.raw,CIRCUIT_SIM
+all_release_stabilization_min,case055,0.13000775530148456,s,>=50e-6,PASS,case055.raw,CIRCUIT_SIM
+rc_only_startup_margin,case055,0.001874616111888525,s,>=50e-6,PASS,case055.raw,CIRCUIT_SIM
+release_count,case055,2.0,count,see scenario,RECORDED,case055.raw,CIRCUIT_SIM
+assert_count,case055,1.0,count,see scenario,RECORDED,case055.raw,CIRCUIT_SIM
+event_count,case055,2.0,count,2,PASS,case055.raw,CIRCUIT_SIM
+settled_vil_margin,case055,-0.5592857144732077,V,<=0,PASS,case055.raw,CIRCUIT_SIM
+reset_low_width,case055,0.14997419851990196,s,>=50e-6,PASS,case055.raw,CIRCUIT_SIM
+assert_to_vil_latency,case055,3.380678158260153e-05,s,"recorded, includes capacitor discharge",RECORDED,case055.raw,CIRCUIT_SIM
+supervisor_startup_margin,case056,0.20004678917681376,s,>=50e-6,PASS,case056.raw,CIRCUIT_SIM
+all_release_stabilization_min,case056,0.2000082895378521,s,>=50e-6,PASS,case056.raw,CIRCUIT_SIM
+rc_only_startup_margin,case056,0.002471899746279734,s,>=50e-6,PASS,case056.raw,CIRCUIT_SIM
+release_count,case056,2.0,count,see scenario,RECORDED,case056.raw,CIRCUIT_SIM
+assert_count,case056,1.0,count,see scenario,RECORDED,case056.raw,CIRCUIT_SIM
+event_count,case056,2.0,count,2,PASS,case056.raw,CIRCUIT_SIM
+settled_vil_margin,case056,-0.5608490567896047,V,<=0,PASS,case056.raw,CIRCUIT_SIM
+reset_low_width,case056,0.21997575533903302,s,>=50e-6,PASS,case056.raw,CIRCUIT_SIM
+assert_to_vil_latency,case056,3.2784198819080235e-05,s,"recorded, includes capacitor discharge",RECORDED,case056.raw,CIRCUIT_SIM
+supervisor_startup_margin,case057,0.27004767409752717,s,>=50e-6,PASS,case057.raw,CIRCUIT_SIM
+all_release_stabilization_min,case057,0.2700247682443747,s,>=50e-6,PASS,case057.raw,CIRCUIT_SIM
+rc_only_startup_margin,case057,0.0030810523322756644,s,>=50e-6,PASS,case057.raw,CIRCUIT_SIM
+release_count,case057,2.0,count,see scenario,RECORDED,case057.raw,CIRCUIT_SIM
+assert_count,case057,1.0,count,see scenario,RECORDED,case057.raw,CIRCUIT_SIM
+event_count,case057,2.0,count,2,PASS,case057.raw,CIRCUIT_SIM
+settled_vil_margin,case057,-0.5623831777542911,V,<=0,PASS,case057.raw,CIRCUIT_SIM
+reset_low_width,case057,0.2899735217763086,s,>=50e-6,PASS,case057.raw,CIRCUIT_SIM
+assert_to_vil_latency,case057,5.149646806612562e-05,s,"recorded, includes capacitor discharge",RECORDED,case057.raw,CIRCUIT_SIM
+supervisor_startup_margin,case058,0.13001617191660841,s,>=50e-6,PASS,case058.raw,CIRCUIT_SIM
+all_release_stabilization_min,case058,0.1300027576051671,s,>=50e-6,PASS,case058.raw,CIRCUIT_SIM
+rc_only_startup_margin,case058,0.0018746114456991156,s,>=50e-6,PASS,case058.raw,CIRCUIT_SIM
+release_count,case058,2.0,count,see scenario,RECORDED,case058.raw,CIRCUIT_SIM
+assert_count,case058,1.0,count,see scenario,RECORDED,case058.raw,CIRCUIT_SIM
+event_count,case058,2.0,count,2,PASS,case058.raw,CIRCUIT_SIM
+settled_vil_margin,case058,-0.6364285716419263,V,<=0,PASS,case058.raw,CIRCUIT_SIM
+reset_low_width,case058,0.13016901301601352,s,>=50e-6,PASS,case058.raw,CIRCUIT_SIM
+assert_to_vil_latency,case058,3.399458915354092e-05,s,"recorded, includes capacitor discharge",RECORDED,case058.raw,CIRCUIT_SIM
+supervisor_startup_margin,case059,0.20003867286427202,s,>=50e-6,PASS,case059.raw,CIRCUIT_SIM
+all_release_stabilization_min,case059,0.20000346285100246,s,>=50e-6,PASS,case059.raw,CIRCUIT_SIM
+rc_only_startup_margin,case059,0.0024718961708865917,s,>=50e-6,PASS,case059.raw,CIRCUIT_SIM
+release_count,case059,2.0,count,see scenario,RECORDED,case059.raw,CIRCUIT_SIM
+assert_count,case059,1.0,count,see scenario,RECORDED,case059.raw,CIRCUIT_SIM
+event_count,case059,2.0,count,2,PASS,case059.raw,CIRCUIT_SIM
+settled_vil_margin,case059,-0.6382075473812745,V,<=0,PASS,case059.raw,CIRCUIT_SIM
+reset_low_width,case059,0.20016845471828382,s,>=50e-6,PASS,case059.raw,CIRCUIT_SIM
+assert_to_vil_latency,case059,3.525813271859635e-05,s,"recorded, includes capacitor discharge",RECORDED,case059.raw,CIRCUIT_SIM
+supervisor_startup_margin,case060,0.2700591898719902,s,>=50e-6,PASS,case060.raw,CIRCUIT_SIM
+all_release_stabilization_min,case060,0.27000411716277073,s,>=50e-6,PASS,case060.raw,CIRCUIT_SIM
+rc_only_startup_margin,case060,0.0030810535304298245,s,>=50e-6,PASS,case060.raw,CIRCUIT_SIM
+release_count,case060,2.0,count,see scenario,RECORDED,case060.raw,CIRCUIT_SIM
+assert_count,case060,1.0,count,see scenario,RECORDED,case060.raw,CIRCUIT_SIM
+event_count,case060,2.0,count,2,PASS,case060.raw,CIRCUIT_SIM
+settled_vil_margin,case060,-0.6399532712376417,V,<=0,PASS,case060.raw,CIRCUIT_SIM
+reset_low_width,case060,0.2701479884486474,s,>=50e-6,PASS,case060.raw,CIRCUIT_SIM
+assert_to_vil_latency,case060,5.63787141232841e-05,s,"recorded, includes capacitor discharge",RECORDED,case060.raw,CIRCUIT_SIM
+supervisor_startup_margin,case061,0.13001617191660841,s,>=50e-6,PASS,case061.raw,CIRCUIT_SIM
+all_release_stabilization_min,case061,0.13001617191660841,s,>=50e-6,PASS,case061.raw,CIRCUIT_SIM
+rc_only_startup_margin,case061,0.0018746114456991156,s,>=50e-6,PASS,case061.raw,CIRCUIT_SIM
+release_count,case061,1.0,count,see scenario,RECORDED,case061.raw,CIRCUIT_SIM
+assert_count,case061,0.0,count,see scenario,RECORDED,case061.raw,CIRCUIT_SIM
+event_count,case061,1.0,count,1,PASS,case061.raw,CIRCUIT_SIM
+settled_vil_margin,case061,-0.6364285716419263,V,<=0,PASS,case061.raw,CIRCUIT_SIM
+supervisor_startup_margin,case062,0.20003867286427202,s,>=50e-6,PASS,case062.raw,CIRCUIT_SIM
+all_release_stabilization_min,case062,0.20003867286427202,s,>=50e-6,PASS,case062.raw,CIRCUIT_SIM
+rc_only_startup_margin,case062,0.0024718961708865917,s,>=50e-6,PASS,case062.raw,CIRCUIT_SIM
+release_count,case062,1.0,count,see scenario,RECORDED,case062.raw,CIRCUIT_SIM
+assert_count,case062,0.0,count,see scenario,RECORDED,case062.raw,CIRCUIT_SIM
+event_count,case062,1.0,count,1,PASS,case062.raw,CIRCUIT_SIM
+settled_vil_margin,case062,-0.6382075473812745,V,<=0,PASS,case062.raw,CIRCUIT_SIM
+supervisor_startup_margin,case063,0.2700591898719902,s,>=50e-6,PASS,case063.raw,CIRCUIT_SIM
+all_release_stabilization_min,case063,0.2700591898719902,s,>=50e-6,PASS,case063.raw,CIRCUIT_SIM
+rc_only_startup_margin,case063,0.0030810535304298245,s,>=50e-6,PASS,case063.raw,CIRCUIT_SIM
+release_count,case063,1.0,count,see scenario,RECORDED,case063.raw,CIRCUIT_SIM
+assert_count,case063,0.0,count,see scenario,RECORDED,case063.raw,CIRCUIT_SIM
+event_count,case063,1.0,count,1,PASS,case063.raw,CIRCUIT_SIM
+settled_vil_margin,case063,-0.6399532712376417,V,<=0,PASS,case063.raw,CIRCUIT_SIM
+supervisor_startup_margin,case064,0.13002592421945747,s,>=50e-6,PASS,case064.raw,CIRCUIT_SIM
+all_release_stabilization_min,case064,0.13002592421945747,s,>=50e-6,PASS,case064.raw,CIRCUIT_SIM
+rc_only_startup_margin,case064,0.001874616111888525,s,>=50e-6,PASS,case064.raw,CIRCUIT_SIM
+release_count,case064,1.0,count,see scenario,RECORDED,case064.raw,CIRCUIT_SIM
+assert_count,case064,0.0,count,see scenario,RECORDED,case064.raw,CIRCUIT_SIM
+event_count,case064,1.0,count,1,PASS,case064.raw,CIRCUIT_SIM
+settled_vil_margin,case064,-0.6364284953486403,V,<=0,PASS,case064.raw,CIRCUIT_SIM
+supervisor_startup_margin,case065,0.20004678917681376,s,>=50e-6,PASS,case065.raw,CIRCUIT_SIM
+all_release_stabilization_min,case065,0.20004678917681376,s,>=50e-6,PASS,case065.raw,CIRCUIT_SIM
+rc_only_startup_margin,case065,0.002471899746279734,s,>=50e-6,PASS,case065.raw,CIRCUIT_SIM
+release_count,case065,1.0,count,see scenario,RECORDED,case065.raw,CIRCUIT_SIM
+assert_count,case065,0.0,count,see scenario,RECORDED,case065.raw,CIRCUIT_SIM
+event_count,case065,1.0,count,1,PASS,case065.raw,CIRCUIT_SIM
+settled_vil_margin,case065,-0.6382075179467006,V,<=0,PASS,case065.raw,CIRCUIT_SIM
+supervisor_startup_margin,case066,0.27004767409752717,s,>=50e-6,PASS,case066.raw,CIRCUIT_SIM
+all_release_stabilization_min,case066,0.27004767409752717,s,>=50e-6,PASS,case066.raw,CIRCUIT_SIM
+rc_only_startup_margin,case066,0.0030810523322756644,s,>=50e-6,PASS,case066.raw,CIRCUIT_SIM
+release_count,case066,1.0,count,see scenario,RECORDED,case066.raw,CIRCUIT_SIM
+assert_count,case066,0.0,count,see scenario,RECORDED,case066.raw,CIRCUIT_SIM
+event_count,case066,1.0,count,1,PASS,case066.raw,CIRCUIT_SIM
+settled_vil_margin,case066,-0.6399532608326924,V,<=0,PASS,case066.raw,CIRCUIT_SIM
+supervisor_startup_margin,case067,0.13002592421945747,s,>=50e-6,PASS,case067.raw,CIRCUIT_SIM
+all_release_stabilization_min,case067,0.13002592421945747,s,>=50e-6,PASS,case067.raw,CIRCUIT_SIM
+rc_only_startup_margin,case067,0.001874616111888525,s,>=50e-6,PASS,case067.raw,CIRCUIT_SIM
+release_count,case067,2.0,count,see scenario,RECORDED,case067.raw,CIRCUIT_SIM
+assert_count,case067,1.0,count,see scenario,RECORDED,case067.raw,CIRCUIT_SIM
+event_count,case067,2.0,count,2,PASS,case067.raw,CIRCUIT_SIM
+settled_vil_margin,case067,-0.5742556623795207,V,<=0,PASS,case067.raw,CIRCUIT_SIM
+supervisor_startup_margin,case068,0.20004678917681376,s,>=50e-6,PASS,case068.raw,CIRCUIT_SIM
+all_release_stabilization_min,case068,0.20004678917681376,s,>=50e-6,PASS,case068.raw,CIRCUIT_SIM
+rc_only_startup_margin,case068,0.002471899746279734,s,>=50e-6,PASS,case068.raw,CIRCUIT_SIM
+release_count,case068,2.0,count,see scenario,RECORDED,case068.raw,CIRCUIT_SIM
+assert_count,case068,1.0,count,see scenario,RECORDED,case068.raw,CIRCUIT_SIM
+event_count,case068,2.0,count,2,PASS,case068.raw,CIRCUIT_SIM
+settled_vil_margin,case068,-0.5849289271807872,V,<=0,PASS,case068.raw,CIRCUIT_SIM
+supervisor_startup_margin,case069,0.27004767409752717,s,>=50e-6,PASS,case069.raw,CIRCUIT_SIM
+all_release_stabilization_min,case069,0.27004767409752717,s,>=50e-6,PASS,case069.raw,CIRCUIT_SIM
+rc_only_startup_margin,case069,0.0030810523322756644,s,>=50e-6,PASS,case069.raw,CIRCUIT_SIM
+release_count,case069,2.0,count,see scenario,RECORDED,case069.raw,CIRCUIT_SIM
+assert_count,case069,1.0,count,see scenario,RECORDED,case069.raw,CIRCUIT_SIM
+event_count,case069,2.0,count,2,PASS,case069.raw,CIRCUIT_SIM
+settled_vil_margin,case069,-0.5955132764664846,V,<=0,PASS,case069.raw,CIRCUIT_SIM
+supervisor_startup_margin,case070,0.13002592421945747,s,>=50e-6,PASS,case070.raw,CIRCUIT_SIM
+all_release_stabilization_min,case070,0.13002592421945747,s,>=50e-6,PASS,case070.raw,CIRCUIT_SIM
+rc_only_startup_margin,case070,0.001874616111888525,s,>=50e-6,PASS,case070.raw,CIRCUIT_SIM
+release_count,case070,1.0,count,see scenario,RECORDED,case070.raw,CIRCUIT_SIM
+assert_count,case070,0.0,count,see scenario,RECORDED,case070.raw,CIRCUIT_SIM
+event_count,case070,1.0,count,1,PASS,case070.raw,CIRCUIT_SIM
+settled_vil_margin,case070,-0.6364284953486403,V,<=0,PASS,case070.raw,CIRCUIT_SIM
+manual_low_max,case070,0.003326473368512062,V,<=0.25*3.3,PASS,case070.raw,CIRCUIT_SIM
+manual_low_width,case070,0.005002265866928146,s,>=50e-6,PASS,case070.raw,CIRCUIT_SIM
+supervisor_startup_margin,case071,0.20004678917681376,s,>=50e-6,PASS,case071.raw,CIRCUIT_SIM
+all_release_stabilization_min,case071,0.20004678917681376,s,>=50e-6,PASS,case071.raw,CIRCUIT_SIM
+rc_only_startup_margin,case071,0.002471899746279734,s,>=50e-6,PASS,case071.raw,CIRCUIT_SIM
+release_count,case071,1.0,count,see scenario,RECORDED,case071.raw,CIRCUIT_SIM
+assert_count,case071,0.0,count,see scenario,RECORDED,case071.raw,CIRCUIT_SIM
+event_count,case071,1.0,count,1,PASS,case071.raw,CIRCUIT_SIM
+settled_vil_margin,case071,-0.6382075179467006,V,<=0,PASS,case071.raw,CIRCUIT_SIM
+manual_low_max,case071,0.003293207023458335,V,<=0.25*3.3,PASS,case071.raw,CIRCUIT_SIM
+manual_low_width,case071,0.00500286330318267,s,>=50e-6,PASS,case071.raw,CIRCUIT_SIM
+supervisor_startup_margin,case072,0.27004767409752717,s,>=50e-6,PASS,case072.raw,CIRCUIT_SIM
+all_release_stabilization_min,case072,0.27004767409752717,s,>=50e-6,PASS,case072.raw,CIRCUIT_SIM
+rc_only_startup_margin,case072,0.0030810523322756644,s,>=50e-6,PASS,case072.raw,CIRCUIT_SIM
+release_count,case072,1.0,count,see scenario,RECORDED,case072.raw,CIRCUIT_SIM
+assert_count,case072,0.0,count,see scenario,RECORDED,case072.raw,CIRCUIT_SIM
+event_count,case072,1.0,count,1,PASS,case072.raw,CIRCUIT_SIM
+settled_vil_margin,case072,-0.6399532608326924,V,<=0,PASS,case072.raw,CIRCUIT_SIM
+manual_low_max,case072,0.003260598875067116,V,<=0.25*3.3,PASS,case072.raw,CIRCUIT_SIM
+manual_low_width,case072,0.005003442436665728,s,>=50e-6,PASS,case072.raw,CIRCUIT_SIM
+supervisor_startup_margin,case073,0.13182561509662397,s,>=50e-6,PASS,case073.raw,CIRCUIT_SIM
+all_release_stabilization_min,case073,0.13182561509662397,s,>=50e-6,PASS,case073.raw,CIRCUIT_SIM
+rc_only_startup_margin,case073,0.0018746199577875612,s,>=50e-6,PASS,case073.raw,CIRCUIT_SIM
+release_count,case073,2.0,count,see scenario,RECORDED,case073.raw,CIRCUIT_SIM
+assert_count,case073,1.0,count,see scenario,RECORDED,case073.raw,CIRCUIT_SIM
+event_count,case073,2.0,count,2,PASS,case073.raw,CIRCUIT_SIM
+settled_vil_margin,case073,0.0643691621844894,V,<=0,FAIL,case073.raw,CIRCUIT_SIM
+reset_low_width,case073,0.1466040894864103,s,>=50e-6,PASS,case073.raw,CIRCUIT_SIM
+assert_to_vil_latency,case073,0.005222016519423112,s,"recorded, includes capacitor discharge",RECORDED,case073.raw,CIRCUIT_SIM
+supervisor_startup_margin,case074,0.20232795221389838,s,>=50e-6,PASS,case074.raw,CIRCUIT_SIM
+all_release_stabilization_min,case074,0.20230819312320558,s,>=50e-6,PASS,case074.raw,CIRCUIT_SIM
+rc_only_startup_margin,case074,0.0024719035912514516,s,>=50e-6,PASS,case074.raw,CIRCUIT_SIM
+release_count,case074,2.0,count,see scenario,RECORDED,case074.raw,CIRCUIT_SIM
+assert_count,case074,1.0,count,see scenario,RECORDED,case074.raw,CIRCUIT_SIM
+event_count,case074,2.0,count,2,PASS,case074.raw,CIRCUIT_SIM
+settled_vil_margin,case074,0.444124218376429,V,<=0,FAIL,case074.raw,CIRCUIT_SIM
+reset_low_width,case074,0.21580790586956233,s,>=50e-6,PASS,case074.raw,CIRCUIT_SIM
+assert_to_vil_latency,case074,0.006500537253643246,s,"recorded, includes capacitor discharge",RECORDED,case074.raw,CIRCUIT_SIM
+supervisor_startup_margin,case075,0.2728617561600462,s,>=50e-6,PASS,case075.raw,CIRCUIT_SIM
+all_release_stabilization_min,case075,0.2728019970694183,s,>=50e-6,PASS,case075.raw,CIRCUIT_SIM
+rc_only_startup_margin,case075,0.0030810556467421035,s,>=50e-6,PASS,case075.raw,CIRCUIT_SIM
+release_count,case075,2.0,count,see scenario,RECORDED,case075.raw,CIRCUIT_SIM
+assert_count,case075,1.0,count,see scenario,RECORDED,case075.raw,CIRCUIT_SIM
+event_count,case075,2.0,count,2,PASS,case075.raw,CIRCUIT_SIM
+settled_vil_margin,case075,0.726243592361213,V,<=0,FAIL,case075.raw,CIRCUIT_SIM
+reset_low_width,case075,0.285012097751229,s,>=50e-6,PASS,case075.raw,CIRCUIT_SIM
+assert_to_vil_latency,case075,0.007790149318189332,s,"recorded, includes capacitor discharge",RECORDED,case075.raw,CIRCUIT_SIM

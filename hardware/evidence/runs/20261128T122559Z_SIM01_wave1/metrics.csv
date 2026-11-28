@@ -1,0 +1,251 @@
+metric,case,value,unit,limit,status,source_file,evidence_level
+rail_min,case001,3.29736,V,,RECORDED,case001.log,CIRCUIT_SIM
+rail_max,case001,3.29967,V,,RECORDED,case001.log,CIRCUIT_SIM
+ripple,case001,0.0,V,,RECORDED,case001.log,CIRCUIT_SIM
+load_high,case001,0.4,A,,RECORDED,case001.log,CIRCUIT_SIM
+pin_peak,case001,1.52033,W,,RECORDED,case001.log,CIRCUIT_SIM
+ploss_peak,case001,0.201282,W,,RECORDED,case001.log,CIRCUIT_SIM
+headroom_min,case001,0.335957,V,,RECORDED,case001.log,CIRCUIT_SIM
+rail_5pct,case001,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case001.log,CIRCUIT_SIM
+static_equation_error,case001,2.1762680546544289e-10,V,<=1e-5,PASS,case001.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case001,0.0,s,static-model-only,RECORDED,case001.raw,CIRCUIT_SIM
+rail_min,case002,3.29736,V,,RECORDED,case002.log,CIRCUIT_SIM
+rail_max,case002,3.29967,V,,RECORDED,case002.log,CIRCUIT_SIM
+ripple,case002,0.0,V,,RECORDED,case002.log,CIRCUIT_SIM
+load_high,case002,0.4,A,,RECORDED,case002.log,CIRCUIT_SIM
+pin_peak,case002,1.52033,W,,RECORDED,case002.log,CIRCUIT_SIM
+ploss_peak,case002,0.201282,W,,RECORDED,case002.log,CIRCUIT_SIM
+headroom_min,case002,0.235957,V,,RECORDED,case002.log,CIRCUIT_SIM
+rail_5pct,case002,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case002.log,CIRCUIT_SIM
+static_equation_error,case002,2.1762680546544289e-10,V,<=1e-5,PASS,case002.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case002,0.0,s,static-model-only,RECORDED,case002.raw,CIRCUIT_SIM
+rail_min,case003,3.29736,V,,RECORDED,case003.log,CIRCUIT_SIM
+rail_max,case003,3.29967,V,,RECORDED,case003.log,CIRCUIT_SIM
+ripple,case003,0.0,V,,RECORDED,case003.log,CIRCUIT_SIM
+load_high,case003,0.4,A,,RECORDED,case003.log,CIRCUIT_SIM
+pin_peak,case003,1.52026,W,,RECORDED,case003.log,CIRCUIT_SIM
+ploss_peak,case003,0.201271,W,,RECORDED,case003.log,CIRCUIT_SIM
+headroom_min,case003,0.335957,V,,RECORDED,case003.log,CIRCUIT_SIM
+rail_5pct,case003,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case003.log,CIRCUIT_SIM
+static_equation_error,case003,2.1762502910860348e-10,V,<=1e-5,PASS,case003.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case003,0.0,s,static-model-only,RECORDED,case003.raw,CIRCUIT_SIM
+rail_min,case004,3.29736,V,,RECORDED,case004.log,CIRCUIT_SIM
+rail_max,case004,3.29967,V,,RECORDED,case004.log,CIRCUIT_SIM
+ripple,case004,0.0,V,,RECORDED,case004.log,CIRCUIT_SIM
+load_high,case004,0.4,A,,RECORDED,case004.log,CIRCUIT_SIM
+pin_peak,case004,1.52026,W,,RECORDED,case004.log,CIRCUIT_SIM
+ploss_peak,case004,0.201271,W,,RECORDED,case004.log,CIRCUIT_SIM
+headroom_min,case004,0.235957,V,,RECORDED,case004.log,CIRCUIT_SIM
+rail_5pct,case004,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case004.log,CIRCUIT_SIM
+static_equation_error,case004,2.1762502910860348e-10,V,<=1e-5,PASS,case004.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case004,0.0,s,static-model-only,RECORDED,case004.raw,CIRCUIT_SIM
+rail_min,case005,3.29736,V,,RECORDED,case005.log,CIRCUIT_SIM
+rail_max,case005,3.29967,V,,RECORDED,case005.log,CIRCUIT_SIM
+ripple,case005,0.0,V,,RECORDED,case005.log,CIRCUIT_SIM
+load_high,case005,0.4,A,,RECORDED,case005.log,CIRCUIT_SIM
+pin_peak,case005,1.52023,W,,RECORDED,case005.log,CIRCUIT_SIM
+ploss_peak,case005,0.201267,W,,RECORDED,case005.log,CIRCUIT_SIM
+headroom_min,case005,0.335822,V,,RECORDED,case005.log,CIRCUIT_SIM
+rail_5pct,case005,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case005.log,CIRCUIT_SIM
+static_equation_error,case005,2.1762680546544289e-10,V,<=1e-5,PASS,case005.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case005,0.0,s,static-model-only,RECORDED,case005.raw,CIRCUIT_SIM
+rail_min,case006,3.29736,V,,RECORDED,case006.log,CIRCUIT_SIM
+rail_max,case006,3.29967,V,,RECORDED,case006.log,CIRCUIT_SIM
+ripple,case006,0.0,V,,RECORDED,case006.log,CIRCUIT_SIM
+load_high,case006,0.4,A,,RECORDED,case006.log,CIRCUIT_SIM
+pin_peak,case006,1.52023,W,,RECORDED,case006.log,CIRCUIT_SIM
+ploss_peak,case006,0.201267,W,,RECORDED,case006.log,CIRCUIT_SIM
+headroom_min,case006,0.235822,V,,RECORDED,case006.log,CIRCUIT_SIM
+rail_5pct,case006,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case006.log,CIRCUIT_SIM
+static_equation_error,case006,2.1762680546544289e-10,V,<=1e-5,PASS,case006.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case006,0.0,s,static-model-only,RECORDED,case006.raw,CIRCUIT_SIM
+rail_min,case007,3.29736,V,,RECORDED,case007.log,CIRCUIT_SIM
+rail_max,case007,3.29967,V,,RECORDED,case007.log,CIRCUIT_SIM
+ripple,case007,0.0,V,,RECORDED,case007.log,CIRCUIT_SIM
+load_high,case007,0.4,A,,RECORDED,case007.log,CIRCUIT_SIM
+pin_peak,case007,1.52021,W,,RECORDED,case007.log,CIRCUIT_SIM
+ploss_peak,case007,0.201265,W,,RECORDED,case007.log,CIRCUIT_SIM
+headroom_min,case007,0.335879,V,,RECORDED,case007.log,CIRCUIT_SIM
+rail_5pct,case007,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case007.log,CIRCUIT_SIM
+static_equation_error,case007,2.1762502910860348e-10,V,<=1e-5,PASS,case007.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case007,0.0,s,static-model-only,RECORDED,case007.raw,CIRCUIT_SIM
+rail_min,case008,3.29736,V,,RECORDED,case008.log,CIRCUIT_SIM
+rail_max,case008,3.29967,V,,RECORDED,case008.log,CIRCUIT_SIM
+ripple,case008,0.0,V,,RECORDED,case008.log,CIRCUIT_SIM
+load_high,case008,0.4,A,,RECORDED,case008.log,CIRCUIT_SIM
+pin_peak,case008,1.52021,W,,RECORDED,case008.log,CIRCUIT_SIM
+ploss_peak,case008,0.201265,W,,RECORDED,case008.log,CIRCUIT_SIM
+headroom_min,case008,0.235879,V,,RECORDED,case008.log,CIRCUIT_SIM
+rail_5pct,case008,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case008.log,CIRCUIT_SIM
+static_equation_error,case008,2.1762502910860348e-10,V,<=1e-5,PASS,case008.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case008,0.0,s,static-model-only,RECORDED,case008.raw,CIRCUIT_SIM
+rail_min,case009,3.29736,V,,RECORDED,case009.log,CIRCUIT_SIM
+rail_max,case009,3.29967,V,,RECORDED,case009.log,CIRCUIT_SIM
+ripple,case009,0.0,V,,RECORDED,case009.log,CIRCUIT_SIM
+load_high,case009,0.4,A,,RECORDED,case009.log,CIRCUIT_SIM
+pin_peak,case009,1.72037,W,,RECORDED,case009.log,CIRCUIT_SIM
+ploss_peak,case009,0.401323,W,,RECORDED,case009.log,CIRCUIT_SIM
+headroom_min,case009,0.835957,V,,RECORDED,case009.log,CIRCUIT_SIM
+rail_5pct,case009,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case009.log,CIRCUIT_SIM
+static_equation_error,case009,2.1762680546544289e-10,V,<=1e-5,PASS,case009.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case009,0.0,s,static-model-only,RECORDED,case009.raw,CIRCUIT_SIM
+rail_min,case010,3.29736,V,,RECORDED,case010.log,CIRCUIT_SIM
+rail_max,case010,3.29967,V,,RECORDED,case010.log,CIRCUIT_SIM
+ripple,case010,0.0,V,,RECORDED,case010.log,CIRCUIT_SIM
+load_high,case010,0.4,A,,RECORDED,case010.log,CIRCUIT_SIM
+pin_peak,case010,1.72038,W,,RECORDED,case010.log,CIRCUIT_SIM
+ploss_peak,case010,0.401326,W,,RECORDED,case010.log,CIRCUIT_SIM
+headroom_min,case010,0.735957,V,,RECORDED,case010.log,CIRCUIT_SIM
+rail_5pct,case010,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case010.log,CIRCUIT_SIM
+static_equation_error,case010,2.1762680546544289e-10,V,<=1e-5,PASS,case010.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case010,0.0,s,static-model-only,RECORDED,case010.raw,CIRCUIT_SIM
+rail_min,case011,3.29736,V,,RECORDED,case011.log,CIRCUIT_SIM
+rail_max,case011,3.29967,V,,RECORDED,case011.log,CIRCUIT_SIM
+ripple,case011,0.0,V,,RECORDED,case011.log,CIRCUIT_SIM
+load_high,case011,0.4,A,,RECORDED,case011.log,CIRCUIT_SIM
+pin_peak,case011,1.7203,W,,RECORDED,case011.log,CIRCUIT_SIM
+ploss_peak,case011,0.401307,W,,RECORDED,case011.log,CIRCUIT_SIM
+headroom_min,case011,0.835957,V,,RECORDED,case011.log,CIRCUIT_SIM
+rail_5pct,case011,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case011.log,CIRCUIT_SIM
+static_equation_error,case011,2.1762502910860348e-10,V,<=1e-5,PASS,case011.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case011,0.0,s,static-model-only,RECORDED,case011.raw,CIRCUIT_SIM
+rail_min,case012,3.29736,V,,RECORDED,case012.log,CIRCUIT_SIM
+rail_max,case012,3.29967,V,,RECORDED,case012.log,CIRCUIT_SIM
+ripple,case012,0.0,V,,RECORDED,case012.log,CIRCUIT_SIM
+load_high,case012,0.4,A,,RECORDED,case012.log,CIRCUIT_SIM
+pin_peak,case012,1.72029,W,,RECORDED,case012.log,CIRCUIT_SIM
+ploss_peak,case012,0.401305,W,,RECORDED,case012.log,CIRCUIT_SIM
+headroom_min,case012,0.735957,V,,RECORDED,case012.log,CIRCUIT_SIM
+rail_5pct,case012,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case012.log,CIRCUIT_SIM
+static_equation_error,case012,2.1762502910860348e-10,V,<=1e-5,PASS,case012.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case012,0.0,s,static-model-only,RECORDED,case012.raw,CIRCUIT_SIM
+rail_min,case013,3.29736,V,,RECORDED,case013.log,CIRCUIT_SIM
+rail_max,case013,3.29967,V,,RECORDED,case013.log,CIRCUIT_SIM
+ripple,case013,0.0,V,,RECORDED,case013.log,CIRCUIT_SIM
+load_high,case013,0.4,A,,RECORDED,case013.log,CIRCUIT_SIM
+pin_peak,case013,1.72026,W,,RECORDED,case013.log,CIRCUIT_SIM
+ploss_peak,case013,0.401297,W,,RECORDED,case013.log,CIRCUIT_SIM
+headroom_min,case013,0.835823,V,,RECORDED,case013.log,CIRCUIT_SIM
+rail_5pct,case013,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case013.log,CIRCUIT_SIM
+static_equation_error,case013,2.1762680546544289e-10,V,<=1e-5,PASS,case013.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case013,0.0,s,static-model-only,RECORDED,case013.raw,CIRCUIT_SIM
+rail_min,case014,3.29736,V,,RECORDED,case014.log,CIRCUIT_SIM
+rail_max,case014,3.29967,V,,RECORDED,case014.log,CIRCUIT_SIM
+ripple,case014,0.0,V,,RECORDED,case014.log,CIRCUIT_SIM
+load_high,case014,0.4,A,,RECORDED,case014.log,CIRCUIT_SIM
+pin_peak,case014,1.72026,W,,RECORDED,case014.log,CIRCUIT_SIM
+ploss_peak,case014,0.401297,W,,RECORDED,case014.log,CIRCUIT_SIM
+headroom_min,case014,0.735823,V,,RECORDED,case014.log,CIRCUIT_SIM
+rail_5pct,case014,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case014.log,CIRCUIT_SIM
+static_equation_error,case014,2.1762680546544289e-10,V,<=1e-5,PASS,case014.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case014,0.0,s,static-model-only,RECORDED,case014.raw,CIRCUIT_SIM
+rail_min,case015,3.29736,V,,RECORDED,case015.log,CIRCUIT_SIM
+rail_max,case015,3.29967,V,,RECORDED,case015.log,CIRCUIT_SIM
+ripple,case015,0.0,V,,RECORDED,case015.log,CIRCUIT_SIM
+load_high,case015,0.4,A,,RECORDED,case015.log,CIRCUIT_SIM
+pin_peak,case015,1.72024,W,,RECORDED,case015.log,CIRCUIT_SIM
+ploss_peak,case015,0.401293,W,,RECORDED,case015.log,CIRCUIT_SIM
+headroom_min,case015,0.835879,V,,RECORDED,case015.log,CIRCUIT_SIM
+rail_5pct,case015,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case015.log,CIRCUIT_SIM
+static_equation_error,case015,2.1762502910860348e-10,V,<=1e-5,PASS,case015.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case015,0.0,s,static-model-only,RECORDED,case015.raw,CIRCUIT_SIM
+rail_min,case016,3.29736,V,,RECORDED,case016.log,CIRCUIT_SIM
+rail_max,case016,3.29967,V,,RECORDED,case016.log,CIRCUIT_SIM
+ripple,case016,0.0,V,,RECORDED,case016.log,CIRCUIT_SIM
+load_high,case016,0.4,A,,RECORDED,case016.log,CIRCUIT_SIM
+pin_peak,case016,1.72024,W,,RECORDED,case016.log,CIRCUIT_SIM
+ploss_peak,case016,0.401293,W,,RECORDED,case016.log,CIRCUIT_SIM
+headroom_min,case016,0.735879,V,,RECORDED,case016.log,CIRCUIT_SIM
+rail_5pct,case016,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case016.log,CIRCUIT_SIM
+static_equation_error,case016,2.1762502910860348e-10,V,<=1e-5,PASS,case016.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case016,0.0,s,static-model-only,RECORDED,case016.raw,CIRCUIT_SIM
+rail_min,case017,3.29736,V,,RECORDED,case017.log,CIRCUIT_SIM
+rail_max,case017,3.29967,V,,RECORDED,case017.log,CIRCUIT_SIM
+ripple,case017,0.0,V,,RECORDED,case017.log,CIRCUIT_SIM
+load_high,case017,0.4,A,,RECORDED,case017.log,CIRCUIT_SIM
+pin_peak,case017,2.00043,W,,RECORDED,case017.log,CIRCUIT_SIM
+ploss_peak,case017,0.681382,W,,RECORDED,case017.log,CIRCUIT_SIM
+headroom_min,case017,1.53596,V,,RECORDED,case017.log,CIRCUIT_SIM
+rail_5pct,case017,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case017.log,CIRCUIT_SIM
+static_equation_error,case017,2.1762680546544289e-10,V,<=1e-5,PASS,case017.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case017,0.0,s,static-model-only,RECORDED,case017.raw,CIRCUIT_SIM
+rail_min,case018,3.29736,V,,RECORDED,case018.log,CIRCUIT_SIM
+rail_max,case018,3.29967,V,,RECORDED,case018.log,CIRCUIT_SIM
+ripple,case018,0.0,V,,RECORDED,case018.log,CIRCUIT_SIM
+load_high,case018,0.4,A,,RECORDED,case018.log,CIRCUIT_SIM
+pin_peak,case018,2.00043,W,,RECORDED,case018.log,CIRCUIT_SIM
+ploss_peak,case018,0.681382,W,,RECORDED,case018.log,CIRCUIT_SIM
+headroom_min,case018,1.43596,V,,RECORDED,case018.log,CIRCUIT_SIM
+rail_5pct,case018,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case018.log,CIRCUIT_SIM
+static_equation_error,case018,2.1762680546544289e-10,V,<=1e-5,PASS,case018.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case018,0.0,s,static-model-only,RECORDED,case018.raw,CIRCUIT_SIM
+rail_min,case019,3.29736,V,,RECORDED,case019.log,CIRCUIT_SIM
+rail_max,case019,3.29967,V,,RECORDED,case019.log,CIRCUIT_SIM
+ripple,case019,0.0,V,,RECORDED,case019.log,CIRCUIT_SIM
+load_high,case019,0.4,A,,RECORDED,case019.log,CIRCUIT_SIM
+pin_peak,case019,2.00035,W,,RECORDED,case019.log,CIRCUIT_SIM
+ploss_peak,case019,0.681355,W,,RECORDED,case019.log,CIRCUIT_SIM
+headroom_min,case019,1.53596,V,,RECORDED,case019.log,CIRCUIT_SIM
+rail_5pct,case019,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case019.log,CIRCUIT_SIM
+static_equation_error,case019,2.1762502910860348e-10,V,<=1e-5,PASS,case019.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case019,0.0,s,static-model-only,RECORDED,case019.raw,CIRCUIT_SIM
+rail_min,case020,3.29736,V,,RECORDED,case020.log,CIRCUIT_SIM
+rail_max,case020,3.29967,V,,RECORDED,case020.log,CIRCUIT_SIM
+ripple,case020,0.0,V,,RECORDED,case020.log,CIRCUIT_SIM
+load_high,case020,0.4,A,,RECORDED,case020.log,CIRCUIT_SIM
+pin_peak,case020,2.00035,W,,RECORDED,case020.log,CIRCUIT_SIM
+ploss_peak,case020,0.681355,W,,RECORDED,case020.log,CIRCUIT_SIM
+headroom_min,case020,1.43596,V,,RECORDED,case020.log,CIRCUIT_SIM
+rail_5pct,case020,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case020.log,CIRCUIT_SIM
+static_equation_error,case020,2.1762502910860348e-10,V,<=1e-5,PASS,case020.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case020,0.0,s,static-model-only,RECORDED,case020.raw,CIRCUIT_SIM
+rail_min,case021,3.29736,V,,RECORDED,case021.log,CIRCUIT_SIM
+rail_max,case021,3.29967,V,,RECORDED,case021.log,CIRCUIT_SIM
+ripple,case021,0.0,V,,RECORDED,case021.log,CIRCUIT_SIM
+load_high,case021,0.4,A,,RECORDED,case021.log,CIRCUIT_SIM
+pin_peak,case021,2.0003,W,,RECORDED,case021.log,CIRCUIT_SIM
+ploss_peak,case021,0.681339,W,,RECORDED,case021.log,CIRCUIT_SIM
+headroom_min,case021,1.53582,V,,RECORDED,case021.log,CIRCUIT_SIM
+rail_5pct,case021,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case021.log,CIRCUIT_SIM
+static_equation_error,case021,2.1762680546544289e-10,V,<=1e-5,PASS,case021.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case021,0.0,s,static-model-only,RECORDED,case021.raw,CIRCUIT_SIM
+rail_min,case022,3.29736,V,,RECORDED,case022.log,CIRCUIT_SIM
+rail_max,case022,3.29967,V,,RECORDED,case022.log,CIRCUIT_SIM
+ripple,case022,0.0,V,,RECORDED,case022.log,CIRCUIT_SIM
+load_high,case022,0.4,A,,RECORDED,case022.log,CIRCUIT_SIM
+pin_peak,case022,2.0003,W,,RECORDED,case022.log,CIRCUIT_SIM
+ploss_peak,case022,0.681339,W,,RECORDED,case022.log,CIRCUIT_SIM
+headroom_min,case022,1.43582,V,,RECORDED,case022.log,CIRCUIT_SIM
+rail_5pct,case022,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case022.log,CIRCUIT_SIM
+static_equation_error,case022,2.1762680546544289e-10,V,<=1e-5,PASS,case022.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case022,0.0,s,static-model-only,RECORDED,case022.raw,CIRCUIT_SIM
+rail_min,case023,3.29736,V,,RECORDED,case023.log,CIRCUIT_SIM
+rail_max,case023,3.29967,V,,RECORDED,case023.log,CIRCUIT_SIM
+ripple,case023,0.0,V,,RECORDED,case023.log,CIRCUIT_SIM
+load_high,case023,0.4,A,,RECORDED,case023.log,CIRCUIT_SIM
+pin_peak,case023,2.00028,W,,RECORDED,case023.log,CIRCUIT_SIM
+ploss_peak,case023,0.681332,W,,RECORDED,case023.log,CIRCUIT_SIM
+headroom_min,case023,1.53588,V,,RECORDED,case023.log,CIRCUIT_SIM
+rail_5pct,case023,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case023.log,CIRCUIT_SIM
+static_equation_error,case023,2.1762502910860348e-10,V,<=1e-5,PASS,case023.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case023,0.0,s,static-model-only,RECORDED,case023.raw,CIRCUIT_SIM
+rail_min,case024,3.29736,V,,RECORDED,case024.log,CIRCUIT_SIM
+rail_max,case024,3.29967,V,,RECORDED,case024.log,CIRCUIT_SIM
+ripple,case024,0.0,V,,RECORDED,case024.log,CIRCUIT_SIM
+load_high,case024,0.4,A,,RECORDED,case024.log,CIRCUIT_SIM
+pin_peak,case024,2.00028,W,,RECORDED,case024.log,CIRCUIT_SIM
+ploss_peak,case024,0.681332,W,,RECORDED,case024.log,CIRCUIT_SIM
+headroom_min,case024,1.43588,V,,RECORDED,case024.log,CIRCUIT_SIM
+rail_5pct,case024,3.29736,V,3.135<=rail_min; rail_max<=3.465,PASS,case024.log,CIRCUIT_SIM
+static_equation_error,case024,2.1762502910860348e-10,V,<=1e-5,PASS,case024.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case024,0.0,s,static-model-only,RECORDED,case024.raw,CIRCUIT_SIM
+rail_min,case025,3.2967,V,,RECORDED,case025.log,CIRCUIT_SIM
+rail_max,case025,3.29967,V,,RECORDED,case025.log,CIRCUIT_SIM
+ripple,case025,0.0,V,,RECORDED,case025.log,CIRCUIT_SIM
+load_high,case025,0.5,A,,RECORDED,case025.log,CIRCUIT_SIM
+pin_peak,case025,2.50031,W,,RECORDED,case025.log,CIRCUIT_SIM
+ploss_peak,case025,0.851936,W,,RECORDED,case025.log,CIRCUIT_SIM
+headroom_min,case025,1.36977,V,,RECORDED,case025.log,CIRCUIT_SIM
+rail_5pct,case025,3.2967,V,3.135<=rail_min; rail_max<=3.465,PASS,case025.log,CIRCUIT_SIM
+static_equation_error,case025,2.1758150836603818e-10,V,<=1e-5,PASS,case025.raw,CIRCUIT_SIM
+settling_1pct_after_load_edge,case025,0.0,s,static-model-only,RECORDED,case025.raw,CIRCUIT_SIM

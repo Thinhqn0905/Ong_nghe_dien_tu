@@ -1,0 +1,24 @@
+{
+  "status": "TOOL_CHECK_PASS",
+  "checked_utc": "2026-11-28T14:05:23.123566+00:00",
+  "checks": [
+    "72 thermal table values equal CSV after rounding down",
+    "local Markdown links resolve",
+    "all Markdown tables have consistent column count",
+    "Python entry syntax parses"
+  ],
+  "inputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\hardware\\schematic\\reset_power_notes\\C06_ap2112_thermal_limits.md",
+      "sha256": "7455c4248fad6e1f7ae64888d473419394a8778cbcee763c451afceb55c0a7fb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\hardware\\schematic\\reset_power_notes\\C07_adc_error_budget.md",
+      "sha256": "06e3413caadad6cf081682f182ab311e9ed4bc0f9986d05381a9b48931a03d8d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-budget\\reports\\handoff\\wave3_power-budget.md",
+      "sha256": "141e5c537c6018d84c1f5a1281e4f9b95234d490a8bbfce8e122fcee3b2f7273"
+    }
+  ]
+}

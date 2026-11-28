@@ -1,0 +1,3590 @@
+[
+  {
+    "case": "case001",
+    "kind": "ramp",
+    "ramp": 0.0001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.3201,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13001220603763966,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13001220603763966,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.002237590057604058,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285350623641,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 1.0135688349816041e-05,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case002",
+    "kind": "ramp",
+    "ramp": 0.0001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.3201,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.1300139559157345,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.1300139559157345,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.003445831644324075,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532685462515,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 9.58688614371983e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case003",
+    "kind": "ramp",
+    "ramp": 0.0001,
+    "VT": 3.0184,
+    "TD": 0.27,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.3201,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2700122060376132,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2700122060376132,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.002237590057604058,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285350623641,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 1.0135688323420489e-05,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case004",
+    "kind": "ramp",
+    "ramp": 0.0001,
+    "VT": 3.0184,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.3201,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2700139559157082,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2700139559157082,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.003445831644324075,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532685462515,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 9.586886117352034e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case005",
+    "kind": "ramp",
+    "ramp": 0.0001,
+    "VT": 3.1416,
+    "TD": 0.13,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.3201,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13001220603763966,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13001220603763966,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.002237590057604058,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285350623641,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 6.36875501650036e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case006",
+    "kind": "ramp",
+    "ramp": 0.0001,
+    "VT": 3.1416,
+    "TD": 0.13,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.3201,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.1300139559157345,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.1300139559157345,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.003445831644324075,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532685462515,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 5.797552810410389e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case007",
+    "kind": "ramp",
+    "ramp": 0.0001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.3201,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2700122060376132,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2700122060376132,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.002237590057604058,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285350623641,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 6.368754990049297e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case008",
+    "kind": "ramp",
+    "ramp": 0.0001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.3201,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2700139559157082,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2700139559157082,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.003445831644324075,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532685462515,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 5.797552784014837e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case009",
+    "kind": "ramp",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.321,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13002592421945747,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13002592421945747,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.001874616111888525,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364284953486403,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 1.1426888349458375e-05,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case010",
+    "kind": "ramp",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.321,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13002767409755234,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13002767409755234,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0030810523322756644,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532608326924,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 5.9388861433640194e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case011",
+    "kind": "ramp",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.27,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.321,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2700259242194323,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2700259242194323,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.001874616111888525,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364284953486403,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 1.1426888324228557e-05,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case012",
+    "kind": "ramp",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.321,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27002767409752715,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27002767409752715,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0030810523322756644,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532608326924,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 5.938886118161957e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case013",
+    "kind": "ramp",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.13,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.321,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13006592421945748,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13006592421945748,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.001874616111888525,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364284953486403,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 1.3757555016147283e-05,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case014",
+    "kind": "ramp",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.13,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.321,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13004767409755233,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13004767409755233,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0030810523322756644,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532608326924,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 1.1954447189932438e-05,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case015",
+    "kind": "ramp",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.321,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2700659242194323,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2700659242194323,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.001874616111888525,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364284953486403,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 1.375755499094522e-05,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case016",
+    "kind": "ramp",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.321,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27004767409752717,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27004767409752717,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0030810523322756644,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532608326924,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 1.19544472151345e-05,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case017",
+    "kind": "ramp",
+    "ramp": 0.01,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.33,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.1301441060376362,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.1301441060376362,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.004292492709751466,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.636428564012462,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 5.338888346390069e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case018",
+    "kind": "ramp",
+    "ramp": 0.01,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.33,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13018585591573098,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13018585591573098,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.001747890170846163,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532701971413,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 9.541113859784511e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case019",
+    "kind": "ramp",
+    "ramp": 0.01,
+    "VT": 3.0184,
+    "TD": 0.27,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.33,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27014410603762246,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27014410603762246,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.004292492709751466,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.636428564012462,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 5.338888332595548e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case020",
+    "kind": "ramp",
+    "ramp": 0.01,
+    "VT": 3.0184,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.33,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27018585591571737,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27018585591571737,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.001747890170846163,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532701971413,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 9.541113873412499e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case021",
+    "kind": "ramp",
+    "ramp": 0.01,
+    "VT": 3.1416,
+    "TD": 0.13,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.33,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.130524106037636,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.130524106037636,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.004292492709751466,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.636428564012462,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 8.64555501284281e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case022",
+    "kind": "ramp",
+    "ramp": 0.01,
+    "VT": 3.1416,
+    "TD": 0.13,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.33,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13056585591573086,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13056585591573086,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.001747890170846163,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532701971413,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 8.474447193262957e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case023",
+    "kind": "ramp",
+    "ramp": 0.01,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.33,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27052410603762284,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27052410603762284,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.004292492709751466,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.636428564012462,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 8.645554999631155e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case024",
+    "kind": "ramp",
+    "ramp": 0.01,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.33,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2705658559157178,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2705658559157178,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.001747890170846163,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532701971413,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 8.474447206363589e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case025",
+    "kind": "ramp",
+    "ramp": 0.05,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.37,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13070046967398716,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13070046967398716,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.040656132946072,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285701160335,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 9.392221667015033e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case026",
+    "kind": "ramp",
+    "ramp": 0.05,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.37,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.1309622195520819,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.1309622195520819,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.03811152207927876,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532710295417,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 5.007780539190154e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case027",
+    "kind": "ramp",
+    "ramp": 0.05,
+    "VT": 3.0184,
+    "TD": 0.27,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.37,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27070046967402467,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27070046967402467,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.040656132946072,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285701160335,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 9.39222170448506e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case028",
+    "kind": "ramp",
+    "ramp": 0.05,
+    "VT": 3.0184,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.37,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2709622195521198,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2709622195521198,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.03811152207927876,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532710295417,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 5.007780501331549e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case029",
+    "kind": "ramp",
+    "ramp": 0.05,
+    "VT": 3.1416,
+    "TD": 0.13,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.37,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13258046967398646,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13258046967398646,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.040656132946072,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285701160335,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 5.925554999647309e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case030",
+    "kind": "ramp",
+    "ramp": 0.05,
+    "VT": 3.1416,
+    "TD": 0.13,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.37,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13286221955208113,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13286221955208113,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.03811152207927876,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532710295417,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 3.2555279338986054e-07,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case031",
+    "kind": "ramp",
+    "ramp": 0.05,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.37,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27258046967402655,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27258046967402655,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.040656132946072,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285701160335,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 5.925555039754116e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case032",
+    "kind": "ramp",
+    "ramp": 0.05,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.37,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2728622195521217,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2728622195521217,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.03811152207927876,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532710295417,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 3.255528339685121e-07,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case033",
+    "kind": "ramp",
+    "ramp": 0.1,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.42000000000000004,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.1313859242194128,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.1313859242194128,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.08611067437196498,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285708789801,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 4.45888830477581e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case034",
+    "kind": "ramp",
+    "ramp": 0.1,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.42000000000000004,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13192767409750744,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13192767409750744,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.08356606788743264,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532711335917,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 4.341113901545901e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case035",
+    "kind": "ramp",
+    "ramp": 0.1,
+    "VT": 3.0184,
+    "TD": 0.27,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.42000000000000004,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27138592421951446,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27138592421951446,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.08611067437196498,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285708789801,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 4.458888406388972e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case036",
+    "kind": "ramp",
+    "ramp": 0.1,
+    "VT": 3.0184,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.42000000000000004,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27192767409760976,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27192767409760976,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.08356606788743264,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532711335917,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 4.341113799266605e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case037",
+    "kind": "ramp",
+    "ramp": 0.1,
+    "VT": 3.1416,
+    "TD": 0.13,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.42000000000000004,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13516592421941137,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13516592421941137,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.08611067437196498,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285708789801,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 1.7525554970004853e-05,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case038",
+    "kind": "ramp",
+    "ramp": 0.1,
+    "VT": 3.1416,
+    "TD": 0.13,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.42000000000000004,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.1357276740975059,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.1357276740975059,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.08356606788743264,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532711335917,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 6.325552763641884e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case039",
+    "kind": "ramp",
+    "ramp": 0.1,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.42000000000000004,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27516592421951824,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27516592421951824,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.08611067437196498,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285708789801,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 1.7525555076836064e-05,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case040",
+    "kind": "ramp",
+    "ramp": 0.1,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.42000000000000004,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27572767409761356,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27572767409761356,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.08356606788743264,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532711335917,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 6.325552871222495e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case041",
+    "kind": "ramp",
+    "ramp": 0.5,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.8200000000000001,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13690956058317066,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13690956058317066,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.44974705196900977,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285714893372,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 4.9922217596476415e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case042",
+    "kind": "ramp",
+    "ramp": 0.5,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.8200000000000001,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13965131046126822,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13965131046126822,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.4472024368369411,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532712168317,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 9.922195561840041e-07,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case043",
+    "kind": "ramp",
+    "ramp": 0.5,
+    "VT": 3.0184,
+    "TD": 0.27,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.8200000000000001,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2769095605833107,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2769095605833107,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.44974705196900977,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285714893372,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 4.992221899535743e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case044",
+    "kind": "ramp",
+    "ramp": 0.5,
+    "VT": 3.0184,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.8200000000000001,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27965131046140823,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27965131046140823,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.4472024368369411,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532712168317,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 9.922196961831276e-07,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case045",
+    "kind": "ramp",
+    "ramp": 0.5,
+    "VT": 3.1416,
+    "TD": 0.13,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.8200000000000001,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.15572956058318949,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.15572956058318949,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.44974705196900977,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285714893372,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 9.67444488819691e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case046",
+    "kind": "ramp",
+    "ramp": 0.5,
+    "VT": 3.1416,
+    "TD": 0.13,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.8200000000000001,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.15859131046128716,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.15859131046128716,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.4472024368369411,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532712168317,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 5.6744470915415235e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case047",
+    "kind": "ramp",
+    "ramp": 0.5,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.009,
+    "TP": 3e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.8200000000000001,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2957295605833295,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2957295605833295,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.44974705196900977,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285714893372,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 9.674444748197786e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case048",
+    "kind": "ramp",
+    "ramp": 0.5,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 5e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.8200000000000001,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2985913104614272,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2985913104614272,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.4472024368369411,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532712168317,
+        "status": "PASS"
+      },
+      "timeout_equation_error": {
+        "value": 5.674446951431378e-06,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case049",
+    "kind": "nonlinear",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009000000000000001,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2308216817952399,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2308216817952399,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.10554962574846603,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.5592856474319275,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case050",
+    "kind": "nonlinear",
+    "ramp": 0.001,
+    "VT": 3.08,
+    "TD": 0.2,
+    "HYS": 0.012,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 10000.0,
+    "CVAL": 1e-09,
+    "CRC": 1e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.32630254675271875,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.32630254675271875,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.10495233898927643,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.5608490309231607,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case051",
+    "kind": "nonlinear",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 4.9999999999999996e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.42194343167352566,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.42194343167352566,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": -0.10434319066965339,
+        "status": "FAIL"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.5623831686102769,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case052",
+    "kind": "power_cycle",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009000000000000001,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13002592421945747,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13002132353236773,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.001874616111888525,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.510559432453272,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case053",
+    "kind": "power_cycle",
+    "ramp": 0.001,
+    "VT": 3.08,
+    "TD": 0.2,
+    "HYS": 0.012,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 10000.0,
+    "CVAL": 1e-09,
+    "CRC": 1e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.20004678917681376,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.20000684968027005,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.002471899746279734,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6257113231700366,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case054",
+    "kind": "power_cycle",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 4.9999999999999996e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27004767409752717,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2700170002261922,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0030810523322756644,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.5329100925087104,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case055",
+    "kind": "brownout",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009000000000000001,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13002592421945747,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13000775530148456,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.001874616111888525,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.5592857144732077,
+        "status": "PASS"
+      },
+      "reset_low_width": {
+        "value": 0.14997419851990196,
+        "status": "PASS"
+      },
+      "assert_to_vil_latency": {
+        "value": 3.380678158260153e-05,
+        "status": "RECORDED"
+      }
+    }
+  },
+  {
+    "case": "case056",
+    "kind": "brownout",
+    "ramp": 0.001,
+    "VT": 3.08,
+    "TD": 0.2,
+    "HYS": 0.012,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 10000.0,
+    "CVAL": 1e-09,
+    "CRC": 1e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.20004678917681376,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2000082895378521,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.002471899746279734,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.5608490567896047,
+        "status": "PASS"
+      },
+      "reset_low_width": {
+        "value": 0.21997575533903302,
+        "status": "PASS"
+      },
+      "assert_to_vil_latency": {
+        "value": 3.2784198819080235e-05,
+        "status": "RECORDED"
+      }
+    }
+  },
+  {
+    "case": "case057",
+    "kind": "brownout",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 4.9999999999999996e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27004767409752717,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2700247682443747,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0030810523322756644,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.5623831777542911,
+        "status": "PASS"
+      },
+      "reset_low_width": {
+        "value": 0.2899735217763086,
+        "status": "PASS"
+      },
+      "assert_to_vil_latency": {
+        "value": 5.149646806612562e-05,
+        "status": "RECORDED"
+      }
+    }
+  },
+  {
+    "case": "case058",
+    "kind": "load_dip",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009000000000000001,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.85,
+    "STEP": 2e-06,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13001617191660841,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.1300027576051671,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0018746114456991156,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285716419263,
+        "status": "PASS"
+      },
+      "reset_low_width": {
+        "value": 0.13016901301601352,
+        "status": "PASS"
+      },
+      "assert_to_vil_latency": {
+        "value": 3.399458915354092e-05,
+        "status": "RECORDED"
+      }
+    }
+  },
+  {
+    "case": "case059",
+    "kind": "load_dip",
+    "ramp": 0.001,
+    "VT": 3.08,
+    "TD": 0.2,
+    "HYS": 0.012,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 10000.0,
+    "CVAL": 1e-09,
+    "CRC": 1e-06,
+    "STOP": 0.85,
+    "STEP": 2e-06,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.20003867286427202,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.20000346285100246,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0024718961708865917,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6382075473812745,
+        "status": "PASS"
+      },
+      "reset_low_width": {
+        "value": 0.20016845471828382,
+        "status": "PASS"
+      },
+      "assert_to_vil_latency": {
+        "value": 3.525813271859635e-05,
+        "status": "RECORDED"
+      }
+    }
+  },
+  {
+    "case": "case060",
+    "kind": "load_dip",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 4.9999999999999996e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.85,
+    "STEP": 2e-06,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2700591898719902,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27000411716277073,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0030810535304298245,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532712376417,
+        "status": "PASS"
+      },
+      "reset_low_width": {
+        "value": 0.2701479884486474,
+        "status": "PASS"
+      },
+      "assert_to_vil_latency": {
+        "value": 5.63787141232841e-05,
+        "status": "RECORDED"
+      }
+    }
+  },
+  {
+    "case": "case061",
+    "kind": "short_glitch",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009000000000000001,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.85,
+    "STEP": 2e-06,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13001617191660841,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13001617191660841,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0018746114456991156,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364285716419263,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case062",
+    "kind": "short_glitch",
+    "ramp": 0.001,
+    "VT": 3.08,
+    "TD": 0.2,
+    "HYS": 0.012,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 10000.0,
+    "CVAL": 1e-09,
+    "CRC": 1e-06,
+    "STOP": 0.85,
+    "STEP": 2e-06,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.20003867286427202,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.20003867286427202,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0024718961708865917,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6382075473812745,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case063",
+    "kind": "short_glitch",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 4.9999999999999996e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.85,
+    "STEP": 2e-06,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2700591898719902,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2700591898719902,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0030810535304298245,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532712376417,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case064",
+    "kind": "noise_hysteresis",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009000000000000001,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13002592421945747,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13002592421945747,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.001874616111888525,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364284953486403,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case065",
+    "kind": "noise_hysteresis",
+    "ramp": 0.001,
+    "VT": 3.08,
+    "TD": 0.2,
+    "HYS": 0.012,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 10000.0,
+    "CVAL": 1e-09,
+    "CRC": 1e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.20004678917681376,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.20004678917681376,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.002471899746279734,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6382075179467006,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case066",
+    "kind": "noise_hysteresis",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 4.9999999999999996e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27004767409752717,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27004767409752717,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0030810523322756644,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532608326924,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case067",
+    "kind": "noise_crossing",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009000000000000001,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13002592421945747,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13002592421945747,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.001874616111888525,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.5742556623795207,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case068",
+    "kind": "noise_crossing",
+    "ramp": 0.001,
+    "VT": 3.08,
+    "TD": 0.2,
+    "HYS": 0.012,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 10000.0,
+    "CVAL": 1e-09,
+    "CRC": 1e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.20004678917681376,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.20004678917681376,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.002471899746279734,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.5849289271807872,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case069",
+    "kind": "noise_crossing",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 4.9999999999999996e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27004767409752717,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27004767409752717,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0030810523322756644,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.5955132764664846,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case070",
+    "kind": "manual",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009000000000000001,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8.000000000000001e-10,
+    "CRC": 8e-07,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13002592421945747,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13002592421945747,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.001874616111888525,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6364284953486403,
+        "status": "PASS"
+      },
+      "manual_low_max": {
+        "value": 0.003326473368512062,
+        "status": "PASS"
+      },
+      "manual_low_width": {
+        "value": 0.005002265866928146,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case071",
+    "kind": "manual",
+    "ramp": 0.001,
+    "VT": 3.08,
+    "TD": 0.2,
+    "HYS": 0.012,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 10000.0,
+    "CVAL": 1e-09,
+    "CRC": 1e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.20004678917681376,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.20004678917681376,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.002471899746279734,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6382075179467006,
+        "status": "PASS"
+      },
+      "manual_low_max": {
+        "value": 0.003293207023458335,
+        "status": "PASS"
+      },
+      "manual_low_width": {
+        "value": 0.00500286330318267,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case072",
+    "kind": "manual",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 4.9999999999999996e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-09,
+    "CRC": 1.2e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.27004767409752717,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.27004767409752717,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0030810523322756644,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 0.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 1.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": -0.6399532608326924,
+        "status": "PASS"
+      },
+      "manual_low_max": {
+        "value": 0.003260598875067116,
+        "status": "PASS"
+      },
+      "manual_low_width": {
+        "value": 0.005003442436665728,
+        "status": "PASS"
+      }
+    }
+  },
+  {
+    "case": "case073",
+    "kind": "large_en_cap",
+    "ramp": 0.001,
+    "VT": 3.0184,
+    "TD": 0.13,
+    "HYS": 0.009000000000000001,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 9900.0,
+    "CVAL": 8e-07,
+    "CRC": 8e-07,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.13182561509662397,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.13182561509662397,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0018746199577875612,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": 0.0643691621844894,
+        "status": "FAIL"
+      },
+      "reset_low_width": {
+        "value": 0.1466040894864103,
+        "status": "PASS"
+      },
+      "assert_to_vil_latency": {
+        "value": 0.005222016519423112,
+        "status": "RECORDED"
+      }
+    }
+  },
+  {
+    "case": "case074",
+    "kind": "large_en_cap",
+    "ramp": 0.001,
+    "VT": 3.08,
+    "TD": 0.2,
+    "HYS": 0.012,
+    "TP": 2.9999999999999997e-05,
+    "RVAL": 10000.0,
+    "CVAL": 1e-06,
+    "CRC": 1e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.20232795221389838,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.20230819312320558,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0024719035912514516,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": 0.444124218376429,
+        "status": "FAIL"
+      },
+      "reset_low_width": {
+        "value": 0.21580790586956233,
+        "status": "PASS"
+      },
+      "assert_to_vil_latency": {
+        "value": 0.006500537253643246,
+        "status": "RECORDED"
+      }
+    }
+  },
+  {
+    "case": "case075",
+    "kind": "large_en_cap",
+    "ramp": 0.001,
+    "VT": 3.1416,
+    "TD": 0.27,
+    "HYS": 0.015,
+    "TP": 4.9999999999999996e-05,
+    "RVAL": 10100.0,
+    "CVAL": 1.2e-06,
+    "CRC": 1.2e-06,
+    "STOP": 0.85,
+    "STEP": 2e-05,
+    "metrics": {
+      "supervisor_startup_margin": {
+        "value": 0.2728617561600462,
+        "status": "PASS"
+      },
+      "all_release_stabilization_min": {
+        "value": 0.2728019970694183,
+        "status": "PASS"
+      },
+      "rc_only_startup_margin": {
+        "value": 0.0030810556467421035,
+        "status": "PASS"
+      },
+      "release_count": {
+        "value": 2.0,
+        "status": "RECORDED"
+      },
+      "assert_count": {
+        "value": 1.0,
+        "status": "RECORDED"
+      },
+      "event_count": {
+        "value": 2.0,
+        "status": "PASS"
+      },
+      "settled_vil_margin": {
+        "value": 0.726243592361213,
+        "status": "FAIL"
+      },
+      "reset_low_width": {
+        "value": 0.285012097751229,
+        "status": "PASS"
+      },
+      "assert_to_vil_latency": {
+        "value": 0.007790149318189332,
+        "status": "RECORDED"
+      }
+    }
+  }
+]

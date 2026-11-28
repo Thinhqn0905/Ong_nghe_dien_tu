@@ -1,0 +1,195 @@
+{
+  "run_id": "20261128T131700Z_TOOL_CHECK_fw_build",
+  "test_id": "TOOL_CHECK",
+  "case": "fw_build",
+  "evidence_level": "BUILD_PASS",
+  "started_utc": "2026-11-28T13:17:00+00:00",
+  "working_directory": "E:\\PROJECTS\\ong_nghe_wt\\bench-fw",
+  "command": [
+    "$env:IDF_TOOLS_PATH='E:\\Espressif\\tools'",
+    ". E:\\Espressif\\esp-idf-v6.1.1\\export.ps1",
+    "idf.py --version",
+    "python E:\\Espressif\\esp-idf-v6.1.1\\tools\\idf.py -C firmware/capture_i2s -B E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build/build -D SDKCONFIG=E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build/sdkconfig set-target esp32s3",
+    "python E:\\Espressif\\esp-idf-v6.1.1\\tools\\idf.py -C firmware/capture_i2s -B E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build/build -D SDKCONFIG=E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build/sdkconfig build",
+    [
+      "E:\\Espressif\\tools\\python_env\\idf6.1_py3.10_env\\Scripts\\python.exe",
+      "-m",
+      "esptool",
+      "--chip",
+      "esp32s3",
+      "image-info",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\build\\capture_i2s.bin"
+    ]
+  ],
+  "tool": {
+    "esp_idf": "v6.1.1",
+    "esp_idf_git_commit": "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "python": "3.10.11",
+    "python_executable": "E:\\Espressif\\tools\\python_env\\idf6.1_py3.10_env\\Scripts\\python.exe",
+    "python_env": "E:\\Espressif\\tools\\python_env\\idf6.1_py3.10_env",
+    "xtensa_esp_elf_gcc": "15.2.0 (esp-15.2.0_20251204)",
+    "cmake": "4.0.3",
+    "esptool": "5.7.0",
+    "ninja": "1.12.1",
+    "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\environment.txt"
+  },
+  "source": {
+    "git_head": "a99d563091873f10f1610dbe5a28f81085855d19",
+    "files": [
+      {
+        "path": "E:\\PROJECTS\\ong_nghe_wt\\bench-fw\\firmware\\capture_i2s\\CMakeLists.txt",
+        "sha256": "16187192dd7415ba812253992131cfcf8289f18a17af051a34d37d1509d99268",
+        "size_bytes": 174
+      },
+      {
+        "path": "E:\\PROJECTS\\ong_nghe_wt\\bench-fw\\firmware\\capture_i2s\\sdkconfig.defaults",
+        "sha256": "6fb266aa1e99892aea0eb2913c29d66147c3764cf18d10dc6eafa569ca66b1b7",
+        "size_bytes": 33
+      },
+      {
+        "path": "E:\\PROJECTS\\ong_nghe_wt\\bench-fw\\firmware\\capture_i2s\\main\\CMakeLists.txt",
+        "sha256": "3ffbf1365fb4bf80767d1abf3dcc019ef4ebde55077d564491b34fd129e5f212",
+        "size_bytes": 150
+      },
+      {
+        "path": "E:\\PROJECTS\\ong_nghe_wt\\bench-fw\\firmware\\capture_i2s\\main\\Kconfig.projbuild",
+        "sha256": "247a7922a8606c963c644f1d168716867b376970a67117c85606f582baa3f8f1",
+        "size_bytes": 362
+      },
+      {
+        "path": "E:\\PROJECTS\\ong_nghe_wt\\bench-fw\\firmware\\capture_i2s\\main\\capture.c",
+        "sha256": "b9a7e4e18fc8d2c34013418f2f84f7af418dfba04e028790467c4cfaa2fba0c3",
+        "size_bytes": 4252
+      }
+    ]
+  },
+  "baseline_sha256": "4a5924a4d85074982babd301f978f24581591eee82a67fb012a1a5d02a65c927",
+  "inputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\bench-fw\\configs\\phase1.json",
+      "sha256": "4a5924a4d85074982babd301f978f24581591eee82a67fb012a1a5d02a65c927",
+      "size_bytes": 1239
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\bench-fw\\firmware\\capture_i2s\\CMakeLists.txt",
+      "sha256": "16187192dd7415ba812253992131cfcf8289f18a17af051a34d37d1509d99268",
+      "size_bytes": 174
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\bench-fw\\firmware\\capture_i2s\\sdkconfig.defaults",
+      "sha256": "6fb266aa1e99892aea0eb2913c29d66147c3764cf18d10dc6eafa569ca66b1b7",
+      "size_bytes": 33
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\bench-fw\\firmware\\capture_i2s\\main\\CMakeLists.txt",
+      "sha256": "3ffbf1365fb4bf80767d1abf3dcc019ef4ebde55077d564491b34fd129e5f212",
+      "size_bytes": 150
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\bench-fw\\firmware\\capture_i2s\\main\\Kconfig.projbuild",
+      "sha256": "247a7922a8606c963c644f1d168716867b376970a67117c85606f582baa3f8f1",
+      "size_bytes": 362
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\bench-fw\\firmware\\capture_i2s\\main\\capture.c",
+      "sha256": "b9a7e4e18fc8d2c34013418f2f84f7af418dfba04e028790467c4cfaa2fba0c3",
+      "size_bytes": 4252
+    }
+  ],
+  "parameters": {
+    "target": "esp32s3",
+    "flash_size_mb": 8,
+    "clean_build_dir": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\build",
+    "sample_rate_hz_nominal": 16000,
+    "slot_bits": 32,
+    "slots_per_frame": 2,
+    "mic_valid_bits": 24,
+    "bclk_hz_nominal": 1024000,
+    "active_slot": "left",
+    "i2s_format": "Philips"
+  },
+  "assumptions": [
+    "Th?ng s? I?S danh ??nh theo c?u h?nh firmware v? baseline."
+  ],
+  "outputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\export.log",
+      "sha256": "c94798fffa4e582631e14018d3f8aafd28909ec889790c53af42bd33ebae1d25",
+      "size_bytes": 1650
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\environment.txt",
+      "sha256": "360bf4fb3e9a2ef8f3be1ae8dc7d51eb61a3ea2ab3d2cc9053811fa7b4ebaa4b",
+      "size_bytes": 854
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\command.txt",
+      "sha256": "a836d306b5b19128a123a89aca0ba7ae489b4ca7b8387ed4d75019bcd490efae",
+      "size_bytes": 522
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\set-target.log",
+      "sha256": "f60d2d35a63eaee87b1f996b8703abffaefbb11d30d8328fa19698e7cfd57afd",
+      "size_bytes": 22944
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\build.log",
+      "sha256": "537275a42e324d34cecf39cb75e7f9652482bc5ad90d663c18ca5fe9f42f54a9",
+      "size_bytes": 143343
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\sdkconfig",
+      "sha256": "5e8fc65247415293a25ddc8c076d51adf12b2edd5db964dddeccc4cb0945e73e",
+      "size_bytes": 97262
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\image-info.log",
+      "sha256": "a5643b8b70000070159f391ed9d7719166c9ed7134a6dfc9bc71b271a6c432b6",
+      "size_bytes": 1535
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\metrics.csv",
+      "sha256": "4eb4ef45cc3a15981798538bd11b66164fcdab17ef397223c9aa1d652d134f04",
+      "size_bytes": 1442
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\build\\project_description.json",
+      "sha256": "e9689b37155e9635f5f710d4bc0ca61ddfe2ba158477e65d96861661059831d1",
+      "size_bytes": 256541
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\build\\flasher_args.json",
+      "sha256": "f0be23d2f7ae7eeaab7f944df13860b22899703e3afab5b5a60459a21fd45291",
+      "size_bytes": 937
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\build\\capture_i2s.elf",
+      "sha256": "b80464cc827e3d1d1bcad397d015fec1385559032181de02e934a923c0bb4a8e",
+      "size_bytes": 4209944
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\build\\capture_i2s.map",
+      "sha256": "1ff0f7065c28d9828cb29c0bafad0ca0ff178dfbb0bd395d0ca801d6b14292df",
+      "size_bytes": 3806473
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\build\\capture_i2s.bin",
+      "sha256": "ac550a790586f591128ebf6b0ee5141a9044f7a6d49253605ad1bee187f5bfe3",
+      "size_bytes": 225648
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\build\\bootloader\\bootloader.bin",
+      "sha256": "e70b6255872056990bd2ce45d88ca29a2bab31392094285225b2580790f6ee95",
+      "size_bytes": 20656
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T131700Z_TOOL_CHECK_fw_build\\build\\partition_table\\partition-table.bin",
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+      "size_bytes": 3072
+    }
+  ],
+  "outcome": "BUILD_PASS",
+  "limitations": [
+    "Ch?a n?p ESP32-S3. C?n T01?T03 ?? ?o clock, timing, packing DMA v? transport tr?n ph?n c?ng."
+  ]
+}

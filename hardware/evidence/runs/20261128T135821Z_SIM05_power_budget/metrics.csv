@@ -1,0 +1,14 @@
+metric,case,value,unit,limit,status,source_file,evidence_level
+tj_recomputed,case179,126.67486145332423,degC,<=125; absolute 150,FAIL,case179.raw,DERIVED
+tj_recomputed,case219,146.2847585571899,degC,<=125; absolute 150,FAIL,case219.raw,DERIVED
+tj_recomputed,case221,168.08134908465235,degC,<=125; absolute 150,FAIL,case221.raw,DERIVED
+tj_recomputed,case233,133.0305988594377,degC,<=125; absolute 150,FAIL,case233.raw,DERIVED
+tj_recomputed,case235,147.3736880703216,degC,<=125; absolute 150,FAIL,case235.raw,DERIVED
+tj_recomputed,case261,154.22854401920594,degC,<=125; absolute 150,FAIL,case261.raw,DERIVED
+tj_recomputed,case262,138.21798902136916,degC,<=125; absolute 150,FAIL,case262.raw,DERIVED
+known_absolute20ms_bound,3.9,0.1273332739692403,V,<=0.1,FAIL,adc_budget.csv,DERIVED
+full_adc_error,3.9,,V,<=0.1,BLOCKED,source_excerpts.txt,DERIVED
+known_absolute20ms_bound,4.0,0.12953177035579475,V,<=0.1,FAIL,adc_budget.csv,DERIVED
+full_adc_error,4.0,,V,<=0.1,BLOCKED,source_excerpts.txt,DERIVED
+rc_pulse_overread,case180,0.2346601623098783,V,recorded; no SAR,RECORDED,case180.raw,CIRCUIT_SIM
+rc_pulse_vin_min,case180,4.224942236848483,V,>=3.8,RECORDED,case180.raw,CIRCUIT_SIM

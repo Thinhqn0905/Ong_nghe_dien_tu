@@ -1,0 +1,9 @@
+metric,case,value,unit,limit,status,source_file,evidence_level
+z_peak,case001,62.831872117179046,ohm,,RECORDED,case001.log,CIRCUIT_SIM
+z_1k,case001,0.10000230261160267,ohm,,RECORDED,case001.log,CIRCUIT_SIM
+z_peak_frequency,case001,100000000.0,Hz,,RECORDED,case001.raw,CIRCUIT_SIM
+impedance_analytic_relative_error,case001,1.2225679977907787e-15,ratio,<=1e-6,PASS,case001.raw,CIRCUIT_SIM
+z_peak,case002,0.13629659302193606,ohm,,RECORDED,case002.log,CIRCUIT_SIM
+z_1k,case002,0.09998042994189532,ohm,,RECORDED,case002.log,CIRCUIT_SIM
+z_peak_frequency,case002,100000000.0,Hz,,RECORDED,case002.raw,CIRCUIT_SIM
+impedance_analytic_relative_error,case002,3.762180608307205e-15,ratio,<=1e-6,PASS,case002.raw,CIRCUIT_SIM

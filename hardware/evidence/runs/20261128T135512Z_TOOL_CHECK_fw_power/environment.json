@@ -1,0 +1,10 @@
+{
+    "ninja":  "1.12.1",
+    "esp_idf":  "ESP-IDF v6.1.1",
+    "idf_commit":  "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+    "cmake":  "cmake version 4.0.3",
+    "xtensa_gcc":  "xtensa-esp-elf-gcc.exe (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+    "host_gcc":  "gcc.exe (MinGW.org GCC-6.3.0-1) 6.3.0",
+    "esptool":  "5.7.0",
+    "python":  "Python 3.10.11"
+}

@@ -1,0 +1,1619 @@
+{
+  "run_id": "20261128T130646Z_SIM05_revb_boundary",
+  "test_id": "SIM05",
+  "revision": "B",
+  "evidence_level": "CIRCUIT_SIM",
+  "started_utc": "2026-11-28T13:06:46.897166+00:00",
+  "command": [
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "simulation/ltspice/tools/revb.py",
+    "SIM05-boundary"
+  ],
+  "source_commit": "548346dbb39c1ca0f5be3d3473732dbde98d0e1c",
+  "tool": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "2.0.2",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.8",
+    "ltspice": "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+    "ltspice_version": "LTspice 24.0.12 for Windows"
+  },
+  "inputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\tools\\revb.py",
+      "sha256": "398326a6e12fb6bb836d13c619497524f3083622ffa7ea180d45855d2e502b86"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\tools\\run.py",
+      "sha256": "6e74d8b84b040498cfb01d06fcbc7991cd0e55e14679209ebb3d8ea35be7e1ef"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\sim05_sources\\revb.cir",
+      "sha256": "8fd4eefbaccda0e366b2281651332399a40fd0973d779a87ec712eecefce33d6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\REVB.md",
+      "sha256": "3465e1d5bb21116f92dfe4530469f0f6e7abe384978fc4786e6670c51d089f2b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\flow\\wave3\\WAVE3_BRIEF.md",
+      "sha256": "0338cad5043bffbec906f89c99c20f39d41470c707c326c1676500cd23c771d8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\Instruction\\Evidence_Integrity.md",
+      "sha256": "6cef64228bdfa079ac7b90157b83f918e5a02044c5900ef03ed87d7c7df972a6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\docs\\02_output_contract.md",
+      "sha256": "c336f42b65175f84a27742b52c8478b1fb85d3bfd1634f69f1fc93eb79e7d252"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\configs\\phase1.json",
+      "sha256": "4a5924a4d85074982babd301f978f24581591eee82a67fb012a1a5d02a65c927"
+    },
+    {
+      "path": "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "sha256": "17f5efb978c0df2e164328b7352801fdc1ed0225827e41669bd9da25893fe96d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\TLV803E.pdf",
+      "sha256": "63952e401ebc990645372b4c55ca3a5235da84aa004d68fd91d1d9c42bf96a18"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\AP2112.pdf",
+      "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ESP32-S3-WROOM-1.pdf",
+      "sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\INMP441.pdf",
+      "sha256": "ddcc8ac55f9ff15e93760b5d01814bccbef0cebbb3857e0fb3954b2b4973d150"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\E91NA0426.pdf",
+      "sha256": "9168114bbb994df6e05f22ea4499dab7c78748199969ca002d53736616f1535c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ESP32-S3.pdf",
+      "sha256": "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\models\\ap2112_behavioral.lib",
+      "sha256": "b8e4f95a02b21ba2f782147d60014d544d57d7006a8c7f88316eb21606e655d2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\models\\ap2112_revb.lib",
+      "sha256": "ab2a54790e741b0b29f824a90a35048dae26bf02149a87d7317e0d1b1bea0ac5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\models\\tlv803e_behavioral.lib",
+      "sha256": "e44e7f7b434ab48bb0f0cd5210d787cf81a36c8a65556e8ab80def6af1c67e8a"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\ap2112_behavioral.lib",
+      "sha256": "b8e4f95a02b21ba2f782147d60014d544d57d7006a8c7f88316eb21606e655d2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\ap2112_revb.lib",
+      "sha256": "ab2a54790e741b0b29f824a90a35048dae26bf02149a87d7317e0d1b1bea0ac5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\battery_policy.csv",
+      "sha256": "df9b7f5225ba228f075655b8596ab1abe7a16685e5ef1ca5b8d9be87f0ae4197"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case001.cir",
+      "sha256": "dec32abb3881e415470afc5f16a8bafa0dbdad56eafd292819116a7ac9b787e7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case001.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case001.csv",
+      "sha256": "66ac4de803b336a6be43282e38216336e1de59f04a62f57385f2d716a9d21430"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case001.log",
+      "sha256": "dd2a21854ddf7006a14e68501908c9a51041adfc4a272f911dfa51feb7fa4eab"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case001.op.raw",
+      "sha256": "82de88ecedb4a17925ac10b592fb9045593cf9ca9751d506b0a8318440bdd9e6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case001.raw",
+      "sha256": "15510b988880ebf4288a05df9925ae2024375fbe08b69caea6ccb32fc0ee684b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case002.cir",
+      "sha256": "dec32abb3881e415470afc5f16a8bafa0dbdad56eafd292819116a7ac9b787e7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case002.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case002.csv",
+      "sha256": "66ac4de803b336a6be43282e38216336e1de59f04a62f57385f2d716a9d21430"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case002.log",
+      "sha256": "b3cb13e425a3e080e6bdcd38382a1d3fcf38d92e9b9b4a885192856739e44783"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case002.op.raw",
+      "sha256": "815f1d9413feebd436ff10bf82d8059e79a7db2c86326d0ad1ec53a25b52ec3e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case002.raw",
+      "sha256": "d59a0c5b71b9a8c54e04de62d4e60bd7c998993f5eef7a04fb068dfdad9b76f9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case003.cir",
+      "sha256": "7122cc4dbd075bdc0173180657044086845100299cc9e9b70997d547673d3d40"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case003.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case003.csv",
+      "sha256": "9df38fc7ef6166dccd2375785873cc1d50c1947a3456c93746a18500abc2ede7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case003.log",
+      "sha256": "4ce12cedc992787fa842ea26ae8b1991000ee25b359871ded51b576b5b7c41a9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case003.op.raw",
+      "sha256": "502e448bf61c4bb6232c26aa1c37426d8d84800bab3ba7c7e9755488383d1b39"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case003.raw",
+      "sha256": "74e7bf8123ab200859955173c82f4e0e9984325c416bca37cb29fb19ee5b0ab0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case004.cir",
+      "sha256": "b06834bf81560b9ac9aa0867b991ebb66e7e3a109a93fc85f09c6c9bd5fd8957"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case004.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case004.csv",
+      "sha256": "94b516bbebee76431e0de5cbe1f4958e95f0c67744bcb1cfb7067fa542af866a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case004.log",
+      "sha256": "6e745f44c4e448edf91ed8a65b718f2ba6d8a56a99add1bddd62ffbdf4dbccc7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case004.op.raw",
+      "sha256": "cfa2ca015239bc43e8f165f72c5eca22a32eb6d0efc7b5bea70008190e0eecf8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case004.raw",
+      "sha256": "cdbeda52747d1c83965a2e9fd2c695ef79381447f2509d745f4621603b6642eb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case005.cir",
+      "sha256": "e440ea43f3f07ec58b80dd2d2f7c098f872c8196795721360c54bbf2aa37246d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case005.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case005.csv",
+      "sha256": "13d6a76fa6151b702db881b0bfabe6977e0bfa66f460af0d6c84ed5c039522af"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case005.log",
+      "sha256": "969ec5918389436502e18d51b078689666dd6f3695eda1edcf6051454c7bfbc3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case005.op.raw",
+      "sha256": "e0bd7f4463ed3e0e02d6237431ac14fabd213171123e6221d64f8434ac5327f4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case005.raw",
+      "sha256": "c72989ec75101693d36c86f168b9f73567d6576cf602e1b5383387a39c2dae8b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case006.cir",
+      "sha256": "bc3594a9cd6f3b9a3c8cc083f8e051f8962b6d90cafe01ef93d170e204630e68"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case006.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case006.csv",
+      "sha256": "d00490c63b74c45f7d85d1346b5f02c2c81d09412b2a60c71ce4ac629ae8ea3e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case006.log",
+      "sha256": "e616198d6445024b49279c415a359f4a7102cdd7773aae886d996f3342da9db8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case006.op.raw",
+      "sha256": "f72cab1072b597e53fbfe10cc46b078fe32ae173bc7e7bbaac3a6af9a0bb37d3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case006.raw",
+      "sha256": "acad71cc9c50fbeccc883c66038ffa674aa7e7315850ec38bdf5b553e1140a95"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case007.cir",
+      "sha256": "234cf01ac3f92cef8154feafff5e1f0d90e6cb9e776563246055fa0b8c9fb513"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case007.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case007.csv",
+      "sha256": "fb1893c6ab547fd76788f67d252ea35ec26d299975111232f366cb9066a59c8d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case007.log",
+      "sha256": "8806061558647b49d35674f3eff58fedcb04b1c783a2d1f67638f7f2ff5a75be"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case007.op.raw",
+      "sha256": "d8df0307cea2d9552a5fbb1a9214480339e841e9a8e3b9f80a31a18d4a540008"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case007.pdf",
+      "sha256": "0f95db34e6d9e754e2e4b970069d2e35ebb7b24265c2b722f0bd2c8a8eddea70"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case007.png",
+      "sha256": "15b862f7cb83c675cc20009fae2c5fe5b99fdfc7d8a8de46b4505f5e39340a55"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case007.raw",
+      "sha256": "43ac57cc30d8445b0c0557dd47f3829d099d81fab613f618b27e157e9d59c99a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case008.cir",
+      "sha256": "1b26cfcb7f30608314b427397b42252961317b687aca75b7c001a2518cac9aad"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case008.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case008.csv",
+      "sha256": "9b16a4adf989bf0a72bfa31b5fcf5cbbfe499fa032e09bfac550951f13cb1f43"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case008.log",
+      "sha256": "070e80bfbf43e06af48bb9af1c63cbfce3551114398eb61351fee039b29fb132"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case008.op.raw",
+      "sha256": "9315cf592b0083ef8bd0b6f6085e14b06eff971c6a474a102304ddcaa60a9226"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case008.raw",
+      "sha256": "2490e03df020a585e88d02efded50e04960861e2d92b23eeafbece3342d4946b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case009.cir",
+      "sha256": "93c501a524e4b1332b9022fbbbd2d18337213cb016abdcc2438fb5508aba016a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case009.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case009.csv",
+      "sha256": "bfa1b1eb49486f64746483d3e105f93a5c26e0837583397a0f38641ee8842c31"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case009.log",
+      "sha256": "3907372b7d768c8d359ba53643bea30fd16d2ab50154a1358990772cdf3113fc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case009.op.raw",
+      "sha256": "2abde62db79dbcbfeaa2d50bd518120ef299f0d0a5b5a8034b735461d03450f2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case009.raw",
+      "sha256": "843d11a78bbf19aa56aa8a0016cfd35cca97bcd1a80f77572e501040a3670774"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case010.cir",
+      "sha256": "ee4d607b84a9770a678c58cb3da1c1b74ea6d2e4c00fd1ef5e137da3724ac5eb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case010.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case010.csv",
+      "sha256": "65841ea381d9f79bc10aea07a72e2c75eedde37836baf2a258f08f4a2ce937e5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case010.log",
+      "sha256": "99c24bcd56dd1681d90646f5a348a1b290628ab7a1af25e29a2ee53ff7fbd5ab"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case010.op.raw",
+      "sha256": "f05f371952d9d62d60359e8e05e0c5efa1eddacd05f2dff53c1b38567f2e8152"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case010.raw",
+      "sha256": "13c12e93c34bef5e0d4709831963067ad01bb9b809c3a6427b338a564afd5d20"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case011.cir",
+      "sha256": "04a60371302cef4e23dd295d69c04018e29484b6f0469262e266a9324e7f5044"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case011.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case011.csv",
+      "sha256": "e51f2f6f04783eb3591b41b4c03456883d6b5d0b214f22e2ae6f86d05a014c0d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case011.log",
+      "sha256": "6be571726c6711e3d129bbb4130234043b2fe6a900563e1833af43ed7e2dde92"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case011.op.raw",
+      "sha256": "802d4eef94be6828cf6fa5f52710646b82822e655d6401b76a086ad044230aa0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case011.raw",
+      "sha256": "4fd0ebf192a12685576d1a9db4eda864c8692990bca21a0ec49750ba4989f9c9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case012.cir",
+      "sha256": "b0f675c24522f769dae00046ba520d822c21554882e59680339fed72e88d8239"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case012.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case012.csv",
+      "sha256": "8074da16a46a9a4e40794d43c6bcc8e263db84fffe2b202c091b6df79f24cb87"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case012.log",
+      "sha256": "e38444079ba0223806443c93bba2d810cd803abdf6159fbd222d45f5e42bbca3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case012.op.raw",
+      "sha256": "c5494126b7dffa64fa325c86baa422a44fedb5a7ac682a42d31893ecf51593c9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case012.raw",
+      "sha256": "70bae425354ef92955255d41efcdfd9dc445622447cb8091def8609a7cb392d4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case013.cir",
+      "sha256": "fc456ed7a3bea51cafb910acf75195734bfffc84b87900cc85373fe2f32ea6be"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case013.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case013.csv",
+      "sha256": "422fe7e36ef5879f018062122f48efa0b4718336fed8fd19284237192f8055d2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case013.log",
+      "sha256": "0ad85aa955774e3cfcbd63675efbae188504223a7b18103f3e06c30146bb07d5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case013.op.raw",
+      "sha256": "6190eee235179879e258f8ab848b0e73ec5c29a53163db9423d8511e1d2d1080"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case013.raw",
+      "sha256": "1c66581b0c4cc08421aee9dbf94cdbb31e2c84e01927efa5235b697d3ec40447"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case014.cir",
+      "sha256": "f2df613a86228f7713ff99475159e6e78b3f2d3b38db85182f167fc8b9b8794d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case014.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case014.csv",
+      "sha256": "21f97bb9e8359566d34a572d376833a7209544d2eccc2ff410a348763904e347"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case014.log",
+      "sha256": "25de9a1636748a31ee877276675390a10b6f9e3417ca04f1276eb9ae7a4c0286"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case014.op.raw",
+      "sha256": "3f96dab328d7938dac38ca07ff167e9b0f0dec14569ea75b41469c09c357ce87"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case014.pdf",
+      "sha256": "a0ec670dedb11ef6d0cd16550883b80eac0b2bb468cc6edabf43e5b818d7dee3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case014.png",
+      "sha256": "e8970f423b26fc27942b7d57b4ee8435ad2c6f7f87291df43f2100bc3b18c023"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case014.raw",
+      "sha256": "7e7f3515262205a024083ccad5f87f9b1cb4f595702bba1b86c7a6d653cd7474"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case015.cir",
+      "sha256": "11ca12c5d4ab83d3c375ecb0467188cf22b146d3e02998d440ba4f617fb3af0a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case015.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case015.csv",
+      "sha256": "7f0a4b73d5dc24cc9293743748345d62a99cfe03f371fe39859f461bb7d11f04"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case015.log",
+      "sha256": "5b2d069e993f9e31d0810464761b312f24d53264c5ce243d4700b99ca297af02"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case015.op.raw",
+      "sha256": "4b98c6219d28c52d676bf812ebba604813d579437b62d364155f6f44bf933660"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case015.raw",
+      "sha256": "ad6773e0798f8f28bb8ae2788ea28d281026e7498cbeaac611b54c0f869722b4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case016.cir",
+      "sha256": "11ca12c5d4ab83d3c375ecb0467188cf22b146d3e02998d440ba4f617fb3af0a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case016.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case016.csv",
+      "sha256": "7f0a4b73d5dc24cc9293743748345d62a99cfe03f371fe39859f461bb7d11f04"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case016.log",
+      "sha256": "ba24f12e8b3c50ad46c5c4d1b686d6dfa751cf77dc5352f858874ba75bb9a92c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case016.op.raw",
+      "sha256": "8e7b3e03bda0601ee03a45e51933da854634e9c252880b9441740efa699a7c5a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case016.raw",
+      "sha256": "6756af4025d74cbe2186e6722d7432d3d8ff2eaed984b444082492c167f4d472"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case017.cir",
+      "sha256": "9a1df66287dcd9a5b6b9ad0a392a82733982d59f4b553f2cdcafd6d1b19e77ff"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case017.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case017.csv",
+      "sha256": "102eefe62b5558f5b5fb89f3032c42b7887045c419be1772462909ac7b323c0b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case017.log",
+      "sha256": "6052c6b1da2192f56a675095f2b0205377be168a555ccd02dc81210cbb2db438"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case017.op.raw",
+      "sha256": "4498168fc093f87bbbb0cb2cf731ea7967b783a50f14fdc9f606a36931dbc15b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case017.raw",
+      "sha256": "8cd3cd057e80794762ec1c47ef8a5293fcf68468c6f56b8c0ac4b84a71f3fbf8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case018.cir",
+      "sha256": "ca00a1db89a799fb22fac27929e166569f683b3ef4bcb36bc47af389f1cf591f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case018.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case018.csv",
+      "sha256": "0afb7d7a60f98e2b4012338bfa406915e91063f835084f174cf677d08a430976"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case018.log",
+      "sha256": "e39ad6c0b248076cf3e74b388716f2b762d4722152794bd67a69ca927166c43e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case018.op.raw",
+      "sha256": "010f539c19c103ef0cf5554849b8b55b5c36578f0ad4e22d749d6692c46dbdaf"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case018.raw",
+      "sha256": "c1729426ae7e42bcc5480110a5e349be88929918d0e1d125e072109db984c4da"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case019.cir",
+      "sha256": "b342d21279a32849b926db655ee8de730ff6284c45453305778fa2358b3e5935"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case019.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case019.csv",
+      "sha256": "fcd179affa17e975b03dc01589bc361c543e2921862463913618f7822f29a4c8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case019.log",
+      "sha256": "5f53386df4962d5b296c068dd37ad5e168888038d607e504bb6727988961cc17"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case019.op.raw",
+      "sha256": "bb84f28173e8a5d703208a60ecbf69b85d9495fdeeef8b2a6b67599a7ac7bbe6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case019.raw",
+      "sha256": "2b3cab47d27d0e8830f3b9c69e59bae05d8e6c462480ff38d9f3fac0c19eb023"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case020.cir",
+      "sha256": "f450520f1696cf49ce61d71e88d7444b013339fa384763e18373ae12acf68461"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case020.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case020.csv",
+      "sha256": "5c89581858daf57f18e206f6566f0b2136cbe1276a982b92ad6887e804c164f9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case020.log",
+      "sha256": "bdfb261e18fd1e23138dcd6b798659e9f167963bfc82e554d2c0d60f18d4e14b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case020.op.raw",
+      "sha256": "df9cfea24a78d37cbccf21142f382b09add11f21ff308ecfc08265b2d3a9c480"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case020.raw",
+      "sha256": "b64ed7710c70090b7900d80a9777a80d3201a83132a4eb8fa58955a9d4678f4e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case021.cir",
+      "sha256": "a1accaa5866a8d4517d863718c0ebcfb902758ab0fd06ec24f3b78f3b549fda0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case021.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case021.csv",
+      "sha256": "e3836f769aae34af0d817b7d10eb5f31b3291ef697e11d8c21326542dbfaa9a8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case021.log",
+      "sha256": "ac09b807c6bb696aad76d0726e32f83b7e300b18829b9d912f6650101e723cc3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case021.op.raw",
+      "sha256": "f87bc1c33d2ccdfc55840c9ad1d6e9f0fcdc9da31ab982bee06ef5bef9f97e49"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case021.pdf",
+      "sha256": "4bcd176d2e8f772b52829c897c001e1f3ac0a24dfb2d1d8127c6d5a01b595564"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case021.png",
+      "sha256": "a25c91e23235c08ce504d9c4f1013b45b8b6f76b191dd78d411a0fca46ece807"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case021.raw",
+      "sha256": "22974939ec1241ecc8fbe360fc7a2d2f6acabfe2e22eb5de4f6cad672a0403d6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case022.cir",
+      "sha256": "f3b8806b1e5493ad5e93c6ba148f455ca923c75ef9cb7b0a8b009523c86c6b5b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case022.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case022.csv",
+      "sha256": "bc21f55c5d5e97eabad4a7c1b63a44b8471f8590e07a165e1f985dce6b159ab3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case022.log",
+      "sha256": "8059393f44156b701cd474956e8f18ddcd3debdc15126576ccf71824b3eb1b18"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case022.op.raw",
+      "sha256": "b21e4a08bf28a1cfb26b42a1b15e76b4ca11b0c3bca4a04f11c61b007227563d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case022.raw",
+      "sha256": "333400f8f073e9cb375cbf91b6e95f14137488e2221d49ecba29951870855c8e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case023.cir",
+      "sha256": "b0704b7576fd22596cd7950c361982aba37cec982e38c546eb026d735df758cd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case023.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case023.csv",
+      "sha256": "b60b9b71e160697010b7a637bfaadb96d30a653adf5644b074aeaede1c208be5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case023.log",
+      "sha256": "dfb7429825b0eba0e5e404e19a3647e624ece46925a3af692f11015bd8469a11"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case023.op.raw",
+      "sha256": "9b22881b15af24abb1494bc55d5507595271cf285a3740c1ffe25ceb4bacecf5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case023.raw",
+      "sha256": "a54a8c21ffc8a5fde3648cd9c6f2b3c0887467f2c33dd5da768cbbfda952d6cd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case024.cir",
+      "sha256": "50eee5469778d0a03d1f2d411c184a41fd80633d8b44ca19de8af83e02fc18d3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case024.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case024.csv",
+      "sha256": "2959dce5aaf6f9913d6f5d16f2dc8b8eeda2435b848e571d51db36a58ece55f3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case024.log",
+      "sha256": "9af246985e7853ab087652ced1478f48682f88f13e9493b2da25d7cd239ef471"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case024.op.raw",
+      "sha256": "ccd2725e286a4ed4b57aa7482b597b642c3419b38122a2064247bbb68cadbb8c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case024.raw",
+      "sha256": "809cc148a1771b65dc8e744229626fa6d93297a36c585de465e0dd807bc329f5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case025.cir",
+      "sha256": "9754759c9c2564e308cc71c6ae4cfaeaee7978ff368d4f260e7309cbc24e3a3e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case025.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case025.csv",
+      "sha256": "60e134fd20a1c72ef22a278677602b5734bdb4d0cb542abf65474d740c952d97"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case025.log",
+      "sha256": "c8edc649bad8364a193de2578377758cdaf5e182003bfed0d28edc5021d1aee5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case025.op.raw",
+      "sha256": "e9dbde386625f471d877715b41b283d1f925edee36b04c3faca63039f8798b01"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case025.raw",
+      "sha256": "bb09ba1ff60bcddfceca975e9f2746b4f7759314b41b88d4781a9b9b13dde5a6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case026.cir",
+      "sha256": "308d3402b128dc268f4fc5790fe7a8dc5b20118e1a17b365a7f15d1d6fd13208"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case026.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case026.csv",
+      "sha256": "0074280bde8eea0eb0919c2c005e52875f948edb1da1493d3283c7bc20d6e028"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case026.log",
+      "sha256": "cca562df75f599ee54298156234af4d59b5160154b95117adbdb24fc431c8720"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case026.op.raw",
+      "sha256": "42ed19ba694470870281b8b5252c3b3de6b8e148f95ea197bf86c849f6dd1f02"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case026.raw",
+      "sha256": "29ec366da3dbfbf68ff764257a5e89eacab62d09d7c1ae97831fb433c891d67a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case027.cir",
+      "sha256": "cf879a62556f1ad6d0739a9ebe45088bf93dd52f77c83cccd5a1d71e20dec6c6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case027.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case027.csv",
+      "sha256": "bc6ed7065594689577a605b7a7f9fd81dd4ebfdc561657453d2fce98fdabcae8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case027.log",
+      "sha256": "413ff8e414cac9e46120adb927119f233f65743c1bbf6cce3ca8992d7e9bbf46"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case027.op.raw",
+      "sha256": "9440333c12275c1faae2f03096994163254511559f863f0b575216f3ff107d34"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case027.raw",
+      "sha256": "4d1d4a22503f57189f43b5e1544110ca484530b04dc98efbc44c619e9c7280b0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case028.cir",
+      "sha256": "d48f841ba63df487272228e66291505c5e49fabca45cba9ca6130ea938903a25"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case028.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case028.csv",
+      "sha256": "019909bc046b298e4f92efd43f9e35c479897fbe602a0f49ab763a7fde62fec5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case028.log",
+      "sha256": "ab3c7fcb126cf5f3ce60fcecd21eb1507fbb1087b8eeb76994ce848c5601df5b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case028.op.raw",
+      "sha256": "18d2d9bd7e1fb6e5d2d4f224da886992fb40964acda9a8f6a6c4205ec861b096"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case028.pdf",
+      "sha256": "5535bf17acd0fc1e0cfe0891ef73b4286097773b3e20474ab8824cd761c0d0e4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case028.png",
+      "sha256": "7262ab0cd01ff515d69391bbc1f8acd76e501608dfce2f879bba78b882fb16fc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case028.raw",
+      "sha256": "77e2cdc2349664a3c89b0a562929f2a3d829963d20302e0986b8fa71f79f838b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\cases.json",
+      "sha256": "c73a4b47f692cb2b236191b1cd01b6e8ecb0cf96c9f94b1a37c758412eb33367"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\metrics.csv",
+      "sha256": "8c2b2545b60d194d91b94a4642f3946b8fed683d562e369dbe7d02e9d6489705"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\model_notes.md",
+      "sha256": "3465e1d5bb21116f92dfe4530469f0f6e7abe384978fc4786e6670c51d089f2b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\rebound_analysis.csv",
+      "sha256": "d0c509d1a21b01d845a38e7ca64f5a9a851e1f02909100067ecfa446a7b39ef3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\revb.py",
+      "sha256": "398326a6e12fb6bb836d13c619497524f3083622ffa7ea180d45855d2e502b86"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\run.py",
+      "sha256": "6e74d8b84b040498cfb01d06fcbc7991cd0e55e14679209ebb3d8ea35be7e1ef"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\summary.json",
+      "sha256": "3e3bfc33b59b2057712b0add74c087b18b639f4ac2ad83d61f9dffcde74915c4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\tlv803e_behavioral.lib",
+      "sha256": "e44e7f7b434ab48bb0f0cd5210d787cf81a36c8a65556e8ab80def6af1c67e8a"
+    }
+  ],
+  "parameters": {
+    "cases": [
+      {
+        "kind": "dc",
+        "OCV": 3.850102754491018,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.05,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "pulse",
+        "OCV": 3.850102754491018,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.05,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "dc",
+        "OCV": 3.9001027544910176,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.1,
+        "ILO": 0.1,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "pulse",
+        "OCV": 3.9001027544910176,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.1,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "dc",
+        "OCV": 4.000102754491018,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.2,
+        "ILO": 0.2,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "pulse",
+        "OCV": 4.000102754491018,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.2,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "dc",
+        "OCV": 4.100102754491018,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.3,
+        "ILO": 0.3,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "pulse",
+        "OCV": 4.100102754491018,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.3,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "dc",
+        "OCV": 4.200102754491017,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.4,
+        "ILO": 0.4,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "pulse",
+        "OCV": 4.200102754491017,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.4,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "dc",
+        "OCV": 4.300102754491018,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.5,
+        "ILO": 0.5,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "pulse",
+        "OCV": 4.300102754491018,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.5,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "dc",
+        "OCV": 4.400102754491018,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.6,
+        "ILO": 0.6,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "pulse",
+        "OCV": 4.400102754491018,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.6,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.8
+      },
+      {
+        "kind": "dc",
+        "OCV": 3.950103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.05,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "pulse",
+        "OCV": 3.950103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.05,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "dc",
+        "OCV": 4.000103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.1,
+        "ILO": 0.1,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "pulse",
+        "OCV": 4.000103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.1,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "dc",
+        "OCV": 4.100103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.2,
+        "ILO": 0.2,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "pulse",
+        "OCV": 4.100103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.2,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "dc",
+        "OCV": 4.200103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.3,
+        "ILO": 0.3,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "pulse",
+        "OCV": 4.200103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.3,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "dc",
+        "OCV": 4.300103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.4,
+        "ILO": 0.4,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "pulse",
+        "OCV": 4.300103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.4,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "dc",
+        "OCV": 4.400103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.5,
+        "ILO": 0.5,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "pulse",
+        "OCV": 4.400103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.5,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "dc",
+        "OCV": 4.500103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.6,
+        "ILO": 0.6,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      },
+      {
+        "kind": "pulse",
+        "OCV": 4.500103353293413,
+        "RI": 0.9,
+        "REXT": 0.1,
+        "IHI": 0.6,
+        "ILO": 0.05,
+        "WIDTH": 0.002,
+        "CIN": 4e-06,
+        "COUT": 1.28e-05,
+        "ESR": 0.1,
+        "VREF": 3.2504999999999997,
+        "RTOP": 120000,
+        "RBOT": 47000,
+        "CADC": 1e-07,
+        "TA": 40,
+        "THETA": 184,
+        "STOP": 0.04,
+        "STEP": 5e-06,
+        "VIN_TARGET": 3.9
+      }
+    ],
+    "units": "SI; see REVB.md",
+    "suite": "boundary"
+  },
+  "ltspice_commands": [
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case001.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case002.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case003.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case004.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case005.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case006.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case007.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case008.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case009.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case010.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case011.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case012.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case013.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case014.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case015.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case016.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case017.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case018.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case019.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case020.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case021.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case022.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case023.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case024.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case025.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case026.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case027.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\case028.cir"
+    ]
+  ],
+  "assumptions": [
+    "Behavioral engineering models, not vendor SPICE models. See model_notes.md.",
+    "Source commit is parent; hashed snapshots identify uncommitted implementation."
+  ],
+  "limitations": [
+    "PROVISIONAL: no PCB measurement, thermal copper area, or vendor dynamic model.",
+    "PASS applies only to the stated model metric; never HW_PASS."
+  ],
+  "outcome": "COMPLETED",
+  "finished_utc": "2026-11-28T13:07:36.923414+00:00"
+}

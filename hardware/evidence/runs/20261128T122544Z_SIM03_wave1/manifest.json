@@ -1,0 +1,207 @@
+{
+  "run_id": "20261128T122544Z_SIM03_wave1",
+  "test_id": "SIM03",
+  "evidence_level": "CIRCUIT_SIM",
+  "started_utc": "2026-11-28T12:25:44.540116+00:00",
+  "command": [
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "simulation/ltspice/tools/run.py",
+    "SIM03"
+  ],
+  "ltspice_commands": [
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case001.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case002.cir"
+    ]
+  ],
+  "tool": {
+    "ltspice_path": "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "2.0.2",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.8",
+    "ltspice_version": "LTspice 24.0.12 for Windows"
+  },
+  "source_commit": "55e63925636ba5e3696b1f038d364d15ecfd35bd",
+  "inputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\ltspice\\simulation\\ltspice\\tools\\run.py",
+      "sha256": "22ca680f6e7f88fd209caa358d96025c732c3bdf7b64f22ee834d0ef60fa5266"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\ltspice\\simulation\\ltspice\\sim03_pdn\\sim03.cir",
+      "sha256": "c8940e827e012087f6782759d72938b17cd430f9de4e1fcc02387e4cc01fe89a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\ltspice\\simulation\\ltspice\\README.md",
+      "sha256": "714c5a2bfc0da6c2b7a2b5e431bc84d43ea38b953b0595769b56ba3c757383ba"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\ltspice\\simulation\\ltspice\\models\\ap2112_behavioral.lib",
+      "sha256": "393eeac18eed8de9f28d9d5d75973848013c316fa03254db091fc19be2c8a35e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\ltspice\\configs\\phase1.json",
+      "sha256": "4a5924a4d85074982babd301f978f24581591eee82a67fb012a1a5d02a65c927"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\ltspice\\docs\\02_output_contract.md",
+      "sha256": "c336f42b65175f84a27742b52c8478b1fb85d3bfd1634f69f1fc93eb79e7d252"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\ltspice\\docs\\01_phase1_sensor_simulation.md",
+      "sha256": "06794f4dafb6b3bb962ea1278042f741ffb27473099252745721294c01ffea70"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\ltspice\\ong_nghe_dien_tu.md",
+      "sha256": "d8055ea1524533e193454ebdd8a6452da0b115e5fb1171c166f690be3cf01820"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\AP2112.pdf",
+      "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ESP32-S3-WROOM-1.pdf",
+      "sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435"
+    },
+    {
+      "path": "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "sha256": "17f5efb978c0df2e164328b7352801fdc1ed0225827e41669bd9da25893fe96d"
+    },
+    {
+      "path": "D:\\Subject_ProjectClass\\AnalogDesign\\LTspiceHelp\\commandlineswitches.htm",
+      "sha256": "5fb4ac7b99b1145cbc7eec8f49cba6e5904bf035483088ae8241301c1f89399f"
+    }
+  ],
+  "parameters": {
+    "cases": [
+      {
+        "HAS": 0
+      },
+      {
+        "HAS": 1
+      }
+    ],
+    "units": {
+      "RVAL": "ohm",
+      "CVAL": "F",
+      "TRAMP": "s",
+      "C_TOL": "ratio",
+      "DC_BIAS": "ratio",
+      "VIN_DC": "V",
+      "COUT": "F",
+      "ESR": "ohm",
+      "RDROP": "ohm",
+      "IHI": "A",
+      "HAS": "boolean",
+      "RD": "ohm",
+      "TDLINE": "s",
+      "VBAT": "V",
+      "RI": "ohm",
+      "ILOAD_DC": "A"
+    }
+  },
+  "assumptions": [
+    "Tham số và tiêu chí cố định trước chạy: README.md, template và tools/run.py được hash.",
+    "DC bias 0.5/1 là kịch bản khảo sát, không phải tolerance hãng.",
+    "Mô hình LDO phản hồi tĩnh; không có vòng điều khiển/nhiệt/foldback/PSRR/noise.",
+    "ESR/ESL/line/driver/Ri pin giả định, không phải phép đo."
+  ],
+  "limitations": [
+    "Không kết luận bench/BLE hay an toàn 500mA liên tục.",
+    "Brownout: chỉ đánh dấu rail <3.0V; chưa biết ngưỡng firmware.",
+    "SIM02 ngưỡng logic theo VDD tức thời; thời gian .meas t_low/t_high dùng biên tại 3.3V."
+  ],
+  "outcome": "COMPLETED",
+  "outputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\ap2112_behavioral.lib",
+      "sha256": "393eeac18eed8de9f28d9d5d75973848013c316fa03254db091fc19be2c8a35e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case001.cir",
+      "sha256": "61ee80d73807062cb256388842880e14b867200b9e4fc948b9f0605397c4b863"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case001.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case001.csv",
+      "sha256": "aa7aff8761c6d8248757b30a81c1c7bfdf6ec368c43553a9ee59bd3977300c3e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case001.log",
+      "sha256": "72041c1fb191e66143fecf2eb67491cd6ad029b15a28f009bb6862f83354c6a4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case001.op.raw",
+      "sha256": "e24b22b699b0904be68a14420b0118d9ff8da0170a6abb5c687dc97ed44db77f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case001.raw",
+      "sha256": "119a401f5e04edaf15fa151973f8615d39313ff7866e7016e95e2b91829a3150"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case002.cir",
+      "sha256": "ca45d81adfe3174866f6d4b8828bef65ee9e59144d26714bc20a6200e291d28a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case002.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case002.csv",
+      "sha256": "a6b0b33bb0059d03d0bed1caa5a4a0fa737ea59560db39be97f813cdc22905f8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case002.log",
+      "sha256": "a24487255c65a9a1a96a0ed5a0383be853b4e436bdee1fb8e2670acb5f4d01df"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case002.op.raw",
+      "sha256": "e24b22b699b0904be68a14420b0118d9ff8da0170a6abb5c687dc97ed44db77f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\case002.raw",
+      "sha256": "0669abfa992f21ec2358b5bc72001b1b8e6c42f58a1c7f0587df3cb9f7a32566"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\cases.json",
+      "sha256": "a9cdb287e5e7b79eaf43c5debe5ad671dce0109f82790c4b7d2acc6bdde034f4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\metrics.csv",
+      "sha256": "7d8df89e5f7b743139cc21ee9b58251d8bc871fa0ab42b184c39af30bc4cb048"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\model_notes.md",
+      "sha256": "714c5a2bfc0da6c2b7a2b5e431bc84d43ea38b953b0595769b56ba3c757383ba"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\resonances.csv",
+      "sha256": "c4938e979bd46c7246b1331ec749117b8828af557e81632b183180f65012c8fd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\response.pdf",
+      "sha256": "d356c4dce6321904f1176fa796c7bb4ba03105721dd3d233f1a17b8d88380b24"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\response.png",
+      "sha256": "db7eda8c75c6ecd3e21d4032ce0583e617c263d45df8e640ca6a282e8b0788f3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T122544Z_SIM03_wave1\\run_snapshot.py",
+      "sha256": "22ca680f6e7f88fd209caa358d96025c732c3bdf7b64f22ee834d0ef60fa5266"
+    }
+  ],
+  "finished_utc": "2026-11-28T12:25:48.540383+00:00"
+}

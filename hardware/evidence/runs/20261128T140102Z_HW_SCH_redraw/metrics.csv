@@ -1,0 +1,7 @@
+metric,case,value,unit,limit,status,source_file
+erc_errors,redraw,0,lỗi,0,PASS,erc.rpt
+erc_warnings,redraw,0,cảnh báo,0,PASS,erc.rpt
+nets_checked,redraw,23,net,23,PASS,stethoscope_v1.net
+no_connects,redraw,30,chân,30,PASS,stethoscope_v1.net
+pdf_pages,redraw,8,trang,8,PASS,stethoscope_v1.pdf
+repeat_png_match,redraw,8,trang,8,PASS,page-*.png

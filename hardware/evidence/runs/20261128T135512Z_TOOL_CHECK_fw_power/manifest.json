@@ -1,0 +1,248 @@
+﻿{
+    "run_id":  "20261128T135512Z_TOOL_CHECK_fw_power",
+    "test_id":  "TOOL_CHECK",
+    "case":  "fw_power",
+    "evidence_level":  "BUILD_PASS",
+    "outcome":  "PASS",
+    "started_utc":  "2026-11-28T13:55:12.0000000+00:00",
+    "command":  [
+                    "IDF_TOOLS_PATH=E:/Espressif/tools, PIP_CONFIG_FILE=nul",
+                    "gcc -std=c11 -Wall -Wextra -Werror -pedantic -I firmware/capture_i2s/main firmware/capture_i2s/main/battery_state.c firmware/capture_i2s/tests/check_battery_state.c -o E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/battery_state.exe",
+                    "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/battery_state.exe",
+                    ". E:/Espressif/esp-idf-v6.1.1/export.ps1",
+                    "python E:/Espressif/esp-idf-v6.1.1/tools/idf.py -C firmware/capture_i2s -B E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/build -D SDKCONFIG=E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/sdkconfig build",
+                    "python -m esptool --chip esp32s3 image-info E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/build/capture_i2s.bin",
+                    "xtensa-esp-elf-nm --defined-only E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/build/capture_i2s.elf",
+                    "python experiments/tools/check_bench.py"
+                ],
+    "tool":  {
+                 "ninja":  "1.12.1",
+                 "esp_idf":  "ESP-IDF v6.1.1",
+                 "idf_commit":  "051e4c4eb20346e043cdd47bc388fde75ff8af63",
+                 "cmake":  "cmake version 4.0.3",
+                 "xtensa_gcc":  "xtensa-esp-elf-gcc.exe (crosstool-NG esp-15.2.0_20251204) 15.2.0",
+                 "host_gcc":  "gcc.exe (MinGW.org GCC-6.3.0-1) 6.3.0",
+                 "esptool":  "5.7.0",
+                 "python":  "Python 3.10.11"
+             },
+    "source_base_git":  "2565143dba42a63f3575debdb782ee5c0bab4dd5",
+    "baseline":  {
+                     "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/configs/phase1.json",
+                     "sha256":  "4a5924a4d85074982babd301f978f24581591eee82a67fb012a1a5d02a65c927",
+                     "bytes":  1239
+                 },
+    "inputs":  [
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/firmware/capture_i2s/CMakeLists.txt",
+                       "sha256":  "a77c19dd93777d466039237d1033aefa56c9bce6fe65148b44a9f5e4c2e9e7b4",
+                       "bytes":  220
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/firmware/capture_i2s/sdkconfig.defaults",
+                       "sha256":  "f6705889c15cccd8be7279955a1b1296ed39e7391e25ef092939f619e9b243bd",
+                       "bytes":  176
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/firmware/capture_i2s/main/CMakeLists.txt",
+                       "sha256":  "30db440a89a017b9ad47116a456744770e5c026e9dbbbe9f256c4d62959d0a97",
+                       "bytes":  204
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/firmware/capture_i2s/main/Kconfig.projbuild",
+                       "sha256":  "1091444f6b4e55d64172614543c815f7cdcb300790429d17bca823fe80b2b730",
+                       "bytes":  1533
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/firmware/capture_i2s/main/capture.c",
+                       "sha256":  "c542595272968a5405159ed56fae95000482ff74b76864c8ab69847ac144cbd1",
+                       "bytes":  8149
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/firmware/capture_i2s/main/battery_adc.c",
+                       "sha256":  "10e15b8c27db6b045a972c40829cb745d9c46f24373460b89433191959f2e828",
+                       "bytes":  2738
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/firmware/capture_i2s/main/battery_adc.h",
+                       "sha256":  "06bce2898d93391bbeec414836d3259963d3f48a47eacf5a1b33e4305c5ac47e",
+                       "bytes":  127
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/firmware/capture_i2s/main/battery_state.c",
+                       "sha256":  "ea051105b400c040cd7b739f60ce6a0765816b50c665361c889f1e6ac6b68837",
+                       "bytes":  1234
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/firmware/capture_i2s/main/battery_state.h",
+                       "sha256":  "0b30ac81a1f0abfad14e5b3f843e8cb9ce54143d1fd042980027893140533009",
+                       "bytes":  609
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/firmware/capture_i2s/tests/check_battery_state.c",
+                       "sha256":  "6c13fb96656216be01b82a2f432f6727686695c302b6b95f22646e43ec869338",
+                       "bytes":  2971
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/experiments/tools/check_bench.py",
+                       "sha256":  "567f40542963598b07604c830503fdca0a0e4dffb808c942fb590f2336bcb0e5",
+                       "bytes":  20577
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/experiments/tools/bench.py",
+                       "sha256":  "74bc6421e54018765c5c709fdb427accdbf6ffd5bf83b8b18dcd37d6082c1cd4",
+                       "bytes":  28930
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/experiments/tools/bench_wire.py",
+                       "sha256":  "b04eaff53e249cba269c60fe0c07466ae4bd70509e776f4b61a21258216232e0",
+                       "bytes":  6097
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/configs/phase1.json",
+                       "sha256":  "4a5924a4d85074982babd301f978f24581591eee82a67fb012a1a5d02a65c927",
+                       "bytes":  1239
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/decisions/DECISIONS.md",
+                       "sha256":  "fe56deb283987c7c1ba191f26cb0e7c6c0eb1bcf2e704aa005fa3dbbbacc5643",
+                       "bytes":  4929
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_wt/fw-power/flow/wave3/fw-power.md",
+                       "sha256":  "2aa2a6ab81bc983ebebb974c15917ede6b4b0c0462297701273c33e7f7d9f666",
+                       "bytes":  2392
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/ESP32-S3.pdf",
+                       "sha256":  "2d5a7cb7fd559d8d972bd88db32669c0196d23f22d7afaafb0f63d099b589a3f",
+                       "bytes":  1098115
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/ESP32-S3-WROOM-1.pdf",
+                       "sha256":  "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435",
+                       "bytes":  1280501
+                   },
+                   {
+                       "path":  "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/INMP441.pdf",
+                       "sha256":  "ddcc8ac55f9ff15e93760b5d01814bccbef0cebbb3857e0fb3954b2b4973d150",
+                       "bytes":  477735
+                   }
+               ],
+    "outputs":  [
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/sdkconfig",
+                        "sha256":  "4508bd4365324705f583ff9a72604a1e99c3c8ece60146ffcf080e667c2a103e",
+                        "bytes":  60239
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/build.log",
+                        "sha256":  "6934d47109d60519ff37968b568b89319f213dfba53e5f59ecc52007928211a5",
+                        "bytes":  198630
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/environment.json",
+                        "sha256":  "a5a1b399837978b7b9ec3baea6a61a45430dc800b70efdd7ca61206c078173a4",
+                        "bytes":  374
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/build_checks.txt",
+                        "sha256":  "4b56e329cd3753b41c7ddd666bb76fc0e56815ca961e142a7f8b2c1dbcd53b69",
+                        "bytes":  777
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/image-info.txt",
+                        "sha256":  "59f6d1a2dd0a584863b826409a3c09aa982445d989e54ab109e6377513e074b5",
+                        "bytes":  3050
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/defined_symbols.txt",
+                        "sha256":  "0c004fb42e8446f28b6c77359eea02fbbac7d2628aad6746c793d99f109affc2",
+                        "bytes":  149415
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/battery_state.exe",
+                        "sha256":  "f43d5856dabaf3586fc5eab345b4d3b71ac08c076068551c5b683fd0bdfaf82d",
+                        "bytes":  92046
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/battery_state.csv",
+                        "sha256":  "f9eb83c48c86b7284f70122c77ffc2fd59048386ff80c1ce0b608d302cc7417e",
+                        "bytes":  1377
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/bench_host.log",
+                        "sha256":  "8634f8f82c036a85af98cff03f657a6472bd0847f2131c2e7ec43adecd597d0f",
+                        "bytes":  146
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/replay_comparison.json",
+                        "sha256":  "ae94d496de22bc03f436ac85e8823687309bb8ddc1004eca8e9b0fc13854a472",
+                        "bytes":  779
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/build/capture_i2s.bin",
+                        "sha256":  "358adb556328ce6f1e5f15072924c1760481ac03aa9d7586fe05df2eb3db68d3",
+                        "bytes":  224016
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/build/capture_i2s.elf",
+                        "sha256":  "893cd5949eefa57ae18c0c80f7cd77ab73929512b18a40b019e7a4c770100923",
+                        "bytes":  4186340
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/build/capture_i2s.map",
+                        "sha256":  "0eb007758a389d9ea314d76586a7d8638fe9ba7bede4c511173e165e7d8eb472",
+                        "bytes":  3222044
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/build/project_description.json",
+                        "sha256":  "71862d23f07fa0ff3e786a04b9ca5ff67bb1f8f6179d9cebe908d5e2d1c4e2f5",
+                        "bytes":  154614
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/build/bootloader/bootloader.bin",
+                        "sha256":  "6cf12ba199b50fddffaacb019d178a87b9769bd6a1954aa00a5d93fb06e03760",
+                        "bytes":  20656
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135512Z_TOOL_CHECK_fw_power/build/partition_table/partition-table.bin",
+                        "sha256":  "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+                        "bytes":  3072
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135734Z_TOOL_CHECK_bench_fw/manifest.json",
+                        "sha256":  "78addd23532d764d38118f15537b2f647228cae96aeb1003cefb7ef897c4c920",
+                        "bytes":  28250
+                    },
+                    {
+                        "path":  "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T135734Z_TOOL_CHECK_bench_fw/metrics.csv",
+                        "sha256":  "17770a1422ee4d8bed7df4b40f0b10e6b461f9da6814ead0448c24fce6e22b03",
+                        "bytes":  3891
+                    }
+                ],
+    "parameters":  {
+                       "attenuation_db":  6,
+                       "warn_recovery_mv":  4050,
+                       "stop_mv":  3900,
+                       "settle_ms_min":  20,
+                       "debounce_readings":  3,
+                       "reading_period_ms_nominal":  100,
+                       "target":  "esp32s3",
+                       "resistors_kohm":  [
+                                              120,
+                                              47
+                                          ],
+                       "adc_samples_per_reading":  16,
+                       "adc":  "GPIO1 ADC1_CH0",
+                       "warn_max_mv":  4000,
+                       "boot_uses_minimum":  true
+                   },
+    "assumptions":  [
+                        "Reference divider is 120/47 kohm plus 100 nF after the switch.",
+                        "The ADC result is calibrated GPIO voltage before divider compensation."
+                    ],
+    "limitations":  [
+                        "Host state and synthetic UART checks are TOOL_CHECK. Hardware has not been exercised.",
+                        "Calibration accuracy, ADC acquisition, rail margin, UART TX and latch behavior through MCU reset are pending hardware."
+                    ]
+}
