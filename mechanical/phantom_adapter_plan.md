@@ -1,6 +1,8 @@
 # Phương án phantom tim/phổi và adapter FT-801 cho T04–T07
 
-Phiên bản đề xuất r0. Thử trên phantom theo §1.2 và §5 của [đề bài](../ong_nghe_dien_tu.md) và §5 của [kế hoạch Phase 1](../docs/01_phase1_sensor_simulation.md). Thiết bị thu dùng một INMP441, I²S Philips, 16 kHz, hai slot 32 bit và payload có dấu 24 bit ở kênh trái. G0 quyết định phần cứng được phép dùng để thu. Những kích thước và mức lực bên dưới là thông số chế thử.
+Phương án r0 lưu cơ sở thiết kế. Wave 3 dùng [CAD và checklist đo mẫu r1](ft801_inmp441.md), [protocol T04–T07 và G2 r1](phantom_protocol_t04_t07.md) và [danh sách mua hoặc mượn tại Việt Nam](phantom_bom_vn.md). Dùng r1 cho thao tác bench và thông số chế thử.
+
+Thử trên phantom theo §1.2 và §5 của [đề bài](../ong_nghe_dien_tu.md) và §5 của [kế hoạch Phase 1](../docs/01_phase1_sensor_simulation.md). Thiết bị thu dùng một INMP441, I²S Philips, 16 kHz, hai slot 32 bit và payload có dấu 24 bit ở kênh trái. G0 quyết định phần cứng được phép dùng để thu. Những kích thước và mức lực bên dưới là thông số chế thử r0.
 
 ## Căn cứ thiết kế
 
