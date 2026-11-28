@@ -1,9 +1,9 @@
 # Yêu cầu phần cứng V2
 
-**Phiên bản** V2 draft 1 · **Owner** E / C / owner · **Đầu vào** master §1/3/13, D15–D36 · **Điểm mở** analog và quy định học phần · **Ngày** 2026-11-29
+**Phiên bản** V2 draft 2 · **Owner** E / C / owner · **Đầu vào** master §1/3/13, D15–D36 · **Điểm mở** analog và quy định học phần · **Ngày** 2026-11-29
 
 - Thử độc lập INMP441 và ICS-40730 với FT-801 và ESP32-S3-WROOM-1-N8R8. Đổi cartridge khi tắt nguồn. Giữ raw và PCM mono 16 kHz, DSP tim 20–500 Hz, phổi 50–2000 Hz. Chất lượng so theo SNR/transfer/độ lặp phantom. [Kiến trúc](02_architecture.md) · [Tiêu chí bench](13_bench_phantom_test.md)
-- Nhánh analog `PENDING_C1` cho gain, noise, headroom, clock, rail và performance có ngưỡng đo. Carrier/lifecycle `PENDING_SOURCING`; cấu hình theo C1 `PENDING_FW`. [Điểm mở](14_OPEN_ISSUES.md)
+- Analog dùng A1 CONDITIONAL theo D-V2-08/09/10. Mục tiêu thử là suy hao điện tử tại 20 Hz so với 100 Hz ≤1 dB (DESIGN_ASSUMPTION), sau đó đo gain, noise, clipping và timing. Kiểm nguồn lab 3,3 V/5 V và thay cartridge khi tắt nguồn. Carrier chờ procurement, KiCad ở PENDING_SCH và trace hai nhánh ở PENDING_HARDWARE. [Tính toán](05_calculations.md) · [Điểm mở](14_OPEN_ISSUES.md)
 - Chỉ thử phantom khi có nguồn lab hoặc thiết bị nối lưới. DevKit/module/số cảm biến và cách sử dụng cần xác nhận theo học phần. Trọng tâm là schematic tham khảo, mô phỏng, CAD và thử nghiệm. PCB placement/routing, Gerber, sản xuất và APP/BLE integration ngoài phạm vi gói.
 
 ## Yêu cầu kế thừa cho digital và nguồn V1

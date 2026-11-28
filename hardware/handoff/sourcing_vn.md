@@ -1,12 +1,16 @@
 # Lựa chọn linh kiện và nguồn mua V2
 
-**Phiên bản** V2 draft 1 · **Owner** A / C / E · **Đầu vào** D25/D27/D29/D33–D35, BOM V1, master §5/6 · **Điểm mở** nguồn analog `PENDING_SOURCING`, AFE/ADC `PENDING_C1` · **Ngày** 2026-11-29
+**Phiên bản** V2 draft 2 · **Owner** A / C / E · **Đầu vào** D27, D-V2-08–10, PCN-000772, giỏ G0 · **Điểm mở** nguồn analog, carrier, exact MPN thụ động · **Ngày** 2026-11-29
 
-INMP441 qua HS1271V theo D27 giữ mốc digital I²S đã mô phỏng/build. Package breakout, lô và pinout kiểm trên mẫu. ICS-40730 là mic mục tiêu analog, đang PENDING_PROCUREMENT cho lifecycle, nguồn mua và carrier đủ điều kiện lắp. PCM1808 là ứng viên để đối chiếu clock I²S và bench ADC. Chọn AFE/ADC dựa trên gain/noise/headroom, rail, assembly và sourcing sau C1; ứng viên thay ADC/AFE cần review cùng các tiêu chí này. [Lựa chọn ứng viên](bom_candidates.csv) · [Điểm mở](14_OPEN_ISSUES.md)
+**Digital · D27.** INMP441 qua HS1271V giữ đường I²S baseline. Pinout, lô và kích thước breakout chờ G0. [Giỏ G0](../../docs/v2/sourcing/g0_shopping_list.md)
 
-Snapshot handoff Codex-A tại `E:/PROJECTS/ong_nghe_wt/w1-sourcing/reports/handoff/v2_w1-sourcing.md`, revision `85e9ec9b296ed1c32faf5d61cb4be2ba95a2e97f` ngày 29/11/2026. PCN-000772 liệt kê EOL cho ICS-40730 và EV_ICS-40730-FX. Snapshot Codex-A chưa xác minh listing đúng MPN ở kênh ưu tiên. RFQ bare tại JLC VN là tham chiếu ngoài kênh ưu tiên. Chủ dự án cần duyệt ngoại lệ và xác nhận lô, stock, giá giao, ETA và lắp bottom-port. PCM1808PWR/MCP6022-I/SN là ứng viên sourcing và PCM1861DBT là ứng viên dự phòng nếu cần 3,3 V/vi sai. `PENDING_SOURCING` giữ cho xác nhận mua/lắp. `PENDING_C1` giữ cho lựa chọn kỹ thuật. Nguồn PCN lưu local, manifest kiểm kê ở `runs/20261128T171532Z_V2-W1A_source_audit`. [RFQ tham chiếu](https://jlc.com.vn/linh-kien/mems-microphones/ics-40730-tdk-invensense/)
+**Analog · D-V2-08, CONDITIONAL.** ICS-40730 OUT+ đơn đầu → MCP6022-I/SN (SOIC-8) gain 10× → PCM1808PWR (TSSOP-14). A1 thuận tiện đo tách khối và có mô hình gain/coupling/headroom. A2 vi sai→đơn đầu cần xác minh linh kiện ghép cặp và CMRR. PCM1861DBT (TSSOP-30, 3,3 V, vào vi sai) là phương án ADC dự phòng có điều kiện nếu A1 vướng nguồn hoặc noise. Đổi ADC cần review coupling, PGA/strap, clock, firmware và regression. [Thiết kế](../../docs/v2/afe/design.md) · [BOM hai nhánh](07_bom.csv)
+
+**PENDING_PROCUREMENT / BLOCKING_ANALOG_BENCH.** PCN-000772 tr.1 liệt kê ICS-40730 và flex EV_ICS-40730-FX EOL (SOURCE_REPORTED). Tại snapshot sourcing, JLC Việt Nam có RFQ bare mic 462.000 đ/cái bậc 1–9, trước VAT, và ghi giao 2–3 tuần (SOURCE_REPORTED). Kênh ngoài danh sách ưu tiên cần owner duyệt ngoại lệ và xác nhận khả năng giao, lô/marking, xử lý DOA và chi phí carrier. Ước tính carrier và hàn 100.000–220.000 đ là DESIGN_ASSUMPTION. Carrier phải kiểm port, pin 1, độ kín và quy trình hàn. [Quyết định và các đường sourcing](../../docs/v2/sourcing/procurement_decision.md) · [Kiểm hàng vào](../../docs/v2/sourcing/incoming_inspection.md) · [Kiểm kê nguồn](../../docs/v2/sourcing/source_audit.md)
 
 ## BOM digital và phần chung dự kiến
+
+[BOM mục 07](07_bom.csv) dùng cột `branch`. Lấy phần `COMMON` theo cấu hình nguồn/fixture, rồi thêm nhánh đang lắp. Giá gói lặp theo ref cùng đầu mối để tra cứu. Cộng giá theo số gói thực tế, chọn một đường ADC, và lấy giỏ G0 hoặc dự toán analog cho tổng theo kịch bản. Dòng thiếu MPN/giá hoặc giá chưa xác nhận vẫn chờ procurement. [Giỏ G0](../../docs/v2/sourcing/g0_shopping_list.md) · [Dự toán analog](../../docs/v2/sourcing/procurement_decision.md)
 
 Đọc `bom_candidates.csv` theo cùng version/owner/ngày ở đầu trang. Các dòng V1 là baseline digital, phần có thể dùng chung còn CONDITIONAL theo C1. Các dòng `ANA_*` là nhánh analog, ghi thiếu hụt số lượng/chi phí trong notes. Bảng tổng và bảng nguồn dưới đây giữ nguyên snapshot V1 đã đối chiếu với KiCad.
 

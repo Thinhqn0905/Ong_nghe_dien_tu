@@ -1,17 +1,17 @@
 # Điểm mở khi review phần cứng V2
 
-**Phiên bản** V2 draft 1 · **Owner** Coordinator và người nhận từng việc · **Đầu vào** master §13, HANDOFF_V1, Q01–Q09 V1 · **Điểm mở** xem bảng · **Ngày** 2026-11-29
+**Phiên bản** V2 draft 2 · **Owner** Coordinator và người nhận từng việc · **Đầu vào** master §13, HANDOFF_V1, Q01–Q09 V1 · **Điểm mở** xem bảng · **Ngày** 2026-11-29
 
 ## Điểm mở V2 và ảnh hưởng tới bàn giao
 
 | ID | Trạng thái / vấn đề | Owner | Việc tiếp theo và điều kiện đóng |
 |---|---|---|---|
-| V2-01 | PCN-000772 ghi EOL; `PENDING_SOURCING`, PENDING_PROCUREMENT / `BLOCKING_ANALOG_BENCH` cho tồn hàng và lắp carrier | Codex-A / owner | Xác nhận ngoại lệ nguồn mua nếu cần, lô/marking, stock, giá giao, ETA và phương án hàn. Analog bench chờ hàng thật. [Snapshot](sourcing_vn.md) |
-| V2-02 | `PENDING_C1`, CONDITIONAL: ADC/AFE exact MPN, topology, rail, noise/gain/headroom/clock | Codex-C / reviewer | Giao schematic/netlist/ERC, mô hình, run và budget để review. Đo A-B01/02 rồi A-B03. |
-| V2-03 | `BLOCKING_MANUFACTURING` cho phương án PCM1808 khi thiếu rail 5 V | Codex-C / kỹ sư | Audit 5 V standalone so với bench, dòng/đỉnh, ripple, noise, sequencing và mass hồi. |
+| V2-01 | ICS-40730 và flex EOL theo PCN-000772. PENDING_PROCUREMENT / BLOCKING_ANALOG_BENCH cho mic và carrier | Codex-A / owner | Duyệt ngoại lệ nguồn, xác nhận lô/marking, giao/DOA và carrier bottom-port; làm G0 khi có mẫu. [Sourcing](sourcing_vn.md) |
+| V2-02 | A1 D-V2-08/09 CONDITIONAL. PENDING_SCH cho KiCad, footprint/ERC và review độc lập; noise/PSRR/gain/headroom thật còn mở | Codex-C / reviewer | Merge source, kiểm netlist và dây theo ICD. Đo A-B01/02 rồi A-B03. [Schematic](reference_circuits.md) · [Mô hình và FAIL](06_simulation_summary.md) |
+| V2-03 | BLOCKING_MANUFACTURING cho 5 V standalone. D-V2-10 dùng lab; MT3608 CONDITIONAL, ripple mô hình FAIL; ngưỡng pin analog chưa chốt | Codex-C / kỹ sư / D | Đo ripple/PCM PSD, load step, startup, backfeed, thermal và sweep ngưỡng 4,05/4,25 V theo ca thử (MODEL_SIM). [Nguồn](09_power_budget.md) |
 | V2-04 | AP2112 CONDITIONAL; SIM02 RC ramp 50 ms FAIL; C07 reset loop PENDING_HARDWARE | Kỹ sư / Codex-D | T01 ghi VIN/3V3/EN, dòng/nhiệt, rebound, BOR và log; quyết định UVLO/latch nếu cần. |
 | V2-05 | PROVISIONAL / PENDING_HARDWARE: G0, seal, port alignment, chiều dài ống thực | Owner / Codex-E | Đo mẫu, chụp lắp, kiểm rò, lực giữ và độ lặp, cập nhật CAD/ICD theo mismatch. |
-| V2-06 | `PENDING_FW` merge/review; raw digital/analog và G2/G3 A/B PENDING_HARDWARE | D / owner / B | Chốt revision, lấy LA/raw đúng phiên cả hai nhánh, chạy G2/G3 theo nguồn kích/gain/lực giữ tương đương. |
+| V2-06 | Hai preset có FIRMWARE_BUILD, S01–S04 SYNTHETIC_TEST. Raw/LA digital và analog, gain/ID/calibration và G2/G3 PENDING_HARDWARE | D / owner / B | Flash, lưu hash và trace cùng raw, kiểm mẫu trái dấu và ADC scale. Thu A/B cùng nguồn kích/lực/lắp và budget uncertainty. [Firmware](12_firmware_handoff.md) · [Bench](13_bench_phantom_test.md) |
 | V2-07 | `PENDING_INSTRUCTOR_CONFIRMATION`: số cảm biến, yêu cầu đồng thời, module và DevKit | Owner / giảng viên | Xin xác nhận điều kiện học phần; giữ WROOM fixture hàn sẵn cho bench nếu DevKit bị hạn chế. |
 | V2-08 | HANDOFF_DRAFT: review chéo và tiếp nhận của kỹ sư | Coordinator / kỹ sư | Review nguồn, chân/rail, CAD, phép đo, issue và checklist phát hành, rồi ghi người review, ngày và revision. |
 
