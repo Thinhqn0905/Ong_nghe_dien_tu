@@ -3,6 +3,7 @@
 | Tệp | Vai trò |
 |---|---|
 | [`stetho_dsp/filters.py`](stetho_dsp/filters.py) | Thiết kế Butterworth band-pass dạng SOS, tạo và giữ trạng thái qua block |
+| [`stetho_dsp/pipeline.py`](stetho_dsp/pipeline.py) | Scale/offset native, resample, mono, lọc heart/lung và WAV PCM16; kiểm gap/Nyquist |
 | [`stetho_dsp/spectra.py`](stetho_dsp/spectra.py) | FFT biên độ, Welch PSD và STFT |
 | [`stetho_dsp/__init__.py`](stetho_dsp/__init__.py) | API thư viện dùng từ các script mô phỏng |
 
