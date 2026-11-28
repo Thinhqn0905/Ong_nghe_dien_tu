@@ -2,7 +2,9 @@
   "evidence": "DESIGN_ASSUMPTION",
   "sample_rate_hz": 16000,
   "source_unit": "Pa_surrogate; 1.0 WAV FS source được giả định là 1 Pa tức thời; không phải calibration âm học",
-  "adc_full_scale_vrms": 1.0,
+  "adc_full_scale_vpp": 3.0,
+  "adc_full_scale_vpeak": 1.5,
+  "adc_full_scale_vrms": 1.0606601717798212,
   "analog_gain_v_per_v": 10.0,
   "analog_coupling_poles_hz": [2.0],
   "analog_adc_hpf_hz": null,
@@ -17,5 +19,5 @@
   "noise_density_sweep_factors": [0.5, 1.0, 2.0],
   "adc_clip_fs": 1.0,
   "tone_peak_pa_surrogate": 0.16,
-  "note": "PSD trắng minh họa, không suy ra từ SNR A-weighted; sweep 0.5x/1x/2x. Tham số C chưa chốt."
+  "note": "PCM1808 SLES177B tr. 4 §6.3: full scale sine 3 Vpp = 1,5 Vpeak = 1,06066 Vrms tại VCC 5 V. PSD trắng minh họa; sweep 0.5x/1x/2x. Giữ AFE giả định của replay cũ để cô lập S05; model C chạy riêng ở ANA_DSP03."
 }

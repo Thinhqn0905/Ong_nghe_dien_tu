@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import platform
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,9 +20,10 @@ from scipy.io import wavfile
 REPO = Path(__file__).resolve().parents[3]
 MAIN = Path("E:/PROJECTS/ong_nghe_dien_tu")
 sys.path.insert(0, str(REPO))
-from simulation.python.ana_dsp.model import apply_poles, hpf_db, transfer
+from simulation.python.ana_dsp.model import apply_poles, transfer
 from simulation.python.dsp02_03 import kauh_input
 from dsp.stetho_dsp.filters import bandpass_sos, filter_block, initial_state
+from dsp.stetho_dsp.pipeline import pcm16
 
 CFG = Path(__file__).with_name("config.json")
 FIG = REPO / "docs/v2/dsp/ics40730_fig3.csv"
@@ -52,10 +54,6 @@ def power(x, band):
     return float(np.sum(weight[(f >= band[0]) & (f < band[1])]*abs(z[(f >= band[0]) & (f < band[1])])**2)/len(x)**2)
 
 
-def pcm16(x):
-    return np.rint(np.clip(x, -1, 1)*32767).astype("<i2")
-
-
 def dsp(x, mode):
     bands = {"heart": (20, 500), "lung": (50, 2000)}
     sos = bandpass_sos(mode, FS, bands)
@@ -84,16 +82,26 @@ def sources(inputs):
     inputs.extend(Path(p["path"]) for p in paths[2:])
 
 
+def response_parameters(name, cfg):
+    if name == "digital":
+        return cfg["digital_mic_fc_hz"], (), None
+    return cfg["analog_mic_fc_hz"], cfg["analog_coupling_poles_hz"], cfg["analog_adc_hpf_hz"]
+
+
+def sensitivity_scale(name, cfg):
+    if name == "digital":
+        return 10**(-26/20)
+    # ICS-40730 tr. 3, single-ended. Replay dùng mốc sine RMS của model cũ.
+    return 10**(-38/20) * cfg["analog_gain_v_per_v"] / cfg["adc_full_scale_vrms"]
+
+
 def branch(x, name, cfg, seed, factor=1):
     rng = np.random.default_rng(seed)
+    clean = apply_poles(x, FS, *response_parameters(name, cfg)) * sensitivity_scale(name, cfg)
     if name == "digital":
-        clean = apply_poles(x, FS, cfg["digital_mic_fc_hz"]) * 10**(-26/20)
         noise_d = cfg["noise_one_sided_density_fs_per_sqrt_hz"]["digital_output"]*factor
         noise = rng.normal(0, noise_d*np.sqrt(FS/2), len(x))
     else:
-        mic_v_per_pa = 10**(-38/20)  # DS p.3, single-ended @94 dB SPL, 1 kHz.
-        scale = mic_v_per_pa * cfg["analog_gain_v_per_v"] / cfg["adc_full_scale_vrms"]
-        clean = apply_poles(x, FS, cfg["analog_mic_fc_hz"], cfg["analog_coupling_poles_hz"], cfg["analog_adc_hpf_hz"]) * scale
         ds = cfg["noise_one_sided_density_fs_per_sqrt_hz"]
         n1 = rng.normal(0, ds["analog_mic_output"]*factor*np.sqrt(FS/2), len(x))
         n2 = rng.normal(0, ds["analog_afe_adc_output"]*factor*np.sqrt(FS/2), len(x))
@@ -106,19 +114,26 @@ def branch(x, name, cfg, seed, factor=1):
 def main():
     cfg = json.loads(CFG.read_text(encoding="utf-8"))
     if cfg["sample_rate_hz"] != FS: raise ValueError("Fs cần 16 kHz")
+    if not np.isclose(cfg["adc_full_scale_vpp"] / (2*np.sqrt(2)), cfg["adc_full_scale_vrms"], rtol=0, atol=1e-12):
+        raise ValueError("Full scale PCM1808 Vpp/Vrms không nhất quán")
+    if not np.isclose(cfg["adc_full_scale_vpp"] / 2, cfg["adc_full_scale_vpeak"]):
+        raise ValueError("Full scale PCM1808 Vpp/Vpeak không nhất quán")
     started = datetime.now(timezone.utc)
     run = MAIN / "runs" / f"{started:%Y%m%dT%H%M%SZ}_AB_DSP01-04_replay"
     run.mkdir(parents=True, exist_ok=False)
-    inputs = [CFG, FIG, Path(__file__), REPO/"simulation/python/ana_dsp/model.py", REPO/"dsp/stetho_dsp/filters.py", REPO/"simulation/python/dsp02_03/kauh_input.py"]
+    inputs = [CFG, FIG, Path(__file__), REPO/"simulation/python/ana_dsp/model.py",
+              REPO/"dsp/stetho_dsp/filters.py", REPO/"dsp/stetho_dsp/pipeline.py",
+              REPO/"simulation/python/dsp02_03/kauh_input.py"]
     # Checkpoint analytic và hiện thực số (đã đủ thời gian bỏ quá độ).
     tone_rows = []
     for f in FREQS:
         t = np.arange(2*FS)/FS
         x = cfg["tone_peak_pa_surrogate"]*np.sin(2*np.pi*f*t)
-        for name, fc, poles in (("digital", 60, ()), ("analog", 20, (2,))):
-            y = apply_poles(x, FS, fc, poles)
+        for name in ("digital", "analog"):
+            response = response_parameters(name, cfg)
+            y = apply_poles(x, FS, *response)
             measured = 20*np.log10(np.std(y[FS:])/np.std(x[FS:]))
-            expected = 20*np.log10(abs(transfer(np.array([f]), fc, poles)[0]))
+            expected = 20*np.log10(abs(transfer(np.array([f]), *response)[0]))
             tone_rows.append((name, f, measured, expected, measured-expected))
     write_csv(run/"tone_response.csv", ["branch","frequency_hz","implemented_gain_db","analytic_gain_db","delta_db"], tone_rows)
     if max(abs(row[-1]) for row in tone_rows) > .15: raise AssertionError("Tone vượt sai số bilinear")
@@ -141,28 +156,37 @@ def main():
             # WAV chỉ để nghe: cùng đỉnh 0.5 FS sau DSP, không dùng cho metric absolute.
             listen_gain = .5/max(np.max(abs(processed)), 1e-12)
             wavfile.write(run/f"{prefix}_listening_pcm16.wav", FS, pcm16(processed*listen_gain))
-            (run/f"{prefix}_metadata.json").write_text(json.dumps({"case":case,"branch":name,"source":source,
+            metadata = {"case":case,"branch":name,"source":source,
                 "sample_rate_hz":FS,"sample_count":len(x),"raw_encoding":"IEEE_FLOAT32_LE mono",
                 "processed_encoding":"PCM16_LE mono","same_absolute_scale_for_raw_and_processed":True,
+                "pcm16_quantization":"round to nearest, saturate; no dither; negative full scale -32768, positive +32767",
+                "absolute_calibration_status":"BLOCKED",
+                "absolute_calibration_reason":"Áp suất nguồn là surrogate, chưa đo gain AFE hoặc thang ADC",
                 "listening_gain_only":listen_gain,"mic_response":"HPF first order",
                 "adc_clip_samples":clips,"noise_seed":cfg["noise_seed"]+ix,
-                "evidence_level":"MODEL_SIM"},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+                "evidence_level":"MODEL_SIM"}
+            if name == "analog":
+                metadata.update({key: cfg[key] for key in
+                                 ("adc_full_scale_vpp", "adc_full_scale_vpeak", "adc_full_scale_vrms")})
+                metadata["replay_voltage_reference"] = "adc_full_scale_vrms"
+            (run/f"{prefix}_metadata.json").write_text(
+                json.dumps(metadata, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
             fs2, readback = wavfile.read(run/f"{prefix}_processed_pcm16.wav")
             if fs2 != FS or readback.ndim != 1 or len(readback) != len(x) or readback.dtype != np.int16:
                 raise AssertionError("WAV header/sample count sai")
+            scale_100 = sensitivity_scale(name, cfg) * abs(
+                transfer(np.array([100]), *response_parameters(name, cfg))[0])
             for label, band in BANDS.items():
                 if band[1] > source["native_nyquist_hz"]: continue
                 # Chuẩn hóa ở 100 Hz chỉ cho metric đáp tuyến, không cho WAV absolute.
-                if name == "digital":
-                    scale_100 = 10**(-26/20)*abs(transfer(np.array([100]), 60)[0])
-                else:
-                    scale_100 = 10**(-38/20)*cfg["analog_gain_v_per_v"]/cfg["adc_full_scale_vrms"]*abs(transfer(np.array([100]), 20, (2,))[0])
                 p0 = power(x, band); p1 = power(clean/scale_100, band)
-                remain = 100*p1/p0 if p0 > 0 else float("nan")
+                # Tone ngoài band có p0 xấp xỉ 0; tỷ lệ năng lượng không xác định.
+                remain = 100*p1/p0 if p0 > 1e-12*np.mean(x*x) else float("nan")
                 energy_rows.append((case,name,label,*band,source["native_nyquist_hz"],p0,p1,remain,100-remain))
                 ps = power(clean, band); pn = power(noise, band)
                 snr_rows.append((case,name,label,10*np.log10(ps/pn) if ps > 0 and pn > 0 else float("nan"),np.sqrt(pn),cfg["noise_seed"]+ix))
-            qerr = float(np.sqrt(np.mean((processed - readback.astype(float)/32767)**2)))
+            qscale = np.where(readback < 0, 32768, 32767)
+            qerr = float(np.sqrt(np.mean((processed - readback.astype(float)/qscale)**2)))
             pipeline_rows.append((case,name,len(x),FS,clips,int(np.count_nonzero(abs(processed)>1)),qerr,listen_gain))
             if case in ("a0001", "kauh_DP102"):
                 fig, axes = plt.subplots(3,1,figsize=(10,8))
@@ -173,8 +197,13 @@ def main():
                     ff,psd=signal.welch(y,FS,nperseg=4096,noverlap=2048)
                     axes[1].semilogx(ff[1:],10*np.log10(np.maximum(psd[1:],1e-20)),label=label)
                 axes[1].set(xlim=(20,2000),xlabel="Tần số (Hz)",ylabel="PSD (dB FS²/Hz)"); axes[1].legend()
+                if source["native_nyquist_hz"] < 2000:
+                    axes[1].axvline(source["native_nyquist_hz"], color="0.4", ls="--", label="Nyquist nguồn")
+                    axes[1].legend()
                 ff,tt,z=signal.stft(processed,FS,nperseg=1024,noverlap=768)
-                axes[2].pcolormesh(tt,ff,20*np.log10(np.maximum(abs(z),1e-8)),shading="auto",vmin=-100,vmax=-20)
+                spectrum = axes[2].pcolormesh(
+                    tt, ff, 20*np.log10(np.maximum(abs(z), 1e-8)), shading="auto", vmin=-100, vmax=-20)
+                fig.colorbar(spectrum, ax=axes[2], label="Biên độ STFT (dBFS)")
                 axes[2].set(ylim=(0,min(2000,source["native_nyquist_hz"])),xlabel="Thời gian (s)",ylabel="Tần số (Hz)")
                 fig.tight_layout();fig.savefig(run/f"{prefix}_wave_psd_stft.png",dpi=300);plt.close(fig)
     write_csv(run/"band_energy.csv", ["case","branch","band","lo_hz","hi_hz_exclusive","native_nyquist_hz","source_power_pa_surrogate2","output_power_normalized_100hz","remaining_percent","lost_percent"], energy_rows)
@@ -189,13 +218,38 @@ def main():
     write_csv(run/"noise_sensitivity.csv", ["branch","noise_density_factor","heart_snr_db"], sweep)
     fig, ax = plt.subplots(figsize=(9,4.5))
     f = np.geomspace(10, 2000, 500)
-    for name, fc, poles in (("digital",60,()),("analog",20,(2,))):
-        h = transfer(f,fc,poles); ref=transfer(np.array([100]),fc,poles)[0]
+    for name in ("digital", "analog"):
+        response = response_parameters(name, cfg)
+        h = transfer(f, *response)
+        ref = transfer(np.array([100]), *response)[0]
         ax.semilogx(f,20*np.log10(abs(h/ref)),label=name)
     ax.axvspan(20,60,alpha=.08); ax.set(xlabel="Tần số (Hz)",ylabel="dB so với 100 Hz",title="A/B: HPF mic + coupling giả định")
     ax.grid(True,which="both",alpha=.3); ax.legend(); fig.tight_layout(); fig.savefig(run/"ab_response.png",dpi=300); fig.savefig(run/"ab_response.pdf"); plt.close(fig)
+    outcome = {"status": "PASS", "cases": len(all_sources),
+               "tone_max_delta_db": max(abs(r[-1]) for r in tone_rows)}
+    (run/"run.log").write_text(json.dumps(outcome)+"\n", encoding="utf-8")
     outputs = [{"path":p.name,"sha256":sha(p)} for p in sorted(run.iterdir()) if p.is_file()]
-    manifest = {"run_id":run.name,"test_id":"AB_DSP01-04","started_utc":started.isoformat(),"evidence_level":"MODEL_SIM", "source_data_level":"SYNTHETIC_TEST + published WAV replay", "branch_model":"single first-order mic HPF per branch; analog coupling 2 Hz; no ADC HPF", "command":"py -3.10 simulation/python/ab_dsp/run.py", "tools":{"python":platform.python_version(),"numpy":np.__version__,"scipy":scipy.__version__}, "inputs":[{"path":str(p),"sha256":sha(p)} for p in dict.fromkeys(inputs)], "parameters":cfg, "records":records, "band_method":"one-sided rectangular rFFT Parseval, [lo,hi), whole record including initial transient", "outputs":outputs,"outcome":{"status":"PASS","cases":len(all_sources),"tone_max_delta_db":max(abs(r[-1]) for r in tone_rows)}, "limitations":["WAV nguồn chưa có áp suất âm chuẩn; FS nguồn = Pa chỉ là surrogate.","PSD trắng và gain AFE/ADC là DESIGN_ASSUMPTION; chờ Codex-C và đo.","a0001 native Nyquist 1 kHz; KAUH native Nyquist 2 kHz; nội suy không tạo thông tin mới.","Các WAV KAUH đã qua chuỗi thu Littmann, không phải raw mic ICS/INMP."]}
+    manifest = {
+        "run_id": run.name, "test_id": "AB_DSP01-04", "started_utc": started.isoformat(),
+        "evidence_level": "MODEL_SIM", "source_data_level": "SYNTHETIC_TEST + published WAV replay",
+        "branch_model": "First-order mic HPF per branch; configured analog coupling/ADC HPF",
+        "command": "py -3.10 simulation/python/ab_dsp/run.py",
+        "baseline_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
+        "tools": {"python": platform.python_version(), "numpy": np.__version__,
+                  "scipy": scipy.__version__, "matplotlib": matplotlib.__version__},
+        "inputs": [{"path": str(p), "sha256": sha(p)} for p in dict.fromkeys(inputs)],
+        "parameters": cfg, "records": records,
+        "band_method": "one-sided rectangular rFFT Parseval, [lo,hi), whole record including initial transient",
+        "outputs": outputs,
+        "outcome": outcome,
+        "limitations": [
+            "WAV nguồn chưa có áp suất âm chuẩn; FS nguồn = Pa chỉ là surrogate.",
+            "Replay giữ gain/coupling/PSD giả định để đối chiếu riêng S05; ANA_DSP03 dùng model C riêng.",
+            "Scale analog giữ mốc sine RMS lịch sử; hiệu chuẩn PCM theo peak cần xác minh trên bench.",
+            "a0001 native Nyquist 1 kHz; KAUH native Nyquist 2 kHz.",
+            "Các WAV KAUH đã qua chuỗi thu Littmann.",
+        ],
+    }
     (run/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(run, "cases",len(all_sources),"tone_delta",manifest["outcome"]["tone_max_delta_db"])
 
