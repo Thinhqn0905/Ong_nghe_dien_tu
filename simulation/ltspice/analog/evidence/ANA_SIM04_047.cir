@@ -1,0 +1,34 @@
+* A1 ICS40730 OUT+ / MCP6022 / PCM1808 loading; MODEL_SIM
+.include opamp_assumed.lib
+.param GAIN=10 RF=9000 RG=1000 CIN=2.2e-06 COUT=2.2e-06 RB=100000 RA=60000
+.param VCC=5 VMIC=0.72 VOS=0 FREQ=1000 AMP=0.001 CL=1e-08 RIPPLE=0 REFAMP=0
+V5 v5 0 {VCC}
+V33 v33 0 3.3
+Rmic_supply v33 0 10k
+Rtop v5 mid 10k
+Rbot mid 0 10k
+Cref mid 0 47u
+Xref mid ref_out v5 0 ref_out AFE_ASSUMED
+Vref_error bias ref_out 0
+* Vsig is the equivalent unloaded OUT+ AC source, not an acoustic measurement.
+Vsig sig 0 DC 0 AC 1 PWL(0 0 20m 0 20.01m 0.25 30m 0.25 30.01m 0 0.8 0)
+Bmic mic0 0 V={VMIC}+V(sig)
+Rmic mic0 mic 180
+Cin mic inp {CIN}
+Rbias inp bias {RB}
+Vos inp plus {VOS}
+Xamp plus inv v5 0 out AFE_ASSUMED
+Rf out inv {RF}
+Rg inv bias {RG}
+Riso out aa 100
+Caa aa 0 {CL}
+Cout aa adc {COUT}
+* ADC VREF is unloaded; no bias-buffer power is drawn from this pin.
+Vadc_ref adc_ref 0 {VCC/2}
+Radc adc adc_ref {RA}
+Bclip clip 0 V=limit(V(adc)-V(adc_ref),-0.3*V(v5),0.3*V(v5))
+Rclip clip 0 1G
+.options method=gear plotwinsize=0 numdgt=12 gmin=100f tnom=25
+.save V(inp) V(bias) V(out) V(adc) V(clip) V(sig) V(v5)
+.tran 0 0.8 0 0.0002
+.end

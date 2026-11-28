@@ -1,0 +1,5 @@
+case,metric,actual,limit,status
+ANA_SIM02_004,analytic_ac_relative_error,0.002654234476451888,0.03,PASS
+ANA_SIM02_005,analytic_ac_relative_error,0.02743157154002786,0.03,PASS
+ANA_SIM02_006,analytic_ac_relative_error,0.0544526041870692,0.03,FAIL
+ANA_SIM02_007,analytic_ac_relative_error,0.10446689179066465,0.03,FAIL

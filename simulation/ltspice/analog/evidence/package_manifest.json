@@ -1,0 +1,241 @@
+{
+  "raw_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2",
+  "outputs": [
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\a2_matching.csv",
+      "sha256": "0624e2dc9d437c42cec88a8775805509c1fa298bd31b21ffd083b53c9d34651b"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM01.png",
+      "sha256": "80e601ef85bb2b2fcd8e2d81ba87082ca5f3ab2f86f3af0e313d0df9520dd060"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM01_001.cir",
+      "sha256": "050f52c299006d29e747e2abb67910cd2eca0d1e711569a55c978e01219b0527"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM01_001.log",
+      "sha256": "64a4ae45321e0fe0c45564e8c6d89e97fb76afee889ba91865202c76c891b926"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM02.png",
+      "sha256": "0509489b32610bbf7585677b40f1503d6b3eadbef6e7c3d7ad3d31ec57f3ec0b"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM02_004.cir",
+      "sha256": "dc3e40ccc6fec1c23984f0d50710bb70d5572a9d4854603f7987a04a8e529d97"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM02_004.log",
+      "sha256": "603aab3bc3f64cd13a99a526e5f52259dec5bb424232357c6e751c5f165d8e41"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM03.png",
+      "sha256": "1b40ee73819da6ecb1ba2dd217733561a8dfab5f48ea4bc2932ece4721808a7d"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM03_008.cir",
+      "sha256": "cb9e3e5a1deb9a16020bfd990073317a6eaea0f3a4ec1255ee6464db7e8653f6"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM03_008.log",
+      "sha256": "b67aff49c053af342e16bb588fcbf5ba7507e947327fa7893bd16e537f0de397"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04.png",
+      "sha256": "43ce90b0f0ef26fe2b9806273d0237cef040147678ea3612de60e461bb7303b0"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_011.cir",
+      "sha256": "0e1d8a7f9339dcde457ff26b8d3012ff00d7c62dc86424f555f9a7ff01b8de58"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_011.log",
+      "sha256": "4074795073da097893663918ec3b89cd1ab699bfaaf9d1d8583211eccf4a5e1c"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_045.cir",
+      "sha256": "fd1fcdc32f6fbe18959fa3fbb36b388f0cd9735c0b2da56a6903bfd3638db0b7"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_045.log",
+      "sha256": "6fe18d37e1d075dd08959001baf46979f893e65a0045d30bc705fc5d50112f41"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_046.cir",
+      "sha256": "3274fad5ba9d08ac9827655d0c8eed69dea3510a15c2f23241ce0f0732e73a51"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_046.log",
+      "sha256": "c2f28a3c20e6aeed0487bd6c182de6f1e556cd6653d110a7fffe1f8d4f3cb6d4"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_047.cir",
+      "sha256": "84181548bcef166727d3ffb6af483414d97b06274e4ff040023f057655ba3173"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_047.log",
+      "sha256": "162670d54714aa4fd9dd3a9c9344df592f9fca14219b5f316fbb06330c87e4a1"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_047.png",
+      "sha256": "c7403ff7bcaa78da92fb161922b69d91f1d4a487ffbb6177940f415f69023e9e"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_048.cir",
+      "sha256": "0bb9ff4c0023af7416dbbf5aba927b73defb9c7f75fb1d543752bdbd8ae6af0a"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_048.log",
+      "sha256": "fe49cfda1dcc5a29e9667f821b1723d3498fd1c83c18a2a6f7a8b6a3592d7ff1"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_048.png",
+      "sha256": "52e39d654378d4dff94877f01a947cdd7603c1d27fc1295e24a63185c420c4bb"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM05.png",
+      "sha256": "82c0fdffd855001d332cab32f9180a80516dc0e8bbb29e755bf8229a18bd5a42"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM05_049.cir",
+      "sha256": "da0866c2893054b29f05a502a77933ceb67b57ec64ca998d0f6940057937b92f"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM05_049.log",
+      "sha256": "82cf2410f22f1326574d4140ed9ad7e96fea7446123083c19ecb2940ffa7c5a4"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM06.png",
+      "sha256": "0b5e43926519efd915d3d44bcee22e3e0e65196a1475ef051852761a6aff0155"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM06_061.cir",
+      "sha256": "5d756095d87935206d8bebc4a6eceb321ea739f514e92f0c4453a01098b936e7"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM06_061.log",
+      "sha256": "4f6ec85bf9846d8e251379add9bbcddfb7480e95f91be5569179d173146d6183"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM06_step.png",
+      "sha256": "ee8662963b4642edfc070cc6acd802441b67f5b5d189c8d4c239998cf79de90b"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM07.png",
+      "sha256": "195f4f6dab0c2f1f2fc1b2e7963f3680b049c57cd13f51390766d37b9fd13654"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM07_071.cir",
+      "sha256": "ff75885810ae27f2dc30b61e1b4ff3b6ea8d0910f7cb8fa02eb0648b7126bba5"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM07_071.log",
+      "sha256": "78f3508bd46f9ed0344bddc2cd2419c4a469baf67120296fe39eef91a9480bef"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\budget.png",
+      "sha256": "90a8bfec387b3fb14ff411a18523eb0152601fc886f0c13643e884efce71c985"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\budget_summary.json",
+      "sha256": "4d1f5fa6b449cb5b0dd043aad98a90d9ac2689bc32e9a6022d18510d7ff1c665"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\cases.json",
+      "sha256": "4d99aaa97c4a2863b69a0bda8a45dbebf574d99d8b868e28b21d66f3c9abf4eb"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\checks.csv",
+      "sha256": "1361994f0d91f6a003cdd4c305bf88a028897a157f89f13d36a9dffdea7317b3"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\coupling_corners.csv",
+      "sha256": "26eb5b3ec222cc1e3b3a8bcf8727e83fe6b66d16cb38d9ebee6459e88a65e129"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\headroom.csv",
+      "sha256": "2d33d7f6d260ea5ac9a2f3ded7bf8af3bd7536c02080e95120485494b9de8769"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\ac_formula_budget_summary.json",
+      "sha256": "b06bc03d26522e60112215b3f453e8d21cd7c73d96f44671187687f80de235da"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\ac_formula_checks.csv",
+      "sha256": "9a5e642c77fa380ae042cbc0ad8b444bb0ffe9cb4e5f21094d0d6c135bc37274"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\ac_formula_coupling_corners.csv",
+      "sha256": "3630bd30adbbb09667287a2a2b35817196a9924670ec1bd61780698d02f952e6"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\ac_formula_manifest.json",
+      "sha256": "ea0479e26b410b9fcb65dba2aa63512f882a3f6067b6b49b3a984420837f5a99"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\ac_tight_tolerance_budget_summary.json",
+      "sha256": "4d1f5fa6b449cb5b0dd043aad98a90d9ac2689bc32e9a6022d18510d7ff1c665"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\ac_tight_tolerance_checks.csv",
+      "sha256": "5b84d0f6b24c1ad59694b30943cbc29c949e748f7bd327ed7dd361fc58d92335"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\ac_tight_tolerance_coupling_corners.csv",
+      "sha256": "26eb5b3ec222cc1e3b3a8bcf8727e83fe6b66d16cb38d9ebee6459e88a65e129"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\ac_tight_tolerance_manifest.json",
+      "sha256": "404fe83c582c5e702a0f8837a7a5a45ec26a5192f47d008ed62a7c32a2dcce3d"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\coupling_1u_budget_summary.json",
+      "sha256": "a77f21207ed1ec4fa247e3ef175aae549b3125378949cdad395044923965d03a"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\coupling_1u_checks.csv",
+      "sha256": "47c654992823455427d7c95bdcd9fc36a432bdeb05117fda0f05f005ab5ebf1c"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\coupling_1u_coupling_corners.csv",
+      "sha256": "202cd4b1fab31181cdebcfd1c84b2b1844206788cfafd50924cc46ae14d6bc61"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\coupling_1u_manifest.json",
+      "sha256": "34288f3607ed23c5e9e3229513ebd31e440817b876041d64847dc1e53d8dd8e7"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\vendor_ANA_SIM01_001.cir",
+      "sha256": "b9b517b3620263340322ad856dc596b532a5e8757abbeb30daf3f37305c048ee"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\vendor_ANA_SIM01_001.log",
+      "sha256": "03d1909e75a357c600542b7e10957d348dcb61c1965b7d80fad3144bf76d9376"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\history\\vendor_manifest.json",
+      "sha256": "433b3e63785934b7a8fef0734a38ce9a65dce82f02d0e40cf32250f457f264b6"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\manifest.json",
+      "sha256": "dcc01fa646456e62897e218c113e3ee5433435d8cb554f41cde289014d02106a"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\metrics.csv",
+      "sha256": "d28d49ccd20c670b9332fb1c98ee1618634f88a36cb27cf523d286545c573b20"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\noise_budget.csv",
+      "sha256": "44bbf220d5fa23165c89448f2d1c259d45f7dd4225b10970817848555df26a07"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\reproduction.json",
+      "sha256": "d1857d7f084b2e61c506bd0761caeab0c153058230a12b61d1336f4ad338c221"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\transfer.csv",
+      "sha256": "3986d438f7953d2e5d27afe4c423a3d3b2751e43bc94bc1d6cae82cd5a6695c2"
+    }
+  ]
+}
