@@ -1,53 +1,40 @@
-# V2 · Quyết định dành cho owner
+# V2 · Chủ dự án cần chốt gì?
 
-**Chốt trước** · Khởi động G0 digital, hỏi giảng viên để chọn host và chọn **C** cho ICS-40730. Lấy chuẩn analog từ nguồn lab. Snapshot `v2/dual-path` tại `a456b0e`, 29/11/2026. Xác nhận giá khi đặt.
+**29/11/2026 (giờ Việt Nam) · HANDOFF_DRAFT.** Chuẩn bị G0 digital và hẹn kỹ sư nhận hồ sơ. Analog còn chờ linh kiện và phép đo.
 
-## Việc cần chốt để bắt đầu
+## Việc cần chủ dự án quyết
 
-**1. Mua ICS-40730 đợt này?** Chi phí dưới đây cho đường mic và gá/lắp.
+| Việc | Lựa chọn và khuyến nghị | Chi phí ước tính và nếu chờ |
+|---|---|---|
+| **Ngoại lệ LCSC cho F1 và tụ A1** | **Ưu tiên nội địa nếu cần thử sớm.** RXEF050 chỉ dùng trên gá rời sau khi kiểm hãng/lô. Kỹ sư duyệt tụ thay thế. Duyệt LCSC khi rõ giá giao và lịch có TDK. | Nội địa **~12.000 đ** + cước/công kiểm. LCSC **~111.000 đ** nếu đủ mã, gồm phí xử lý, cộng cước/thuế. Chờ thì lùi A-B01/02. [F1](power/f1_selection.md) · [Tụ A1](afe/cap_selection.md) |
+| **Chống cắm nhầm J1/J6** | **Nhãn `AA` / `5 V LAB` ở giắc và hai đầu dây, màu dây khác nhau** khi thử có người phụ trách. Kiểm đúng cổng và cực khi tắt nguồn. Nếu dùng chung hoặc ngoài lab, nhờ kỹ sư chọn giắc không cắm chéo được. | **0 đ thêm** nếu dùng nhãn/dây sẵn. Đổi giắc/dây chờ báo giá. Chưa thống nhất cách kiểm thì hoãn cấp nguồn. [Hai giắc cùng loại](../../hardware/handoff/11_connector_mechanical.md#phân-biệt-đầu-nguồn-main) |
+| **Ai nhận hồ sơ phần cứng?** | **Chỉ định kỹ sư ngay.** Sau khi đồng bộ hướng dẫn FT-2R, kỹ sư xác nhận nhận file gốc và phạm vi review. Ghi tên, ngày và mã commit tích hợp cuối. | Chỉ định **0 đ**. Thuê review chờ báo giá. Thiếu xác nhận thì giữ `HANDOFF_DRAFT`. [Điều kiện bàn giao](../../hardware/handoff/15_release_checklist.md) |
+| **Bắt đầu bộ thử digital G0?** | **Hỏi giảng viên rồi làm G0 khi đủ đồ.** Hỏi về số mic, thử lần lượt, DevKit và module/carrier. Mượn DevKit N8R8 nếu được phép, dùng gá WROOM N8R8 nếu bị cấm. | Hỏi và mượn **0 đ**. Bộ thử **670.000–1.320.000 đ**. Chờ thì lùi lịch đo/thu digital. [Giỏ G0](sourcing/g0_shopping_list.md) |
+| **Mua mic ICS-40730 đợt này?** | **Hoãn mua** đến khi rõ lô, giá giao và cách lắp. So IC lẻ JLC VN, WIN SOURCE và flex DigiKey đã hàn mic khi cần. | Hoãn **0 đ**. Mic và gá/lắp theo thứ tự **612–732 nghìn đ**, **1,606–1,726 triệu đ**, **899–969 nghìn đ** + khoản phát sinh theo nguồn. Hoãn thì A-B03 và so hai nhánh còn chờ. [Tờ trình mic](sourcing/procurement_decision.md) |
 
-| Chọn | Chi phí, thời gian và rủi ro |
+## Giá tham khảo cho F1 và tụ
+
+| Mã LCSC | Giá USD/cái · mua tối thiểu | Tồn hiển thị · tiền hàng quy đổi |
+|---|---|---|
+| F1 Bourns [MF-NSMF020X-2 · C210358](https://www.lcsc.com/product-detail/C210358.html) | 0,0424 · 10 cái | 9.410 · ~11.000 đ/10 |
+| C2/C7 TDK [C2012X7R1E225K125AB · C2170308](https://www.lcsc.com/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_tdk-c2012x7r1e225k125ab_C2170308.html) | 0,0441 · 1 cái | **0** · ~2.300 đ/2 nếu có hàng |
+| C10/C12/C14 Nichicon [UWT1C100MCL1GB · C445074](https://www.lcsc.com/product-detail/C445074.html) | 0,1540 · 5 cái | 4.945 · ~20.000 đ/5 |
+
+Tra **29/11/2026**, quy đổi dự trù **26.000 đ/USD**. Tiền hàng **~33.000 đ** nếu đủ mã. Đơn lẻ dưới 15 USD thêm **3 USD (~78.000 đ)** phí xử lý. Hàng sẵn thường mất vài ngày để gửi. **Cước và ngày nhận tại VN chờ báo giá. TDK chưa có lịch về hàng.** [Phí đơn nhỏ](https://www.lcsc.com/help-center/ordering-quotation/handling-fee) · [Cước](https://www.lcsc.com/help-center/shipping-delivering/shipping-cost-calculation) · [Thời gian](https://www.lcsc.com/help-center/shipping-delivering/order-shipping-and-tracking)
+
+Nội địa gồm RXEF050 **4.000 đ/5**, tụ Samsung **1.300 đ × 2**, tụ nhôm 10 µF/16 V **5.400 đ/10**. **C2/C7 cần giữ ít nhất 1,1 µF khi có điện áp làm việc (Ceff)** để tránh mất tiếng trầm. Kiểm Ceff, cỡ chân và cực tụ nhôm. [RXEF050](https://icdayroi.com/cau-chi-tu-phuc-hoi-rxef050-72v-0-5a) · [Tụ gốm](https://jlc.com.vn/linh-kien/multilayer-ceramic-capacitors-mlcc-smd-smt/cl21b225kafnnne-samsung-electro-mechanics/) · [Tụ nhôm](https://linhkienchatluong.vn/tu-nhom---tu-hoa-dan/tu-nhom-16v-10uf-4x54mm-chan-dan-smd_sp1612_ct960.aspx) · [Cách kiểm](afe/cap_selection.md)
+
+## Việc đã chốt và mục kiểm hiện hành
+
+**Đã chốt cho bộ thử.** A1 dùng MCP6022 + PCM1808, nguồn lab 3,30 V + 5,00 V, dây nối 1:1. Hồ sơ có preset FT-2R, mã giắc, F1 và năm tụ A1. [Sổ quyết định](../../decisions/DECISIONS.md) · [Điểm mở](../../hardware/handoff/14_OPEN_ISSUES.md)
+
+**Chốt sau.** Ngưỡng pin, gá và demo chờ đo. Chốt tiêu chí analog trước khi thu. Chỉ xét ADC dự phòng (**217–307 nghìn đ** + cước/thuế) nếu PCM1808 không đạt. MCP6002 để đối chứng, giá chờ báo. [Ngân sách nguồn](../../hardware/handoff/09_power_budget.md) · [Thử analog](../../reports/handoff/v2_w3-bench-analog.md) · [Tờ trình linh kiện](sourcing/procurement_decision.md)
+
+| Mục trong checklist phát hành §16 | Trạng thái |
 |---|---|
-| A · JLC VN, IC lẻ | 612–732 nghìn đ trước VAT/chênh báo giá. Giao niêm yết 2–3 tuần rồi lắp. Cần truy lô, điều khoản hàng lỗi và xác nhận hàn bottom-port. |
-| B · WIN SOURCE | 1,606–1,726 triệu đ + cước và thuế/phí. MOQ 7, ETA VN chưa rõ, tổng dự án có thể vượt trần 3 triệu đ. |
-| **C · Hoãn mua** | **0 đ thêm** cho mic/carrier/lắp. Digital và mô hình analog tiếp tục. Bench A/B analog chưa có ETA, tồn EOL có thể giảm. |
-| D · Flex DigiKey | 899–969 nghìn đ + cước và thuế/phí. Mic hàn sẵn, cần gá riêng. ETA và khả năng giao đúng SKU về VN chưa xác nhận. |
+| 01 Hai cảm biến · 02 Lưu V1 và kiểm hồi quy · 05 Build/test firmware · 06 DSP mô hình · 07 CAD mẫu · 11 Giữ phạm vi | `DONE` theo phạm vi từng mục |
+| 03 Datasheet và nguồn mua · 04 Mạch analog và mô phỏng · 08 Tài liệu lắp và đo | `CONDITIONAL` |
+| 09 Kết quả đo trên mẫu và phantom (G0–G4) | `PENDING_HARDWARE` |
+| 10 Hồ sơ, hướng dẫn và tiếp nhận của kỹ sư | `BLOCKED`. Còn đồng bộ FT-2R và xác nhận tiếp nhận. |
 
-**Khuyến nghị C** vì chưa xác minh lô, giá giao đủ và cách lắp. Mở lại khi có cả ba và có nhu cầu bench. [Tờ trình:13–20](sourcing/procurement_decision.md#L13-L20)
-
-**2. Khởi động G0 digital ngay?** A · Gom phần thiếu, dự toán **0,67–1,32 triệu đ** cho một setup tùy host, mượn dụng cụ và mở D-B01/02. B · Chờ gom trọn giỏ, dời lịch chạy đến lúc đủ hàng. **Chọn A**, kiểm tồn, giá giao và đồ mượn trước khi đặt. Rủi ro là giá thực tế và dụng cụ còn thiếu. [Giỏ G0:7–15](sourcing/g0_shopping_list.md#L7-L15) · [Dự toán:57–63](sourcing/g0_shopping_list.md#L57-L63)
-
-**3. Chọn host lab nào?** A · Mượn DevKit N8R8 được phép, host **0 đ**. B · Mua board ProE **400 nghìn đ** theo hồ sơ, chờ duyệt nguồn ngoài CSV và xác minh biến thể/giá giao. C · Fixture WROOM N8R8 hàn, toàn setup **0,98–1,32 triệu đ**, thêm công hàn và kiểm nguồn/nạp. **Chọn A nếu được phép, C nếu DevKit bị cấm.** [Host:17–31](sourcing/g0_shopping_list.md#L17-L31) · [Tổng:59–61](sourcing/g0_shopping_list.md#L59-L61)
-
-**4. Học phần cho thử từng nhánh hay đòi thêm/thu đồng thời?** A · Xác nhận hai nhánh thử lần lượt, giữ kế hoạch hiện tại. B · Nếu đòi số lượng khác hoặc đồng thời, đánh giá lại phạm vi, ngân sách và lịch. **Hỏi giảng viên ngay** về số mic, đồng thời, DevKit và module/carrier ADC, op-amp, ICS để tránh mua sai quy định. `PENDING_INSTRUCTOR_CONFIRMATION`. [Master:31–35](MASTER_PROMPT_V2.md#L31-L35) · [V2-07:15](../../hardware/handoff/14_OPEN_ISSUES.md#L15)
-
-## Việc chỉ chốt khi có thêm bằng chứng
-
-**5. Cấp 5 V analog thế nào?** A · Nguồn lab **3,30 V + 5,00 V** khi có fixture đã kiểm. B · Thử MT3608 + LC damping trên pin, còn công đo và chi phí chưa chốt. **Chọn A để lấy chuẩn.** MT3608 `CONDITIONAL`, ripple mô hình 18,8 mVpp vượt mục tiêu 1 mVpp. [D-V2-10:54](../../decisions/DECISIONS.md#L54) · [Review fixture:14](../../reports/review/v2_hw_review_by_D.md#L14)
-
-**Nguồn mua F1 theo D-V2-16.** Main dùng Bourns MF-NSMF020X-2 1206. Owner xét ngoại lệ LCSC C210358 và báo giá giao VN. RXEF050 THT từ IC Đây Rồi là dự phòng cho fixture rời sau xác minh hãng/lô. CH2 giữ 5,00 V / 30 mA. `PENDING_PROCUREMENT` và `PENDING_HARDWARE`. [Hồ sơ F1](power/f1_selection.md)
-
-**6. Đặt ngưỡng pin analog bao nhiêu?** A · Chờ trace, thử **4,05 V** ở bước 150 mA và **4,25 V** ở góc TX +20 dBm. B · Áp sớm một mốc, có thể dừng sớm hoặc thiếu biên, rồi phải sửa firmware. **Chọn A**, chốt ngưỡng/hysteresis sau đo. Digital giữ D31 dừng dưới **4,0 V**. [Ngân sách nguồn:17–18](../../hardware/handoff/09_power_budget.md#L17-L18)
-
-**7. Giữ ADC nào?** A · Giữ A1 (MCP6022 + PCM1808) `CONDITIONAL`, chờ A-B01–03. B · Nếu PCM1808 thất bại có hồ sơ, owner xác nhận carrier và cân nhắc PCM1861DBT, dự trù **217–307 nghìn đ** + cước/thuế, thêm thời gian làm fixture và kiểm clock/rail. **Chọn A**, kích hoạt B theo kết quả đo và báo giá. [Điều khoản ADC:29–35](sourcing/procurement_decision.md#L29-L35)
-
-**8. Duyệt seed MCP6002 đối chứng?** A · Giữ `PENDING_PROCUREMENT`, kiểm SKU/giá/giao khi cần so. B · Duyệt nguồn khi có báo giá đúng MCP6002T-E/SN. **Chọn A**, vì listing nhiều biến thể và A1 dùng MCP6022. Chi phí, ETA chờ báo giá. [Audit:79](sourcing/citation_audit.md#L79) · [Cập nhật:7](MASTER_PROMPT_V2.md#L7)
-
-**9. Duyệt tiêu chí bench analog?** A · Duyệt trước đo các mốc đề xuất 2,00 Vpp, tuyến tính 0,25 dB và DC tuyệt đối 0,05 FS. B · Điều chỉnh sau khi rà fixture, ghi tiêu chí trước khi lấy dữ liệu. **Chọn A nếu fixture hỗ trợ**, để có tiêu chí thống nhất. Có thể chạy A-B01/02 khi có phần điện, A-B03 chờ mic/carrier. [Bench A1:42–55](../../reports/handoff/v2_w3-bench-analog.md#L42-L55)
-
-**10. Chọn gá và cấu hình demo/PCB lúc nào?** A · Chốt theo G0 fit/kín và G1–G3, rồi review G4 với kỹ sư. B · Demo digital nếu analog còn kẹt và digital đã qua phép đo. **Chọn A để chốt thiết kế, dùng B nếu cần demo sớm.** Chi phí/lịch làm lại gá còn phụ thuộc mẫu và phép đo. [Master:318–320](MASTER_PROMPT_V2.md#L318-L320) · [Bench:13–14](../../hardware/handoff/13_bench_phantom_test.md#L13-L14)
-
-## Trạng thái gate
-
-| Gate | Trạng thái và mức bằng chứng |
-|---|---|
-| A | `HANDOFF_READY` cho tra cứu datasheet/EOL. Analog `PENDING_PROCUREMENT`. [Sourcing:37–40](../../reports/handoff/v2_w1-sourcing.md#L37-L40) |
-| B | `MODEL_SIM` A/B và `SYNTHETIC_TEST` hồi quy, chờ đo. [DSP:55–58](../../reports/handoff/v2_w2-fix-s05.md#L55-L58) |
-| C1 | `CONDITIONAL` A1. `MODEL_SIM`, KiCad/netlist đã kiểm, main/fixture và bench còn mở. [Đối chiếu:3](xcheck/compare_c1.md#L3) · [KiCad:62–66](../../reports/handoff/v2_w2-sch-analog-fix.md#L62-L66) · [Review:14](../../reports/review/v2_hw_review_by_D.md#L14) |
-| D | `FIRMWARE_BUILD` hai preset, `SYNTHETIC_TEST` trên host, chờ rail/LA/raw thật. [Điểm mở:14](../../hardware/handoff/14_OPEN_ISSUES.md#L14) |
-| E | `CONDITIONAL`, `DESIGN_ASSUMPTION` và kiểm CAD danh nghĩa. Fit/kín chờ mẫu. [CAD:53](../../reports/handoff/v2_w2-cad-connector.md#L53) |
-| G0 | `PENDING_HARDWARE`, chờ ảnh/đo mẫu. Analog còn `PENDING_PROCUREMENT`. [Bench:7](../../hardware/handoff/13_bench_phantom_test.md#L7) |
-| G1 | `PENDING_HARDWARE`, chờ gá kín, nguồn kích và độ lặp. [Master:296](MASTER_PROMPT_V2.md#L296) |
-| G2 | `PENDING_HARDWARE`, chờ đáp tuyến A/B hiệu chuẩn và độ bất định. [Master:297](MASTER_PROMPT_V2.md#L297) |
-| G3 | `PENDING_HARDWARE`, chờ raw/DSP tim phổi, SNR, clip/drop và độ lặp. [Master:298](MASTER_PROMPT_V2.md#L298) |
-| G4 | `PENDING_HARDWARE`, chờ dữ liệu đo để chọn cấu hình. [Master:299](MASTER_PROMPT_V2.md#L299) |
+`HANDOFF_READY` là mốc nhận **hồ sơ**. Analog có thể bàn giao ở mức `CONDITIONAL`. Đo thực tế và nguồn 5 V chạy pin còn chờ. [Checklist phát hành](../../hardware/handoff/15_release_checklist.md)
