@@ -35,7 +35,7 @@ LM393 B: TD (+), VREF (−) → EN (WROOM pad 3, TP_EN)
 3V3_SYS ── 10 kΩ ── GPIO0 ── nút BOOT ── GND
 ```
 
-- D30 dùng TL431ACDR (U3) và LM393DR (U4). C5 100 nF sát U4 giữa chân 8 và 4. GOOD có pull-up, EN được kéo thấp bằng open-collector của U4B hoặc SW2. R13 và C6 DNP. Khi giữ RESET, dòng qua R14 khoảng 0,33 mA tại 3,3 V. [Sheet reset](../schematic/stethoscope_v1/02_Reset_Supervisor.kicad_sch) · [Tham số D30](reset_alt_model_params.md)
+- D30 dùng TL431ACDR (U3) và LM393DR (U4). C5 100 nF sát U4 giữa chân 8 và 4. GOOD có pull-up, EN được kéo thấp bằng open-collector của U4B hoặc SW2. C6 DNP; R13 (tàn dư MAX809T) đã bỏ. Khi giữ RESET, dòng qua R14 khoảng 0,33 mA tại 3,3 V. [Sheet reset](../schematic/stethoscope_v1/02_Reset_Supervisor.kicad_sch) · [Tham số D30](reset_alt_model_params.md)
 - Chỉnh ngưỡng rơi ban đầu 3,045 V ở 25 °C cho prototype rồi đo ngưỡng lên, hysteresis và thời gian nhả. Thử ramp chậm, sụt ngắn, VCC thấp và nhiệt độ. Mức VOL của GOOD và Vf diode ảnh hưởng xả TD. Giá trị lắp **PROVISIONAL**. [Điều kiện kiểm](reset_alt_selection.md) · [Handoff schematic](../../reports/handoff/wave3_sch-supervisor.md)
 - USB-Serial/JTAG gốc dùng nạp. Khi vào ROM thủ công, giữ BOOT, nhấn/thả RESET, giữ BOOT đến sau khi EN lên và strap được lấy mẫu. UART0 làm dự phòng. [Espressif USB Serial/JTAG](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/usb-serial-jtag-console.html)
 - Đối chứng lịch sử gồm SIM02 RC-only FAIL ramp 50 ms, SIM02 Rev.B TLV803 đạt tiêu chí nhả 75/75 case và FAIL tiêu chí EN thấp ở 3/3 case tụ EN 1 µF, và phương án MAX809T push-pull. [Bằng chứng SIM02 Rev.B](../../reports/handoff/wave3_hw-handoff.md#đồng-bộ-với-power-reset) · [Mô hình MAX809T](max809t_model_params.md)

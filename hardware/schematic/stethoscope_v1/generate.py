@@ -488,19 +488,15 @@ def reset(s):
 
     pull = resistance(s, "R14", "10k 1%", 222, 141)
     button = s.symbol("Switch:SW_Push", "SW2", "RESET", 292, 149)
-    r13 = s.symbol("Device:R", "R13", "100k DNP", 244, 161,
-                   fields=((-9,-1),(-9,1)), dnp=True, note="Option kéo EN thấp")
     c_en = s.symbol("Device:C", "C6", "1nF DNP", 267, 161,
                     fields=((8,-1),(8,1)), dnp=True, note="C_EN, khảo sát timing T01")
     s.supply("3V3_SYS", (222,134))
     s.wire((222,134), pull[1])
     s.wire(pull[2], (222,149), (244,149), (267,149), (278,149), button[1])
-    s.wire((244,149), r13[1])
     s.wire((267,149), c_en[1])
     s.port("EN", (278,149), (278,140), (305,140))
-    for x in (244, 267, 278):
+    for x in (267, 278):
         s.junction((x,149))
-    ground(s, r13[2], (244,170))
     ground(s, c_en[2], (267,170))
     ground(s, button[2], (305,149), (305,170))
 

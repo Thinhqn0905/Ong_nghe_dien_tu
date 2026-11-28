@@ -11,7 +11,7 @@ Dùng tham số này cho nhánh thử **TL431ACDR + LM393DR** và nhánh dự ph
 | VREF | Ở nhánh chính, K → RA=2,00 kΩ (hai 1 kΩ nối tiếp) → VREF → RB=1,00 kΩ → GND. Nhánh dự phòng dùng RA=500 Ω (hai 1 kΩ song song), RB giữ 1,00 kΩ. Điện trở nhánh chuẩn ±1%. VREF danh định xấp xỉ 0,832 V chính hoặc 0,823 V dự phòng. |
 | S và GOOD | 3V3 → RT → S → Rbot=3,30 kΩ → GND. RT mẫu thử là 7,5 kΩ + trimmer 5 kΩ mắc kiểu rheostat, nối wiper vào một đầu. Kênh A của LM393 nhận S ở pin 3 IN+, VREF ở pin 2 IN− và đưa GOOD ra pin 1 OUT. Rg=4,70 kΩ kéo GOOD lên 3V3. Rh=1,00 MΩ từ GOOD về S tạo hồi tiếp dương. GOOD kéo thấp khi rail dưới ngưỡng. Mặc định các R cố định trong mô hình ±1% trừ điện trở fixture được chỉnh. |
 | TD và xả | GOOD → 47 kΩ → TD, TD → 1 µF → GND. Song song đường 47 kΩ, nối TD → 1,2 kΩ → anode BAT54S diode 1, cathode → GOOD. Pin 1 anode, 3 cathode của diode 1, 2 NC. Khi GOOD hạ, diode dẫn để xả TD. Khi GOOD lên, diode phân cực ngược và TD nạp qua 47 kΩ. |
-| RESET_N/EN | Kênh B của LM393 nhận TD ở pin 5 IN+, VREF ở pin 6 IN− và đưa EN ra pin 7 OUT. Kéo EN lên 3V3 bằng 10 kΩ ±1%, dùng jumper 0 Ω tại R1 nếu tái dùng footprint. R13 100 kΩ DNP, C_EN DNP ban đầu. Nút RESET và ngõ drain/collector hở kéo trực tiếp EN xuống GND. Nút tay hoạt động độc lập với bộ định thời, nhả nút có thể nhả EN ngay nếu B đã nhả. |
+| RESET_N/EN | Kênh B của LM393 nhận TD ở pin 5 IN+, VREF ở pin 6 IN− và đưa EN ra pin 7 OUT. Kéo EN lên 3V3 bằng 10 kΩ ±1%, dùng jumper 0 Ω tại R1 nếu tái dùng footprint. Không dùng R13 (đã bỏ khỏi schematic), C_EN DNP ban đầu. Nút RESET và ngõ drain/collector hở kéo trực tiếp EN xuống GND. Nút tay hoạt động độc lập với bộ định thời, nhả nút có thể nhả EN ngay nếu B đã nhả. |
 
 Nguồn sơ đồ chân và đặc tính. [TI TL431 tr.4, 9](https://www.ti.com/lit/ds/symlink/tl431.pdf) · [TI LM385B tr.3, 5, 7](https://www.ti.com/lit/ds/symlink/lm385-1.2.pdf) · [TI LM393 tr.3, 8, 10](https://www.ti.com/lit/ds/symlink/lm393.pdf) · [Diodes BAT54S tr.1–2](https://www.diodes.com/datasheet/download/BAT54S.pdf) · [Nexperia BAT54S tr.1, kiểm chéo số chân](https://assets.nexperia.com/documents/data-sheet/BAT54S.pdf?215=)
 
@@ -44,7 +44,7 @@ Tại điểm chuyển, đặt `s = VREF + VOS` với VREF đã gồm tải bias
 
 ## Đối chứng monolithic TPS389001DSER
 
-Để so với mạch rời trong mô phỏng, TPS389001DSER có SENSE/GND/MR/VDD/CT/RESET ở pad 1/2/3/4/5/6. Dùng MR nối VDD nếu không đưa nút vào MR, VDD bypass 100 nF, RESET open-drain → EN qua jumper 0 Ω, pull-up EN 10 kΩ và R13 DNP. Nút kéo trực tiếp EN sẽ không kích timer, nút nối MR sẽ kích timer. DSE WSON-6 và nguồn mua ngoài D29, giữ cấu hình đối chứng. [TI tr.3, 5, 11, 13](https://www.ti.com/lit/ds/symlink/tps3890.pdf)
+Để so với mạch rời trong mô phỏng, TPS389001DSER có SENSE/GND/MR/VDD/CT/RESET ở pad 1/2/3/4/5/6. Dùng MR nối VDD nếu không đưa nút vào MR, VDD bypass 100 nF, RESET open-drain → EN qua jumper 0 Ω, pull-up EN 10 kΩ, không có R13. Nút kéo trực tiếp EN sẽ không kích timer, nút nối MR sẽ kích timer. DSE WSON-6 và nguồn mua ngoài D29, giữ cấu hình đối chứng. [TI tr.3, 5, 11, 13](https://www.ti.com/lit/ds/symlink/tps3890.pdf)
 
 | Đại lượng | Tham số |
 |---|---|
