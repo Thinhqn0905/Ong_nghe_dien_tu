@@ -9,7 +9,7 @@
 
 ## Build và kiểm thử
 
-Chạy từ gốc worktree trong PowerShell. Dùng ESP-IDF v6.1.1 và Python 3.10 cho các script host. Script đặt build và `sdkconfig` riêng cho hai backend, chạy test ngưỡng pin và sinh fixture từ header C của từng cấu hình. Gate D đối chiếu GPIO trong `sdkconfig.defaults.pcm1808` và `sdkconfig` đã build với bảng J_CART. Kết quả nằm trong `pcm1808-pin-map.json` của run. [Lệnh Gate D](../reports/handoff/v2_w1-fw.md) · [ICD 08](../hardware/handoff/08_pin_map_icd.md)
+Chạy từ gốc worktree trong PowerShell. Dùng ESP-IDF v6.1.1 và Python 3.10 cho các script host. Script đặt build và `sdkconfig` riêng cho ba preset, chạy test VBAT và sinh fixture từ header C của từng cấu hình. Gate D đối chiếu GPIO trong `sdkconfig.defaults.pcm1808` và `sdkconfig` đã build với bảng J_CART. Kết quả nằm trong `pcm1808-pin-map.json` của run. [Handoff FT-2R](../reports/handoff/v2_w4-fw-bench-bypass.md) · [ICD 08](../hardware/handoff/08_pin_map_icd.md)
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
@@ -19,12 +19,13 @@ powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File firmware/cap
 py -3.10 experiments/tools/check_capture_v2.py $run
 py -3.10 experiments/tools/check_bench.py
 py -3.10 experiments/tools/check_bench_v2.py --case pcm1808
+py -3.10 experiments/tools/check_bench_v2.py --case ft2r --ft2r
 py -3.10 simulation/python/regress_all.py
 ```
 
 ## Giao diện backend
 
-Chọn lúc build trong `idf.py menuconfig` → **Bench capture** → **Capture backend**. Trong `sdkconfig`, `CONFIG_CAPTURE_BACKEND_INMP441=y` chọn `INMP441_I2S`, còn `CONFIG_CAPTURE_BACKEND_ICS40730=y` chọn `ICS40730_ADC_I2S (PCM1808, provisional)`. Lệnh Gate D dùng hai preset [INMP441](capture_i2s/sdkconfig.defaults.inmp441) và [PCM1808](capture_i2s/sdkconfig.defaults.pcm1808) để tái lập cả hai build. [Kconfig](capture_i2s/main/Kconfig.projbuild)
+Chọn lúc build trong `idf.py menuconfig` → **Bench capture** → **Capture backend**. Trong `sdkconfig`, `CONFIG_CAPTURE_BACKEND_INMP441=y` chọn `INMP441_I2S`, còn `CONFIG_CAPTURE_BACKEND_ICS40730=y` chọn `ICS40730_ADC_I2S (PCM1808, provisional)`. Gate D dùng preset chuẩn của từng backend. [INMP441](capture_i2s/sdkconfig.defaults.inmp441) · [PCM1808](capture_i2s/sdkconfig.defaults.pcm1808) · [Kconfig](capture_i2s/main/Kconfig.projbuild)
 
 Để chọn và build tương tác, chạy trong PowerShell riêng rồi chọn backend ở `menuconfig`.
 
@@ -48,6 +49,8 @@ idf.py build
 
 GPIO8 → SCKI cấp 4,096 MHz (256 Fs). Trong Kconfig, `CAPTURE_PCM1808_SETTLING_MS` mặc định 3500, làm tròn lên thành 219 block hay 56.064 mẫu. Gain AFE mặc định 20000 milli-dB (10×), có thể ghi đè cùng ID hiệu chuẩn. Các trường này dùng cho metadata. Tắt nguồn trước khi thay cartridge. [Kconfig](capture_i2s/main/Kconfig.projbuild) · [Trình tự cấp nguồn và clock ADC](../docs/v2/fw/capture_contract.md)
 
+Preset [bench_ft2r](capture_i2s/sdkconfig.defaults.bench_ft2r) chọn PCM1808 và bật `CAPTURE_VBAT_BENCH_BYPASS` chỉ cho fixture cấp thẳng 3,30 V vào TP2 từ nguồn lab có giới hạn dòng, với pin và VOUT U2 đã cách ly. Firmware ghi cảnh báo trên UART0, tiếp tục đọc ADC và giữ brownout 2,98 V. Dùng preset chuẩn khi chạy pin. [Lệnh build FT-2R](../hardware/breadboard/fixture_two_rail.md#firmware-thu-cho-ft-2r)
+
 ## Stream UART1
 
 Dùng GPIO17 TX và GND chung với USB–TTL mức 3,3 V, 921600 baud 8N1. UART0 dùng cho log và mã nguyên nhân reset. Firmware chỉ khởi động phiên thu khi ESP-IDF báo bật nguồn hoặc reset ngoài. Ngưỡng VBAT theo D31, cầu chia 160/51 kΩ theo D32, settle ≥30 ms theo D36 và mức brownout danh định 2,98 V theo D35 ở cấu hình mặc định.
@@ -67,6 +70,8 @@ Dùng GPIO17 TX và GND chung với USB–TTL mức 3,3 V, 921600 baud 8N1. UART
 | 56 / 60 | CRC32 tương thích zlib của toàn bộ header trước CRC nối tiếp payload |
 | 60 / 64 | 1024 byte từ DMA, lưu cả byte đệm |
 
-Timeout có thể đồng thời là short-read. Firmware bỏ cả block lỗi, tăng sequence sau warm-up và báo bộ đếm trong frame hợp lệ kế tiếp. Overflow ghi theo sự kiện driver, sample loss chưa xác định. Gap phía host có thể chứa block đã đếm tại nguồn. `PWR1` giữ định dạng Wave 3. Parser đọc cả bản ghi `I2S1` cũ.
+Khi bật bypass, firmware phát `I2S4` với header 72 byte, giữ offset 0–55 và trường settling ở offset 56 (0 cho INMP441). Offset 60 chứa u32 `vbat_bypass=1`, offset 64 chứa u32 `vbat_mv`, CRC ở offset 68 và payload ở offset 72. `vbat_mv` là giá trị sense gần nhất qua cầu chia, có thể gần 0 tại FT-2R và dùng `0xffffffff` khi ADC lỗi. JSON ghi giá trị của frame hợp lệ cuối trong cửa sổ, dùng `null` cho giá trị không hợp lệ. `.wire` giữ từng lần cập nhật. Tốc độ I2S4 là 68.500 byte/s trước bản ghi nguồn. Parser đọc cả I2S1, I2S2 và I2S3, với `vbat_bypass=0` và `vbat_mv=null` ở header audio cũ.
+
+Timeout có thể đồng thời là short-read. Firmware bỏ cả block lỗi, tăng sequence sau warm-up và báo bộ đếm trong frame hợp lệ kế tiếp. Overflow ghi theo sự kiện driver, sample loss chưa xác định. Gap phía host có thể chứa block đã đếm tại nguồn. `PWR1` dùng mã trạng thái 3 với bit boot cho BYPASS. JSON `power_events` lưu trạng thái và số đo khởi động nếu host nhận được gói này.
 
 Dùng `bench.py capture` để lưu `.wire`, raw DMA và JSON, rồi `bench.py inspect` với proof LA của cùng capture. Shift 8 là dự kiến ở cả hai backend. V2 xuất PCM24 để phân tích và PCM16 để nghe, dùng hệ số 32768 phía âm và 32767 phía dương, làm tròn đến mã gần nhất với điểm giữa về mã chẵn. Mặc định dither tắt. [Hợp đồng capture](../docs/v2/fw/capture_contract.md) · [Quy trình thu V2](../experiments/README.md#bench-v2)

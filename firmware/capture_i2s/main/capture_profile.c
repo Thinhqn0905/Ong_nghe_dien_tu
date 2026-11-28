@@ -32,4 +32,7 @@ const capture_header_t capture_backend_header = {
     .adc_mpn = BACKEND_ADC_MPN,
     .gain_mdb = BACKEND_GAIN,
     .calibration_id = CONFIG_CAPTURE_CALIBRATION_ID,
+#ifdef CONFIG_CAPTURE_VBAT_BENCH_BYPASS
+    .vbat_bypass = 1,
+#endif
 };

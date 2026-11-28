@@ -39,8 +39,12 @@ typedef struct {
     int32_t gain_mdb;
     uint32_t calibration_id;
     capture_counters_t counters;
-#ifdef CONFIG_CAPTURE_BACKEND_ICS40730
+#if defined(CONFIG_CAPTURE_BACKEND_ICS40730) || defined(CONFIG_CAPTURE_VBAT_BENCH_BYPASS)
     uint32_t settling_discarded_samples;
+#endif
+#ifdef CONFIG_CAPTURE_VBAT_BENCH_BYPASS
+    uint32_t vbat_bypass;
+    uint32_t vbat_mv;
 #endif
     uint32_t crc;
 } capture_header_t;
@@ -50,11 +54,17 @@ typedef struct {
     uint32_t samples[CAPTURE_PACKET_SAMPLES];
 } capture_packet_t;
 
-#ifdef CONFIG_CAPTURE_BACKEND_ICS40730
+#if defined(CONFIG_CAPTURE_VBAT_BENCH_BYPASS)
+enum { CAPTURE_WIRE_VERSION = 4, CAPTURE_HEADER_BYTES = 72 };
+_Static_assert(offsetof(capture_header_t, vbat_bypass) == 60, "VBAT bypass offset");
+_Static_assert(offsetof(capture_header_t, vbat_mv) == 64, "VBAT offset");
+#elif defined(CONFIG_CAPTURE_BACKEND_ICS40730)
 enum { CAPTURE_WIRE_VERSION = 3, CAPTURE_HEADER_BYTES = 64 };
-_Static_assert(offsetof(capture_header_t, settling_discarded_samples) == 56, "Settling offset");
 #else
 enum { CAPTURE_WIRE_VERSION = 2, CAPTURE_HEADER_BYTES = 60 };
+#endif
+#if defined(CONFIG_CAPTURE_BACKEND_ICS40730) || defined(CONFIG_CAPTURE_VBAT_BENCH_BYPASS)
+_Static_assert(offsetof(capture_header_t, settling_discarded_samples) == 56, "Settling offset");
 #endif
 _Static_assert(offsetof(capture_header_t, crc) == CAPTURE_HEADER_BYTES - 4, "CRC offset");
 _Static_assert(sizeof(capture_header_t) == CAPTURE_HEADER_BYTES, "Header size");

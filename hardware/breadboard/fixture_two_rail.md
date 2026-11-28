@@ -40,6 +40,26 @@ Nút high-Z có thể trôi khi đo DMM; xác nhận bằng scope và kiểm ngu
 2. Sau khi chạy clock, TI nêu 1024 chu kỳ SCKI rồi 8960/Fs đến dữ liệu hợp lệ (khoảng 560,25 ms ở 16 kHz/4,096 MHz), còn fade-in. Giữ cửa sổ bỏ mẫu theo preset A1 3,5 s và kiểm bias/trace trước khi bật stimulus. Với preset bench dùng VBAT, chỉ lấy sense từ nguồn thực nuôi **MCU** trước LDO, qua 160 kΩ/51 kΩ + 100 nF, chờ ≥30 ms. Cấu hình cấp thẳng TP2 bằng nguồn 3,30 V độc lập không có điểm sense trước LDO tương ứng, nên dùng để kiểm điện; thu theo preset hiện tại **BLOCKED** ở cấu hình đó cho đến khi có cấu hình bench/capture VBAT phù hợp đã xác nhận. Không mượn CH2 làm VBAT. D31 dừng dưới 4,0 V áp dụng cho digital và là mặc định của preset bench khi sense hợp lệ; ngưỡng chạy pin analog chờ D-V2-10. [SLES177B tr. 16 §7.3.4, tr. 17](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [Trình tự thu](README.md#thu-analog)
 3. Tắt stimulus, dừng capture/clock, giữ EN thấp và xác nhận các GPIO/thiết bị ngoài không drive khi tắt. Tắt **5,00 V trước rồi 3,30 V**; ghi trace tại rail và clock, kiểm rail đã tắt không dâng lại. Xác nhận hai rail về 0 V và rút nguồn trước khi tháo dây. Với INMP441 cấp riêng, giữ WS/SCK không drive đến khi mic có VDD và dừng WS/SCK trước khi tắt VDD mic. [INMP441 Rev. 1.1 tr. 10](https://product.tdk.cn/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf)
 
+## Firmware thu cho FT-2R
+
+Chỉ dùng cấu hình dưới đây khi đã cách ly pin và VOUT U2, cấp TP2 bằng CH1 3,30 V có giới hạn dòng và kiểm hai rail theo trình tự trên. Preset PCM1808 chuẩn vẫn áp dụng lockout D31. Chạy từ gốc worktree, mỗi lần build dùng thư mục mới.
+
+```powershell
+$env:IDF_TOOLS_PATH = 'E:\Espressif\tools'
+$env:PIP_CONFIG_FILE = 'nul'
+. E:/Espressif/esp-idf-v6.1.1/export.ps1
+$fw = (Resolve-Path firmware/capture_i2s).Path.Replace('\', '/')
+$run = 'E:/PROJECTS/ong_nghe_dien_tu/runs/' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '_FW_FT2R_build'
+New-Item -ItemType Directory -Path $run | Out-Null
+$idfArgs = @('-C', $fw, '-B', "$run/build", '-D', "SDKCONFIG=$run/sdkconfig",
+    '-D', "SDKCONFIG_DEFAULTS=$fw/sdkconfig.defaults;$fw/sdkconfig.defaults.bench_ft2r")
+idf.py @idfArgs set-target esp32s3
+if ($LASTEXITCODE -ne 0) { throw 'set-target thất bại' }
+idf.py @idfArgs build
+```
+
+Khi thu, lưu cảnh báo VBAT BYPASS trên UART0 và kiểm JSON có `wire_version=4`, `vbat_bypass=1`. `vbat_mv` ghi ngõ sense trước LDO và có thể gần 0 mV. Nạp lại preset chuẩn trước khi dùng nguồn pin.
+
 ## Hồ sơ lưu mỗi ca
 
 Ghi ID fixture/revision, snapshot ICD và SHA-256, commit main/A1/FW, loại board/module và lô, nguồn lab/DMM/scope, tải đã lắp, mức CV/CC, thời gian và phép đo hốc 1–8. Chụp hai mặt bó dây và cos, dấu pin 1 ở hai đầu, điểm tách U2/VOUT và đường cấp TP2/J6, điểm nối mass, dây và probe. Lưu bảng continuity/cách ly, trace bật/tắt từng rail và kiểm backfeed, dòng inrush/DC, rail tại IC cùng EN/clock, ảnh sau lắp và log capture nếu có. Dùng [phiếu đo](phieu_do.md) và manifest trong run mới; giữ cả kết quả FAIL, triệu chứng và hành động trước lần thử lại.

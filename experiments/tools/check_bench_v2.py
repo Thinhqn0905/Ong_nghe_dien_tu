@@ -18,7 +18,7 @@ from bench import (
     write_wav,
 )
 from bench_v2 import POINTS
-from bench_wire import HEADER_V2, HEADER_V3
+from bench_wire import HEADER_V2, HEADER_V3, HEADER_V4
 
 FS = 16000
 N = 8192
@@ -29,10 +29,12 @@ def tone(frequency, peak=1, n=N):
     return peak * np.sin(2 * np.pi * frequency * np.arange(n) / FS)
 
 
-def packet(sequence, samples, analog, channel, fs, gain, calibration):
+def packet(sequence, samples, analog, channel, fs, gain, calibration, bypass):
     adc = b"PCM1808" if analog else b"INMP441"
     # Fixture VINR dùng wire lịch sử để kiểm bench vẫn từ chối sai kênh.
     version, layout, extension = (3, HEADER_V3, (56064,)) if analog and channel == 0 else (2, HEADER_V2, ())
+    if bypass:
+        version, layout, extension = 4, HEADER_V4, (56064, 1, sequence % 2)
     header = layout.pack(f"I2S{version}".encode(), version, layout.size, sequence, 256, fs,
                          2 if analog else 1, 1, channel, 1, adc, gain, calibration,
                          0, 0, 0, 0, *extension, 0)
@@ -62,6 +64,7 @@ class Fixtures:
             "sensor_id": backend, "adapter_id": backend, "fixture_id": "synthetic_fixture",
         })
         counts = np.clip(np.rint(samples * SCALE), -SCALE, SCALE - 1)
+        bypass = self.root.args.ft2r
         with wire.open("wb") as file:
             for seq, block in enumerate(counts.reshape(-1, 256)):
                 if fault == "drop" and seq == 1:
@@ -69,7 +72,7 @@ class Fixtures:
                 fs = 48000 if fault == "wrong_fs" and seq == 1 else FS
                 gain_mdb = gain if gain is not None else (-100001 if analog else 0)
                 file.write(packet(seq, block, analog, int(fault == "right_channel"), fs,
-                                  gain_mdb, calibration))
+                                  gain_mdb, calibration, bypass))
         args = argparse.Namespace(repo_root=self.root.args.repo_root, test_id=test, case=case,
                                   action="capture", stem=stem, samples=len(counts), timeout_s=40,
                                   wire_file=wire, port=None, setup=setup)
@@ -79,6 +82,8 @@ class Fixtures:
         metadata = cap.path / f"{stem}.json"
         info = cap.json_input(metadata)
         assert info["evidence_level"] == "SYNTHETIC_TEST"
+        assert info["vbat_bypass"] == int(bypass)
+        assert info["vbat_mv"] == (1 if bypass else None)
         assert info["settling_discarded_samples"] == (56064 if analog and fault != "right_channel" else None)
         if fault in ("drop", "wrong_fs"):
             assert outcome == "FAIL" and info["dropped_frames"] == 1
@@ -325,6 +330,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-root", type=Path, default=MAIN_REPO)
     parser.add_argument("--case", required=True)
+    parser.add_argument("--ft2r", action="store_true", help="Chạy A-B01/A-B02 qua stream I2S4.")
     args = parser.parse_args()
     if not args.case.isascii() or not args.case.isalnum() or len(args.case) > 24:
         parser.error("--case phải có 1–24 ký tự ASCII chữ/số.")
@@ -337,17 +343,20 @@ def main():
     print(run.path, flush=True)
     try:
         adc_afe(fixtures)
-        mic_faults(fixtures)
-        wav_boundaries(fixtures)
-        compare(fixtures)
-        for analog in (False, True):
-            row = fixtures.record("G2", tone(1000, 0.1), "TONE", analog)
-            fixtures.packing("G2", row)
+        if not args.ft2r:
+            mic_faults(fixtures)
+            wav_boundaries(fixtures)
+            compare(fixtures)
+            for analog in (False, True):
+                row = fixtures.record("G2", tone(1000, 0.1), "TONE", analog)
+                fixtures.packing("G2", row)
     except Exception as error:
         run.finish("FAIL", str(error))
         raise
     write_json(run.path / "checks.json", fixtures.results)
-    run.finish("PASS", "Đối chứng ADC/AFE/mic/G2/G3, ca lỗi và dữ liệu thiếu.")
+    detail = ("Đối chứng ADC/AFE qua I2S4 FT-2R." if args.ft2r
+              else "Đối chứng ADC/AFE/mic/G2/G3, ca lỗi và dữ liệu thiếu.")
+    run.finish("PASS", detail)
     print("PASS")
 
 

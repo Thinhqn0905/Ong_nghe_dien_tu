@@ -1,4 +1,4 @@
-"""Kiểm thử host I2S2/I2S3 với header và từ DMA của hai bản build."""
+"""Kiểm thử host I2S2–I2S4 với header và từ DMA của các preset."""
 
 import argparse
 import io
@@ -14,7 +14,7 @@ import zlib
 import numpy as np
 
 from bench import MAIN_REPO, METADATA_FIELDS, pcm16, unpack24, write_wav
-from bench_wire import receive
+from bench_wire import U32_MASK, receive
 
 
 def frame(template, sequence, counters=(0, 0, 0, 0)):
@@ -34,6 +34,40 @@ def replay(data, target):
     return stats, raw.getvalue()
 
 
+def check_bypass(template, size):
+    def with_vbat(mv, sequence, bypass=1):
+        updated = bytearray(template)
+        struct.pack_into("<II", updated, 60, bypass, mv)
+        return frame(updated, sequence)
+
+    boot = struct.pack("<4sIII", b"PWR1", 0, U32_MASK, 0x103)
+    boot += struct.pack("<I", zlib.crc32(boot))
+    frames = [with_vbat(mv, seq) for seq, mv in enumerate((0, 125, U32_MASK))]
+    for last, expected_mv in enumerate((0, 125, None)):
+        stats, raw = replay(boot + b"".join(frames[:last + 1]), last + 1)
+        assert raw == template[size:] * (last + 1)
+        assert stats["vbat_mv"] == expected_mv and stats["stream_error"] is None
+        assert stats["stream_metadata"]["vbat_bypass"] == 1
+        assert stats["power_events"] == [
+            {"state": "BYPASS", "vbat_mv": None, "next_sequence": 0, "boot": True},
+        ]
+    rejected, raw = replay(with_vbat(0, 0, bypass=0), 1)
+    assert rejected["invalid_headers"] == 1 and not raw
+    damaged = bytearray(frames[0])
+    damaged[64] ^= 1
+    rejected, raw = replay(damaged + frames[1], 1)
+    assert rejected["crc_errors"] == 1 and rejected["vbat_mv"] == 125 and raw == template[size:]
+    reboot, _ = replay(frames[0] + boot + frames[1], 2)
+    assert reboot["sample_count"] == 256 and "khởi động lại" in reboot["stream_error"]
+    digital = bytearray(template)
+    digital[20] = 1
+    struct.pack_into("<8si", digital, 24, b"INMP441", 0)
+    struct.pack_into("<I", digital, 56, 0)
+    stats, raw = replay(frame(digital, 0), 1)
+    assert raw == template[size:] and stats["stream_metadata"]["backend_id"] == "INMP441_I2S"
+    assert stats["stream_metadata"]["settling_discarded_samples"] is None
+
+
 def check_pcm1808_timing(left, right):
     # Theo SLES177B Hình 4/24: LRCK đổi một BCK trước MSB; trái trước.
     # Mỗi mẫu dưới đây là (LRCK, DOUT) ở cạnh lên BCK.
@@ -51,16 +85,18 @@ def check_pcm1808_timing(left, right):
     assert int(dout[1:25][::-1], 2) << 8 != words[0]
 
 
-def check(root, config, backend, adc, gain, settling=None):
+def check(root, config, backend, adc, gain, settling=None, bypass=0):
     case = root / config
     fixture = (case / "capture_fixture.bin").read_bytes()
-    version, size = (2, 60) if settling is None else (3, 64)
+    version, size = (4, 72) if bypass else ((2, 60) if settling is None else (3, 64))
     packet_size = size + 1024
     assert len(fixture) == packet_size + 1024
     template, other = fixture[:packet_size], fixture[packet_size:]
     prefix = struct.pack("<4sHHIIIBBBB8si5I", f"I2S{version}".encode(), version, size,
                          0, 256, 16000, backend, 1, 0, 1, adc, gain, 0, 0, 0, 0, 0)
     extension = b"" if settling is None else struct.pack("<I", settling)
+    if bypass:
+        extension += struct.pack("<II", 1, 0)
     assert template[:size] == prefix + extension + bytes(4)
     # Hai slot có mẫu khác nhau và byte đệm khác không.
     assert template[size:size + 20] == bytes.fromhex("a5000080 5affff7f ff000000 01ffffff 78563412")
@@ -117,6 +153,8 @@ def check(root, config, backend, adc, gain, settling=None):
         struct.pack_into("<I", changed_settling, 56, settling - 256)
         rejected, _ = replay(frame(changed_settling, 0), 1)
         assert rejected["invalid_headers"] == 1 and rejected["sample_count"] == 0
+    if bypass:
+        check_bypass(template, size)
 
     # 16 mẫu mỗi chu kỳ ở Fs 16 kHz, dùng lại để chạy bench.py T03.
     tone = np.rint(1_000_000 * np.sin(2 * np.pi * np.arange(16) / 16)).astype(np.int32)
@@ -134,8 +172,9 @@ def check(root, config, backend, adc, gain, settling=None):
         "adc_mpn": adc.decode("ascii"), "fs_hz": 16000,
         "frame_format": "philips_s24_slot32_stereo", "channel": "left",
         "representation": "dma_i32le", "gain_mdb": gain, "calibration_id": None,
-        "settling_discarded_samples": settling,
+        "settling_discarded_samples": settling, "vbat_bypass": bypass,
     }
+    assert stats["vbat_mv"] == (0 if bypass else None)
     assert raw == tone_payload * packets
     wav_path = case / "synthetic-30s.wav"
     write_wav(wav_path, unpack24(np.frombuffer(raw, dtype="<u4"), 8))
@@ -149,32 +188,37 @@ def check(root, config, backend, adc, gain, settling=None):
             "wire_bytes": len(data), "replay_elapsed_s": elapsed}
 
 
-def check_bench_cli(root, repo, backend):
+def check_bench_cli(root, repo, backend, expected):
     case = root / backend
     setup = case / "synthetic-setup.json"
-    setup.write_text(json.dumps(dict.fromkeys(METADATA_FIELDS, "synthetic")), encoding="utf-8")
+    setup.write_text(json.dumps({**dict.fromkeys(METADATA_FIELDS, "synthetic"),
+                                 "source_state": "TONE"}), encoding="utf-8")
     base = [sys.executable, "-X", "utf8", str(Path(__file__).with_name("bench.py")),
             "--repo-root", str(repo)]
-    stem = f"20261128_T03_{backend}_v2_loop_run01"
+    test = "A-B03" if backend == "bench_ft2r" else "T03"
+    stem = f"20261128_{test}_{backend}_v2_loop_run01"
     capture = subprocess.run(
-        [*base, "capture", "--test-id", "T03", "--case", f"v2_{backend}_capture",
+        [*base, "capture", "--test-id", test, "--case", f"v2_{backend}_capture",
          "--wire-file", str(case / "synthetic-30s.wire"), "--setup", str(setup), "--stem", stem],
         capture_output=True, encoding="utf-8",
     )
     assert capture.returncode == 0, capture.stdout + capture.stderr
     capture_dir = Path(capture.stdout.splitlines()[0])
     info = json.loads((capture_dir / f"{stem}.json").read_text(encoding="utf-8"))
-    expected = (3, 56064) if backend == "pcm1808" else (2, None)
-    assert (info["wire_version"], info["settling_discarded_samples"]) == expected
+    for key in ("wire_version", "settling_discarded_samples", "vbat_bypass"):
+        assert info[key] == expected[key]
+    assert info["vbat_mv"] == (0 if expected["vbat_bypass"] else None)
     assert info["sample_count"] == 480000
     inspect = subprocess.run(
-        [*base, "inspect", "--test-id", "T03", "--case", f"v2_{backend}_inspect",
+        [*base, "inspect", "--test-id", test, "--case", f"v2_{backend}_inspect",
          "--metadata", str(capture_dir / f"{stem}.json"), "--packing-shift", "8"],
         capture_output=True, encoding="utf-8",
     )
     assert inspect.returncode == 0, inspect.stdout + inspect.stderr
     inspect_dir = Path(inspect.stdout.splitlines()[0])
     assert (inspect_dir / f"{stem}.wav").read_bytes() == (case / "synthetic-30s.wav").read_bytes()
+    inspected = json.loads((inspect_dir / f"{stem}.json").read_text(encoding="utf-8"))
+    assert (inspected["vbat_bypass"], inspected["vbat_mv"]) == (info["vbat_bypass"], info["vbat_mv"])
     return {"capture_manifest": str(capture_dir / "manifest.json"),
             "inspect_manifest": str(inspect_dir / "manifest.json")}
 
@@ -187,20 +231,25 @@ def main():
     results = {
         "inmp441": check(args.run, "inmp441", 1, b"INMP441", 0),
         "pcm1808": check(args.run, "pcm1808", 2, b"PCM1808", 20000, 56064),
+        "bench_ft2r": check(args.run, "bench_ft2r", 2, b"PCM1808", 20000, 56064, bypass=1),
     }
     for backend, result in results.items():
-        result["bench_cli"] = check_bench_cli(args.run, args.repo_root, backend)
+        result["bench_cli"] = check_bench_cli(args.run, args.repo_root, backend, result["metadata"])
     wire_bps = results["inmp441"]["wire_bytes"] / 30
     assert 115200 / 10 < wire_bps < 921600 / 10
     assert wire_bps == 67750
     analog_wire_bps = results["pcm1808"]["wire_bytes"] / 30
     assert analog_wire_bps == 68000 < 921600 / 10
+    bench_wire_bps = results["bench_ft2r"]["wire_bytes"] / 30
+    assert bench_wire_bps == 68500 < 921600 / 10
     results["transport"] = {"raw_bytes_per_s": 64000, "wire_bytes_per_s": wire_bps,
                             "uart_8n1_min_baud": wire_bps * 10,
                             "pcm1808_wire_bytes_per_s": analog_wire_bps,
-                            "uart_921600_margin_bytes_per_s": 921600 / 10 - analog_wire_bps}
+                            "ft2r_wire_bytes_per_s": bench_wire_bps,
+                            "uart_921600_margin_bytes_per_s": 921600 / 10 - analog_wire_bps,
+                            "ft2r_uart_margin_bytes_per_s": 921600 / 10 - bench_wire_bps}
     (args.run / "capture-v2-results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
-    print("PASS: PCM1808 Philips Fig. 4/24, I2S2/I2S3, PCM16 và ngân sách UART 8N1")
+    print("PASS: PCM1808 Philips Hình 4/24, I2S2–I2S4, bypass VBAT, PCM16 và ngân sách UART 8N1")
 
 
 if __name__ == "__main__":
