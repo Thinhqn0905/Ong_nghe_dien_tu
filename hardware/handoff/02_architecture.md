@@ -1,11 +1,11 @@
 # Kiến trúc và chọn nhánh
 
-**Phiên bản** V2 draft 3 · **Owner** E / C / D · **Đầu vào** master §3, D15/D28, D-V2-08/09/12/15, w1-mech · **Điểm mở** fit J_CART, capture và nguồn pin analog · **Ngày** 2026-11-29
+**Phiên bản** V2 draft 3 · **Owner** E / C / D · **Đầu vào** master §3, D15/D28, D-V2-08/09/12/15/17, w1-mech · **Điểm mở** fit J_CART, capture và nguồn pin analog · **Ngày** 2026-11-29
 
 | Thuật ngữ | Nghĩa trong hồ sơ |
 |---|---|
 | A1 | Cartridge analog gồm mic ICS-40730, tiền khuếch đại MCP6022 và ADC PCM1808. |
-| FT-2R r2 | Đồ gá lab hai rail 3,30 V và 5,00 V. [Hướng dẫn đồ gá](../breadboard/fixture_two_rail.md) |
+| FT-2R r2 | Đồ gá lab hai rail 3,30 V và 5,00 V. Dùng preset `bench_ft2r` theo D-V2-17 khi cấp CH1 thẳng TP2 đã cách ly. [Hướng dẫn đồ gá](../breadboard/fixture_two_rail.md) |
 | ICD | Tài liệu kiểm soát giao diện, quy định số chân, tên net, hướng tín hiệu và mức điện. [ICD 08](08_pin_map_icd.md) |
 | 1:1 theo số circuit | Nối cùng số hốc JST ở hai đầu, ví dụ MAIN.J7.1 → A1.J1.1. Hai mặt phích nhìn trực diện phản chiếu nhau. Xác định hốc 1 theo hướng nhìn ICD rồi đo continuity từng dây khi tắt nguồn. |
 | J7 = J_CART | J7 là refdes trên schematic/netlist main. J_CART là Value của J7. Đầu tương ứng trên A1 có refdes J1. |

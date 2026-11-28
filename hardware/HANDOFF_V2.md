@@ -16,7 +16,7 @@
 | `DONE` | 01 đúng hai mic, 02 regression V1, 05 build/host-test, 06 DSP A/B mô hình, 07 CAD/G0 checklist, 11 phạm vi |
 | `CONDITIONAL` | 03 sourcing/EOL, 04 A1 và mô phỏng, 08 gói bench/phantom |
 | `PENDING_HARDWARE` | 09 kết quả đo T01–T07 và G0–G4 |
-| `BLOCKED` | 10 đồng bộ chỉ dẫn FT-2R và ghi tiếp nhận trên SHA tích hợp cuối. [Review độc lập](../reports/review/v2_prerelease_by_D.md) |
+| `BLOCKED` | 10 chờ kỹ sư xác nhận tiếp nhận hồ sơ trên SHA tích hợp cuối. PR01–PR07 đã được xử lý trong tài liệu và BOM. Coordinator ghi tên kỹ sư, ngày, SHA và phạm vi tiếp nhận. [Review độc lập](../reports/review/v2_prerelease_by_D.md) |
 
 ## Việc mở trước khi chốt thiết kế
 

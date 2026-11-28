@@ -31,7 +31,10 @@ Chuẩn bị [sơ đồ đấu dây](wiring.md), [BOM thử](bom_thu.md) và [ph
 
 ### Build và nạp PCM1808
 
-Chạy tại gốc worktree bằng PowerShell. `$flashPort` là cổng nạp của fixture. UART1 GPIO17 → RX USB–UART 3,3 V dùng cổng thu riêng, 921600 baud 8N1, lấy GND chung và để hở dây VCC. Giữ log console riêng. Trước khi boot để thu, đấu VBAT sense theo D31/D32/D36 từ nguồn trước LDO của **MCU** đã kiểm, chẳng hạn test point VBUS của USB đang cấp DevKit trong cấu hình đã cách ly nguồn lab 3,3 V. Dùng cầu 160 kΩ/51 kΩ 1% và 100 nF tại GPIO1. Xác minh số đọc >4,1 V và GPIO1 trong giới hạn D32. Firmware chờ 30 ms khi đọc lần đầu. D31 dừng dưới 4,0 V cho digital và là mặc định của preset bench khi sense hợp lệ. Ngưỡng chạy pin analog chờ D-V2-10. Thu bằng preset hiện tại khi cấp CH1 thẳng TP2 **BLOCKED** cho đến khi có cấu hình bench/capture VBAT phù hợp đã xác nhận. [Fixture hai rail](fixture_two_rail.md) · [Quyết định](../../decisions/DECISIONS.md)
+Chạy tại gốc worktree bằng PowerShell. Đặt `$flashPort` theo cổng nạp của fixture. UART1 GPIO17 → RX USB–UART 3,3 V dùng cổng thu riêng ở 921600 baud 8N1, lấy GND chung và để hở dây VCC. Giữ log console UART0 riêng.
+
+- **FT-2R cấp thẳng TP2.** Dùng `bench_ft2r` theo D-V2-17 với CH1 giới hạn dòng, pin và VOUT U2 đã cách ly. Cấp CH2 qua J6 cho 5V_ANA. Kiểm cách ly và trình tự cấp rail theo fixture trước khi thu. [FT-2R](fixture_two_rail.md) · [D-V2-17](../../decisions/DECISIONS.md)
+- **PCM1808 với sense trước LDO.** Đổi dòng chọn preset bên dưới thành `$preset = 'pcm1808'` cho cấu hình có nguồn MCU trước LDO đã kiểm. Sense GPIO1 dùng cầu 160 kΩ/51 kΩ 1% và 100 nF, chờ 30 ms theo D32/D36. Xác minh số đọc >4,1 V trước ca thu. Preset chuẩn áp dụng lockout dưới 4,0 V theo D31. Ngưỡng vận hành pin analog vẫn theo D-V2-10.
 
 ```powershell
 $env:IDF_TOOLS_PATH = 'E:\Espressif\tools'
@@ -40,11 +43,12 @@ $env:PYTHONIOENCODING = 'utf-8'
 . E:/Espressif/esp-idf-v6.1.1/export.ps1
 $fw = (Resolve-Path firmware/capture_i2s).Path.Replace('\','/')
 $utc = [DateTime]::UtcNow.ToString("yyyyMMdd'T'HHmmss'Z'")
-$run = "E:/PROJECTS/ong_nghe_dien_tu/runs/${utc}_W3_ANALOG_pcm1808"
+$preset = 'bench_ft2r'
+$run = "E:/PROJECTS/ong_nghe_dien_tu/runs/${utc}_W3_ANALOG_${preset}"
 New-Item -ItemType Directory -Path $run -ErrorAction Stop | Out-Null
 $idf = "$env:IDF_PATH/tools/idf.py"
 $idfArgs = @('-C', $fw, '-B', "$run/build", '-D', "SDKCONFIG=$run/sdkconfig",
-    '-D', "SDKCONFIG_DEFAULTS=$fw/sdkconfig.defaults;$fw/sdkconfig.defaults.pcm1808")
+    '-D', "SDKCONFIG_DEFAULTS=$fw/sdkconfig.defaults;$fw/sdkconfig.defaults.$preset")
 python $idf @idfArgs set-target esp32s3 *> "$run/set-target.log"
 if ($LASTEXITCODE -ne 0) { throw "Xem $run/set-target.log" }
 python $idf @idfArgs build *> "$run/build.log"
@@ -53,9 +57,11 @@ python $idf @idfArgs -p $flashPort flash *> "$run/flash.log"
 if ($LASTEXITCODE -ne 0) { throw "Xem $run/flash.log" }
 ```
 
-Lưu manifest build/nạp với phiên bản IDF, commit, lệnh, `sdkconfig`, log và hash binary. Preset ra `I2S3`, header 64 byte, MCLK GPIO8 bật trước RX. Kiểm `settling_discarded_samples` = 56.064 mẫu với mặc định 3.500 ms (219 block × 256, 3,504 s tại Fs danh định). Mốc này tính từ RX, nên scope xác nhận cả thời gian ổn định tính từ rail và clock. Header ghi gain danh định 20.000 milli-dB cho preset A1. Với A-B01, ghi rõ ADC đo trực tiếp và dùng scale từ hồi quy. [Hợp đồng capture](../../docs/v2/fw/capture_contract.md)
+Lưu manifest build/nạp với phiên bản IDF, commit, lệnh, `sdkconfig`, log và hash binary. `bench_ft2r` phát I2S4 (header 72 byte) và cảnh báo VBAT BYPASS trên UART0. `pcm1808` phát I2S3 (header 64 byte). Cả hai bật MCLK GPIO8 trước RX. Kiểm `settling_discarded_samples` = 56.064 mẫu với mặc định 3.500 ms (219 block × 256, 3,504 s tại Fs danh định). Mốc này tính từ RX, nên scope xác nhận cả thời gian ổn định tính từ rail và clock. Header ghi gain danh định 20.000 milli-dB cho preset A1. Với A-B01, ghi rõ ADC đo trực tiếp và dùng scale từ hồi quy. [Hợp đồng capture](../../docs/v2/fw/capture_contract.md)
 
 ### Capture và phân tích từng bước
+
+Với FT-2R, lưu raw `.wire`, cảnh báo UART0 và xác minh file JSON gốc của `capture` có `wire_version=4` cùng `vbat_bypass=1` trước khi chạy `inspect`. `vbat_mv` là sense trước LDO, có thể gần 0 mV. Nếu cờ hoặc version sai, giữ file lỗi và kiểm preset đã nạp trước khi thu lại. Nạp lại preset chuẩn trước khi vận hành bằng pin.
 
 Lặp `capture` và `inspect` cho từng tone/mức/termination với `$testId` là A-B01, A-B02 hoặc A-B03. Cài `$case`, `$stem`, `$capturePort` và `$setupJson` theo từng lượt. Dùng `$samples = 16384` cho tone sweep để có hơn 20 chu kỳ ở 20 Hz. Dùng 480000 cho nền và cho A-B03 ở 1 kHz. Bật trace LA trước thu, dùng WS đo từ đúng cửa sổ và proof đối chiếu DMA có mẫu âm lẫn dương. Điền `$captureMetadata` là sidecar bổ sung clock của capture đã lưu, `$packingProof` là proof đã ghi hash và `$verifiedShift` là shift xác minh từ LA, dự kiến 8. [Schema setup, proof và plan](../../docs/v2/fw/capture_contract.md)
 
@@ -90,7 +96,7 @@ py -3.10 experiments/tools/bench_v2.py --test-id A-B03 --case mic_check --plan $
 
 ## Thu và giữ dữ liệu
 
-Dùng [build firmware](../../firmware/README.md) và [hợp đồng capture V2](../../docs/v2/fw/capture_contract.md) cho hai preset đã tích hợp. Giữ log, commit và tùy chọn capture. Khi bật giám sát pin, đấu mạch sense theo [sơ đồ D-B01](wiring.md#d-b01d-b02--inmp441). Nối GPIO17 TX → RX của USB–UART mức 3,3 V và GND chung. Ghi console riêng. Cổng capture đặt 921600 baud 8N1. Chọn COM và metadata thực.
+Dùng [hướng dẫn build firmware](../../firmware/README.md) và [hợp đồng capture V2](../../docs/v2/fw/capture_contract.md). Với lượt thu digital bên dưới, nạp preset `inmp441` và đấu mạch sense theo [sơ đồ D-B01](wiring.md#d-b01d-b02--inmp441). Giữ log, commit và tùy chọn capture. Nối GPIO17 TX → RX của USB–UART mức 3,3 V và GND chung. Ghi console riêng. Cổng capture đặt 921600 baud 8N1. Chọn COM và metadata thực.
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'

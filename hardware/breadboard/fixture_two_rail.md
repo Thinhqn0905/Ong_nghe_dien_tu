@@ -1,6 +1,6 @@
 # Fixture lab hai rail V2
 
-**Revision FT-2R r2 · ICD 08 V2 draft 6 · Main D-V2-16 / A1 `6f008fa`.** Áp dụng D-V2-10/12/15/16 cho A-B01–03. Thứ tự bật/tắt là **DESIGN_ASSUMPTION**. Kiểm điện thực tế **PENDING_HARDWARE**. Gắn bản [ICD 08](../handoff/08_pin_map_icd.md) đúng revision vào hồ sơ mỗi bó dây, kèm SHA-256 và ảnh đánh dấu hốc 1 ở cả hai đầu.
+**Revision FT-2R r2 · ICD 08 V2 draft 6.** Áp dụng D-V2-10/12/15/16/17 cho A-B01–03. Thứ tự bật/tắt là **DESIGN_ASSUMPTION**. Kiểm điện thực tế **PENDING_HARDWARE**. Gắn bản [ICD 08](../handoff/08_pin_map_icd.md) đúng revision vào hồ sơ mỗi bó dây, kèm SHA-256 và ảnh đánh dấu hốc 1 ở cả hai đầu.
 
 ## Cấu hình nguồn và hồi dòng
 
@@ -28,7 +28,7 @@ Tải trên là ngân sách A1 đầy đủ, dùng làm biên khi A-B01 chỉ l�
 | 3 | BCLK tĩnh thấp hoặc high-Z; xác nhận không xung |
 | 4 | WS tĩnh thấp hoặc high-Z; xác nhận không xung |
 | 5 | 0 V, GND_IO |
-| 6 | DIN không có nguồn phát, có kéo xuống ở main |
+| 6 | DIN không có nguồn phát. Main lắp riêng analog để trống MAIN.R4 theo BOM/ICD, nên DIN là high-Z. Main dùng lại có R4 100 kΩ thì DIN được kéo xuống. Xác nhận không xung trên scope, ghi tình trạng lắp R4 và kiểm DOUT ở A-B01 nếu R4 đã lắp. |
 | 7 | MCLK tĩnh thấp hoặc high-Z; xác nhận không xung |
 | 8 | Xấp xỉ 5,00 V sau F1/Q2; duy nhất hốc 8 được có 5 V |
 
@@ -37,7 +37,7 @@ Nút high-Z có thể trôi khi đo DMM; xác nhận bằng scope và kiểm ngu
 ## Bật, thu và tắt
 
 1. Từ trạng thái nguội, giữ EN thấp, generator tắt và các ngõ drive ngoài cách ly. **Bật 3,30 V trước**, kiểm VDD ở ADC/MCU; sau đó bật 5,00 V, kiểm VCC ADC và VDD MCP6022 nếu đã lắp. Đo cả hai rail tại chân tải, xác nhận VDD PCM1808 2,7–3,6 V, VCC 4,5–5,5 V và MCU 3,0–3,6 V cho WROOM-1-N8R8. Chỉ nhả EN sau khi cả hai rail hợp lệ và 3V3 đã ổn định ít nhất 50 µs. Scope xác nhận SCKI/BCK/LRCK thấp hoặc high-Z trước khi ADC có đủ nguồn. SLES177B mô tả POR theo VDD (2,2 V typ), yêu cầu SCKI để thoát reset và không quy định 3V3 phải trước hay đồng thời 5 V trong §7.3.4/§9. 3V3 trước là trình tự fixture để kiểm riêng từng bước; WROOM quy định thời gian ổn định trước EN. [SLES177B tr. 4 §6.3, tr. 16 §7.3.4, tr. 21 §9](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [WROOM v1.8 tr. 16 Bảng 4-6, tr. 27 Bảng 6-2](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
-2. Sau khi chạy clock, TI nêu 1024 chu kỳ SCKI rồi 8960/Fs đến dữ liệu hợp lệ (khoảng 560,25 ms ở 16 kHz/4,096 MHz), còn fade-in. Giữ cửa sổ bỏ mẫu theo preset A1 3,5 s và kiểm bias/trace trước khi bật stimulus. Với preset bench dùng VBAT, chỉ lấy sense từ nguồn thực nuôi **MCU** trước LDO, qua 160 kΩ/51 kΩ + 100 nF, chờ ≥30 ms. Cấu hình cấp thẳng TP2 bằng nguồn 3,30 V độc lập không có điểm sense trước LDO tương ứng, nên dùng để kiểm điện; thu theo preset hiện tại **BLOCKED** ở cấu hình đó cho đến khi có cấu hình bench/capture VBAT phù hợp đã xác nhận. Không mượn CH2 làm VBAT. D31 dừng dưới 4,0 V áp dụng cho digital và là mặc định của preset bench khi sense hợp lệ; ngưỡng chạy pin analog chờ D-V2-10. [SLES177B tr. 16 §7.3.4, tr. 17](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [Trình tự thu](README.md#thu-analog)
+2. Với CH1 cấp thẳng TP2 đã cách ly, build và nạp preset `bench_ft2r` theo D-V2-17 trước ca thu. Khi clock chạy, TI nêu 1024 chu kỳ SCKI rồi 8960/Fs đến dữ liệu hợp lệ (khoảng 560,25 ms ở 16 kHz/4,096 MHz), sau đó có fade-in. Giữ cửa sổ bỏ mẫu 3,5 s từ RX và kiểm bias/trace trước khi bật stimulus. Lưu luồng I2S4 và kiểm sidecar JSON có `wire_version=4` và `vbat_bypass=1`. Sense VBAT vẫn đọc tại GPIO1 và có thể gần 0 mV vì TP2 nằm sau LDO. Giữ CH2 riêng cho 5V_ANA. [Build FT-2R](#firmware-thu-cho-ft-2r) · [Trình tự thu](README.md#thu-analog) · [D-V2-17](../../decisions/DECISIONS.md) · [SLES177B tr. 16–17](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
 3. Tắt stimulus, dừng capture/clock, giữ EN thấp và xác nhận các GPIO/thiết bị ngoài không drive khi tắt. Tắt **5,00 V trước rồi 3,30 V**; ghi trace tại rail và clock, kiểm rail đã tắt không dâng lại. Xác nhận hai rail về 0 V và rút nguồn trước khi tháo dây. Với INMP441 cấp riêng, giữ WS/SCK không drive đến khi mic có VDD và dừng WS/SCK trước khi tắt VDD mic. [INMP441 Rev. 1.1 tr. 10](https://product.tdk.cn/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf)
 
 ## Firmware thu cho FT-2R
