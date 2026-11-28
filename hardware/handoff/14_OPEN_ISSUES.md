@@ -25,6 +25,18 @@ V2-01 đến V2-07 lần lượt bao quát đủ bảy mục tối thiểu của
 | CR12 | D-V2-21 đã áp vào schematic/BOM A1. C2/C7 dùng TDK C2012X7R1E225K125AB, C10/C12/C14 dùng Nichicon UWT1C100MCL1GB. `PENDING_PROCUREMENT`, LCSC ngoại lệ chờ duyệt. Pad 0805 và stencil chờ kỹ sư duyệt. | Owner / Codex-A / Codex-C / kỹ sư | Xác minh giá, MOQ, tồn và giao trước khi duyệt nguồn. So pad reflow 0805 với khuyến nghị TDK. Đo Ceff C2/C7 ≥1,1 µF tại bias làm việc và kiểm cực UWT trên mẫu. Đối chiếu 14 pad đo với BOM CAD và ICD, ghi mặt tiếp cận và đường hồi probe. [Chọn tụ](../../docs/v2/afe/cap_selection.md) · [BOM V2](07_bom.csv) · [Điểm đo ICD](08_pin_map_icd.md#dây-trình-tự-lắp-và-điểm-đo) |
 | CR15 | `CONDITIONAL`. MAIN.J1 (AA) và MAIN.J6 (5 V lab) dùng cùng JST XH 2P, có thể cắm chéo. Netlist và BOM cùng ghi `B2B-XH-A(LF)(SN)` theo D-V2-18 (`2c08dc0`). | Codex-C / Codex-E / kỹ sư | Ghi silkscreen và nhãn hai đầu dây `AA` / `5 V LAB`, phân biệt màu dây. Nếu cần chặn cắm chéo bằng cơ khí, đánh giá họ giắc khác hoặc khác số chân theo envelope rồi duyệt cập nhật CAD/BOM/ICD. Xác minh lắp thử, cực tính và khả năng cắm chéo trước khi chốt. [Đầu nối](11_connector_mechanical.md#phân-biệt-đầu-nguồn-main) · [JST XH tr. 4–5](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf) |
 
+## D-V2-25 · Cắm ngược J6 khi rail còn điện
+
+**CONDITIONAL · MODEL_SIM; owner: kỹ sư + coordinator.** PWR_SIM05V_05 nối −5,00 V khi rail còn 4,90 V, F1 5 Ω, Q2 120 mΩ, dây vòng 1 Ω, R nguồn 0,2 Ω. CC tức thời 30/100 mA chỉ giới hạn nhánh điều khiển; tụ đầu ra nguồn giả định 100 µF/ESR 0,1 Ω vẫn gây đỉnh ngược kênh Q2 **1,592/1,593 A**. Với CC 30 mA, năng lượng tiêu tán proxy Q2 **17,03 µJ**, F1 **294,7 µJ** trong cửa sổ đến 20 ms; không suy SOA/trip từ số này. Không có tụ nguồn, đỉnh kênh gần **30/100 mA**. Rail thấp nhất ca 100 µF khoảng **+0,0351 V**, thời gian rail âm **0 ms** trong proxy; clamp IC/3V3/I²S chưa có model, không kết luận IC thật an toàn. PCM1808 tr.4 quy định VCC ≥−0,3 V; MCP6022 tr.3 không công bố minimum nguồn tương tự.
+
+| Đề xuất, chưa sửa schematic | Số mô hình / điều kiện đóng |
+|---|---|
+| Q2 + Schottky nối tiếp | 5V_ANA đáy **4,373 V** tại nguồn 4,75 V, VF giả định 0,25 V: **FAIL** mức hoạt động PCM1808 4,50 V. Có thể đánh giá fixture 5,00 V (đáy 4,623 V) sau đo VF/nhiệt/leakage; SS14 generic có listing, exact hãng/lô còn `PENDING_PROCUREMENT`. |
+| LM66100 thay Q2, CE=VOUT | Đáy đúng cực **4,624 V** tại 4,75 V; đỉnh ngược vẫn **1,592 A** với tụ nguồn 100 µF trước khi proxy trễ 2 µs ngắt. Năng lượng phần tử proxy **0,716 µJ**; **CONDITIONAL**, cần model/trace RPP dưới dải hoạt động, max tOFF, leakage ở chênh gần 10 V và CIN cục bộ. LCSC là ngoại lệ nguồn mua chờ owner; chưa chốt BOM. |
+| Q2 + Zener 5,6 V + bleeder 1 kΩ | Đỉnh vẫn **1,592 A**: **FAIL** sửa cơ chế chặn ngược. Đáy đúng cực **4,595 V** tại nguồn 4,75 V; bleeder khoảng 25 mW tại 5 V. Không dùng riêng phương án này để đóng lỗi. |
+
+Giữ FT-2R CC 30 mA, khóa/nhãn/màu dây D-V2-18, tắt cả nguồn và đo xác nhận rail đã xả trước khi thay dây. Kỹ sư xác định COUT/ESR/vòng CC của nguồn thật bằng tải giả khi cartridge rời; chọn giải pháp cuối sau kiểm xung/nhiệt và backfeed. [Handoff, bảng đầy đủ, giá/nguồn và tự kiểm](../../reports/handoff/v2_w2-hot-reverse.md). Mọi thử phần cứng `PENDING_HARDWARE`; schematic/BOM hiện hành giữ nguyên.
+
 ## Theo dõi F01–F07 của review schematic Codex-D
 
 Review `982b253` là bằng chứng độc lập tại revision khi review ban đầu. Bảng ghi trạng thái tại baseline `1cdbc6f` và bản cập nhật handoff. Review bench của A ở `61b0db6` đối chiếu tiếp phần fixture. [Findings gốc, dòng 7–17](../../reports/review/v2_hw_review_by_D.md#L7-L17)
