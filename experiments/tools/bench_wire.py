@@ -203,6 +203,10 @@ def receive(source, wire, raw, packet_target, timeout, live):
                 end_seen = next_offset == packet_target
     except (OSError, KeyboardInterrupt) as error:
         stats["stream_error"] = f"{type(error).__name__}: {error}"
+    if not stats["stream_error"] and next_offset < packet_target and buffer and any(
+            magic.startswith(buffer) or buffer.startswith(magic)
+            for magic in (MAGIC, *AUDIO_HEADERS, POWER_MAGIC)):
+        stats["stream_error"] = "Header hoặc frame cuối bị cắt ngắn."
     if stats["first_sequence"] is not None:
         stats["missing_frames_at_end"] = packet_target - next_offset
         stats["dropped_frames"] = sum(gap["frames"] for gap in stats["sequence_gaps"])

@@ -34,6 +34,46 @@ def replay(data, target):
     return stats, raw.getvalue()
 
 
+def check_header_boundaries(template, size):
+    good = frame(template, 0)
+    for cut in (1, 4, size - 1, size, len(good) - 1):
+        stats, raw = replay(good[:cut], 1)
+        assert not raw and stats["sample_count"] == 0
+        assert stats["stream_error"] == "Header hoặc frame cuối bị cắt ngắn."
+    stats, raw = replay(good + good[:size - 1], 2)
+    assert raw == good[size:] and stats["sample_count"] == 256
+    assert stats["stream_error"] == "Header hoặc frame cuối bị cắt ngắn."
+    # Cửa sổ đã đủ mẫu: byte dư sau target không phải lỗi của cửa sổ.
+    stats, raw = replay(good + good[:size - 1], 1)
+    assert raw == good[size:] and stats["stream_error"] is None
+    for offset, bad_value in ((4, 99), (6, size + 4)):
+        strange = bytearray(good)
+        struct.pack_into("<H", strange, offset, bad_value)
+        stats, raw = replay(strange + good, 1)
+        assert stats["invalid_headers"] == 1 and stats["stream_error"] is None
+        assert raw == good[size:]
+    strange = b"I2S9" + good[4:]
+    stats, raw = replay(strange + good, 1)
+    assert stats["discarded_bytes"] >= len(strange) and raw == good[size:]
+
+
+def check_legacy_header_boundaries():
+    payload = bytes(1024)
+    prefix = struct.pack("<4sIII", b"I2S1", 0, 256, 0)
+    good = prefix + struct.pack("<I", zlib.crc32(payload, zlib.crc32(prefix))) + payload
+    for cut in (1, 4, 19, 20, len(good) - 1):
+        stats, raw = replay(good[:cut], 1)
+        assert not raw and stats["stream_error"] == "Header hoặc frame cuối bị cắt ngắn."
+    stats, raw = replay(good, 1)
+    assert stats["stream_metadata"]["wire_version"] == 1
+    assert raw == payload and stats["stream_error"] is None
+    power = struct.pack("<4sIII", b"PWR1", 0, U32_MASK, 0x103)
+    power += struct.pack("<I", zlib.crc32(power))
+    for cut in (4, len(power) - 1):
+        stats, raw = replay(power[:cut], 1)
+        assert not raw and stats["stream_error"] == "Header hoặc frame cuối bị cắt ngắn."
+
+
 def check_bypass(template, size):
     def with_vbat(mv, sequence, bypass=1):
         updated = bytearray(template)
@@ -113,6 +153,7 @@ def check(root, config, backend, adc, gain, settling=None, bypass=0):
         assert wav.readframes(5) == bytes.fromhex("0080 ff7f 0000 0000 3412")
 
     first = frame(template, 0xffffffff)
+    check_header_boundaries(template, size)
     bad_crc = bytearray(frame(template, 0))
     bad_crc[-1] ^= 1
     bad_header = bytearray(frame(template, 1))
@@ -228,6 +269,7 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("--repo-root", type=Path, default=MAIN_REPO)
     args = parser.parse_args()
+    check_legacy_header_boundaries()
     results = {
         "inmp441": check(args.run, "inmp441", 1, b"INMP441", 0),
         "pcm1808": check(args.run, "pcm1808", 2, b"PCM1808", 20000, 56064),

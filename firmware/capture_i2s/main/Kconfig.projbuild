@@ -81,6 +81,7 @@ config CAPTURE_VBAT_GPIO
 
 config CAPTURE_VBAT_BENCH_BYPASS
     bool "Bypass VBAT lockout for direct 3.3 V bench supply"
+    depends on CAPTURE_BACKEND_ICS40730
     default n
     help
         Use only on a fixture powered by a current-limited lab supply,
