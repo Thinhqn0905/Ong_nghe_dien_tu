@@ -1,14 +1,14 @@
 # Mạch kết nối tham khảo
 
-**Phiên bản** V2 draft 3 · **Owner** C / kỹ sư · **Đầu vào** KiCad V1 và A1, D32/D35/D36, review D · **Điểm mở** main V2 (F04), kiểm mẫu · **Ngày** 2026-11-29
+**Phiên bản** V2 draft 4 · **Owner** C / kỹ sư · **Đầu vào** KiCad `6f008fa`, D32/D35/D36, review D · **Điểm mở** review F02/F04, fixture hai rail, kiểm mẫu · **Ngày** 2026-11-29
 
-[KiCad source V1 và lệnh kiểm](../schematic/stethoscope_v1/README.md) · [Schematic PDF 8 trang](../schematic/stethoscope_v1/stethoscope_v1.pdf) · [Đối chiếu netlist](../schematic/stethoscope_v1/check_netlist.py) · [Review độc lập](../../reports/handoff/wave3_sch-review.md) · [Đóng điểm review theo D35](../../reports/handoff/wave3_hw-handoff.md)
+[KiCad main và lệnh tái tạo V1](../schematic/stethoscope_v1/README.md) · [Schematic PDF theo revision source](../schematic/stethoscope_v1/stethoscope_v1.pdf) · [Đối chiếu netlist](../schematic/stethoscope_v1/check_netlist.py) · [Review độc lập V1](../../reports/handoff/wave3_sch-review.md) · [Đóng điểm review theo D35](../../reports/handoff/wave3_hw-handoff.md)
 
 Snapshot digital V1 ghi ERC 0, 25 net đối chiếu và 62/62 footprint (TOOL_CHECK). [Source KiCad digital](../schematic/stethoscope_v1/README.md) · [Review độc lập V1](../../reports/handoff/wave3_sch-review.md)
 
-**Cartridge A1 · CONDITIONAL.** Source KiCad đã merge. Báo cáo kiểm ghi ERC 0 lỗi, 0 cảnh báo, đối chiếu 17 net. J1 nối 1:1 theo số circuit của J_CART, với chân 3 là BCLK và 5 V chỉ ở chân 8. Kiểm continuity và đo từng hốc theo cảnh báo ICD trước khi cấp điện cho cartridge. Fit, rail và timing trên mẫu còn `PENDING_HARDWARE`. [Source KiCad A1](../schematic/analog_v2/) · [PDF 4 trang](../schematic/analog_v2/analog_v2.pdf) · [Netlist XML](../schematic/analog_v2/analog_v2.net) · [Kết quả kiểm](../schematic/analog_v2/verification.json) · [Review D](../../reports/review/v2_hw_review_by_D.md) · [ICD](08_pin_map_icd.md)
+**Cartridge A1 · CONDITIONAL.** Ở `6f008fa` schematic có ba strap 10 kΩ. Run `20261128T183751Z_V2-W2C_schematic` ghi ERC 0/0 và đối chiếu 20 net. J1 nối 1:1 theo số circuit của J_CART, với chân 3 là BCLK và 5 V chỉ ở chân 8. Kiểm continuity và đo từng hốc theo ICD trước khi cấp điện. Fit, rail và timing trên mẫu còn `PENDING_HARDWARE`. [Source KiCad A1](../schematic/analog_v2/) · [PDF 4 trang](../schematic/analog_v2/analog_v2.pdf) · [Netlist XML](../schematic/analog_v2/analog_v2.net) · [Kết quả kiểm](../schematic/analog_v2/verification.json) · [ICD](08_pin_map_icd.md)
 
-**Schematic main V2 đang làm (F04).** Trình tự cấp rail, chống cấp ngược, timing và ngưỡng pin analog cần xác nhận theo kế hoạch nguồn. [Nguồn lab và nguồn pin](09_power_budget.md)
+**Main V2 · CONDITIONAL.** `6f008fa` có PDF 9 trang, ERC 0/0, 30 net đối chiếu trong run `20261128T183750Z_HW_SCH_v2_main`. J6 nhận 5,00 V lab giới hạn dòng. J6.1 đi qua F1 100 mA và Q2 AO3401A đến J_CART.8/TP9; J6.2 về GND, R26 10 kΩ kéo gate Q2 xuống GND. GPIO8 WROOM pad 12 ra J_CART.7/TP8. Rail 3V3 cartridge đến từ AP2112 qua R5. Fixture cấp trực tiếp 3,30 V cần cách ly LDO. Chờ review độc lập, kiểm trình tự cấp rail, inrush, backfeed và timing trên mẫu. [Nguồn lab và nguồn pin](09_power_budget.md) · [Điểm mở](14_OPEN_ISSUES.md)
 
 Sheet 06 ghi chờ **30 ms theo D36** (đã đồng bộ firmware và script C07). [Điểm mở Q11](14_OPEN_ISSUES.md)
 

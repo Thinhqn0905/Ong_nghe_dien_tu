@@ -1,10 +1,10 @@
 # Bàn giao phần cứng V2
 
-**Phiên bản** V2 draft 2 · **Owner** Codex-E / w5-handoff-fill · **Đầu vào** master §13/16, D15–D36, D-V2-08/09/10 · **Điểm mở** schematic analog, procurement, review và G0–G4 · **Ngày** 2026-11-29
+**Phiên bản** V2 draft 3 · **Owner** Codex-E / coordinator · **Đầu vào** master §13/16, D15–D36, D-V2-08–11 · **Điểm mở** review lại main/A1, fixture, procurement và G0–G4 · **Ngày** 2026-11-29
 
-**HANDOFF_DRAFT.** Baseline V1 `42378ba969256e5a70ddf48c8a8b28420fd80c0c`, đặc tả V2 `4d4ab228670fd5f9d9f0939013f9f76e0811011b`, đầu vào V2 `2992aae69c6fc94c1531a0a14c49ae4c42b02446`. Khung gồm INMP441 digital và ICS-40730 analog, từng nhánh qua ESP32-S3-WROOM-1-N8R8. [Bàn giao V1](../HANDOFF_V1.md) · [Quyết định](../../decisions/DECISIONS.md) · [Master V2](../../docs/v2/MASTER_PROMPT_V2.md)
+**HANDOFF_DRAFT.** Baseline ghi từ `git rev-parse v2/dual-path` là `1cdbc6f7ff2f6542432d976a62db5cb9c6c91e6d`. Mốc này gồm main/A1 tại `6f008fa`, D-V2-12 cho main/strap và D-V2-15 cho fixture 1:1. Baseline V1 là `42378ba969256e5a70ddf48c8a8b28420fd80c0c`. V2 dùng INMP441 digital và ICS-40730 analog qua ESP32-S3-WROOM-1-N8R8, chọn một cartridge mỗi lần khi tắt nguồn. [Bàn giao V1](../HANDOFF_V1.md) · [Quyết định](../../decisions/DECISIONS.md) · [Master V2](../../docs/v2/MASTER_PROMPT_V2.md)
 
-Đọc theo thứ tự 01–04 để nắm scope và sơ đồ, 05–10 để thiết kế/review điện, 11–13 để chuẩn bị fixture và đo, 14–15 để biết điều kiện phát hành. Bảng có 15 mục đánh số và README.
+Đọc mục 15 và 14 trước để biết điều kiện tiếp nhận. Sau đó đọc 01–04 để nắm yêu cầu, cấu hình và revision schematic, 05–10 để đối chiếu mô hình, BOM, pin/rail và các ràng buộc điện, rồi 11–13 để chuẩn bị fixture và phép đo. Dùng mục 08 cùng mục 13 trước khi đấu dây hoặc cấp nguồn.
 
 | Mục §13 | Tệp nguồn và đối chiếu | Phụ trách |
 |---|---|---|
@@ -12,7 +12,7 @@
 | 01_requirements.md | [requirements.md](requirements.md) | E / owner |
 | 02_architecture.md | [02_architecture.md](02_architecture.md) | E / C / D |
 | 03_component_selection.md | [Lựa chọn và sourcing](sourcing_vn.md) | A / C |
-| 04_reference_schematic/ | [reference_circuits.md](reference_circuits.md), [source KiCad digital](../schematic/stethoscope_v1/README.md), [review độc lập V1](../../reports/handoff/wave3_sch-review.md) | C / kỹ sư |
+| 04_reference_schematic/ | Tại baseline nêu trên, đọc [mạch tham chiếu](reference_circuits.md), [KiCad main V2 và cách tái tạo V1](../schematic/stethoscope_v1/README.md), [KiCad cartridge A1](../schematic/analog_v2/) và [review độc lập tại revision cũ](../../reports/review/v2_hw_review_by_D.md). | Codex-C (source) / Codex-D (review) |
 | 05_calculations.md | [05_calculations.md](05_calculations.md) | C / kỹ sư |
 | 06_simulation_summary.md | [06_simulation_summary.md](06_simulation_summary.md) | C / reviewer |
 | 07_bom.csv | [BOM hai nhánh](07_bom.csv), [nguồn giá V1](bom_v1_summary.csv), [giỏ G0](../../docs/v2/sourcing/g0_shopping_list.md) | A / E |
@@ -23,9 +23,9 @@
 | 12_firmware_handoff.md | [12_firmware_handoff.md](12_firmware_handoff.md) | D / coordinator |
 | 13_bench_phantom_test.md | [13_bench_phantom_test.md](13_bench_phantom_test.md), [test_points_bringup.md](test_points_bringup.md), [bench V2](../breadboard/README.md) | Owner / E |
 | 14_OPEN_ISSUES.md | [14_OPEN_ISSUES.md](14_OPEN_ISSUES.md), [dẫn đường tên V1](open_questions.md), [vấn đề V1](../HANDOFF_V1.md) | Owner theo từng mục |
-| 15_release_checklist.md | [15_release_checklist.md](15_release_checklist.md), [checklist review](../REVIEW_CHECKLIST.md) | Coordinator / kỹ sư |
+| 15_release_checklist.md | [15_release_checklist.md](15_release_checklist.md), [checklist review](../REVIEW_CHECKLIST.md) | Codex-E (đối chiếu) / coordinator (chốt release) / kỹ sư (tiếp nhận) |
 
-Analog A1 **CONDITIONAL** theo D-V2-08/09/10. Schematic cartridge A1 đã merge với ERC 0 và 17 net đối chiếu. Schematic main V2 đang làm (F04). Mic và carrier ở **PENDING_PROCUREMENT / BLOCKING_ANALOG_BENCH**. Nguồn pin analog, xác nhận capture trên mẫu và G0–G4 còn mở. [Schematic A1](../schematic/analog_v2/) · [Điểm mở và người phụ trách](14_OPEN_ISSUES.md)
+Codex-C đã giao phần CAD cho F02/F04. Codex-D đang review lại ở `v2w/w4-review-fix-d`, kết quả theo revision cuối còn chờ. A1 **CONDITIONAL**, ERC 0/0 và 20 net ở `6f008fa`. Mic/carrier ở **PENDING_PROCUREMENT / BLOCKING_ANALOG_BENCH**. Codex-A phụ trách nguồn, Codex-B phụ trách DSP và A/B, Codex-E phụ trách CAD/ICD/fixture cùng C/D, owner phụ trách mua và đo, kỹ sư phụ trách PCB, DFM và nghiệm thu. [Điểm mở](14_OPEN_ISSUES.md) · [Checklist release](15_release_checklist.md)
 
 ## HISTORY
 

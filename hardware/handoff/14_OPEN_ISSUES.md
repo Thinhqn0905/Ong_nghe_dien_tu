@@ -1,19 +1,53 @@
 # Điểm mở khi review phần cứng V2
 
-**Phiên bản** V2 draft 2 · **Owner** Coordinator và người nhận từng việc · **Đầu vào** master §13, HANDOFF_V1, Q01–Q09 V1 · **Điểm mở** xem bảng · **Ngày** 2026-11-29
+**Phiên bản** V2 draft 3 · **Owner** Coordinator và người nhận từng việc · **Đầu vào** master §13, HANDOFF_V1, review D và audit trích dẫn · **Điểm mở** xem bảng · **Ngày** 2026-11-29
 
 ## Điểm mở V2 và ảnh hưởng tới bàn giao
+
+V2-01 đến V2-07 lần lượt bao quát đủ bảy mục tối thiểu của master §13. V2-08 theo dõi điều kiện tiếp nhận. [Yêu cầu §13, dòng 347–355](../../docs/v2/MASTER_PROMPT_V2.md#L347-L355)
 
 | ID | Trạng thái / vấn đề | Owner | Việc tiếp theo và điều kiện đóng |
 |---|---|---|---|
 | V2-01 | ICS-40730 và flex EOL theo PCN-000772. PENDING_PROCUREMENT / BLOCKING_ANALOG_BENCH cho mic và carrier | Codex-A / owner | Duyệt ngoại lệ nguồn, xác nhận lô/marking, giao/DOA và carrier bottom-port; làm G0 khi có mẫu. [Sourcing](sourcing_vn.md) |
-| V2-02 | Cartridge A1 CONDITIONAL. KiCad đã merge, ERC 0, 17 net đối chiếu và đã có review D. Schematic main V2 đang làm (F04). Fit, noise, PSRR, gain và headroom `PENDING_HARDWARE` | Codex-C / reviewer | Hoàn tất review main V2. Kiểm dây theo ICD, đo A-B01/02 rồi A-B03. [Schematic](reference_circuits.md) · [Mô hình và FAIL](06_simulation_summary.md) |
+| V2-02 | AFE/ADC A1 `CONDITIONAL`: ICS-40730 OUT+ → MCP6022-I/SN gain 10× trên 5 V → PCM1808PWR VCC 5 V/VDD 3,3 V. Main và strap đã tích hợp ở `72f3a93`. Noise, PSRR, gain, headroom và fit `PENDING_HARDWARE` | Codex-C / Codex-D / owner | C đồng bộ reference netlist/fixture, D review revision cuối. Kiểm harness/rail theo ICD, chạy A-B01/02 rồi A-B03 khi có mẫu. [Schematic](reference_circuits.md) · [Mô hình và FAIL](06_simulation_summary.md) |
 | V2-03 | BLOCKING_MANUFACTURING cho 5 V standalone. D-V2-10 dùng lab; MT3608 CONDITIONAL, ripple mô hình FAIL; ngưỡng pin analog chưa chốt | Codex-C / kỹ sư / D | Đo ripple/PCM PSD, load step, startup, backfeed, thermal và sweep ngưỡng 4,05/4,25 V theo ca thử (MODEL_SIM). [Nguồn](09_power_budget.md) |
-| V2-04 | AP2112 CONDITIONAL; SIM02 RC ramp 50 ms FAIL; C07 reset loop PENDING_HARDWARE | Kỹ sư / Codex-D | T01 ghi VIN/3V3/EN, dòng/nhiệt, rebound, BOR và log; quyết định UVLO/latch nếu cần. |
-| V2-05 | PROVISIONAL / PENDING_HARDWARE: G0, seal, port alignment, chiều dài ống thực | Owner / Codex-E | Đo mẫu, chụp lắp, kiểm rò, lực giữ và độ lặp, cập nhật CAD/ICD theo mismatch. |
+| V2-04 | AP2112 `CONDITIONAL` về nhiệt/dropout; SIM02 RC ramp 50 ms `FAIL`; C07 reset loop `PENDING_HARDWARE` | Kỹ sư / Codex-D | T01 ghi VIN/3V3/EN, dòng/nhiệt, load step, rebound, BOR và log. Kỹ sư chọn giải pháp nguồn/reset cuối và cân nhắc UVLO/latch. [Nguồn](09_power_budget.md) · [SIM02/SIM05](06_simulation_summary.md) |
+| V2-05 | `PENDING_HARDWARE`: G0, độ kín, tâm lỗ âm, chiều dài ống thực | Owner / Codex-E | Đo mẫu, chụp lắp, kiểm rò, lực giữ và độ lặp, cập nhật CAD/ICD theo sai khác. [Phiếu G0](../../mechanical/measurement_checklist.md) |
 | V2-06 | Hai preset có FIRMWARE_BUILD, S01–S04 SYNTHETIC_TEST. Raw/LA digital và analog, gain/ID/calibration và G2/G3 PENDING_HARDWARE | D / owner / B | Flash, lưu hash và trace cùng raw, kiểm mẫu trái dấu và ADC scale. Thu A/B cùng nguồn kích/lực/lắp và budget uncertainty. [Firmware](12_firmware_handoff.md) · [Bench](13_bench_phantom_test.md) |
 | V2-07 | `PENDING_INSTRUCTOR_CONFIRMATION`: số cảm biến, yêu cầu đồng thời, module và DevKit | Owner / giảng viên | Xin xác nhận điều kiện học phần; giữ WROOM fixture hàn sẵn cho bench nếu DevKit bị hạn chế. |
-| V2-08 | HANDOFF_DRAFT: review chéo và tiếp nhận của kỹ sư | Coordinator / kỹ sư | Review nguồn, chân/rail, CAD, phép đo, issue và checklist phát hành, rồi ghi người review, ngày và revision. |
+| V2-08 | `BLOCKED`: review lại F02/F04, đồng bộ wiring/reference netlist và phương án fixture hai rail | Codex-C / Codex-D / coordinator / kỹ sư | D review lại sơ đồ, rail, chân, BOM và ICD. Coordinator lưu kết quả review và phạm vi tiếp nhận của kỹ sư. [Điều kiện tiếp nhận](15_release_checklist.md) |
+
+## Theo dõi F01–F07 của review schematic Codex-D
+
+Review `982b253` là bằng chứng độc lập tại revision khi review ban đầu. Bảng ghi trạng thái tại baseline `1cdbc6f` và bản cập nhật handoff. Review bench của A ở `61b0db6` đối chiếu tiếp phần fixture. [Findings gốc, dòng 7–17](../../reports/review/v2_hw_review_by_D.md#L7-L17)
+
+| Finding | Trạng thái và mốc commit | Owner / việc tiếp theo |
+|---|---|---|
+| F01 · harness | Đã sửa tài liệu theo `a91c7ec`, `5f189b0`. D-V2-15 tại `1cdbc6f` chốt J_CART ↔ J1 1:1, 5 V chỉ chân 8. [ICD, dòng 7–28](08_pin_map_icd.md#L7-L28) · [Power tree](../../docs/v2/power/power_tree.md) | Codex-D xác nhận trên main/A1 cuối. Owner đo continuity, cách ly và áp từng hốc trước khi gắn cartridge. |
+| F02 · strap | Đã sửa CAD ở `6f008fa`: R7/R8/R9 10 kΩ, chốt theo D-V2-12. BOM/ICD của gói này theo revision đó; wiring và reference netlist còn mô tả nối cứng. [ICD, dòng 33](08_pin_map_icd.md#L33) · [BOM](07_bom.csv) | C/owner bench đồng bộ hai tài liệu, D review, owner kiểm mức 000 ở A-B01. |
+| F03 · discard | Đã sửa tài liệu tại `e31995a`. D-V2-11 dùng 3500 ms/56.064 mẫu tính từ RX. [ICD, dòng 54](08_pin_map_icd.md#L54) · [Firmware](12_firmware_handoff.md) | Codex-D và owner lưu trace rail/clock/VBIAS/VINL để kiểm settling thật. |
+| F04 · main V2 | Đã giao CAD ở `6f008fa`, tích hợp `72f3a93`. Run `20261128T183750Z_HW_SCH_v2_main` kiểm main, `20261128T183353Z_HW_SCH_rc_reset` kiểm V1. [Mạch tham chiếu](reference_circuits.md) | D review lại main/A1. C/owner ghi phương án fixture hai rail, cách ly LDO khi cấp trực tiếp 3,30 V và kiểm backfeed. |
+| F05 · tụ A1 | Đã sửa chi tiết công nghệ/điện áp/cực/footprint trong `a91c7ec`. [BOM](07_bom.csv) · [Tự kiểm](../../reports/handoff/v2_w5-doc-fixes.md) | C/sourcing kiểm exact MPN, Ceff ≥1,1 µF tại điều kiện sử dụng của C2/C7, footprint và cực thực của bypass. |
+| F06 · BOM harness | Đã sửa số lượng theo hai cách kết thúc harness ở `a91c7ec`. [BOM](07_bom.csv) · [ICD](08_pin_map_icd.md) | Codex-E/owner chọn cách lắp và kiểm pin 1 cùng continuity. |
+| F07 · tham chiếu A1 | Đã sửa đường dẫn và trạng thái source ở `a91c7ec`. Bản handoff này ghi revision main/A1 mới. [Mạch tham chiếu, dòng 7–13](reference_circuits.md#L7-L13) | C/D kiểm liên kết và artifact theo SHA khi review lại. |
+
+## Theo dõi F01–F11 của audit trích dẫn
+
+Mốc sửa dưới đây áp dụng cho tài liệu. Audit `20261128T182349Z_V2-W5A_citations` giữ `CONDITIONAL` theo kết quả truy xuất của snapshot đó. [Danh sách finding, dòng 49–65](../../docs/v2/sourcing/citation_audit.md#L49-L65) · [Run audit](../../reports/handoff/v2_w5-audit-open.md)
+
+| Finding | Trạng thái và mốc commit | Owner / việc tiếp theo |
+|---|---|---|
+| F01 · VBAT | Đã xử lý cách áp dụng ở `474e445`: master đánh dấu §10.2 lịch sử. D31/D32/D36 áp dụng 160 kΩ/51 kΩ, 30 ms, dừng <4,0 V. [Mục 09](09_power_budget.md) | Coordinator dẫn quyết định khi trích spec; kỹ sư đo T01 theo V2-04. |
+| F02 · MCLK | Đã sửa ở `474e445` (đính chính Wave 1) và `a91c7ec` (ICD). D-V2-09 dùng GPIO8; thiết kế AFE đã dẫn quyết định. [Thiết kế AFE, dòng 67](../../docs/v2/afe/design.md#L67) | C/D đối chiếu main và đo MCLK ở A-B01. |
+| F03 · barb | Đã sửa ở `474e445`: Ø5 mm là giả định. [Đính chính đầu master](../../docs/v2/MASTER_PROMPT_V2.md#L1-L7) | E/owner đo ở G0. |
+| F04 · FT-801 | Đã sửa tại `62b38f9`: website xác nhận No.Y-05; PDF FT-801 tr. 1 cho ID 4 mm, chiều dài 60 cm. [Nguồn kích thước](../../mechanical/references/ft801_verified_specs.md) | E/owner ghi kích thước mẫu ở G0. |
+| F05 · flex | Đã sửa tại `4c8c32c`, `62b38f9`: ghim AN-000012 Rev. 1.4, tr. 1 Hình 1/5, Bảng 1–2 và tr. 2 Hình 9. [Hồ sơ nguồn](../../docs/v2/sourcing/source_audit.md) | A/E kiểm đúng flex và fit nếu owner chọn mẫu này. |
+| F06 · ESD | Đã sửa tại `62b38f9`: ghim USBLC6-2 ST DS4260 Rev. 7, tr. 1 khớp sáu chân U5. [Handoff V1](../HANDOFF_V1.md) | A/kỹ sư kiểm marking và chân 1 theo Q10. |
+| F07 · link DevKit | Đã sửa tại `39fa36f`: guide DevKitC-1 v1.0, bảng ordering. [Giỏ G0](../../docs/v2/sourcing/g0_shopping_list.md) | A/owner xác nhận đúng board và quy định học phần theo V2-07. |
+| F08 · AN-1165 | Đã sửa tại `39fa36f`: dẫn PDF AN-1165 Rev. 1.0 ở thông số sensor. [Thông số](../../docs/v2/sourcing/sensor_specs.md) | A giữ revision và hash khi dùng số liệu. |
+| F09 · package PCM186x | Đã sửa AFE tại `40abf84`, ghi lại ở `4c8c32c`, `62b38f9`. TI SLAS831D tr. PDF 136 xác nhận DBT 30 chân. [Handoff sourcing](../../reports/handoff/v2_w2-procurement.md) | A/C kiểm exact MPN nếu xét ADC dự phòng. |
+| F10 · URL lịch sử | Đã sửa tại `94e297b`: phân biệt nguồn AN-1165 legacy và PDF Rev. 1.0 đã ghim. [Danh mục nguồn AFE](../../docs/v2/afe/sources.json) | A/C dùng bản ghim, giữ log truy xuất lịch sử. |
+| F11 · listing | Đã xử lý link CSV MCP6002 tại `4c8c32c`, kit cân tại `62b38f9` và seed lịch sử ở master tại `94e297b`. [CSV sourcing](../../docs/v2/sourcing/sourcing_v2.csv) · [BOM phantom](../../mechanical/phantom_bom_vn.md) | A/owner xác nhận SKU, tồn, giá và giao trước khi mua. `PENDING_PROCUREMENT`. |
 
 ## Điểm mở V1 tiếp tục theo dõi
 
@@ -29,6 +63,6 @@
 | Q08 | Pin map N8R8, bản PCB, stackup USB, ground return, vùng anten và cơ khí FT-801 có vừa vỏ/bộ gá? | Review pad/pitch, sample fit, danh tính module, cáp, hướng lỗ mic và keep-out theo vỏ/pin. | Điện + cơ khí |
 | Q09 | Firmware BUILD_PASS. Flash, proof B1 và đường xuất PCM16 trên fixture vẫn PENDING_HARDWARE. | Handoff bench-fw, hash binary/config, proof trace gắn đúng raw từng run, log T02/T03. | Firmware + coordinator |
 | Q10 | U5 USBLC6-2SC6: sơ đồ chức năng ST tr.1 khớp I/O1 1/6, I/O2 3/4, GND 2 và VBUS 5 trong netlist. Fit/orientation trên mẫu còn PENDING_HARDWARE. | Đối chiếu marking, package, pin 1 và flow-through trên mẫu, rồi kỹ sư review ESD/return. | Kỹ sư + sourcing |
-| Q11 | **Đã đóng 2026-11-29:** chú thích sheet 06 và mặc định `c07_budget_d32.py` đã đổi sang chờ 30 ms (D36); ERC 0, netlist PASS. | — | Coordinator |
+| Q11 | **Đã đóng 2026-11-29:** `17fb512` sửa chú thích sheet 06, `c2e9701` đặt mặc định `c07_budget_d32.py` chờ 30 ms (D36). | Run `20261128T181439Z_HW_SCH_rc_reset` kiểm ERC và netlist. | Coordinator |
 
 Q03/Q04 bao quát dropout, PSRR, ổn định vòng và điều kiện nhiệt, Q05 bao quát sai số D36 và vòng reset C07. T01–T07 và G0–G4 cần mẫu, fixture và bằng chứng gốc. [Bàn giao V1](../HANDOFF_V1.md) · [Bằng chứng Wave 1](../../reports/handoff/wave1_ltspice.md) · [Handoff BOM và D35](../../reports/handoff/wave3_bom-fix.md)
