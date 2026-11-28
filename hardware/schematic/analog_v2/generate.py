@@ -160,16 +160,18 @@ def adc(s):
     c8=passive(s,"C8","2.2uF >=10V",145,131)
     s.wire(u[14],(145,124),c8[1]); s.label("ADC_R",(145,124),left=True)
     s.wire(c8[2],(145,138),(95,138)); s.junction((95,138))
-    s.wire((95,68),(95,98),(95,138),(95,158),(95,174),(160,174),(275,174))
+    s.wire((95,68),(95,98),(95,138),(95,158),(95,174),(160,174),(255,174),(280,174),(305,174))
     s.wire(u[2],(160,156),(160,164),u[5]); s.junction((160,164))
     s.wire((160,164),(160,174)); s.junction((160,174)); port(s,"GND",(95,174),-12)
     port(s,"ADC_L",u[13],-28)
     for pin,net in [(6,"MCLK"),(8,"BCLK"),(7,"WS"),(9,"ADC_DOUT")]: port(s,net,u[pin],25)
-    for pin in [10,11,12]:
-        s.wire(u[pin],(275,u[pin][1])); s.junction((275,u[pin][1]))
-    s.wire((275,110),(275,118),(275,126),(275,174)); s.junction((275,174))
-    s.note("FMT/MD0/MD1 = 0/0/0 nối cứng GND. Slave, Philips I2S, 24 bit / slot 32 bit.\n"
-           "SCKI/MCLK GPIO8 =4,096 MHz; BCK GPIO4 =1,024 MHz; LRCK GPIO5 =16 kHz.\n"
+    for pin,ref,net,x in [(10,"R7","MD0",255),(11,"R8","MD1",280),(12,"R9","FMT",305)]:
+        r=passive(s,ref,"10k 1%",x,150)
+        s.wire(u[pin],(x,u[pin][1]),r[1]); s.label(net,(x,u[pin][1]))
+        s.wire(r[2],(x,174))
+    s.junction((255,174)); s.junction((280,174))
+    s.note("FMT/MD0/MD1 = 0/0/0 qua R9/R7/R8, mỗi chân 10 kΩ xuống DGND (SLES177B tr.20 §8.2.2.1).\n"
+           "Slave, Philips I2S 24 bit / slot 32. MCLK GPIO8 =4,096 MHz; BCK GPIO4 =1,024 MHz; LRCK GPIO5 =16 kHz.\n"
            "DOUT -> GPIO6, slot trái. 64 BCK/frame; SLES177B tr.14/16/17.\n"
            "VREF chỉ decouple C13/C14; không tải làm VBIAS. VCC 5 V, VDD 3,3 V (tr.19 Fig26).\n"
            "AGND/DGND cùng GND, nối dưới IC; tụ sát chân theo tr.21 §10.1.2.\n"
@@ -261,7 +263,7 @@ def write_bom(output):
                 procurement_status='PENDING_PROCUREMENT',
                 note='Nguồn có trong sourcing; chưa xác nhận đặt hàng' if sources else 'Chưa có dòng sourcing; không suy đoán nguồn/giá'))
     rows.sort(key=lambda r:(r['ref'].rstrip('0123456789'),int(re.search(r'\d+',r['ref'])[0])))
-    target=REPO/'docs/v2/afe/bom_analog.csv' if output==HERE else output/'bom_analog.csv'
+    target=output/'bom_analog.csv'
     with target.open('w',encoding='utf-8',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
 

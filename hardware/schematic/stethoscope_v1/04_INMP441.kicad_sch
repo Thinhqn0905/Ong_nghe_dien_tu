@@ -1,6 +1,6 @@
 (kicad_sch (version 20250114) (generator "codex")
   (uuid "d5d167fc-0e00-5645-b9cd-9af13ff208eb") (paper "A3")
-  (title_block (title "Ống nghe điện tử V1 – 04_INMP441") (rev "PROVISIONAL")
+  (title_block (title "Ống nghe điện tử V2 – 04_INMP441") (rev "PROVISIONAL")
     (comment 1 "Schematic tham chiếu | Chuẩn bị review phần cứng"))
   (lib_symbols (symbol "Stetho:Breakout_6"
       (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
@@ -430,6 +430,9 @@
 (wire (pts (xy 146.0500 90.1700) (xy 177.8000 90.1700)) (stroke (width 0) (type default)) (uuid "61a4faa5-9895-5110-b06c-8b11c37092d4"))
 (wire (pts (xy 177.8000 90.1700) (xy 214.6300 90.1700)) (stroke (width 0) (type default)) (uuid "3d10a1b4-70c5-58d8-8483-e3c811ed7270"))
 (label "3V3_MIC" (at 123.1900 90.1700 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e43f1b2f-2415-5534-8d86-fd77870dba4a"))
+(wire (pts (xy 146.0500 90.1700) (xy 146.0500 69.8500)) (stroke (width 0) (type default)) (uuid "cc4b771c-902e-5c0c-b53c-0eb0194a13c9"))
+(wire (pts (xy 146.0500 69.8500) (xy 120.6500 69.8500)) (stroke (width 0) (type default)) (uuid "f575c13f-c891-5250-b534-bea883a7d900"))
+(hierarchical_label "3V3_MIC" (shape passive) (at 120.6500 69.8500 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "127b2316-7b91-5938-872a-9bfc4a53d70a"))
 (symbol (lib_id "Device:C") (at 146.0500 102.8700 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C11" (at 156.2100 101.6000 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7µF" (at 156.2100 104.1400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 146.0500 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 146.0500 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 146.0500 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 146.0500 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "121d468c-ad83-589f-ba0f-03ff2be66609") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/d5d167fc-0e00-5645-b9cd-9af13ff208eb" (reference "C11") (unit 1)))))
 (wire (pts (xy 146.0500 90.1700) (xy 146.0500 99.0600)) (stroke (width 0) (type default)) (uuid "17579600-08c5-5b42-8940-15b8c9006d07"))
 (junction (at 146.0500 90.1700) (diameter 0) (color 0 0 0 0) (uuid "40afc868-ef02-5d11-a7da-18061698388f"))

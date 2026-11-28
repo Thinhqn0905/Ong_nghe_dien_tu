@@ -12,7 +12,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from check_netlist import DNP, EXPECTED, NC, components, read_netlist
+from check_netlist import DNP, EXPECTED, NC, V2_EXPECTED, V2_NC, components, read_netlist
 from generate import STANDARD, standard_library_path
 
 HERE = Path(__file__).resolve().parent
@@ -34,6 +34,10 @@ def source_hashes(directory: Path) -> dict[str, str]:
 
 
 def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path:
+    v2 = case == "v2_main"
+    expected, wanted_nc = (V2_EXPECTED, V2_NC) if v2 else (EXPECTED, NC)
+    page_count = 9 if v2 else 8
+    generation_case = "v2_main" if v2 else "v1"
     started = datetime.now(timezone.utc)
     run_dir = main_repo / "runs" / f"{started:%Y%m%dT%H%M%SZ}_HW_SCH_{case}"
     run_dir.mkdir(parents=True)
@@ -48,11 +52,11 @@ def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path
     results: list[tuple] = []
     manifest = {
         "run_id": run_dir.name, "test_id": "HW_SCH", "case": case,
-        "evidence_level": "TOOL_CHECK", "started_utc": started.isoformat(),
+        "evidence_level": "DESIGN_ASSUMPTION", "started_utc": started.isoformat(),
         "command": commands, "tools": tools, "inputs": inputs,
         "parameters": {"grid_mil": 50, "pdf_paper": "A3", "render_dpi": DPI},
-        "assumptions": ["Giá trị reset rời PROVISIONAL", "J2 pin order tạm",
-                        "Đo VBAT tại VIN sau bộ chọn nguồn"],
+        "assumptions": ["D35: RC 10k/1µF, brownout 2,98 V", "J2 pin order tạm",
+                        "Đo VBAT tại VIN sau bộ chọn nguồn", "J6 5 V lab, F1 100 mA PROVISIONAL"],
         "limitations": ["ERC và netlist chỉ kiểm source CAD", "Chưa thử trên mẫu thật",
                         "ESD và backfeed PROVISIONAL", "Kiểm mắt PNG ghi trong handoff"],
         "outcome": "FAIL",
@@ -77,7 +81,9 @@ def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path
         for name in ("generate.py", "check_netlist.py", "verify.py", "fp-lib-table", "stethoscope_v1.kicad_pro"):
             shutil.copy2(HERE / name, input_dir / name)
         other = [
-            main_repo / f"flow/wave3/sch-{case}.md", WORKTREE / "decisions/DECISIONS.md",
+            WORKTREE / "docs/v2/MASTER_PROMPT_V2.md", WORKTREE / "decisions/DECISIONS.md",
+            WORKTREE / "hardware/handoff/08_pin_map_icd.md",
+            WORKTREE / "reports/review/v2_hw_review_by_D.md",
             WORKTREE / "hardware/handoff/reset_alt_model_params.md",
             WORKTREE / "firmware/capture_i2s/main/Kconfig.projbuild",
             *(main_repo / "references/datasheets" / name for name in DATASHEETS),
@@ -86,7 +92,8 @@ def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path
         inputs.update({str(p): sha256(p) for p in other})
         inputs.update({str(p.relative_to(run_dir)): sha256(p) for p in sorted(input_dir.iterdir())})
 
-        command("generate.log", sys.executable, input_dir / "generate.py", "--output-dir", source)
+        command("generate.log", sys.executable, input_dir / "generate.py", "--output-dir", source,
+                "--case", generation_case)
         flags = ("sch", "erc", "--exit-code-violations", schematic, "-o", run_dir / "erc.rpt")
         command("erc.log", kicad, *flags)
         summary = (run_dir / "erc.rpt").read_text(encoding="utf-8")
@@ -95,18 +102,45 @@ def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path
         results.extend([("erc_errors", case, 0, "lỗi", 0, "PASS", "erc.rpt"),
                         ("erc_warnings", case, 0, "cảnh báo", 0, "PASS", "erc.rpt")])
         command("netlist-export.log", kicad, "sch", "export", "netlist", schematic, "-o", netlist)
-        command("netlist-check.log", sys.executable, input_dir / "check_netlist.py", netlist)
+        command("netlist-check.log", sys.executable, input_dir / "check_netlist.py", netlist,
+                "--case", generation_case)
         nets, unused = read_netlist(netlist)
-        dnp_count = sum('(name "dnp")' in part for part in components(netlist).values())
-        results.extend([("nets_checked", case, len(nets), "net", len(EXPECTED), "PASS", netlist.name),
-                        ("no_connects", case, len(unused), "chân", len(NC), "PASS", netlist.name),
+        parts = components(netlist)
+        dnp_count = sum('(name "dnp")' in part for part in parts.values())
+        for ref, part in parts.items():
+            footprint, = re.findall(r'\(footprint "([^"]+)"\)', part)
+            lib, name = footprint.split(":")
+            path = kicad.parents[1] / "share/kicad/footprints" / (lib + ".pretty") / (name + ".kicad_mod")
+            inputs[str(path)] = sha256(path)
+        results.append(("footprints_exist", case, len(parts), "linh kiện", len(parts), "PASS", netlist.name))
+        results.extend([("nets_checked", case, len(nets), "net", len(expected), "PASS", netlist.name),
+                        ("no_connects", case, len(unused), "chân", len(wanted_nc), "PASS", netlist.name),
                         ("dnp_parts", case, dnp_count, "linh kiện", len(DNP), "PASS", netlist.name)])
         command("pdf-export.log", kicad, "sch", "export", "pdf", schematic, "-o", pdf)
         command("render.log", "pdftoppm", "-r", DPI, "-png", pdf, run_dir / "page")
         pages = sorted(run_dir.glob("page-*.png"))
-        if len(pages) != 8:
-            raise ValueError(f"PDF có {len(pages)} trang, kỳ vọng 8")
-        results.append(("pdf_pages", case, len(pages), "trang", 8, "PASS", pdf.name))
+        if len(pages) != page_count:
+            raise ValueError(f"PDF có {len(pages)} trang, kỳ vọng {page_count}")
+        results.append(("pdf_pages", case, len(pages), "trang", page_count, "PASS", pdf.name))
+        if v2:
+            assert all(set(pins.split()) <= nets[name] for name, pins in EXPECTED.items())
+            results.append(("v1_nets_preserved", case, len(EXPECTED), "net", 25, "PASS", netlist.name))
+            # Ba lỗi nguy hiểm phải bị checker từ chối.
+            source_net = netlist.read_text(encoding="utf-8")
+            for label, bad in {
+                "mclk_gpio7": re.sub(r'(\(node\s+\(ref "U1"\)\s+\(pin )"12"', r'\g<1>"7"', source_net),
+                "cart_5v_clock_swap": re.sub(r'(\(node\s+\(ref "J_CART"\)\s+\(pin )"8"', r'\g<1>"3"', source_net),
+                "missing_protection": re.sub(r'(\(node\s+\(ref "Q2"\)\s+\(pin )"3"', r'\g<1>"2"', source_net),
+            }.items():
+                assert bad != source_net, label
+                target = run_dir / (label + ".net")
+                target.write_text(bad, encoding="utf-8")
+                argv = [sys.executable, str(input_dir / "check_netlist.py"), str(target), "--case", generation_case]
+                commands.append(argv)
+                result = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+                (run_dir / (label + ".log")).write_bytes(result.stdout)
+                assert result.returncode != 0, label
+            results.append(("negative_controls", case, 3, "case", 3, "PASS", "*.log"))
         if repeat_of:
             manifest["repeat_of"] = str(repeat_of.resolve())
             previous = repeat_of / netlist.name
@@ -115,7 +149,7 @@ def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path
                     or components(netlist) != components(previous)
                     or any(sha256(p) != sha256(repeat_of / p.name) for p in pages)):
                 raise ValueError("Source, netlist hoặc PNG khác lần chạy trước")
-            results.append(("repeat_png_match", case, len(pages), "trang", 8, "PASS", "page-*.png"))
+            results.append(("repeat_png_match", case, len(pages), "trang", page_count, "PASS", "page-*.png"))
         manifest["outcome"] = "PASS"
     except Exception as exc:
         manifest["error"] = str(exc)
@@ -137,6 +171,6 @@ if __name__ == "__main__":
     parser.add_argument("--kicad", type=Path, default=KICAD)
     parser.add_argument("--main-repo", type=Path, default=MAIN_REPO)
     parser.add_argument("--repeat-of", type=Path)
-    parser.add_argument("--case", choices=("supervisor", "divider", "rc_reset"), default="rc_reset")
+    parser.add_argument("--case", choices=("supervisor", "divider", "rc_reset", "v2_main"), default="v2_main")
     options = parser.parse_args()
     run(options.kicad.resolve(), options.main_repo.resolve(), options.repeat_of, options.case)

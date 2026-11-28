@@ -1,0 +1,128 @@
+{
+  "task_id": "V2-W2-MAIN",
+  "status": "HANDOFF_READY",
+  "evidence_level": "DESIGN_ASSUMPTION",
+  "outcome": "PASS",
+  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T183750Z_HW_SCH_v2_main",
+  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T183652Z_HW_SCH_v2_main",
+  "run_manifest_sha256": "335d009d99659501da0fa47f38f82014aaecacf0258669b34cc77d915417b2fa",
+  "review_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T184006Z_V2-W2-MAIN_review",
+  "metrics": [
+    {
+      "metric": "erc_errors",
+      "case": "v2_main",
+      "value": "0",
+      "unit": "lỗi",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "erc.rpt"
+    },
+    {
+      "metric": "erc_warnings",
+      "case": "v2_main",
+      "value": "0",
+      "unit": "cảnh báo",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "erc.rpt"
+    },
+    {
+      "metric": "footprints_exist",
+      "case": "v2_main",
+      "value": "49",
+      "unit": "linh kiện",
+      "limit": "49",
+      "status": "PASS",
+      "source_file": "stethoscope_v1.net"
+    },
+    {
+      "metric": "nets_checked",
+      "case": "v2_main",
+      "value": "30",
+      "unit": "net",
+      "limit": "30",
+      "status": "PASS",
+      "source_file": "stethoscope_v1.net"
+    },
+    {
+      "metric": "no_connects",
+      "case": "v2_main",
+      "value": "28",
+      "unit": "chân",
+      "limit": "28",
+      "status": "PASS",
+      "source_file": "stethoscope_v1.net"
+    },
+    {
+      "metric": "dnp_parts",
+      "case": "v2_main",
+      "value": "0",
+      "unit": "linh kiện",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "stethoscope_v1.net"
+    },
+    {
+      "metric": "pdf_pages",
+      "case": "v2_main",
+      "value": "9",
+      "unit": "trang",
+      "limit": "9",
+      "status": "PASS",
+      "source_file": "stethoscope_v1.pdf"
+    },
+    {
+      "metric": "v1_nets_preserved",
+      "case": "v2_main",
+      "value": "25",
+      "unit": "net",
+      "limit": "25",
+      "status": "PASS",
+      "source_file": "stethoscope_v1.net"
+    },
+    {
+      "metric": "negative_controls",
+      "case": "v2_main",
+      "value": "3",
+      "unit": "case",
+      "limit": "3",
+      "status": "PASS",
+      "source_file": "*.log"
+    },
+    {
+      "metric": "repeat_png_match",
+      "case": "v2_main",
+      "value": "9",
+      "unit": "trang",
+      "limit": "9",
+      "status": "PASS",
+      "source_file": "page-*.png"
+    }
+  ],
+  "visual_review": {
+    "status": "PASS",
+    "method": "Codex xem tung trang; trang khong doi doi chieu SHA256 pixel",
+    "dpi": 150,
+    "files": {
+      "page-1.png": "f9956f0329c924f0bc3e5fa86320b1183a44987fb7038eb061ac6f7318c5fc59",
+      "page-2.png": "fa351939b9a2e3a7e469fb01da11e78f62c6b50890d6b97b0cf6b9b7b1ffb02f",
+      "page-3.png": "405d2ae3fd965c5d5e3b6043ffff199e6894b68219bc23e6a73417c7e9e0e062",
+      "page-4.png": "bc5c85c1a8be2e8550f04e20a445854002219f31ae18bb261436181fd27fd496",
+      "page-5.png": "1f30a3b1ce335113a07e43ac82b1ad5a04a89bbdc16b58bba82aea35dc49be85",
+      "page-6.png": "0d152fae9c2aeeb30320d4aecfb5d1319cb78fd5f3d4e78087b6818eecfde3ae",
+      "page-7.png": "305f1edca83862eab59ff7987985848959f8e592b327fa47d5c3e5312fe5b625",
+      "page-8.png": "ab19b5103437eb280c8ae0eb9473757d01ed76e02dfdffccb1f354f25337dcb0",
+      "page-9.png": "2f6b4c6173e3ccead553261d0210181cae7f459dabb3b911225e4cc453c98bee"
+    }
+  },
+  "artifacts": {
+    "stethoscope_v1.net": "a25495ae6463b62a83c589b5e35cdf77b719419af8d05bf58e686400da18dee8",
+    "stethoscope_v1.pdf": "87697aa21afa9f3373e24b2d4493bb45fe35cbe0b542b0b3d154f559d24ce22e",
+    "erc.rpt": "994eef8668f679a06cf7384d028cbd8cb4b8d1acb6cd7e7666bf8fc4d8bb9aa0"
+  },
+  "limitations": [
+    "PENDING_HARDWARE: rail, sequence, timing, noise, fit",
+    "CONDITIONAL: AP2112, pin analog, sourcing",
+    "BOM/ICD chung do Codex-E dong bo; khong sua hardware/handoff"
+  ]
+}

@@ -1,6 +1,6 @@
 (kicad_sch (version 20250114) (generator "codex")
   (uuid "371de708-0296-5795-8ca0-46a53ead371b") (paper "A3")
-  (title_block (title "Ống nghe điện tử V1 – 05_USB_Programming") (rev "PROVISIONAL")
+  (title_block (title "Ống nghe điện tử V2 – 05_USB_Programming") (rev "PROVISIONAL")
     (comment 1 "Schematic tham chiếu | Chuẩn bị review phần cứng"))
   (lib_symbols (symbol "Stetho:USB_C_USB2"
       (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
