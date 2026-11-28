@@ -1,6 +1,6 @@
 # Bàn giao phần cứng V1 — chỉ mục
 
-Branch `hardware/v1-handoff`. Mức bằng chứng tối đa hiện tại: CIRCUIT_SIM / DERIVED / BUILD_PASS / TOOL_CHECK. **Chưa có phép đo phần cứng nào** (T01–T07 NOT_RUN).
+Branch `hardware`. Mức bằng chứng tối đa hiện tại: CIRCUIT_SIM / DERIVED / BUILD_PASS / TOOL_CHECK. **Chưa có phép đo phần cứng nào** (T01–T07 NOT_RUN).
 
 | Cần gì | Ở đâu |
 |---|---|
@@ -13,20 +13,20 @@ Branch `hardware/v1-handoff`. Mức bằng chứng tối đa hiện tại: CIRCU
 | Bằng chứng run (manifest, metrics, đồ thị; không có `.raw`) | `hardware/evidence/runs/` |
 | Firmware thu I²S + đo pin (ESP-IDF v6.1.1) | `firmware/capture_i2s/` · binary trong `hardware/evidence/runs/*fw_*` |
 | Adapter cơ khí + protocol phantom | `mechanical/` |
-| Quyết định thiết kế | `decisions/DECISIONS.md` (D15–D31) |
+| Quyết định thiết kế | `decisions/DECISIONS.md` (D15–D32) |
 
 ## Quyết định chính đã chốt
 
 - Nguồn: 3×AA alkaline / USB 5 V → selector → AP2112K-3.3 (**CONDITIONAL**, D25). Dòng liên tục đề xuất ≤ 191 mA tại VIN 4.95 V, TA 45 °C (θJA 184 °C/W, chừa 20 % công suất) — DERIVED, cần đo nhiệt trên PCB.
-- Đo pin: cầu chia 120 kΩ / 47 kΩ 1 % + 100 nF → GPIO1 ADC1_CH0 (D23). Ngưỡng D31: dừng < 4.0 V, cảnh báo 4.0–4.1 V (sai số ADC bảo thủ 127–130 mV).
-- Reset: supervisor rời TL431ACDR + LM393DR (D30), pull-up EN 10 kΩ, nút RESET; phải chỉnh trimmer từng board.
+- Đo pin: cầu chia **160 kΩ / 51 kΩ 1 %** + 100 nF → GPIO1 ADC1_CH0 (D32, thay D23). V_ADC worst-case 1 % tại VIN 5.5 V ≈ 1.35 V, đạt yêu cầu Espressif ≤ 1.4 V trong 5 ms đầu khởi động. Ngưỡng D31: dừng < 4.0 V, cảnh báo 4.0–4.1 V. Firmware đã cập nhật (BUILD_PASS).
+- Reset: supervisor rời TL431ACDR + LM393DR (D30), pull-up EN 10 kΩ, nút RESET, C6 1 nF DNP; phải chỉnh trimmer RV1 từng board. Đã bỏ R13 (tàn dư MAX809T).
 - Pin map D28: I²S SCK/WS/SD = GPIO4/5/6, ADC GPIO1, USB GPIO19/20, UART0 43/44, UART1 TX GPIO17, BOOT GPIO0, INMP441 L/R → GND.
 - Breakout INMP441 tham chiếu Hshop HS1271V (D27), header 6 chân; thứ tự chân PROVISIONAL.
 
 ## Vấn đề mở cần kỹ sư phần cứng xử lý
 
-1. **ADC khởi động (mới phát hiện):** Espressif yêu cầu điện áp chân ADC ≤ 1.4 V hoặc > 2.0 V trong 5 ms đầu sau khi CHIP_PU lên 0.75×VDD, ở mọi lần khởi động ([schematic checklist, mục ADC](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html)). Với 120k/47k, VIN 4.95–5.25 V (pin mới / USB) cho ~1.39–1.48 V → **vi phạm ở chế độ USB**. Hướng xử lý: đổi tỉ số chia (ví dụ ≤ 0.26) hoặc thêm mạch đóng cầu chia sau khi chip đã khởi động.
-2. Supervisor rời: mô phỏng SIM02 Rev.D bằng model TI đang chạy; schematic trang reset đang cập nhật — sẽ push bổ sung vào branch này.
-3. AP2112: quá độ tải, ổn định vòng, PSRR chưa kiểm (behavioral model); đo T01.
-4. USB: ESD và chống backfeed USB ↔ pin còn PROVISIONAL.
-5. Firmware: trạng thái STOP pin yếu mất khi MCU reset (C07 PENDING_HARDWARE); UVLO/latch phần cứng nếu cần ngắt hẳn.
+1. Supervisor rời: schematic đã có (trang 02_Reset_Supervisor); mô phỏng SIM02 Rev.D bằng model TI đang chạy — kết quả và giá trị R/C chốt sẽ push bổ sung vào branch này.
+2. AP2112: quá độ tải, ổn định vòng, PSRR chưa kiểm (behavioral model); đo T01.
+3. USB: ESD và chống backfeed USB ↔ pin còn PROVISIONAL.
+4. Firmware: trạng thái STOP pin yếu mất khi MCU reset (C07 PENDING_HARDWARE); UVLO/latch phần cứng nếu cần ngắt hẳn.
+5. Sai số đo pin cần tính lại theo tỉ số 51/211 (ghi chú C07 còn tính theo 120/47); dự kiến vẫn trong biên 0.2 V của D31.
