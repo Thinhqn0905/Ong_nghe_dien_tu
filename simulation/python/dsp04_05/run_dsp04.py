@@ -134,6 +134,7 @@ def main():
             ax.grid(alpha=0.3)
             ax.legend()
             ax.set_xlabel("Thời gian (s)")
+            ax.set_ylabel("Biên độ tuyến tính (không thứ nguyên)")
         axes[0, col].set_title(f"{mode}: bước start/stop")
         axes[1, col].set_title(f"{mode}: tone 100 Hz start/stop")
     fig.savefig(run / "transient.png", dpi=300)

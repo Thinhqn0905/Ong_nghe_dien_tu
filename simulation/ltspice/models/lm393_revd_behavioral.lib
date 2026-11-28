@@ -1,0 +1,13 @@
+* Engineering sensitivity model for LM393DR, NOT a TI vendor model.
+* TI SLCS005AH pp8,10: only ONE input must satisfy VCC-2 V common mode.
+* shortcut: RC response approximates 1.3 us typ at 5 V; measure delay at 3V3 on bench.
+.subckt LM393_REVD inp inn vcc out params: VOS=0 IB=25n LOW=0 VOL=0.13 TP=1.3u IQ=225u
+Ibplus 0 inp {IB}
+Ibminus 0 inn {IB}
+Bvalid valid 0 V=if(V(vcc)<2,0,if(min(V(inp),V(inn))>V(vcc)-2,0,1))
+Btarget target 0 V=if(V(valid)<0.5,LOW,if(V(inp)-V(inn)-VOS<0,1,0))
+Rdelay target delay 1k
+Cdelay delay 0 {TP/1k/0.69314718056}
+Bsink out 0 I=if(V(delay)>0.5,max(0,(V(out)-VOL)/10),0)
+Biq vcc 0 I={IQ}*limit(V(vcc)/2,0,1)
+.ends LM393_REVD

@@ -19,13 +19,13 @@ flowchart LR
     ldo --> rail["Rail 3V3"]
     rail --> mic
     rail --> mcu
-    rail --> supervisor["Supervisor TL431 + LM393"]
-    supervisor -->|"EN · active-low reset"| mcu
+    rail --> rc["RC EN 10k/1µF + nút RESET"]
+    rc -->|"EN · brownout nội 2,98 V"| mcu
     mcu -.-> ble["BLE GATT · phase cuối"]
     ble -.-> app["Ứng dụng di động · phase cuối"]
 ```
 
-Sơ đồ thể hiện kiến trúc mục tiêu D15/D25/D28/D30/D32. AP2112 còn `CONDITIONAL` theo nhiệt và tải. Schematic đã có supervisor TL431 + LM393 và cầu chia 160k/51k, giá trị còn `PROVISIONAL` chờ SIM02 Rev.D và đo T01. Bàn giao phần cứng ở branch `hardware/v1-handoff`. [Phần cứng V1](hardware/README.md)
+Sơ đồ thể hiện kiến trúc mục tiêu D15/D25/D28/D32–D35. AP2112 còn `CONDITIONAL` theo nhiệt và tải. Reset dùng RC 10k/1 µF theo Espressif + brownout nội ESP32-S3 2,98 V (D35); Q1 chống lắp ngược pin, U5 ESD USB (D33). Giá trị còn `PROVISIONAL` chờ đo T01. Bàn giao phần cứng ở branch `hardware`. [Phần cứng V1](hardware/README.md)
 
 ## Trạng thái Phase 1
 
@@ -74,7 +74,7 @@ Sơ đồ thể hiện kiến trúc mục tiêu D15/D25/D28/D30/D32. AP2112 còn
 
 Coordinator phân công gói trong brief. Worker làm trong `E:/PROJECTS/ong_nghe_wt/<gói>`, dùng launcher `flow/wave1/launch.ps1` (`flow/wave1/launch.ps1`, local), tự kiểm và commit phạm vi được giao. Ghi lệnh, run, kết quả và điểm mở tại [`reports/handoff/`](reports/handoff) để coordinator kiểm lại và tích hợp. [Quy trình worker](flow/README.md)
 
-Gói phần cứng nằm ở branch `hardware/v1-handoff`, đường dẫn `hardware/handoff/`. Đọc bản trên branch bằng `git show hardware/v1-handoff:hardware/handoff/README.md` khi ref cục bộ đã có. Bản trong checkout hiện tại và schematic nằm dưới [`hardware/`](hardware/README.md).
+Gói phần cứng nằm ở branch `hardware`, đường dẫn `hardware/handoff/`. Đọc bản trên branch bằng `git show hardware:hardware/handoff/README.md` khi ref cục bộ đã có. Bản trong checkout hiện tại và schematic nằm dưới [`hardware/`](hardware/README.md).
 
 ## Bằng chứng
 
