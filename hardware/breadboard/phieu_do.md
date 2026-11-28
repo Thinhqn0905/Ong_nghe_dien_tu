@@ -32,12 +32,12 @@ Mẫu phiếu trống cho mỗi ca. Điền actual từ file gốc và thực hi
 | Mục cần điền | Actual và file gốc |
 |---|---|
 | Ảnh nhãn module/carrier, pin 1, bảng nhãn → chân IC, hai GND, rail–rail/rail–GND, strap/cách ly clock, giới hạn dòng | ___ |
-| FT-2R theo [D-V2-16](fixture_two_rail.md): MPN/lô F1, R F1 ở 25/60 °C, R vòng, CH2 CV/CC, trace I_CH2 và điện áp tại CH2/J6/TP9/VCC khi bật nguồn và thử bước tải | ___ |
-| Rail dưới tải và ripple tại chân IC, VBAT sense trước LDO, dòng startup/ổn định, thời điểm EN/RX/clock | ___ |
+| FT-2R theo [D-V2-16](fixture_two_rail.md): MPN/lô F1, R F1 ở 25/60 °C, R vòng, CH2 CV/CC, trace I_CH2 và điện áp tại CH2/MAIN.J6/MAIN.TP9/VCC của PCM1808 khi bật nguồn và thử bước tải | ___ |
+| Rail dưới tải và ripple tại chân IC, VBAT sense tại MAIN.TP1 (VIN sau SW1 khi dùng nguồn qua LDO), dòng startup/ổn định, thời điểm EN/RX/clock | ___ |
 | MCLK/BCK/WS mức V và Hz, BCK/frame, slot/trễ MSB, raw/proof LA mẫu âm và dương | ___ |
 | A-B01 theo mức: Hz, generator Hi-Z/50 Ω, VINL DC và Vrms/Vpp sau tụ, PCM rms/peak, THD+N, fit/biên, clip/drop | ___ |
 | A-B01 nền: SHORT/TERMINATED ở phía nguồn, giá trị termination, Fs, BW, RMS và phổ, ADC scale peak V/FS và uncertainty | ___ |
-| A-B02 theo tone: Hz, Vrms trước pad, ratio Vout/Vin dưới tải, trở ra Ω, MIC_P Vrms, AMP_OUT/VINL Vrms, gain/pha và tương đối 100 Hz | ___ |
+| A-B02 theo tone: Hz, Vrms trước pad, ratio Vout/Vin dưới tải, trở ra Ω, A1.TP11/MIC_P Vrms, A1.TP2/AMP_OUT và VINL Vrms, gain/pha và tương đối 100 Hz | ___ |
 | A-B02 bias/step: VMID/VBIAS/AFE_IN/AMP_OUT/VINL, mốc rail/clock, thời gian vào cửa sổ ±10 mV, cỡ bước và điều kiện clipping | ___ |
 | A-B02 nền: termination, nguồn/probe floor, RMS quy về MIC_P theo gain đo, các dải 20–60/20–500/50–2000 Hz và phương pháp tích phân | ___ |
 | A-B03: lô/port, DC MIC_P/AFE/ADC, mức kích và tham chiếu ở mỗi tone, DC PCM/FS, bộ đếm transport, 480.000 mẫu ở 1 kHz và SHA256 WAV | ___ |
