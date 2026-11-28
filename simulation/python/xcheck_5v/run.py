@@ -139,7 +139,7 @@ def circuit():
             "bias_steady_a_at_5v": 5 / 20_000, "bias_tau_s": 5_000 * 47e-6}
 
 
-def load_case(vin, rf, rw, cap, load, duration=None, hot=False):
+def load_case(vin, rf, rw, cap, load, duration=None, hot=False, *, baseline_a=DC_A):
     # Dây vòng chia đều hai đoạn để phân biệt J6, TP9 và chân IC.
     rq = R_HOT_ASSUMED if hot else R45
     if not hot and vin - load * (rf + rw / 2 + rq) < 4.5:
@@ -148,7 +148,7 @@ def load_case(vin, rf, rw, cap, load, duration=None, hot=False):
     if duration is None:
         feed = load
     else:
-        feed = DC_A + (load - DC_A) * -math.expm1(-duration / (total_r * cap))
+        feed = baseline_a + (load - baseline_a) * -math.expm1(-duration / (total_r * cap))
     vj6 = vin - feed * rw / 2
     tp9 = vj6 - feed * (rf + rq)
     at_ic = vin - feed * total_r
