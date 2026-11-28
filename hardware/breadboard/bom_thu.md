@@ -11,6 +11,7 @@ Số lượng cho một setup mỗi lần. Xác nhận nhãn, lô, rating và co
 | D-B01/02 | Tụ 100 nF, R 100 kΩ | 1 mỗi loại | Chỉ thêm nếu breakout thiếu |
 | D-B01/02, A-B01–03, P-B02 | R 160 kΩ, 51 kΩ 1% và C 100 nF | 1 bộ | Sense VIN → GPIO1 theo D32, lấy ở đầu nguồn trước LDO của MCU đã xác minh |
 | A-B01–03 | PCM1808PWR TSSOP-14 trên carrier đã hàn hoặc module được phép | 1 | Trace nhãn → chân IC. Kiểm rail tách biệt, clock ngoài, strap thấp và linh kiện có sẵn |
+| A-B01–03, A1 bare | R7/R8/R9 10 kΩ 1% | 3 | MD0/MD1/FMT, mỗi chân kéo riêng xuống DGND theo D-V2-12 |
 | A-B01–03 | C7/C8 2,2 µF MLCC không phân cực ≥10 V, C9/C11/C13 100 nF, C10/C12/C14 10 µF điện phân hoặc tantalum ≥10 V | 2 / 3 / 3 | C7 hiệu dụng ≥1,1 µF ở DC bias. C10/C12/C14 cực dương lần lượt ở VCC/VDD/VREF, cực âm về GND. Đếm linh kiện sẵn trên module |
 | A-B01–03 | B8B-XH-A(LF)(SN), XHP-8, SXH-001T-P0.6 và dây theo ICD | 1 header / 1 housing / 8 cos | Khi dùng J_CART và hàn trực tiếp phía A1. Nếu tháo được cả hai đầu, thêm J1 cùng mã header, 1 XHP-8 và 8 cos phía A1. Kiểm pin 1, hai dây hồi GND và continuity từng sợi |
 | A-B01/02 | Generator sine, kết cuối, attenuator, dây shielded và dây hồi ngắn | 1 bộ | Đo Vrms dưới tải, ratio từng tần số, trở ra gồm generator và nhiễu ở băng đo |
@@ -25,4 +26,4 @@ Số lượng cho một setup mỗi lần. Xác nhận nhãn, lô, rating và co
 | G1–G4 | FT-801 nguyên bản, ống PVC Y-05, 1 thân, 2 loại kẹp, gioăng, 2 bộ vít M3/đệm/ê-cu, dây rút, tee kiểm kín | 1 bộ | Ba chiều dài 15/30/60 mm tự do. Các thông số fit chờ G0 |
 | G1–G4 | Phantom/fixture, bộ kích và reference dải 20–2000 Hz, gauge lực, gá đỡ thân và dây | 1 bộ | Kiểm nguồn ở 20–60 Hz và thông tin hiệu chuẩn reference. Giữ setup ảnh/rating |
 
-Giá trị và designator analog theo [BOM A1](../../docs/v2/afe/bom_analog.csv) và [netlist A1](../schematic/analog_v2/analog_v2.net). A-B01 thực hiện khi có PCM1808 và fixture phù hợp. A-B02 thêm MCP6022 cùng mạng A1 và dùng lại ADC đã hiệu chuẩn. Hai ca điện độc lập với việc có mẫu ICS-40730.
+Giá trị và designator analog theo [BOM KiCad A1](../schematic/analog_v2/bom_analog.csv) và [netlist A1](../schematic/analog_v2/analog_v2.net). A-B01 thực hiện khi có PCM1808 và fixture phù hợp. A-B02 thêm MCP6022 cùng mạng A1 và dùng lại ADC đã hiệu chuẩn. Hai ca điện độc lập với việc có mẫu ICS-40730.
