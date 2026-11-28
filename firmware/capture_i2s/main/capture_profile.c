@@ -1,5 +1,4 @@
 #include "capture_format.h"
-#include "sdkconfig.h"
 
 #ifdef CONFIG_CAPTURE_BACKEND_ICS40730
 #define BACKEND_ID CAPTURE_ICS40730
@@ -7,8 +6,10 @@
 #define BACKEND_SLOT CONFIG_CAPTURE_PCM1808_CHANNEL
 #define BACKEND_GAIN CONFIG_CAPTURE_PCM1808_GAIN_MDB
 const int capture_backend_mclk_gpio = CONFIG_CAPTURE_PCM1808_MCLK_GPIO;
-// 1,12 s: reset ADC, lọc số và giới hạn fade-in.
-const unsigned capture_backend_warmup_packets = 70;
+// Làm tròn lên theo block DMA.
+const unsigned capture_backend_warmup_packets =
+    (CONFIG_CAPTURE_PCM1808_SETTLING_MS * (CAPTURE_FS_HZ / 1000) + CAPTURE_PACKET_SAMPLES - 1)
+    / CAPTURE_PACKET_SAMPLES;
 #else
 #define BACKEND_ID CAPTURE_INMP441
 #define BACKEND_ADC_MPN "INMP441"
@@ -19,7 +20,7 @@ const unsigned capture_backend_warmup_packets = 32;
 #endif
 
 const capture_header_t capture_backend_header = {
-    .magic = {'I', '2', 'S', '2'},
+    .magic = {'I', '2', 'S', '0' + CAPTURE_WIRE_VERSION},
     .version = CAPTURE_WIRE_VERSION,
     .header_bytes = sizeof(capture_header_t),
     .sample_count = CAPTURE_PACKET_SAMPLES,

@@ -1,4 +1,4 @@
-"""Phân tích bench Wave 3 từ sidecar và raw I2S2."""
+"""Phân tích bench Wave 3 từ sidecar và raw I2S2/I2S3."""
 
 import argparse
 import math
@@ -120,9 +120,10 @@ class Analysis:
         mpn = "INMP441" if backend == DIGITAL else "PCM1808"
         actual = tuple(sidecar[key] for key in ("test_id", "wire_version", "backend_id", "adc_mpn",
                                                 "channel", "fs_hz", "frame_format", "slot_bits"))
-        expected = (self.run.args.test_id, 2, backend, mpn, channel, FS,
+        versions = (2, 3) if backend == ANALOG else (2,)
+        expected = (self.run.args.test_id, actual[1], backend, mpn, channel, FS,
                     "philips_s24_slot32_stereo", 32)
-        if actual != expected or sidecar.get("source_state") != state:
+        if actual[1] not in versions or actual != expected or sidecar.get("source_state") != state:
             raise Failed(f"Sai ID/backend/kênh/format/Fs hoặc source_state tại {path}. "
                          f"Thực tế {actual}, kỳ vọng {expected}, source_state kỳ vọng {state}.")
         if sidecar["run_id"] in self.ids:

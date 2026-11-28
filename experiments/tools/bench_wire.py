@@ -1,4 +1,4 @@
-"""Đọc I2S1/I2S2 và giữ nguyên từ DMA của các frame hợp lệ."""
+"""Đọc I2S1–I2S3 và giữ nguyên từ DMA của các frame hợp lệ."""
 
 import struct
 import time
@@ -8,11 +8,14 @@ FS = 16000
 PACKET_SAMPLES = 256
 MAGIC = b"I2S1"
 MAGIC_V2 = b"I2S2"
+MAGIC_V3 = b"I2S3"
 POWER_MAGIC = b"PWR1"
 POWER_BOOT = 1 << 8
 POWER_STATES = ("NORMAL", "WARN", "STOP")
 HEADER = struct.Struct("<4sIIII")
 HEADER_V2 = struct.Struct("<4sHHIIIBBBB8si6I")
+HEADER_V3 = struct.Struct("<4sHHIIIBBBB8si7I")
+AUDIO_HEADERS = {MAGIC_V2: (2, HEADER_V2), MAGIC_V3: (3, HEADER_V3)}
 PACKET_BYTES = HEADER.size + 4 * PACKET_SAMPLES
 PACKET_BYTES_V2 = HEADER_V2.size + 4 * PACKET_SAMPLES
 STREAM_BAUD = 921600
@@ -26,21 +29,28 @@ LEGACY_METADATA = {
     "wire_version": 1, "backend_id": "INMP441_I2S", "adc_mpn": "INMP441",
     "fs_hz": FS, "frame_format": "philips_s24_slot32_stereo", "channel": "left",
     "representation": "dma_i32le", "gain_mdb": None, "calibration_id": None,
+    "settling_discarded_samples": None,
 }
 
 
-def metadata_v2(version, header_size, fs, backend, fmt, slot, representation, adc, gain, calibration):
-    if (version, header_size, fs, fmt, representation) != (2, HEADER_V2.size, FS, 1, 1):
+def audio_metadata(magic, version, header_size, fs, backend, fmt, slot, representation, adc,
+                   gain, calibration, settling):
+    expected_version, header = AUDIO_HEADERS[magic]
+    if (version, header_size, fs, fmt, representation) != (expected_version, header.size, FS, 1, 1):
         return None
     if backend not in BACKENDS or adc != BACKENDS[backend][1] or slot not in (0, 1):
         return None
     if (backend == 1 and (slot != 0 or gain != 0)) or not -100001 <= gain <= 100000:
+        return None
+    if version == 3 and (backend != 2 or slot != 0 or settling % PACKET_SAMPLES
+                         or not 3500 * (FS // 1000) <= settling <= 60000 * (FS // 1000)):
         return None
     return {
         **LEGACY_METADATA, "wire_version": version, "backend_id": BACKENDS[backend][0],
         "adc_mpn": adc[:-1].decode("ascii"), "channel": ("left", "right")[slot],
         "gain_mdb": None if gain == -100001 else gain,
         "calibration_id": None if calibration == 0 else calibration,
+        "settling_discarded_samples": settling,
     }
 
 
@@ -77,7 +87,7 @@ def receive(source, wire, raw, packet_target, timeout, live):
             wire.write(chunk)
             buffer.extend(chunk)
             while not end_seen:
-                markers = [offset for magic in (MAGIC, MAGIC_V2, POWER_MAGIC)
+                markers = [offset for magic in (MAGIC, *AUDIO_HEADERS, POWER_MAGIC)
                            if (offset := buffer.find(magic)) >= 0]
                 if not markers:
                     discard = max(0, len(buffer) - len(MAGIC) + 1)
@@ -93,7 +103,7 @@ def receive(source, wire, raw, packet_target, timeout, live):
                 del buffer[:marker]
                 if len(buffer) < HEADER.size:
                     break
-                magic = buffer[:4]
+                magic = bytes(buffer[:4])
                 if magic == POWER_MAGIC:
                     _, sequence, count, overflows, crc = HEADER.unpack_from(buffer)
                     if zlib.crc32(buffer[:16]) != crc:
@@ -121,14 +131,17 @@ def receive(source, wire, raw, packet_target, timeout, live):
                         stats["stream_error"] = "Firmware khởi động lại trong cửa sổ thu."
                         end_seen = True
                     continue
-                if magic == MAGIC_V2:
-                    if len(buffer) < HEADER_V2.size:
+                if magic in AUDIO_HEADERS:
+                    _, header = AUDIO_HEADERS[magic]
+                    if len(buffer) < header.size:
                         break
                     (_, version, size, sequence, count, fs, backend, fmt, slot, representation,
-                     adc, gain, calibration, *counters, crc) = HEADER_V2.unpack_from(buffer)
-                    metadata = metadata_v2(version, size, fs, backend, fmt, slot, representation,
-                                           adc, gain, calibration)
-                    header_bytes, packet_bytes = HEADER_V2.size, PACKET_BYTES_V2
+                     adc, gain, calibration, *values, crc) = header.unpack_from(buffer)
+                    counters = values[:len(COUNTER_NAMES)]
+                    settling = values[-1] if magic == MAGIC_V3 else None
+                    metadata = audio_metadata(magic, version, size, fs, backend, fmt, slot,
+                                              representation, adc, gain, calibration, settling)
+                    header_bytes, packet_bytes = header.size, header.size + 4 * PACKET_SAMPLES
                 else:
                     _, sequence, count, overflows, crc = HEADER.unpack_from(buffer)
                     counters = (overflows,)

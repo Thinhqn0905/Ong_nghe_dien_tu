@@ -15,6 +15,9 @@ int main(int argc, char **argv)
         stereo[i][1] = right[i % 5];
     }
     capture_packet_t packet = {.header = capture_backend_header};
+#ifdef CONFIG_CAPTURE_BACKEND_ICS40730
+    packet.header.settling_discarded_samples = capture_backend_warmup_packets * CAPTURE_PACKET_SAMPLES;
+#endif
     uint32_t alternate[CAPTURE_PACKET_SAMPLES];
     capture_select_slot(packet.samples, stereo, packet.header.channel);
     capture_select_slot(alternate, stereo, packet.header.channel ^ 1u);
