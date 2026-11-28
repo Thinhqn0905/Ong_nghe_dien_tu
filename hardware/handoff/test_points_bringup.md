@@ -1,5 +1,9 @@
 # Test point và bring-up · T01–T03
 
+**Phiên bản** V2 draft 1 · **Owner** Owner lab / E / C · **Đầu vào** KiCad V1, D28/D31–D36, w1-mech · **Điểm mở** T01–T03, test point analog `PENDING_C1` · **Ngày** 2026-11-29
+
+Bảng dưới áp dụng digital/V1. [Ma trận V2 và phantom](13_bench_phantom_test.md). Với đo VBAT chờ 30 ms trước lần đọc đầu theo D36.
+
 Dùng board/fixture đã xác nhận G0, trên bàn hoặc phantom. USB, nguồn lab, scope và LA chỉ dùng với fixture. Dừng thu, tắt nguồn và rút cáp trước khi đổi nguồn hoặc cắm/tháo breakout. Gắn probe với GND gần node cần đo và đưa mã TP lên silkscreen.
 
 | TP | Vị trí | Phép đo |

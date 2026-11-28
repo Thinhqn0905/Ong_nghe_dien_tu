@@ -1,0 +1,8 @@
+# Ngân sách nguồn
+
+**Phiên bản** V2 draft 1 · **Owner** C / kỹ sư · **Đầu vào** D17/D25/D26/D31–D36, SIM05 Rev.B · **Điểm mở** T01 và rail analog `PENDING_C1` · **Ngày** 2026-11-29
+
+- Digital V1: 3×AA → Q1 AO3401A → SW1 AA/OFF/USB; đường USB vào ngả USB của SW1. VIN sau SW1 → AP2112K-3.3 → 3V3_SYS (WROOM) và 3V3_MIC. J4 chỉ GND/TX/RX; U5 bảo vệ cổng USB và shield nối GND. Dòng mic trần ở 3,3 V là 2,2 mA typ / 2,5 mA max lúc chạy, theo INMP441 Rev.1.1 tr.4 Bảng 1; dòng breakout/cụm cần đo riêng. [Mạch](reference_circuits.md)
+- AP2112 **CONDITIONAL**. Tại VIN 4,95 V, TA 45 °C, θJA 184 °C/W và mục tiêu Tj 125 °C, giới hạn tính ≤191 mA liên tục dùng VOUT 3,135 V và chừa 20% công suất nhiệt. Dropout max 200 mV @300 mA và 400 mV @600 mA theo bảng hãng; VIN 3,8 V có tải là mốc khảo sát. Ghi dòng trung bình, đỉnh/duty theo boot, thu và radio phase sau; hiện PENDING_HARDWARE. [Bảng theo VIN/TA](../schematic/reset_power_notes/C06_ap2112_thermal_limits.md)
+- D35 RC EN 10 kΩ/1 µF, nút reset và brownout danh định 2,98 V. SIM02 RC FAIL ramp 50 ms. D32 160 kΩ/51 kΩ + 100 nF, chờ 30 ms theo D36. D31 dừng dưới 4,0 V, cảnh báo 4,0–4,1 V, bình thường trên 4,1 V khi khởi động. C07 giữ PENDING_HARDWARE vì boot có thể lặp khi pin rebound. [Ngân sách ADC](../schematic/reset_power_notes/C07_adc_error_budget.md) · [C07 Rev.B lịch sử](../schematic/reset_power_notes/C07_battery_reference.md)
+- Analog `PENDING_C1`: so baseline 3×AA/USB và rail analog riêng theo §10. Nếu PCM1808 được chọn, bench cấp VCC 5 V và VDD 3,3 V đã kiểm. Cần sơ đồ nguồn standalone 5 V, noise/ripple/startup, hồi dòng và bảng Iavg/Ipeak riêng cho mic, AFE, ADC và rail số. Thiếu nguồn 5 V đủ thông số là `BLOCKING_MANUFACTURING` đối với cấu hình PCM1808. [Setup bench](../breadboard/README.md)
