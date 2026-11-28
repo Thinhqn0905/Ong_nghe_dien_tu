@@ -8,7 +8,8 @@
 |---|---|---|
 | **Ngoại lệ LCSC cho F1 và tụ A1** | **Ưu tiên nội địa nếu cần thử sớm.** RXEF050 chỉ dùng trên gá rời sau khi kiểm hãng/lô. Kỹ sư duyệt tụ thay thế. Duyệt LCSC khi rõ giá giao và lịch có TDK. | Nội địa **~12.000 đ** + cước/công kiểm. LCSC **~111.000 đ** nếu đủ mã, gồm phí xử lý, cộng cước/thuế. Chờ thì lùi A-B01/02. [F1](power/f1_selection.md) · [Tụ A1](afe/cap_selection.md) |
 | **Chống cắm nhầm J1/J6** | **Nhãn `AA` / `5 V LAB` ở giắc và hai đầu dây, màu dây khác nhau** khi thử có người phụ trách. Kiểm đúng cổng và cực khi tắt nguồn. Nếu dùng chung hoặc ngoài lab, nhờ kỹ sư chọn giắc không cắm chéo được. | **0 đ thêm** nếu dùng nhãn/dây sẵn. Đổi giắc/dây chờ báo giá. Chưa thống nhất cách kiểm thì hoãn cấp nguồn. [Hai giắc cùng loại](../../hardware/handoff/11_connector_mechanical.md#phân-biệt-đầu-nguồn-main) |
-| **Ai nhận hồ sơ phần cứng?** | **Chỉ định kỹ sư ngay.** Sau khi đồng bộ hướng dẫn FT-2R, kỹ sư xác nhận nhận file gốc và phạm vi review. Ghi tên, ngày và mã commit tích hợp cuối. | Chỉ định **0 đ**. Thuê review chờ báo giá. Thiếu xác nhận thì giữ `HANDOFF_DRAFT`. [Điều kiện bàn giao](../../hardware/handoff/15_release_checklist.md) |
+| **D-V2-25 · Cắm ngược J6 khi tụ còn điện** | FT-2R dùng CH2 giới hạn 30 mA, dây XH có khóa, nhãn và màu riêng. Tắt nguồn, chờ xả và đo TP9 < 0,5 V so với GND trước khi rút/cắm J6. | Kỹ sư chốt bảo vệ cuối cho rủi ro Q2 dẫn ngược. [Quy trình FT-2R](../../hardware/breadboard/fixture_two_rail.md#bật-thu-và-tắt) |
+| **Ai nhận hồ sơ phần cứng?** | **Chỉ định kỹ sư ngay.** Kỹ sư xác nhận nhận file gốc và ghi tên, ngày, mã commit tích hợp cuối và phạm vi review vào phiếu 16. | Chỉ định **0 đ**. Thuê review chờ báo giá. Thiếu xác nhận thì giữ `HANDOFF_DRAFT`. [Phiếu 16](../../hardware/handoff/16_engineer_acceptance.md) |
 | **Bắt đầu bộ thử digital G0?** | **Hỏi giảng viên rồi làm G0 khi đủ đồ.** Hỏi về số mic, thử lần lượt, DevKit và module/carrier. Mượn DevKit N8R8 nếu được phép, dùng gá WROOM N8R8 nếu bị cấm. | Hỏi và mượn **0 đ**. Bộ thử **670.000–1.320.000 đ**. Chờ thì lùi lịch đo/thu digital. [Giỏ G0](sourcing/g0_shopping_list.md) |
 | **Mua mic ICS-40730 đợt này?** | **Hoãn mua** đến khi rõ lô, giá giao và cách lắp. So IC lẻ JLC VN, WIN SOURCE và flex DigiKey đã hàn mic khi cần. | Hoãn **0 đ**. Mic và gá/lắp theo thứ tự **612–732 nghìn đ**, **1,606–1,726 triệu đ**, **899–969 nghìn đ** + khoản phát sinh theo nguồn. Hoãn thì A-B03 và so hai nhánh còn chờ. [Tờ trình mic](sourcing/procurement_decision.md) |
 
@@ -35,6 +36,6 @@ Giá tham khảo Việt Nam cho RXEF050 **4.000 đ/5**, tụ nhôm 10 µF/16 V *
 | 01 Hai cảm biến · 02 Lưu V1 và kiểm hồi quy · 05 Build/test firmware · 06 DSP mô hình · 07 CAD mẫu · 11 Giữ phạm vi | `DONE` theo phạm vi từng mục |
 | 03 Datasheet và nguồn mua · 04 Mạch analog và mô phỏng · 08 Tài liệu lắp và đo | `CONDITIONAL` |
 | 09 Kết quả đo trên mẫu và phantom (G0–G4) | `PENDING_HARDWARE` |
-| 10 Hồ sơ, hướng dẫn và tiếp nhận của kỹ sư | `BLOCKED`. Còn đồng bộ FT-2R và xác nhận tiếp nhận. |
+| 10 Hồ sơ, hướng dẫn và tiếp nhận của kỹ sư | `BLOCKED`. Chờ kỹ sư xác nhận tiếp nhận qua phiếu 16. [Phiếu 16](../../hardware/handoff/16_engineer_acceptance.md) |
 
 `HANDOFF_READY` là mốc nhận **hồ sơ**. Analog có thể bàn giao ở mức `CONDITIONAL`. Đo thực tế và nguồn 5 V chạy pin còn chờ. [Checklist phát hành](../../hardware/handoff/15_release_checklist.md)
