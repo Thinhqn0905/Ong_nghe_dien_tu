@@ -151,3 +151,59 @@ Tên file dưới đây tương đối với `E:/PROJECTS/ong_nghe_dien_tu/refer
 | MAX809T · TL431 | Không phát hiện phương án hiện hành trong phạm vi | `hardware/handoff/{max809t_model_params,reset_alt_model_params,reset_alt_selection}.md` có ghi D35 ngay đầu và giữ đối chứng lịch sử; 47 kΩ tại đây là linh kiện mạch reset cũ. |
 | GPIO7 MCLK | F02 | GPIO7 cho LED tại ICD:44. Các chỗ ghi sự khác biệt lịch sử với GPIO7 ở `v2_w2-icd.md:58,74` cần giữ ngữ cảnh so sánh. |
 | PCM186x 28 chân | F09 | `28 pin` ở `v2_w0-audit.md:79` là phần khớp từ cụm “D28 pin map”. Thiết kế A3 hiện ghi 30 chân. |
+
+## Lần chạy cuối
+
+**V2-W5A · CONDITIONAL**, cây tích hợp `d4d21f19239bd8114e146358da748dd889483b8d`, 29/11/2026 ICT. Phạm vi bổ sung source/PDF schematic main và A1, breadboard, review trước release và HANDOFF_V2. Đối chiếu OWNER_DECISIONS, changelog và D-V2-08…22 với revision thực tế. Các mục 01/03/04 dùng mapping trong index 01–15. Hai lượt đọc cùng cây Git, trước khi cập nhật hồ sơ sourcing của gói này. [Index bàn giao](../../../hardware/handoff/README.md) · [Sổ quyết định](../../../decisions/DECISIONS.md)
+
+| Run trong repo chính | File / dòng trích dẫn | Nguồn local khớp SHA256 | Manifest run khớp SHA256 | HTTP OK / chưa xác minh / 404 |
+|---|---:|---:|---:|---:|
+| [20261128T222041Z_V2-W5A_citations](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T222041Z_V2-W5A_citations/manifest.json>) | 210 / 3.384 | 41/41 | 481/481 | 196 / 48 / 3 |
+| [20261128T222101Z_V2-W5A_citations](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T222101Z_V2-W5A_citations/manifest.json>) | 210 / 3.384 | 41/41 | 481/481 | 196 / 48 / 3 |
+
+Bảy JSON đầu ra trùng SHA256 giữa hai lượt. Theo từng lượt dẫn path có 247 `MATCH`, 2.571 `UNPINNED`, 897 `MISSING`, 137 thư mục, 5 glob khớp và 3 lượt trỏ cùng bản tải lỗi `USBLC6-2.pdf` thuộc lịch sử F06. Kết quả thô gồm tên đầu ra mẫu, shorthand và file tracked định danh bằng commit. Trong 48 URL chưa xác minh có 23 HTTP 403 và 15 lỗi TLS. URL PCN-000772 trả 206 nhưng thiếu chữ ký PDF ở phản hồi, trong khi bản lưu có `%PDF` và đúng SHA256. HTTP 200/206 của trang mua chỉ xác nhận phản hồi tại thời điểm chạy.
+
+| 404 lặp lại | Vị trí và xử lý |
+|---|---|
+| AN-1165 legacy | `docs/v2/afe/sources.json:31`, `docs/v2/sourcing/audit_sources.py:30`. Bản Rev. 1.0 ưu tiên trả 206 có `%PDF`; PDF local khớp SHA256. [Danh mục nguồn](source_audit.md) |
+| Seed MCP6002 | `docs/v2/MASTER_PROMPT_V2.md:96`. Nguồn thay vẫn `PENDING_PROCUREMENT`; owner xác nhận đúng biến thể và giao hàng. [CSV nguồn mua](sourcing_v2.csv) |
+| Tiền tố TI `/lit/ds/symlink/` | `docs/v2/sourcing/audit_sources.py:22`. Đây là hằng để ghép tên tệp; URL PCM1808 ghép trả 206 có `%PDF`. [TI SLES177B](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) |
+
+### Đối chiếu trích dẫn mới
+
+| Dòng kiểm theo spec | Nguồn và kết quả |
+|---|---|
+| §1–3, D-V2-08/09 · A1, rail và clock | ICS DS-000139 Rev. 1.1 tr. 3 Bảng 1, tr. 6 Bảng 4 và tr. 8 khớp offset, OUT+ và để hở OUT−. MCP6022 DS20001685F tr. 3 và 15 Bảng 3-1 khớp rail/pin; gain 10× do R2/R3. PCM1808 SLES177B tr. 3–4, 7, 14–17 Bảng 1–3 cho pin, rail và slave I²S. WROOM v1.8 tr. 11–12 Bảng 3-1 khớp GPIO4/5/6 và GPIO8 pad 12. [Nguồn đã pin](source_audit.md) · [A1](../afe/reference_netlist.md) |
+| §11/13, D-V2-10/11 · bench | SLES177B tr. 16 §7.3.4 cho 1024 SCKI rồi 8.960/Fs và fade-in. Hai phần đầu là 560,25 ms ở 16 kHz/4,096 MHz. Preset bỏ 56.064 mẫu (3,504 s) do làm tròn theo block, chờ đo settling thật. SLES177B tr. 19–21 cho decouple, strap 10 kΩ và AGND/DGND. [FT-2R](../../../hardware/breadboard/fixture_two_rail.md) |
+| D-V2-12/13/14/15/18 · main | AO3401A Rev. 3.1 tr. 1, JST eXH tr. 1, 3–5 và CAD/BOM khớp Q2, JST XH 2,50 mm, MAIN.J7 Value J_CART ↔ A1.J1 1:1, 5 V chỉ hốc 8. MAIN.J1/J6 đúng `B2B-XH-A(LF)(SN)`. Chống cắm chéo chờ CR15. [ICD](../../../hardware/handoff/08_pin_map_icd.md) · [BOM](../../../hardware/handoff/07_bom.csv) |
+| D-V2-16 · F1 | Bourns MF-NSMF Rev. AF tr. 1–3, 6–8, 10 khớp MF-NSMF020X-2, hold 200 mA tại 23 °C và R1max 3,3 Ω. Hold 100 mA tại 85 °C thuộc derating. R ≤3,5 Ω tại 25 °C và ≤5 Ω tại 60 °C là tiêu chí thiết kế. RXEF050 chỉ dự phòng fixture rời. Hai PDF local `MATCH`; Bourns và mirror DigiKey gặp TLS, Littelfuse trả 403. LCSC C210358 trả 200, chờ nguồn mua và R nóng. [F1 và SHA256](../power/f1_selection.md) |
+| D-V2-17/19 · firmware và điểm vào | FT-2R dùng preset riêng, I2S4 72 byte và cờ bypass, vẫn đọc VBAT và giữ brownout. Preset PCM1808 chuẩn giữ I2S3 và D31. OWNER_DECISIONS dẫn F1, nguồn lab, ngưỡng pin analog conditional và hồ sơ EOL. Trang HANDOFF_V2 và changelog dẫn đến ICD, schematic và gói 01–15. [Handoff firmware](../../../hardware/handoff/12_firmware_handoff.md) · [Changelog](../CHANGELOG_V2.md) · [Trang vào](../../../hardware/HANDOFF_V2.md) |
+| D-V2-20 · R nối tiếp | MAIN.R27/MCLK và A1.R28/DOUT có trong CAD, netlist và BOM, mặc định 0 Ω; 22–33 Ω là giả định thử theo trace. SLES177B tr. 7 dùng tải DOUT 20 pF trong phép đo timing. [ICD](../../../hardware/handoff/08_pin_map_icd.md#L73) · [Review R](../../../reports/handoff/v2_w4-series-r.md) |
+| D-V2-21/22 · tụ A1 | TDK tr. 1–2, Nichicon UWT tr. 1–2 và land tr. 1 khớp mã C2/C7 và C10/C12/C14 đã áp trong CAD/BOM; ba PDF local `MATCH`. Nichicon trả 206 có `%PDF`, TDK/mirror chưa xác minh trực tuyến. Ceff ≈1,60 µF là sàng lọc trên đường điển hình; Ceff/pad/stencil còn chờ duyệt hoặc đo. [Chọn tụ](../afe/cap_selection.md) · [Áp mã](../../../reports/handoff/v2_w4-cap-apply.md) |
+| §16 · V1 và mức bằng chứng | Main PDF tr. 3, 7, ICD và firmware khớp D31/32/35/36. Hai sensor giữ nguyên. G0, rail, LA/raw và phantom còn pending; checklist mục 10 `BLOCKED`. [Checklist 15](../../../hardware/handoff/15_release_checklist.md) |
+
+### Rà superseded trên cây tích hợp
+
+Grep toàn cây tracked ngoài `reports/` và hai file audit tự chứa mẫu. `old_values.json` giữ 273 hit thô, kể cả chuỗi lịch sử, slug, tọa độ CAD và ca đối chứng.
+
+| Mẫu | Phân loại |
+|---|---|
+| 120/47 kΩ, dừng 3,9 V, chờ 20 ms | D23/D24, Rev.B và bảng superseded. C07 có một câu còn gọi D23/D24 là hiện hành, xem AF02. Main sheet đo pin và preset hiện hành theo D31/32/36. |
+| MAX809T/TL431 | Mô hình/so sánh lịch sử. Main dùng RC EN + brownout mức 3; giữ FAIL ramp 50 ms. |
+| GPIO7, PCM186x 28 chân, discard 1,12 s | GPIO7 dành LED, ca mutation hoặc đề xuất cũ; MCLK GPIO8. PCM1860/61DBT 30 chân; 28 chân thuộc phát hiện lịch sử. Discard 1,12 s ở changelog cũ, preset 3,5 s. |
+| Dây chuyển và J_CART như refdes | Dây cũ trong RB01. J_CART là tên/Value; CAD, netlist và PDF main tr. 9 ghi J7. Harness 1:1 theo D-V2-15. |
+| F1 100 mA, thiếu suffix J1/J6 | 100 mA thuộc PTC cũ, derating 85 °C hoặc dòng thử/tải không liên quan. MPN CAD/BOM V2 có suffix; footprint, slug và trường Value BOM V1 có tên ngắn. |
+| MCLK/DIN “chưa có R” | KiCad và BOM có R27/R28. Phát hiện thiếu R nằm trong cold-read trước D-V2-20. |
+
+### Finding còn mở
+
+| ID / mức | Vị trí tại `d4d21f1` | Hành động đề xuất |
+|---|---|---|
+| AF01 / cao · BLOCKED mục 10 | `hardware/breadboard/README.md:34`, `hardware/breadboard/fixture_two_rail.md:40,43–61`, `docs/v2/fw/capture_contract.md:27–46` | Đồng bộ hướng dẫn FT-2R theo D-V2-17/PR01. Preset bench đã có; trình tự vẫn ghi TP2 BLOCKED và wire contract dừng ở I2S3. Mô tả cách ly VOUT, giữ ngưỡng preset chuẩn và bổ sung I2S4. |
+| AF02 / vừa | `hardware/schematic/reset_power_notes/C07_battery_reference.md:3`, `docs/v2/03_task_graph.md:54` | Gắn HISTORY tại câu gọi D23/D24/D28 “hiện hành”. Dẫn D31/32/36 và ghi chú trang 7 đã là 30 ms. Giữ số và FAIL lịch sử. |
+| AF03 / vừa | `hardware/breadboard/fixture_two_rail.md:31`, `hardware/handoff/08_pin_map_icd.md:46` | Đồng bộ kỳ vọng DIN theo MAIN.R4 đã lắp hay DNP (PR02). Với DNP, kiểm high-Z/nguồn phát trong trạng thái EN thấp. |
+| AF04 / vừa | `hardware/handoff/15_release_checklist.md:11–12,18`, `docs/v2/CHANGELOG_V2.md:10–14` | Dẫn audit cuối và D-V2-22 khi chốt SHA release. Ghi xác nhận tiếp nhận của kỹ sư sau khi đóng hướng dẫn FT-2R. |
+| AF05 / thấp | `docs/v2/MASTER_PROMPT_V2.md:96,272,274`, `docs/v2/afe/sources.json:31` | Gắn nhãn lịch sử tại chỗ và dùng nguồn hiện hành làm đường dẫn đọc đầu tiên. AN-1165 đã có URL ưu tiên, seed MCP6002 chờ owner. |
+| AF06 / vừa | `docs/v2/OWNER_DECISIONS.md:46`, `hardware/schematic/stethoscope_v1/01_Power_Input.kicad_sch:774` | Cập nhật trạng thái main/fixture đã có và phân biệt mốc VIN ≥3,8 V của phép thử dropout với ngưỡng dừng firmware 4,0 V. Gate C1/T01 thật chờ mẫu. |
+
+Đã cập nhật review sourcing theo revision cho strap/fixture, tụ, R nối tiếp và wire metadata. Đã xem từng trang main 1–9 và A1 1–4, kiểm khung, nhãn J7, F1, R27/R28 và chú thích hốc 3/8. [Review sourcing](review_bench_mech.md) · [Run render](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T222134Z_V2-W5A_final_visual/manifest.json>) · [Handoff audit](../../../reports/handoff/v2_w5-audit-final.md)
