@@ -1,21 +1,27 @@
-# Checklist phát hành bàn giao
+# Checklist phát hành bàn giao V2
 
-**Phiên bản** V2 draft 2 · **Owner** Coordinator / E / kỹ sư · **Đầu vào** master §13/15/16, D15–D36 · **Điểm mở** mục 14 và review chéo · **Ngày** 2026-11-29
+**Phiên bản** V2 draft 3 · **Owner** Coordinator / Codex-E / kỹ sư · **Đầu vào** master §13/15/16, D15–D36, D-V2-01–12 và D-V2-15 · **Điểm mở** F02/F04 và review sau sửa · **Ngày** 2026-11-29
 
-**Trạng thái hiện tại HANDOFF_DRAFT.** Coordinator chuyển sang HANDOFF_READY sau khi đối chiếu checklist, nhận review và xác định hồ sơ đủ để kỹ sư tiếp tục. Nếu analog kẹt procurement, có thể tiếp nhận digital và hồ sơ analog CONDITIONAL khi thiết kế, điều kiện và blocker đã có tài liệu review. Gate đo giữ trạng thái chờ khi thiếu dữ liệu.
+**Trạng thái hiện tại HANDOFF_DRAFT.** Checklist đánh giá baseline `1cdbc6f` và tài liệu gói này. Run ghi dưới `E:/PROJECTS/ong_nghe_dien_tu/runs/`. Mức bằng chứng và giới hạn đi cùng từng tiêu chí. [Baseline và thứ tự đọc](README.md)
 
-| §16 | Điều kiện và trạng thái |
-|---|---|
-| Hai nhánh | Có INMP441 và ICS-40730 trong [kiến trúc](02_architecture.md). |
-| V1 baseline và regression | SHA, SIM01–05, FAIL và build V1 đã dẫn. DSP smoke sau merge PASS ở mức SYNTHETIC_TEST. [Run đối chiếu](../../reports/handoff/v2_w5-handoff-fill.md) |
-| Sourcing và vòng đời | PCN EOL và snapshot đã truy xuất. PENDING_PROCUREMENT cho mic/carrier, ngoại lệ do owner chấp thuận. [Sourcing](sourcing_vn.md) · [BOM](07_bom.csv) |
-| Thiết kế analog | Cartridge A1 CONDITIONAL theo D-V2-08/09/10, có schematic KiCad (ERC 0, đối chiếu 17 net), ICD, review D, tính toán và SIM. Schematic main V2 đang làm (F04). Nguồn pin, noise, PSRR và headroom `PENDING_HARDWARE`. [Schematic](reference_circuits.md) · [Mô phỏng](06_simulation_summary.md) |
-| Capture hai backend | FIRMWARE_BUILD hai preset, S01–S04 SYNTHETIC_TEST. Flash, clock, slot/packing và capture thật PENDING_HARDWARE. [Firmware](12_firmware_handoff.md) |
-| DSP A/B | MODEL_SIM S05 và ANA_DSP03 PASS, regression smoke có profile Gate C1. G2/G3 PENDING_HARDWARE. [Bằng chứng DSP](06_simulation_summary.md) |
-| CAD, reuse và G0 | Source/preview, provenance và hướng dẫn đã dẫn ở mục 11. Fit ống/port/carrier và seal chờ G0 trước khi chốt hình học. |
-| Bench/phantom | Wiring, BOM thử, phiếu và protocol đã dẫn. Ca analog chờ mẫu/carrier, fixture đã review và trace đúng capture. |
-| Phép đo owner | T01–T07 và G0–G4 PENDING_HARDWARE. Gate có phép đo cần raw/metadata và review đúng tiêu chí. |
-| Review và giao kỹ sư | Coordinator kiểm diffs, source/revision, lệnh, manifests/FAIL và issue. Kỹ sư review schematic, pinout, footprints, rail 5 V nếu cần, thermal/ESD, test points và chấp nhận phạm vi bàn giao. Hiện chưa có chữ ký review V2. |
-| Phạm vi | Layout/DFM/Gerber thuộc kỹ sư, APP/BLE ở phase cuối, mua hàng thuộc owner. |
+| §16 | Tiêu chí | Trạng thái | Bằng chứng và giới hạn |
+|---|---|---|---|
+| 01 | Đúng hai cảm biến INMP441 và ICS-40730 | DONE | `a91c7ec`, sơ đồ chức năng và hai dòng cảm biến trong BOM. Thay cartridge khi tắt nguồn theo D-V2-01/02. [Kiến trúc, dòng 5–15](02_architecture.md#L5-L15) · [BOM](07_bom.csv) |
+| 02 | Lưu V1 và kiểm regression quan trọng | DONE | Baseline `42378ba`; `17fb512` đồng bộ chú thích D36. Run `20261128T181439Z_HW_SCH_rc_reset` PASS cho KiCad V1. Build/fixture V1, pin và DSP có đối chiếu tại `7a445f0`, run `20261128T175702Z_V2_W2_XCHECK_regression`. SIM02 ramp chậm và SIM05 FAIL còn trong hồ sơ. [Regression, dòng 40–64](../../reports/handoff/v2_w2-xcheck-compare.md#L40-L64) · [Tổng hợp mô phỏng, dòng 7–16](06_simulation_summary.md#L7-L16) |
+| 03 | Datasheet, sourcing, EOL và ngoại lệ mua | CONDITIONAL | `4c8c32c`, `62b38f9`, `94e297b`; PCN-000772 tr. 1–2 cho ICS-40730 và EV_ICS-40730-FX, AN-000012 Rev. 1.4 tr. 1–2 cho flex. Audit `20261128T182349Z_V2-W5A_citations` CONDITIONAL. Mic/carrier `PENDING_PROCUREMENT`; owner xác nhận ngoại lệ và lô. [Nguồn, dòng 5–17](../../docs/v2/sourcing/source_audit.md#L5-L17) · [Tờ trình mua, dòng 5–28](../../docs/v2/sourcing/procurement_decision.md#L5-L28) |
+| 04 | Topology analog, schematic, ngân sách và mô phỏng tái lập | CONDITIONAL | `6f008fa` có A1 ICS-40730 → MCP6022-I/SN gain 10× → PCM1808PWR và main J_CART. Run `20261128T183751Z_V2-W2C_schematic`, `20261128T183750Z_HW_SCH_v2_main` kiểm CAD, `20261128T180253Z_V2_W2_C1_b` đối chiếu mô hình. Có gain, noise, bandwidth, headroom, clock và nguồn. Chờ review lại F02/F04 và xác nhận trên mẫu. [Mạch tham chiếu](reference_circuits.md) · [Tính toán](05_calculations.md) · [Runs/lệnh, dòng 24–30](06_simulation_summary.md#L24-L30) · [Nguồn](09_power_budget.md) |
+| 05 | Hai backend chung interface, build và host-test | DONE | `0c87889`, `e31995a`, run `20261128T175908Z_W2_FW_ADC_release2` có hai build và host-test từ cấu hình sinh ra. `FIRMWARE_BUILD` / `SYNTHETIC_TEST`; raw/clock/packing trên mẫu chờ mục 09. [Hợp đồng capture](../../docs/v2/fw/capture_contract.md) · [Kết quả, dòng 31–49](../../reports/handoff/v2_w2-fw-adc.md#L31-L49) |
+| 06 | DSP A/B với giả định và nhãn bằng chứng | DONE | `53e5ddf`, `7a445f0`; `20261128T175416Z_AB_DSP01-04_replay` cho S05 và `20261128T175145Z_ANA_DSP03_afe` cho AFE. MODEL_SIM với transfer, noise và thang ADC đã khai báo; smoke là SYNTHETIC_TEST. [Giả định và lệnh, dòng 29–31](06_simulation_summary.md#L29-L31) |
+| 07 | Reuse CAD, license, concept và checklist G0 | DONE | `3d115ba`, `5307947`; `20261128T171550Z_W1E-CAD_release` và `20261128T174618Z_W2-CAD_repeat` có source/preview và kiểm hình học theo giả định. CAD mẫu phát hành ở mức concept; chốt chế thử sau G0. [Reuse và CAD, dòng 11–64](../../reports/handoff/v2_w1-mech.md#L11-L64) · [Đầu nối/cơ khí](11_connector_mechanical.md) · [Phiếu G0](../../mechanical/measurement_checklist.md) |
+| 08 | Gói lắp và đo breadboard/phantom | CONDITIONAL | `b9f60e1`, `a91c7ec`; run `20261128T181923Z_W3_ANALOG_doccheck` kiểm hướng dẫn. Có wiring, BOM thử, A-B01–03, G2/G3 và mẫu lưu raw. Đối chiếu review A tại `61b0db6`. Owner/C kiểm fixture, rail và từng hốc theo D-V2-15 trước A-B01. A-B03 còn chờ mic/carrier. [Trình tự bench, dòng 5–28](../breadboard/README.md#L5-L28) · [Protocol, dòng 5–22](13_bench_phantom_test.md#L5-L22) |
+| 09 | Kết quả đo owner hoặc trạng thái chờ thực nghiệm | PENDING_HARDWARE | `b9f60e1`; T01–T07 và G0–G4 chờ bộ mẫu, fixture và run vật lý từ owner. Run `20261128T175000Z_W3_SYNTH_scalingrelease2` là SYNTHETIC_TEST. A-B03 còn `BLOCKING_ANALOG_BENCH`. [Mức bằng chứng, dòng 40–57](../../reports/handoff/v2_w3-fix-bench.md#L40-L57) · [Điểm mở](14_OPEN_ISSUES.md) |
+| 10 | Handoff đầy đủ, source và review cho kỹ sư | BLOCKED | `982b253` review A1 tại snapshot cũ; `72f3a93` tích hợp main/A1 sửa. Thiếu báo cáo review độc lập sau sửa, đồng bộ wiring bench/reference netlist và xác nhận fixture 3,30 V cách ly LDO nếu cấp trực tiếp. [Review, dòng 7–17](../../reports/review/v2_hw_review_by_D.md#L7-L17) · [Chỉ mục §13](README.md) |
+| 11 | Giữ phạm vi công việc | DONE | So baseline V1 `42378ba` với `1cdbc6f` và diff của gói hiện tại. Repo bàn giao source tham chiếu, test và tài liệu; layout/Gerber và DFM do kỹ sư, APP/BLE integration ở phase sau, mua hàng do owner. [Yêu cầu](requirements.md) · [Phạm vi §1](../../docs/v2/MASTER_PROMPT_V2.md#L20-L35) |
 
-Khi nghiệm thu ghi người review, ngày, commit và link kết quả hoặc blocker trong [handoff worker](../../reports/handoff/v2_w5-handoff-fill.md) và [mục 14](14_OPEN_ISSUES.md). [Checklist kỹ sư V1](../REVIEW_CHECKLIST.md)
+## Điều kiện tiếp nhận còn thiếu
+
+1. **Codex-C và owner, F04/RB07.** Bổ sung hồ sơ fixture hai rail lab, gồm cách ly đầu ra LDO nếu cấp trực tiếp 3,30 V, giới hạn dòng từng rail, trình tự cấp/ngắt và kiểm backfeed theo D-V2-15. KiCad main `6f008fa` đã có J_CART/MCLK và đường 5 V qua J6/F1/Q2. Hồi quy V1 ở run `20261128T183353Z_HW_SCH_rc_reset`.
+2. **Codex-C và owner bench, F02/RB06/RB09.** Đồng bộ `docs/v2/afe/reference_netlist.md` và `hardware/breadboard/wiring.md` theo R7/R8/R9 10 kΩ. Cập nhật hướng dẫn bench về phạm vi ngưỡng VBAT digital và trình tự WS/SCK với VDD INMP441 khi cấp nguồn riêng. Xem review A `61b0db6`.
+3. **Codex-D và coordinator.** Ghi review độc lập main và A1 trên commit bàn giao, gồm pin/rail, strap, BOM/ICD/preset và log ERC/netlist. Coordinator ghi người review, ngày, SHA và phạm vi tiếp nhận của kỹ sư khi có bằng chứng.
+
+Nguồn 5 V standalone vẫn `BLOCKING_MANUFACTURING`; nguồn lab theo D-V2-10, AP2112 và ramp/khởi động, noise/PSRR/headroom, G0 cơ khí và raw/LA/phantom cần xác nhận thực nghiệm. Sau khi đủ ba mục trên, coordinator có thể xét `HANDOFF_READY` cho hồ sơ digital và analog `CONDITIONAL`, với mọi gate vật lý giữ theo bằng chứng. [Owner và việc tiếp theo](14_OPEN_ISSUES.md) · [Run kiểm bàn giao](../../reports/handoff/v2_w5-release.md)
