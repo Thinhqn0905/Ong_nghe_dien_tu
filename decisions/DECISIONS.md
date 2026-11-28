@@ -37,3 +37,15 @@ Các quyết định D01–D08 nằm trong mục 13 của đề bài. Mốc 16 k
 | D34 | Sửa theo review schematic D (D02/D04/D08) và BOM-01: header UART0 J4 chỉ còn GND/TX/RX (bỏ chân 3V3 để USB-TTL không cấp ngược rail); shield USB-C S1 nối GND; mọi linh kiện có footprint KiCad (R/C 0603, tụ ≥ 4.7 µF 0805, J1 JST-XH 2P, J3 GCT USB4105, header 2.54 mm, nút 6×6, trimmer 3296W, TP pad 1.5 mm); SW1 = công tắc gạt MTS-103 ON-OFF-ON nối dây 3 pad. Footprint là PROVISIONAL cho kỹ sư layout | Coordinator, 2026-11-28; ERC 0, netlist PASS, 62/62 dòng BOM có footprint |
 | D35 | Thay D30: bỏ supervisor rời TL431 + LM393 (SIM02 Rev.D bằng model TI + review D01: EN nhả sớm khi comparator/chuẩn áp thiếu nguồn, biên −348 ms ở ramp 500 ms; tụ định thời 1 µF không bắt được sụt 2,9 V/2 ms). Reset = **RC 10 kΩ / 1 µF** trên EN theo Espressif + nút RESET + **brownout nội ESP32-S3 mức 2,98 V** (`CONFIG_ESP_BROWNOUT_DET_LVL_SEL_3`, BUILD_PASS). Rủi ro còn lại: nguồn tăng chậm (SIM02 RC-only FAIL ramp 50 ms) — đo ramp VIN/3V3/EN ở T01 | Người dùng chọn, 2026-11-28 |
 | D36 | Ngân sách sai số VBAT tính lại cho D32 (160k/51k) và D31: overread tĩnh 110,4 mV, bound bảo thủ 117,1 mV tại 4,0 V khi chờ 30 ms — trong biên 200 mV. Firmware `CAPTURE_VBAT_SETTLE_MS` 20 → **30 ms** (chờ 20 ms cho bound 166,5 mV). DERIVED, chưa đo | Coordinator theo yêu cầu người dùng, 2026-11-28; `c07_budget_d32.py`, BUILD_PASS, test 54/54 |
+
+## V2 dual-path (2026-11-29, đề xuất Wave 0 — chi tiết `docs/v2/02_decision_register.md`)
+
+| ID | Quyết định | Trạng thái |
+|---|---|---|
+| D-V2-01 | Hai nhánh: INMP441 I²S + ICS-40730 analog; ESP32-S3-WROOM-1-N8R8; FT-801 | DESIGN_ASSUMPTION; số cảm biến/thu đồng thời PENDING_INSTRUCTOR_CONFIRMATION |
+| D-V2-02 | Thay cartridge khi tắt nguồn, một nhánh mỗi lần; không hot-swap, không nối hai SD | DESIGN_ASSUMPTION |
+| D-V2-03 | Raw native + metadata → mono 16 kHz → DSP → PCM16; cùng chuẩn hiệu chuẩn cho A/B | DESIGN_ASSUMPTION |
+| D-V2-04 | Nguồn mua Hshop → Linh Kiện Đây Rồi → Shopee VN, exact MPN | Gate A |
+| D-V2-05 | AFE/ADC: so A1/A2/A3; MCLK ứng viên GPIO8/GPIO18 (chưa freeze) | CONDITIONAL, chờ Gate C1 |
+| D-V2-06 | Giữ AP2112 + RC/brownout + D31–D36; power tree riêng cho analog (5 V nếu ADC cần) | CONDITIONAL |
+| D-V2-07 | Adapter V2: đế chung + cartridge riêng; barb Ø5 mm tham chiếu | DESIGN_ASSUMPTION, G0 pending |
