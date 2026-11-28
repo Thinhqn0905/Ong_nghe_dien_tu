@@ -1,0 +1,11 @@
+* DESIGN_ASSUMPTION, not a Microchip macromodel.
+* Single dominant pole: A0=100 dB, GBW=10 MHz, Rout=50 ohm.
+* Voltage noise is white 8.7 nV/sqrtHz at 25 C; no flicker/current noise/PSRR.
+.subckt AFE_ASSUMED inp inn vp vn out
+Rnoise noise 0 1k
+Berr err 0 V=V(inp,inn)+2.144119*V(noise)
+Rdom err pole 1k noiseless
+Cdom pole 0 1.59154943u
+Bdrive drive 0 V=limit((V(vp)+V(vn))/2+1e5*V(pole),V(vn)+0.1,V(vp)-0.1)
+Rout drive out 50 noiseless
+.ends AFE_ASSUMED
