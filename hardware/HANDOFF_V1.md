@@ -11,8 +11,9 @@ Branch `hardware`. Mức bằng chứng tối đa: CIRCUIT_SIM / DERIVED / BUILD
 | Netlist LTspice SIM01–05, Rev.B, Rev.D | `simulation/ltspice/` |
 | Bằng chứng run (manifest, metrics, đồ thị; không có `.raw`) | `hardware/evidence/runs/` |
 | Firmware thu I²S + đo pin + brownout (ESP-IDF v6.1.1) | `firmware/capture_i2s/` |
-| Adapter cơ khí + protocol phantom | `mechanical/` |
-| Quyết định thiết kế | `decisions/DECISIONS.md` (D15–D35) |
+| Adapter cơ khí FreeCAD (PROVISIONAL, barb Ø5 mm) + protocol phantom | `mechanical/` |
+| Checklist review cho kỹ sư | `hardware/REVIEW_CHECKLIST.md` |
+| Quyết định thiết kế | `decisions/DECISIONS.md` (D15–D36) |
 
 ## Thiết kế hiện hành
 
@@ -29,5 +30,5 @@ Branch `hardware`. Mức bằng chứng tối đa: CIRCUIT_SIM / DERIVED / BUILD
 2. **Breakout INMP441 HS1271V:** thứ tự chân J2 và kích thước chờ mẫu thật (review D03).
 3. **USBLC6-2SC6:** pinout lấy theo symbol KiCad; PDF ST chưa tải được — đối chiếu khi mua.
 4. **AP2112:** quá độ tải, ổn định vòng, PSRR chưa kiểm (behavioral model, không có model hãng); đo nhiệt và dòng đỉnh trên PCB.
-5. **Sai số đo pin:** tính lại theo tỉ số 51/211 (ghi chú C07 còn theo 120/47); dự kiến vẫn trong biên 0,2 V của D31.
+5. **Sai số đo pin (D36):** overread tĩnh 110 mV, bound bảo thủ 117 mV tại 4,0 V khi chờ 30 ms — trong biên 200 mV. Nhiệt, TCR, sag tải chưa định lượng; hiệu chuẩn 2 điểm và đo ở T01.
 6. **Pin yếu:** trạng thái STOP mất khi MCU reset (C07 PENDING_HARDWARE); UVLO/latch nếu cần ngắt hẳn.

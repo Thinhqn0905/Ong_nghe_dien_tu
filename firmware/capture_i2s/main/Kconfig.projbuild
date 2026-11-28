@@ -38,7 +38,7 @@ config CAPTURE_VBAT_R_BOTTOM_KOHM
 config CAPTURE_VBAT_SETTLE_MS
     int "VBAT settling before first read (ms)"
     range 20 1000
-    default 20
+    default 30
 
 config CAPTURE_VBAT_SAMPLES
     int "ADC conversions per VBAT reading"
