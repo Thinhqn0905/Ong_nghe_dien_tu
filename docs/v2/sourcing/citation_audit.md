@@ -35,6 +35,17 @@ Hai lượt cùng nhận 206 có `%PDF` từ mirror AN-000012 và 200 từ trang
 | AN-1165 legacy | `docs/v2/afe/sources.json:22`, `docs/v2/sourcing/audit_sources.py:30`. PDF Rev. 1.0 trích hiện hành trả 206, có `%PDF` (F08/F10). |
 | Tiền tố URL TI `/lit/ds/symlink/` | `docs/v2/sourcing/audit_sources.py:22`. Đây là hằng dùng để nối tên PDF. Các URL PDF đã ghép có bản ghi riêng. |
 
+## Kết quả chạy lại sau w5-audit-open
+
+Hai lượt quét commit `62b38f9`, gồm cả hồ sơ FT-801 dưới `mechanical/references/`. Cả hai đọc 106 file, ghi 1.681 citation, 64 hit cần rà ngữ cảnh và 31 tham chiếu đã pin đều `MATCH`. SHA256 của `citations.json`, `local.json`, `old_values.json` và `pinned_refs.json` trùng nhau.
+
+| Run trong repo chính | HTTP_OK | UNVERIFIED | HTTP 404 |
+|---|---:|---:|---:|
+| `runs/20261128T182301Z_V2-W5A_citations` | 162 | 42 | 3 |
+| `runs/20261128T182349Z_V2-W5A_citations` | 163 | 41 | 3 |
+
+Cả hai lượt trả HTTP 200 cho listing kit Đức Huy và 206 có chữ ký `%PDF` cho mirror AN-000012. Ba đích 404 là AN-1165 legacy, seed MCP6002 cũ và tiền tố URL TI. Tệp tải lỗi `USBLC6-2.pdf` xuất hiện trong lịch sử audit với `INVALID_PDF`; bản datasheet ST dùng cho handoff có SHA256 `MATCH`. [Lệnh chạy và đối chiếu nguồn](../../../reports/handoff/v2_w5-audit-open.md)
+
 ## Finding và mức độ
 
 Vị trí dòng theo baseline `fdecd13`. Mức **cao** dành cho thông tin có thể làm lắp sai hoặc áp sai ngưỡng. Mức **vừa** dành cho thiếu nguồn, phạm vi thông số hoặc truy xuất không rõ. Mức **thấp** dành cho link và chỉ mục có đường dẫn đối chiếu. Coordinator xử lý F01–F03 ở `474e445`. Trạng thái các mục thuộc sourcing được cập nhật bên dưới.
