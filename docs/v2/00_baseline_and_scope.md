@@ -1,5 +1,21 @@
 # Baseline V1 và phạm vi Wave 0
 
+## Regression một lệnh
+
+Từ gốc checkout V2, chạy bằng Windows PowerShell 5.1 trước khi push hoặc để kỹ sư tái lập:
+
+```powershell
+powershell.exe -NoProfile -File .\scripts\regress_v2.ps1
+```
+
+Lệnh chạy tuần tự DSP với `afe_profile.json` mặc định, hai kiểm tra bench tổng hợp, build ESP32-S3 và test pin GCC cho từng preset, kiểm ERC/netlist schematic V1 `rc_reset` và analog V2, rồi dựng và render adapter FreeCAD. Có thể thêm `-SkipAdapter` để bỏ bước FreeCAD theo yêu cầu. Build và `sdkconfig` của hai preset nằm riêng trong run.
+
+Run mới nằm ở `E:/PROJECTS/ong_nghe_dien_tu/runs/<UTC>_REGRESS_V2/`. Xem `summary.csv` để tra PASS/FAIL/BLOCKED và thời gian từng bước. `manifest.json` ghi commit, lệnh, log, SHA256 và đường dẫn manifest con do các trình kiểm hiện hữu ghi trong `runs/`. Mã thoát `0` khi các bước được yêu cầu đều PASS, `1` khi có FAIL và `2` khi có bước BLOCKED ngoài yêu cầu bỏ adapter. Khi dùng `-SkipAdapter` và các bước còn lại đều PASS, kết quả tổng là `CONDITIONAL`, mã thoát `0`.
+
+Lệnh kiểm dữ liệu tổng hợp, build và CAD. Bring-up, sourcing và kiểm phantom theo gate riêng. [Handoff regression](../../reports/handoff/v2_w5-regress-all.md)
+
+## Baseline Wave 0
+
 | Mục | Giá trị |
 |---|---|
 | Baseline `git rev-parse v2/dual-path` | `4d4ab228670fd5f9d9f0939013f9f76e0811011b`, trùng `HEAD` của `v2w/w0-audit` tại lúc bắt đầu chạy. |
