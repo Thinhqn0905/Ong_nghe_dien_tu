@@ -1,0 +1,272 @@
+{
+  "run_id": "20261128T221724Z_V2-W2C_schematic",
+  "test_id": "V2-W2C",
+  "evidence_level": "DESIGN_ASSUMPTION",
+  "started_utc": "2026-11-28T22:17:24.756102+00:00",
+  "command": [
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe",
+      "version"
+    ],
+    [
+      "git",
+      "-C",
+      "E:\\PROJECTS\\ong_nghe_wt\\w4-cap-apply",
+      "rev-parse",
+      "HEAD"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\generate.py",
+      "--output-dir",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe",
+      "sch",
+      "erc",
+      "--exit-code-violations",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\analog_v2.kicad_sch",
+      "-o",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\erc.rpt"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe",
+      "sch",
+      "export",
+      "netlist",
+      "--format",
+      "kicadxml",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\analog_v2.kicad_sch",
+      "-o",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\analog_v2.net"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\check_netlist.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\analog_v2.net",
+      "--bom",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\bom_analog.csv"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\check_netlist.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\analog_v2.net"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\check_netlist.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\swap_connector_1_8.net",
+      "--bom",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\bom_analog.csv"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\check_netlist.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\swap_connector_3_8.net",
+      "--bom",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\bom_analog.csv"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\check_netlist.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\wrong_gain.net",
+      "--bom",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\bom_analog.csv"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\check_netlist.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\ground_out_minus.net",
+      "--bom",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\bom_analog.csv"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\check_netlist.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\hard_strap_md0.net",
+      "--bom",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\bom_analog.csv"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\check_netlist.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\wrong_strap_value.net",
+      "--bom",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\bom_analog.csv"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\check_netlist.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\reverse_c10.net",
+      "--bom",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\bom_analog.csv"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\check_netlist.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\wrong_c2_mpn.net",
+      "--bom",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\bom_analog.csv"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\inputs\\hardware\\schematic\\analog_v2\\check_netlist.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\wrong_c14_footprint.net",
+      "--bom",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\bom_analog.csv"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe",
+      "sch",
+      "export",
+      "pdf",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\analog_v2.kicad_sch",
+      "-o",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\analog_v2.pdf"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe",
+      "fp",
+      "export",
+      "svg",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\AnalogV2.pretty",
+      "-o",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\footprint",
+      "--layers",
+      "F.Cu,F.Paste,F.Fab,F.SilkS,Edge.Cuts",
+      "--sp"
+    ]
+  ],
+  "tools": {
+    "Python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "KiCad": "10.0.8"
+  },
+  "inputs": {
+    "inputs\\decisions\\DECISIONS.md": "89cda133d439fd9cb92b8ee5427baa9efa48fdd58c3391e3ce55f92fa9ae5d04",
+    "inputs\\docs\\v2\\afe\\bom_analog.csv": "582bb3a99184eba7fd7fae4d3d429cdaa1627b1158715a523730c8d00a98ebad",
+    "inputs\\docs\\v2\\afe\\cap_selection.md": "a0ccb4fa1459300a3d92cc67e5df6ea2560a94ca14ca89a68792cf6863a26782",
+    "inputs\\docs\\v2\\afe\\reference_netlist.md": "a28755e8ae78472388707824930e4fdef6498ebcaa5ecd80a8b497fdaab5fe84",
+    "inputs\\docs\\v2\\afe\\sources.json": "5b52e38e093b6fce4353ae3952247a5c232355052a0f765936311ab7a66af2ce",
+    "inputs\\docs\\v2\\sourcing\\sourcing_v2.csv": "036c2e40823ddc04f3b09d9d988839858e15eaa7162db78f160e8edfef32babb",
+    "inputs\\hardware\\handoff\\07_bom.csv": "c8ef1ab8b22dc029e79c743b5bc92d308c3361e31864b5fa643765465b66ac80",
+    "inputs\\hardware\\handoff\\08_pin_map_icd.md": "d6bb43c8eb30413f53901f0a3549cb5e11c64d27e7e08b0f75b3ee616cfc3232",
+    "inputs\\hardware\\handoff\\11_connector_mechanical.md": "91ecc7e5a316b89f446be8b557f7119df1e4a73ee0bba447ceb46092c69a21bb",
+    "inputs\\hardware\\schematic\\analog_v2\\analog_v2.net": "e29f902d145d344878ca778d9c86f59b556a0d44b0dae93c2ae44b6ec83ff64f",
+    "inputs\\hardware\\schematic\\analog_v2\\bom_analog.csv": "86e2beac1f5c1f20a5870f1f6a2c45975024ea106dbc201153116db5816ca68f",
+    "inputs\\hardware\\schematic\\analog_v2\\check_netlist.py": "54ca56b4d60021e130a7b69338afdcad382e0c4a0a128fc00a6693ce2754c521",
+    "inputs\\hardware\\schematic\\analog_v2\\generate.py": "4e347cf9c0a54e90a3dba8a044e111025e4239070df138ffe4f165929b927090",
+    "inputs\\hardware\\schematic\\analog_v2\\pin_audit.json": "1529287d4fc40ad6228976220fa69f98d24c77419d883a8877e0da2777ca2de8",
+    "inputs\\hardware\\schematic\\analog_v2\\verify.py": "3be63672dd81d7c715aad757ddac2621d6d96c98d51171d1727f9c70e3a29ae2",
+    "inputs\\hardware\\schematic\\stethoscope_v1\\generate.py": "af0fed8f85983963008109881399fd7f9f34ec00a726cb1d4ed5b73f97bb8e24",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ICS-40730_DS-000139_Rev1.1.pdf": {
+      "sha256": "184cb0761955eb8d676e963d21ebd7a20c1078461f04607d67f4c6924145b901",
+      "url": [
+        "https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-03/DS-000139-ICS-40730-v1.1.pdf?VersionId=IVQKr8vz7woyQPI5EBsWrZWWRALQNIAC",
+        "https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf"
+      ],
+      "accessed_utc": "2026-11-28"
+    },
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\PCM1808_SLES177B.pdf": {
+      "sha256": "4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547",
+      "url": [
+        "https://www.ti.com/lit/ds/symlink/pcm1808.pdf"
+      ],
+      "accessed_utc": "2026-11-28"
+    },
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\MCP6022_DS20001685F.pdf": {
+      "sha256": "628caaef3fbc5d8a00edb0cccbd612ca2a24b15a27b2446b78fc7906cd061738",
+      "url": [
+        "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf"
+      ],
+      "accessed_utc": "2026-11-28"
+    },
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe": "852a4dea194f72a2293a7f8ea000c386074939efe61d8dcd2c25bfb32bf228d9",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\symbols\\Device.kicad_sym": "beff265799f83e87b41fde2d56a384e48c191e66bfbb3b06e404501cfd3fc149",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\symbols\\Connector.kicad_sym": "1596718c70ff14cc217a9297dcb48bad23bdffcca0881600e9e66be16953bf59",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\symbols\\power.kicad_sym": "a3466be5374ddfdd8fb47dee2e484c1a2ef1ae4f27cd0bdae97e261a7a6c413a",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\JST_XH_eXH.pdf": {
+      "sha256": "9426b136902f11900825077535e5c65032b7fbc31ffb59c5e9e1f463bb20fb90",
+      "url": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+      "accessed_utc": "2026-11-28T22:17:24.756102+00:00",
+      "reuse": "ICD08 source local"
+    },
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\footprints\\Capacitor_SMD.pretty\\C_0603_1608Metric.kicad_mod": "d45eebd5cb9faace255d4ec95a0f9484efde898359507b02e2ba9bbb3ef6d857",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\footprints\\Capacitor_SMD.pretty\\C_0805_2012Metric.kicad_mod": "e890bdf55fa18fc6df6878eb1b5251a991e1b93985509175eb269d3d002880b4",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\footprints\\Capacitor_SMD.pretty\\CP_Elec_5x5.4.kicad_mod": "382a3ddc3d1bec54d708411a12a267473e8081d6d0627d19d8f031b6ec2f889f",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\footprints\\Capacitor_SMD.pretty\\CP_Elec_4x5.4.kicad_mod": "1cb7fdb2af719581a2927da4957ae881e1d65d7749fe72e0296caa5fbd384682",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\footprints\\Connector_JST.pretty\\JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical.kicad_mod": "2e7e35e34b81a06679166344cbd07c0163b93fbe796beb55c2b5823c5edbddba",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\footprints\\Resistor_SMD.pretty\\R_0603_1608Metric.kicad_mod": "03fc7902b2661df01b4d828fdb6eab9eddf974e7130ed2b98892607387a50c4b",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\footprints\\TestPoint.pretty\\TestPoint_Pad_D1.5mm.kicad_mod": "501dd0ac7ff91f9b1b6f7906a9ac2404c862f91dcfc9bbc9533f769f1a36b984",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221724Z_V2-W2C_schematic\\source\\AnalogV2.pretty\\ICS-40730_DS000139.kicad_mod": "39022ee347cb3c1f09a0fdfa7f8ddd575f0f2a31565de80018c09311a93a6957",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\footprints\\Package_SO.pretty\\SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod": "3c9b63198dd4dbf5e6c28c84702c29fad46a35103b821a19306c4ac888ad8e76",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\footprints\\Package_SO.pretty\\TSSOP-14_4.4x5mm_P0.65mm.kicad_mod": "8da4c0cda07ca9aadbeb33cd860d9bc90a2b382263b25be3609543a6da4a7258"
+  },
+  "parameters": {
+    "render_dpi": 150,
+    "pages": 4,
+    "gain_v_v": 10,
+    "MCLK_hz": 4096000
+  },
+  "assumptions": [
+    "A1/D-V2-08/09/20/21; strap 000 qua 3 x 10k; ICD08",
+    "Footprint và J1 fixture cartridge PROVISIONAL"
+  ],
+  "limitations": [
+    "ERC/netlist là kiểm CAD, không đo điện/noise/fit",
+    "Nguồn 5 V, procurement và VINR termination cần bench"
+  ],
+  "outcome": "PASS",
+  "baseline_commit": "467696a3eb59c21bfb4053209f0894ac0d3878cd",
+  "visual_review": "PENDING: cần xem page-1..4.png và mic-footprint.png, ghi handoff",
+  "outputs": {
+    "analog_v2.net": "69e92753b4aa33ce2f19c9f4ba50ca45261860f7930bfd7291b02a286cf9b9a8",
+    "analog_v2.pdf": "6fba8992c5395360161a5091c7183067cae74f6458d9cfe5dab7024b8bd9b683",
+    "baseline.log": "71f6aa3bd2497281dcf05f1cbbae3c765ff92aac3538b4d8c5c4ce8163e4e418",
+    "check.log": "8e880b861a742643203550bcc646947bb777aab387e67ad2c2b922ce35cd86dc",
+    "check_versioned.log": "8e880b861a742643203550bcc646947bb777aab387e67ad2c2b922ce35cd86dc",
+    "erc.log": "1e2d6dcc8747a74d47b091fcfc0e07e1af1c9df4c4cd78f6e464d2a577f0508b",
+    "erc.rpt": "c1d0c5922c8c435cbf530122816362cf72b6228bfe0df119e631534ebdebcff4",
+    "footprint.log": "970271183d173035d1dd24e5beaade65369daf8674f0ec41fbc0e06c8ad9aea8",
+    "generate.log": "e5791b1d7335af79c771e266858b913eb586324807c8d1793a8ad656b371564e",
+    "ground_out_minus.log": "683c1d4e692fea5b7a8b7e3a779ca2e3e27dfba8fdf2fefbb6d560b786c918df",
+    "ground_out_minus.net": "791c9edb789a39e48ba5366221f437d91f409ed824d2b5ae6b4f76e2820b063b",
+    "hard_strap_md0.log": "5016152f44c22207d7689fa7f166b719f55f739a64a80b29f86f37a5b193fd6e",
+    "hard_strap_md0.net": "7ee5c66866f12a467d0e199f4fb7992bff35917280d7fb27a94b496b53a0ff8e",
+    "kicad.log": "5c9f1c0f5d5b85424a008126eb7c04334a17472fb9547924c9e82056f28896e6",
+    "metrics.csv": "7abfc4c939f84162419368ae90f52be57e4a78279cea2ad40f9945c20c78473d",
+    "mic-footprint.png": "e220e95febac472615d2177266376b532a1a96ec5fcdf6570dd19506772ebfb1",
+    "netlist.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "page-1.png": "16582c2e0a50f96a04629cdcc80983ccd701f324a7c6ae19d1393430a99e3865",
+    "page-2.png": "2e9258ab848788765847add9355259d1612a902e7947b821ff479b45464995b2",
+    "page-3.png": "abdff6673287231bf0d2661e99def475319b4ed02f1cfedb3e45fe5ed294cc03",
+    "page-4.png": "2d80c8d72d1fc4253595543d66fa5147890842fd6c10b0a3be9b523cb7e5ed6d",
+    "pdf.log": "902df13967675a2097b02d522a387d957bb0fb2f146966e9f59f07aea02b7b7c",
+    "reverse_c10.log": "8e26a6e5d346fbd57d2de1b61510eb44c32b33c1044066a40df5376981c960c1",
+    "reverse_c10.net": "e13b6f536907be3d7a9b8457b31d00e58c50a71851486b11e5a311fa7bee88b1",
+    "swap_connector_1_8.log": "fdf70f5b163524f62a4ab544307b0441b977a2c2108eff613febab4bce2e2d85",
+    "swap_connector_1_8.net": "04c4fe696800b67b237ecd6602d87e63ca2baccc5551d7168a19a121774233e4",
+    "swap_connector_3_8.log": "c42cef740cadd7fbf553e9c54bb5ec1ad0120b3e881b49c2b5fc4812e34f414b",
+    "swap_connector_3_8.net": "f1caad31dcc8bd743115627bdcce38ffe31b62ac077df032f3364ee4efb108bf",
+    "wrong_c14_footprint.log": "650a97b8bdbf5fb333da695a2b68946e17d5afd3033bff4ee97948a85d2debe4",
+    "wrong_c14_footprint.net": "cd3f4058c130db8938964ace61ff685c3c6109658ad428259b3972343de9be66",
+    "wrong_c2_mpn.log": "e1961d92b0a65c0ce013447771e5c120ce938abf6ba799847d5dce67f42be2a2",
+    "wrong_c2_mpn.net": "bf1f2469c9d02afbdb3ce7d8a8a6079688e9c7c3add4f2ce5fbd85541d1c2061",
+    "wrong_gain.log": "02c91a69560d04ccbc54ef50bb864418a54dc3f0b2924c88afb850c1f0d0583e",
+    "wrong_gain.net": "fc3fedefe261ce4e7b88145e22aa9a15275afd94ee6f8b58a7f326daed0b5754",
+    "wrong_strap_value.log": "53a1c61244049136d8fb3af422126f442bde646f63f57ea758ee5b2563279ccc",
+    "wrong_strap_value.net": "fb877d8b6c6b49bbd4f6592cf9fffd0c4c7e4056b4691f69b68d47fa53de732f",
+    "footprint/ICS-40730_DS000139.svg": "301843430cd88f992443748921b33f22200290cf426546661c45d4afbe041c66",
+    "source/02_Mic_coupling.kicad_sch": "7bf9e0985dac5c02c9d000bf1c8a705f2f2741494cb502050e64814397af03f7",
+    "source/03_Bias_gain.kicad_sch": "9c7ccbad7ca9d909886d7f696695865e0c61151aa75966cbb309841095d1ab9a",
+    "source/04_PCM1808.kicad_sch": "dbfe2c1a72e34b0d8c947a5e9b0be6fc3f09798675111351a6fa1f92419f07d5",
+    "source/analog_v2.kicad_prl": "2862a7e839db60f8c1fa260ea51df84ab59f12838e1c84b4b1ecdcd89a316c1d",
+    "source/analog_v2.kicad_pro": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+    "source/analog_v2.kicad_sch": "01005e66bc08255257d50025d4bf4756742f0172177315b11ee101f2f4794ea7",
+    "source/bom_analog.csv": "86e2beac1f5c1f20a5870f1f6a2c45975024ea106dbc201153116db5816ca68f",
+    "source/fp-lib-table": "5396cdd602c523958ea05a3dae20b7fa1ce1fab7b2fbae34def1f822bcf19c4f",
+    "source/sym-lib-table": "e12537576788a0a2b868bc1a21805a9416616b8fb6088d4a96f78a3b3f74276c",
+    "source/AnalogV2.pretty/ICS-40730_DS000139.kicad_mod": "39022ee347cb3c1f09a0fdfa7f8ddd575f0f2a31565de80018c09311a93a6957",
+    "source/lib/AnalogV2.kicad_sym": "62cb4ac3c95fd7c35e1f894412b456a02ca5d854cc9253b9db45d73ec1e7f708"
+  }
+}

@@ -1,0 +1,828 @@
+﻿{
+    "run_id":  "20261128T220304Z_REGRESS_V2",
+    "test_id":  "REGRESS_V2",
+    "started_utc":  "2026-11-28T22:03:04.1233912Z",
+    "finished_utc":  "2026-11-28T22:12:46.8492967Z",
+    "command":  [
+                    "powershell.exe",
+                    "-NoProfile",
+                    "-File",
+                    "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\scripts\\regress_v2.ps1"
+                ],
+    "tools":  {
+                  "PowerShell":  "5.1.26100.10021"
+              },
+    "source":  {
+                   "branch":  "v2w/w5-prerelease",
+                   "git_head":  "467696a3eb59c21bfb4053209f0894ac0d3878cd",
+                   "git_status":  [
+
+                                  ],
+                   "v2_dual_path":  "467696a3eb59c21bfb4053209f0894ac0d3878cd",
+                   "worktree":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease"
+               },
+    "inputs":  [
+                   {
+                       "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\scripts\\regress_v2.ps1",
+                       "sha256":  "305456500ca1619c29584b88cc14fe47289814bb9d1f1b4cbdd39950ca4026c4"
+                   }
+               ],
+    "parameters":  {
+                       "duration_unit":  "s",
+                       "skip_adapter":  false
+                   },
+    "assumptions":  [
+                        "Dùng các cấu hình V2 mặc định của checkout hiện tại."
+                    ],
+    "steps":  [
+                  {
+                      "id":  "dsp",
+                      "status":  "PASS",
+                      "reason":  null,
+                      "detail":  "Manifest con PASS.",
+                      "evidence_level":  "SYNTHETIC_TEST",
+                      "started_utc":  "2026-11-28T22:03:04.6171109Z",
+                      "seconds":  6,
+                      "commands":  [
+                                       {
+                                           "argv":  [
+                                                        "C:\\WINDOWS\\py.exe",
+                                                        "-3.10",
+                                                        "-c",
+                                                        "import numpy, scipy, pytest"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\dsp\\imports.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "C:\\WINDOWS\\py.exe",
+                                                        "-3.10",
+                                                        "simulation/python/regress_all.py"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\dsp\\verify.log",
+                                           "exit_code":  0
+                                       }
+                                   ],
+                      "inputs":  [
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\simulation\\python\\regress_all.py",
+                                         "sha256":  "7f89b98f462399b0765e7304247750f4a495bb44617ddd2bee5eb333f01eedc4"
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\dsp\\imports.log",
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\dsp\\verify.log",
+                                          "sha256":  "d93b6ca0665c486c3369435d0ec4f546c82b02828c5d16c7b83d1f80556fa971"
+                                      }
+                                  ],
+                      "child_manifest":  {
+                                             "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220308Z_DSP_REGRESSION_smoke\\manifest.json",
+                                             "sha256":  "fb3a2add2b29b0499c8861404499da92915176961b97d86e0d86d3f051e8f6f9"
+                                         },
+                      "child_outcome":  "PASS"
+                  },
+                  {
+                      "id":  "bench_v1",
+                      "status":  "PASS",
+                      "reason":  null,
+                      "detail":  "Manifest con PASS.",
+                      "evidence_level":  "SYNTHETIC_TEST",
+                      "started_utc":  "2026-11-28T22:03:10.6374323Z",
+                      "seconds":  12.071,
+                      "commands":  [
+                                       {
+                                           "argv":  [
+                                                        "C:\\WINDOWS\\py.exe",
+                                                        "-3.10",
+                                                        "-c",
+                                                        "import numpy, scipy, serial"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\bench_v1\\imports.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "C:\\WINDOWS\\py.exe",
+                                                        "-3.10",
+                                                        "experiments/tools/check_bench.py"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\bench_v1\\verify.log",
+                                           "exit_code":  0
+                                       }
+                                   ],
+                      "inputs":  [
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\experiments\\tools\\check_bench.py",
+                                         "sha256":  "27400919a2795a7286427bab47232a157945e02174d35894e117b5fab25d4885"
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\bench_v1\\imports.log",
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\bench_v1\\verify.log",
+                                          "sha256":  "335d441e4775207833ff9c79bcf92b91d1a835760041ee87ae59c0aff7fb3b4e"
+                                      }
+                                  ],
+                      "child_manifest":  {
+                                             "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220313Z_TOOL_CHECK_bench_fw\\manifest.json",
+                                             "sha256":  "ef6273328d2be00d78f2ff3a6362c1d78ad085085b5e0219d39784695c8c34cc"
+                                         },
+                      "child_outcome":  "PASS"
+                  },
+                  {
+                      "id":  "bench_v2",
+                      "status":  "PASS",
+                      "reason":  null,
+                      "detail":  "Manifest con PASS.",
+                      "evidence_level":  "SYNTHETIC_TEST",
+                      "started_utc":  "2026-11-28T22:03:22.7121263Z",
+                      "seconds":  83.65,
+                      "commands":  [
+                                       {
+                                           "argv":  [
+                                                        "C:\\WINDOWS\\py.exe",
+                                                        "-3.10",
+                                                        "-c",
+                                                        "import numpy, scipy, serial"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\bench_v2\\imports.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "C:\\WINDOWS\\py.exe",
+                                                        "-3.10",
+                                                        "experiments/tools/check_bench_v2.py",
+                                                        "--case",
+                                                        "pcm1808"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\bench_v2\\verify.log",
+                                           "exit_code":  0
+                                       }
+                                   ],
+                      "inputs":  [
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\experiments\\tools\\check_bench_v2.py",
+                                         "sha256":  "55a20da076a6731fa3e886a5172209b85ff8429c6fb81de7c013f37e82ba5606"
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\bench_v2\\imports.log",
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\bench_v2\\verify.log",
+                                          "sha256":  "d1a4f2675bacae9fc26c312aac2751f09a4922295c394d13618a918a6c5882b5"
+                                      }
+                                  ],
+                      "child_manifest":  {
+                                             "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220325Z_W3_SYNTH_pcm1808\\manifest.json",
+                                             "sha256":  "28e08689671cb3b0510bd4a8f1c74d1e02c0f2bc3644d666dd10d7edab37d5a9"
+                                         },
+                      "child_outcome":  "PASS"
+                  },
+                  {
+                      "id":  "esp_idf",
+                      "status":  "PASS",
+                      "reason":  null,
+                      "detail":  "ESP-IDF v6.1.1",
+                      "evidence_level":  "TOOL_CHECK",
+                      "started_utc":  "2026-11-28T22:04:46.3640812Z",
+                      "seconds":  15.416,
+                      "commands":  [
+                                       {
+                                           "argv":  [
+                                                        "E:/Espressif/esp-idf-v6.1.1/export.ps1"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\esp_idf/activation.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "E:\\Espressif\\tools\\python_env\\idf6.1_py3.10_env\\Scripts\\python.exe",
+                                                        "E:/Espressif/esp-idf-v6.1.1/tools/idf.py",
+                                                        "--version"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\esp_idf\\version.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "E:\\Espressif\\tools\\python_env\\idf6.1_py3.10_env\\Scripts\\python.exe",
+                                                        "-c",
+                                                        "import esptool"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\esp_idf\\imports.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "E:\\Espressif\\tools\\tools\\xtensa-esp-elf\\esp-15.2.0_20251204\\xtensa-esp-elf\\bin\\xtensa-esp-elf-gcc.exe",
+                                                        "--version"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\esp_idf\\xtensa-version.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "C:\\Program Files\\Git\\cmd\\git.exe",
+                                                        "-C",
+                                                        "E:/Espressif/esp-idf-v6.1.1",
+                                                        "rev-parse",
+                                                        "HEAD"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\esp_idf\\idf-commit.log",
+                                           "exit_code":  0
+                                       }
+                                   ],
+                      "inputs":  [
+
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\esp_idf\\activation.log",
+                                          "sha256":  "f63cf4f33afaa771d76cb2f5d9d0960b61b5009ff4150a736c4a67a29948baf4"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\esp_idf\\idf-commit.log",
+                                          "sha256":  "05f51cfcc87b3a9658dc5a2f15ba4b2e4c9217bd52d32f8fd1911dad323ff6ae"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\esp_idf\\imports.log",
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\esp_idf\\version.log",
+                                          "sha256":  "af024820c27047df5d5dd98440510dc062dd740e68b7aaf954f4ac348b9b24bc"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\esp_idf\\xtensa-version.log",
+                                          "sha256":  "7160c826c6d9a3c0e4981eefb08a2dbbd39a02d5122d0326b11777d8cd14ca7c"
+                                      }
+                                  ],
+                      "child_manifest":  null,
+                      "child_outcome":  null
+                  },
+                  {
+                      "id":  "fw_inmp441",
+                      "status":  "PASS",
+                      "reason":  null,
+                      "detail":  "Ảnh ESP32-S3 và cấu hình inmp441 đạt.",
+                      "evidence_level":  "FIRMWARE_BUILD",
+                      "started_utc":  "2026-11-28T22:05:01.7877743Z",
+                      "seconds":  188.585,
+                      "commands":  [
+                                       {
+                                           "argv":  [
+                                                        "E:\\Espressif\\tools\\python_env\\idf6.1_py3.10_env\\Scripts\\python.exe",
+                                                        "E:/Espressif/esp-idf-v6.1.1/tools/idf.py",
+                                                        "-C",
+                                                        "E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s",
+                                                        "-B",
+                                                        "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T220304Z_REGRESS_V2/fw_inmp441/build",
+                                                        "-D",
+                                                        "SDKCONFIG=E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T220304Z_REGRESS_V2/fw_inmp441/sdkconfig",
+                                                        "-D",
+                                                        "SDKCONFIG_DEFAULTS=E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/sdkconfig.defaults;E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/sdkconfig.defaults.inmp441",
+                                                        "set-target",
+                                                        "esp32s3"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_inmp441\\set-target.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "E:\\Espressif\\tools\\python_env\\idf6.1_py3.10_env\\Scripts\\python.exe",
+                                                        "E:/Espressif/esp-idf-v6.1.1/tools/idf.py",
+                                                        "-C",
+                                                        "E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s",
+                                                        "-B",
+                                                        "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T220304Z_REGRESS_V2/fw_inmp441/build",
+                                                        "-D",
+                                                        "SDKCONFIG=E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T220304Z_REGRESS_V2/fw_inmp441/sdkconfig",
+                                                        "-D",
+                                                        "SDKCONFIG_DEFAULTS=E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/sdkconfig.defaults;E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/sdkconfig.defaults.inmp441",
+                                                        "build"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_inmp441\\build.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "E:\\Espressif\\tools\\python_env\\idf6.1_py3.10_env\\Scripts\\python.exe",
+                                                        "-m",
+                                                        "esptool",
+                                                        "--chip",
+                                                        "esp32s3",
+                                                        "image-info",
+                                                        "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T220304Z_REGRESS_V2/fw_inmp441/build/capture_i2s.bin"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_inmp441\\image-info.log",
+                                           "exit_code":  0
+                                       }
+                                   ],
+                      "inputs":  [
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\firmware\\capture_i2s\\sdkconfig.defaults",
+                                         "sha256":  "0e89bfc34d039d3463e1815c88d066e6f4a155cdf674c017c509e586a30eee2f"
+                                     },
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\firmware\\capture_i2s\\sdkconfig.defaults.inmp441",
+                                         "sha256":  "4caba15fb627789102e52eb3d21a832b3208f6ede4c716a8598ede7283a8eaf6"
+                                     },
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\firmware\\capture_i2s\\CMakeLists.txt",
+                                         "sha256":  "a77c19dd93777d466039237d1033aefa56c9bce6fe65148b44a9f5e4c2e9e7b4"
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_inmp441\\sdkconfig",
+                                          "sha256":  "97e546e75fd64c5d5509da6c8fbb09ff2e294db1318582bb7577066516911c5f"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_inmp441\\build\\config\\sdkconfig.h",
+                                          "sha256":  "336543061bc0e23d12d1af79cc9cdae7d90a3e1d4e7bbe4679dfc0de187cfde1"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_inmp441\\build\\capture_i2s.bin",
+                                          "sha256":  "75da19f5924a3f7e6781efadfb212d7cbcea2f54821f7d7b24a41d1d2731dd60"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_inmp441\\build.log",
+                                          "sha256":  "1619759cf51a0149c20c71e3b4f33e8f2785e37bc5f85c5a49db722de42aac30"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_inmp441\\image-info.log",
+                                          "sha256":  "40b77743a73b8f2a32b46748251f88600d64e91154d5307c38e00b5a2556eda1"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_inmp441\\set-target.log",
+                                          "sha256":  "3e33e58f81a23cdf634de4f07896347abe839222f5fdd1a2ddc6a91ba0c17540"
+                                      }
+                                  ],
+                      "child_manifest":  null,
+                      "child_outcome":  null
+                  },
+                  {
+                      "id":  "battery_inmp441",
+                      "status":  "PASS",
+                      "reason":  null,
+                      "detail":  "54/54 bước PASS trong 10 ca.",
+                      "evidence_level":  "SYNTHETIC_TEST",
+                      "started_utc":  "2026-11-28T22:08:10.3736356Z",
+                      "seconds":  0.936,
+                      "commands":  [
+                                       {
+                                           "argv":  [
+                                                        "D:\\mingw\\bin\\gcc.exe",
+                                                        "--version"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_inmp441\\gcc-version.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "D:\\mingw\\bin\\gcc.exe",
+                                                        "-std=c11",
+                                                        "-Wall",
+                                                        "-Wextra",
+                                                        "-Werror",
+                                                        "-pedantic",
+                                                        "-I",
+                                                        "E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/main",
+                                                        "-I",
+                                                        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_inmp441\\build\\config",
+                                                        "E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/main/battery_state.c",
+                                                        "E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/tests/check_battery_state.c",
+                                                        "-o",
+                                                        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_inmp441/battery_state.exe"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_inmp441\\compile.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_inmp441/battery_state.exe"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_inmp441\\battery_state.csv",
+                                           "exit_code":  0
+                                       }
+                                   ],
+                      "inputs":  [
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_inmp441\\build\\config\\sdkconfig.h",
+                                         "sha256":  "336543061bc0e23d12d1af79cc9cdae7d90a3e1d4e7bbe4679dfc0de187cfde1"
+                                     },
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\firmware\\capture_i2s\\main\\battery_state.c",
+                                         "sha256":  "74b63f3bcf96b7030aeec67954452df1fba2dccbcf9870e341d9dd96f0727945"
+                                     },
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\firmware\\capture_i2s\\tests\\check_battery_state.c",
+                                         "sha256":  "7b43f621a791ab95573367cbe51d29284623ed5d1bd88f90e0998c17bc28dfd2"
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_inmp441\\battery_state.csv",
+                                          "sha256":  "ba2a623d162b1a1b9ad042210abdfa5884564ad6631600465c86ab886f8fdf6e"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_inmp441\\compile.log",
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_inmp441\\gcc-version.log",
+                                          "sha256":  "5d95dcaf10abf8fc11bdfb90b88e419884671cd4bb3a8e397ebe10e7c1a1e475"
+                                      }
+                                  ],
+                      "child_manifest":  null,
+                      "child_outcome":  null
+                  },
+                  {
+                      "id":  "fw_pcm1808",
+                      "status":  "PASS",
+                      "reason":  null,
+                      "detail":  "Ảnh ESP32-S3 và cấu hình pcm1808 đạt.",
+                      "evidence_level":  "FIRMWARE_BUILD",
+                      "started_utc":  "2026-11-28T22:08:11.3124094Z",
+                      "seconds":  184.95,
+                      "commands":  [
+                                       {
+                                           "argv":  [
+                                                        "E:\\Espressif\\tools\\python_env\\idf6.1_py3.10_env\\Scripts\\python.exe",
+                                                        "E:/Espressif/esp-idf-v6.1.1/tools/idf.py",
+                                                        "-C",
+                                                        "E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s",
+                                                        "-B",
+                                                        "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T220304Z_REGRESS_V2/fw_pcm1808/build",
+                                                        "-D",
+                                                        "SDKCONFIG=E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T220304Z_REGRESS_V2/fw_pcm1808/sdkconfig",
+                                                        "-D",
+                                                        "SDKCONFIG_DEFAULTS=E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/sdkconfig.defaults;E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/sdkconfig.defaults.pcm1808",
+                                                        "set-target",
+                                                        "esp32s3"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_pcm1808\\set-target.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "E:\\Espressif\\tools\\python_env\\idf6.1_py3.10_env\\Scripts\\python.exe",
+                                                        "E:/Espressif/esp-idf-v6.1.1/tools/idf.py",
+                                                        "-C",
+                                                        "E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s",
+                                                        "-B",
+                                                        "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T220304Z_REGRESS_V2/fw_pcm1808/build",
+                                                        "-D",
+                                                        "SDKCONFIG=E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T220304Z_REGRESS_V2/fw_pcm1808/sdkconfig",
+                                                        "-D",
+                                                        "SDKCONFIG_DEFAULTS=E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/sdkconfig.defaults;E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/sdkconfig.defaults.pcm1808",
+                                                        "build"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_pcm1808\\build.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "E:\\Espressif\\tools\\python_env\\idf6.1_py3.10_env\\Scripts\\python.exe",
+                                                        "-m",
+                                                        "esptool",
+                                                        "--chip",
+                                                        "esp32s3",
+                                                        "image-info",
+                                                        "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T220304Z_REGRESS_V2/fw_pcm1808/build/capture_i2s.bin"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_pcm1808\\image-info.log",
+                                           "exit_code":  0
+                                       }
+                                   ],
+                      "inputs":  [
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\firmware\\capture_i2s\\sdkconfig.defaults",
+                                         "sha256":  "0e89bfc34d039d3463e1815c88d066e6f4a155cdf674c017c509e586a30eee2f"
+                                     },
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\firmware\\capture_i2s\\sdkconfig.defaults.pcm1808",
+                                         "sha256":  "21b35d0fb452cb1633a6037e3c40b7aca75f0cd69eb9e84fc38a1896438e536d"
+                                     },
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\firmware\\capture_i2s\\CMakeLists.txt",
+                                         "sha256":  "a77c19dd93777d466039237d1033aefa56c9bce6fe65148b44a9f5e4c2e9e7b4"
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_pcm1808\\sdkconfig",
+                                          "sha256":  "a48b4be89eb0d75c1d85194be8e2166138f7287d8a0d4185dd6c3953524f0835"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_pcm1808\\build\\config\\sdkconfig.h",
+                                          "sha256":  "46f64658e2325eed2bd2e9d3072ad22d845d170370b394df8be940b032804410"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_pcm1808\\build\\capture_i2s.bin",
+                                          "sha256":  "dc82bf2087074d412543cd371cb2800457dd2b3245a27a48ba3c7457bf0b6153"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_pcm1808\\build.log",
+                                          "sha256":  "c07961edbc8b5f163c875ce766a8da19a7c694b72fd2f642177d7cc9335a4d5c"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_pcm1808\\image-info.log",
+                                          "sha256":  "7aac9c94227b1551b6adaa7be2b96e6005c154cb59c376dd64d8a7875ba238d5"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_pcm1808\\set-target.log",
+                                          "sha256":  "2c469ef74879bc4379e6f723876887d7171c598eb903c7bfca17e3ef80582195"
+                                      }
+                                  ],
+                      "child_manifest":  null,
+                      "child_outcome":  null
+                  },
+                  {
+                      "id":  "battery_pcm1808",
+                      "status":  "PASS",
+                      "reason":  null,
+                      "detail":  "54/54 bước PASS trong 10 ca.",
+                      "evidence_level":  "SYNTHETIC_TEST",
+                      "started_utc":  "2026-11-28T22:11:16.2632698Z",
+                      "seconds":  0.867,
+                      "commands":  [
+                                       {
+                                           "argv":  [
+                                                        "D:\\mingw\\bin\\gcc.exe",
+                                                        "--version"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_pcm1808\\gcc-version.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "D:\\mingw\\bin\\gcc.exe",
+                                                        "-std=c11",
+                                                        "-Wall",
+                                                        "-Wextra",
+                                                        "-Werror",
+                                                        "-pedantic",
+                                                        "-I",
+                                                        "E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/main",
+                                                        "-I",
+                                                        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_pcm1808\\build\\config",
+                                                        "E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/main/battery_state.c",
+                                                        "E:/PROJECTS/ong_nghe_wt/w5-prerelease/firmware/capture_i2s/tests/check_battery_state.c",
+                                                        "-o",
+                                                        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_pcm1808/battery_state.exe"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_pcm1808\\compile.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_pcm1808/battery_state.exe"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_pcm1808\\battery_state.csv",
+                                           "exit_code":  0
+                                       }
+                                   ],
+                      "inputs":  [
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\fw_pcm1808\\build\\config\\sdkconfig.h",
+                                         "sha256":  "46f64658e2325eed2bd2e9d3072ad22d845d170370b394df8be940b032804410"
+                                     },
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\firmware\\capture_i2s\\main\\battery_state.c",
+                                         "sha256":  "74b63f3bcf96b7030aeec67954452df1fba2dccbcf9870e341d9dd96f0727945"
+                                     },
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\firmware\\capture_i2s\\tests\\check_battery_state.c",
+                                         "sha256":  "7b43f621a791ab95573367cbe51d29284623ed5d1bd88f90e0998c17bc28dfd2"
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_pcm1808\\battery_state.csv",
+                                          "sha256":  "ba2a623d162b1a1b9ad042210abdfa5884564ad6631600465c86ab886f8fdf6e"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_pcm1808\\compile.log",
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\battery_pcm1808\\gcc-version.log",
+                                          "sha256":  "5d95dcaf10abf8fc11bdfb90b88e419884671cd4bb3a8e397ebe10e7c1a1e475"
+                                      }
+                                  ],
+                      "child_manifest":  null,
+                      "child_outcome":  null
+                  },
+                  {
+                      "id":  "schematic_v1",
+                      "status":  "PASS",
+                      "reason":  null,
+                      "detail":  "Manifest con PASS.",
+                      "evidence_level":  "DESIGN_ASSUMPTION",
+                      "started_utc":  "2026-11-28T22:11:17.1387778Z",
+                      "seconds":  16.711,
+                      "commands":  [
+                                       {
+                                           "argv":  [
+                                                        "C:\\WINDOWS\\py.exe",
+                                                        "-3.10",
+                                                        "-c",
+                                                        "import sys"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\schematic_v1\\imports.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "C:\\WINDOWS\\py.exe",
+                                                        "-3.10",
+                                                        "hardware/schematic/stethoscope_v1/verify.py",
+                                                        "--case",
+                                                        "rc_reset"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\schematic_v1\\verify.log",
+                                           "exit_code":  0
+                                       }
+                                   ],
+                      "inputs":  [
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\hardware\\schematic\\stethoscope_v1\\verify.py",
+                                         "sha256":  "fd2c67d0a40f843da87768657e56e885d1cc684dfbcc4c65cce0a5c3a28507e2"
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\schematic_v1\\imports.log",
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\schematic_v1\\verify.log",
+                                          "sha256":  "7fefceaa81870173689cfc6e4fd5b6b10cbc7a9202c9cc8f9e6a4d0aaf907733"
+                                      }
+                                  ],
+                      "child_manifest":  {
+                                             "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221117Z_HW_SCH_rc_reset\\manifest.json",
+                                             "sha256":  "4827757f14e09de3b0de72517a29fa442e882bb8abc54b66663a614728753595"
+                                         },
+                      "child_outcome":  "PASS"
+                  },
+                  {
+                      "id":  "schematic_analog",
+                      "status":  "PASS",
+                      "reason":  null,
+                      "detail":  "Manifest con PASS.",
+                      "evidence_level":  "DESIGN_ASSUMPTION",
+                      "started_utc":  "2026-11-28T22:11:33.8531116Z",
+                      "seconds":  27.679,
+                      "commands":  [
+                                       {
+                                           "argv":  [
+                                                        "C:\\WINDOWS\\py.exe",
+                                                        "-3.10",
+                                                        "-c",
+                                                        "import pymupdf"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\schematic_analog\\imports.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "C:\\WINDOWS\\py.exe",
+                                                        "-3.10",
+                                                        "hardware/schematic/analog_v2/verify.py"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\schematic_analog\\verify.log",
+                                           "exit_code":  0
+                                       }
+                                   ],
+                      "inputs":  [
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\hardware\\schematic\\analog_v2\\verify.py",
+                                         "sha256":  "780b956cc162c8f0cba6cca7b9f4d83d4bc178c9712dbcf26b4ea8cc09865d61"
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\schematic_analog\\imports.log",
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\schematic_analog\\verify.log",
+                                          "sha256":  "700b05df3c20ee7cc09a3846d952ee7268095228a0cd633950124df1a688ed7b"
+                                      }
+                                  ],
+                      "child_manifest":  {
+                                             "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T221134Z_V2-W2C_schematic\\manifest.json",
+                                             "sha256":  "6f07d2619dcfc1a131d125d1ad6903227f00f44cd6972b0410111cd4a99fd775"
+                                         },
+                      "child_outcome":  "PASS"
+                  },
+                  {
+                      "id":  "adapter_v2",
+                      "status":  "PASS",
+                      "reason":  null,
+                      "detail":  "PASS kiểm hình học CAD; Gate E CONDITIONAL, G0 PENDING_HARDWARE",
+                      "evidence_level":  "DESIGN_ASSUMPTION",
+                      "started_utc":  "2026-11-28T22:12:01.5355044Z",
+                      "seconds":  44.733,
+                      "commands":  [
+                                       {
+                                           "argv":  [
+                                                        "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\FreeCAD 1.1\\bin\\python.exe",
+                                                        "-c",
+                                                        "import FreeCAD, Mesh, Part"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\adapter_v2\\freecad-imports.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "C:\\WINDOWS\\py.exe",
+                                                        "-3.10",
+                                                        "-c",
+                                                        "import numpy, matplotlib"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\adapter_v2\\imports.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\FreeCAD 1.1\\bin\\python.exe",
+                                                        "mechanical/adapter_v2_build.py",
+                                                        "--run",
+                                                        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\adapter_v2/cad"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\adapter_v2\\build.log",
+                                           "exit_code":  0
+                                       },
+                                       {
+                                           "argv":  [
+                                                        "C:\\WINDOWS\\py.exe",
+                                                        "-3.10",
+                                                        "mechanical/adapter_v2_build.py",
+                                                        "--render",
+                                                        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\adapter_v2/cad"
+                                                    ],
+                                           "log":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\adapter_v2\\render.log",
+                                           "exit_code":  0
+                                       }
+                                   ],
+                      "inputs":  [
+                                     {
+                                         "path":  "E:\\PROJECTS\\ong_nghe_wt\\w5-prerelease\\mechanical\\adapter_v2_build.py",
+                                         "sha256":  "0c63f384ee91b579c50c9ad2fa45e8b36291322a05b032b93689eeb591d2410a"
+                                     }
+                                 ],
+                      "outputs":  [
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\adapter_v2\\build.log",
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\adapter_v2\\freecad-imports.log",
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\adapter_v2\\imports.log",
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      },
+                                      {
+                                          "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\adapter_v2\\render.log",
+                                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                                      }
+                                  ],
+                      "child_manifest":  {
+                                             "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\adapter_v2\\cad\\manifest.json",
+                                             "sha256":  "df1a3bcb8f9ccc5720f03f0c69dc197e0a9218f754a43e87dfd406fa215b73c5"
+                                         },
+                      "child_outcome":  "PASS kiểm hình học CAD; Gate E CONDITIONAL, G0 PENDING_HARDWARE"
+                  }
+              ],
+    "outcome":  "PASS",
+    "exit_code":  0,
+    "error":  null,
+    "outputs":  [
+                    {
+                        "path":  "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220304Z_REGRESS_V2\\summary.csv",
+                        "sha256":  "93ed36602f0985f0a8009f1bd2df742ef2ff2c26d3e58490814977f54f9e63d9"
+                    }
+                ],
+    "limitations":  [
+                        "DSP và bench dùng dữ liệu tổng hợp.",
+                        "ERC/netlist và adapter là kiểm CAD.",
+                        "Đo trên phần cứng và phantom: PENDING_HARDWARE."
+                    ]
+}

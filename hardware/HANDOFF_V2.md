@@ -24,3 +24,5 @@
 - **PENDING_PROCUREMENT.** ICS-40730 và carrier bottom-port chờ nguồn, lô và phương án lắp. A-B03 chờ các mẫu này. F1 mới chờ xác nhận nguồn và lô. [Tờ trình mua](../docs/v2/sourcing/procurement_decision.md) · [F1](../docs/v2/power/f1_selection.md)
 - **PENDING_HARDWARE.** Đo F1 nóng, rail/inrush/backfeed, nhiệt và ramp AP2112, VBAT/reset, clock/raw, gain/noise/settling A1, fit/kín/đồng tâm và phantom A/B. [Điểm mở](handoff/14_OPEN_ISSUES.md) · [Phiếu G0](../mechanical/measurement_checklist.md)
 - **Kỹ sư cần chốt.** Giải pháp 5 V standalone (`BLOCKING_MANUFACTURING`), ngưỡng pin analog và nhu cầu UVLO/latch sau đo. Duyệt bố trí hồi dòng, port/keep-out, đầu nối và dung sai gá theo mẫu, rồi xác nhận phạm vi review trên SHA bàn giao. [Nguồn](handoff/09_power_budget.md) · [Cơ khí](handoff/11_connector_mechanical.md) · [Điều kiện tiếp nhận](handoff/15_release_checklist.md)
+
+**Bằng chứng nhẹ V2 (chỉ trên nhánh `hardware`):** [hardware/evidence/v2/INDEX.md](evidence/v2/INDEX.md) — manifest, metrics và hình của các run mô phỏng/kiểm tra; run đầy đủ nằm ở máy của nhóm. Cắm ngược J6: xem thêm D-V2-26 (ứng viên LM66100, chờ kỹ sư).

@@ -1,0 +1,157 @@
+metric,case,value,unit,limit,status,source_file
+dc_analytic_max_error,v4.75_r1,3.2400062792703466e-06,V,<=10e-6,PASS,v4.75_r1/PWR_SIM05V_01.raw
+static_min,v4.75_r1,4.72078,V,4.5..5.5 PCM1808,PASS,v4.75_r1/PWR_SIM05V_01.raw
+pulse_min,v4.75_r1,4.70883,V,4.5..5.5 PCM1808,PASS,v4.75_r1/PWR_SIM05V_01.raw
+mcp6022_min,v4.75_r1,4.70883,V,2.5..5.5,PASS,v4.75_r1/PWR_SIM05V_01.raw
+dc_analytic_max_error,v4.75_r2,2.8912876324227454e-06,V,<=10e-6,PASS,v4.75_r2/PWR_SIM05V_01.raw
+static_min,v4.75_r2,4.70659,V,4.5..5.5 PCM1808,PASS,v4.75_r2/PWR_SIM05V_01.raw
+pulse_min,v4.75_r2,4.68885,V,4.5..5.5 PCM1808,PASS,v4.75_r2/PWR_SIM05V_01.raw
+mcp6022_min,v4.75_r2,4.68885,V,2.5..5.5,PASS,v4.75_r2/PWR_SIM05V_01.raw
+dc_analytic_max_error,v4.75_r3,4.406805418355475e-07,V,<=10e-6,PASS,v4.75_r3/PWR_SIM05V_01.raw
+static_min,v4.75_r3,4.69241,V,4.5..5.5 PCM1808,PASS,v4.75_r3/PWR_SIM05V_01.raw
+pulse_min,v4.75_r3,4.66887,V,4.5..5.5 PCM1808,PASS,v4.75_r3/PWR_SIM05V_01.raw
+mcp6022_min,v4.75_r3,4.66887,V,2.5..5.5,PASS,v4.75_r3/PWR_SIM05V_01.raw
+dc_analytic_max_error,v4.75_r4,5.920402141867953e-07,V,<=10e-6,PASS,v4.75_r4/PWR_SIM05V_01.raw
+static_min,v4.75_r4,4.67823,V,4.5..5.5 PCM1808,PASS,v4.75_r4/PWR_SIM05V_01.raw
+pulse_min,v4.75_r4,4.6489,V,4.5..5.5 PCM1808,PASS,v4.75_r4/PWR_SIM05V_01.raw
+mcp6022_min,v4.75_r4,4.6489,V,2.5..5.5,PASS,v4.75_r4/PWR_SIM05V_01.raw
+dc_analytic_max_error,v4.75_r5,3.151493787391683e-07,V,<=10e-6,PASS,v4.75_r5/PWR_SIM05V_01.raw
+static_min,v4.75_r5,4.66405,V,4.5..5.5 PCM1808,PASS,v4.75_r5/PWR_SIM05V_01.raw
+pulse_min,v4.75_r5,4.62892,V,4.5..5.5 PCM1808,PASS,v4.75_r5/PWR_SIM05V_01.raw
+mcp6022_min,v4.75_r5,4.62892,V,2.5..5.5,PASS,v4.75_r5/PWR_SIM05V_01.raw
+dc_analytic_max_error,v5_r1,1.0126456979620002e-06,V,<=10e-6,PASS,v5_r1/PWR_SIM05V_01.raw
+static_min,v5_r1,4.97075,V,4.5..5.5 PCM1808,PASS,v5_r1/PWR_SIM05V_01.raw
+pulse_min,v5_r1,4.95881,V,4.5..5.5 PCM1808,PASS,v5_r1/PWR_SIM05V_01.raw
+mcp6022_min,v5_r1,4.95881,V,2.5..5.5,PASS,v5_r1/PWR_SIM05V_01.raw
+dc_analytic_max_error,v5_r2,4.6471389874014335e-06,V,<=10e-6,PASS,v5_r2/PWR_SIM05V_01.raw
+static_min,v5_r2,4.95655,V,4.5..5.5 PCM1808,PASS,v5_r2/PWR_SIM05V_01.raw
+pulse_min,v5_r2,4.93881,V,4.5..5.5 PCM1808,PASS,v5_r2/PWR_SIM05V_01.raw
+mcp6022_min,v5_r2,4.93881,V,2.5..5.5,PASS,v5_r2/PWR_SIM05V_01.raw
+dc_analytic_max_error,v5_r3,2.9901929909925684e-07,V,<=10e-6,PASS,v5_r3/PWR_SIM05V_01.raw
+static_min,v5_r3,4.94236,V,4.5..5.5 PCM1808,PASS,v5_r3/PWR_SIM05V_01.raw
+pulse_min,v5_r3,4.91882,V,4.5..5.5 PCM1808,PASS,v5_r3/PWR_SIM05V_01.raw
+mcp6022_min,v5_r3,4.91882,V,2.5..5.5,PASS,v5_r3/PWR_SIM05V_01.raw
+dc_analytic_max_error,v5_r4,3.826042011212394e-06,V,<=10e-6,PASS,v5_r4/PWR_SIM05V_01.raw
+static_min,v5_r4,4.92817,V,4.5..5.5 PCM1808,PASS,v5_r4/PWR_SIM05V_01.raw
+pulse_min,v5_r4,4.89883,V,4.5..5.5 PCM1808,PASS,v5_r4/PWR_SIM05V_01.raw
+mcp6022_min,v5_r4,4.89883,V,2.5..5.5,PASS,v5_r4/PWR_SIM05V_01.raw
+dc_analytic_max_error,v5_r5,4.065858044910442e-06,V,<=10e-6,PASS,v5_r5/PWR_SIM05V_01.raw
+static_min,v5_r5,4.91397,V,4.5..5.5 PCM1808,PASS,v5_r5/PWR_SIM05V_01.raw
+pulse_min,v5_r5,4.87885,V,4.5..5.5 PCM1808,PASS,v5_r5/PWR_SIM05V_01.raw
+mcp6022_min,v5_r5,4.87885,V,2.5..5.5,PASS,v5_r5/PWR_SIM05V_01.raw
+dc_analytic_max_error,v5.25_r1,4.734702324427076e-06,V,<=10e-6,PASS,v5.25_r1/PWR_SIM05V_01.raw
+static_min,v5.25_r1,5.22073,V,4.5..5.5 PCM1808,PASS,v5.25_r1/PWR_SIM05V_01.raw
+pulse_min,v5.25_r1,5.20878,V,4.5..5.5 PCM1808,PASS,v5.25_r1/PWR_SIM05V_01.raw
+mcp6022_min,v5.25_r1,5.20878,V,2.5..5.5,PASS,v5.25_r1/PWR_SIM05V_01.raw
+dc_analytic_max_error,v5.25_r2,3.5970096581294797e-06,V,<=10e-6,PASS,v5.25_r2/PWR_SIM05V_01.raw
+static_min,v5.25_r2,5.20652,V,4.5..5.5 PCM1808,PASS,v5.25_r2/PWR_SIM05V_01.raw
+pulse_min,v5.25_r2,5.18877,V,4.5..5.5 PCM1808,PASS,v5.25_r2/PWR_SIM05V_01.raw
+mcp6022_min,v5.25_r2,5.18877,V,2.5..5.5,PASS,v5.25_r2/PWR_SIM05V_01.raw
+dc_analytic_max_error,v5.25_r3,1.0387191400340612e-06,V,<=10e-6,PASS,v5.25_r3/PWR_SIM05V_01.raw
+static_min,v5.25_r3,5.19231,V,4.5..5.5 PCM1808,PASS,v5.25_r3/PWR_SIM05V_01.raw
+pulse_min,v5.25_r3,5.16877,V,4.5..5.5 PCM1808,PASS,v5.25_r3/PWR_SIM05V_01.raw
+mcp6022_min,v5.25_r3,5.16877,V,2.5..5.5,PASS,v5.25_r3/PWR_SIM05V_01.raw
+dc_analytic_max_error,v5.25_r4,2.9399561913834305e-06,V,<=10e-6,PASS,v5.25_r4/PWR_SIM05V_01.raw
+static_min,v5.25_r4,5.1781,V,4.5..5.5 PCM1808,PASS,v5.25_r4/PWR_SIM05V_01.raw
+pulse_min,v5.25_r4,5.14877,V,4.5..5.5 PCM1808,PASS,v5.25_r4/PWR_SIM05V_01.raw
+mcp6022_min,v5.25_r4,5.14877,V,2.5..5.5,PASS,v5.25_r4/PWR_SIM05V_01.raw
+dc_analytic_max_error,v5.25_r5,1.661196657565256e-06,V,<=10e-6,PASS,v5.25_r5/PWR_SIM05V_01.raw
+static_min,v5.25_r5,5.1639,V,4.5..5.5 PCM1808,PASS,v5.25_r5/PWR_SIM05V_01.raw
+pulse_min,v5.25_r5,5.12877,V,4.5..5.5 PCM1808,PASS,v5.25_r5/PWR_SIM05V_01.raw
+mcp6022_min,v5.25_r5,5.12877,V,2.5..5.5,PASS,v5.25_r5/PWR_SIM05V_01.raw
+dc_analytic_max_error,ron120m,9.389126915948509e-07,V,<=10e-6,PASS,ron120m/PWR_SIM05V_01.raw
+static_min,ron120m,4.6632,V,4.5..5.5 PCM1808,PASS,ron120m/PWR_SIM05V_01.raw
+pulse_min,ron120m,4.62772,V,4.5..5.5 PCM1808,PASS,ron120m/PWR_SIM05V_01.raw
+mcp6022_min,ron120m,4.62772,V,2.5..5.5,PASS,ron120m/PWR_SIM05V_01.raw
+dc_analytic_max_error,c50pct,3.151493787391683e-07,V,<=10e-6,PASS,c50pct/PWR_SIM05V_01.raw
+static_min,c50pct,4.66405,V,4.5..5.5 PCM1808,PASS,c50pct/PWR_SIM05V_01.raw
+pulse_min,c50pct,4.62892,V,4.5..5.5 PCM1808,PASS,c50pct/PWR_SIM05V_01.raw
+mcp6022_min,c50pct,4.62892,V,2.5..5.5,PASS,c50pct/PWR_SIM05V_01.raw
+dc_analytic_max_error,fuse20ohm_stress,4.456397413754587e-06,V,<=10e-6,PASS,fuse20ohm_stress/PWR_SIM05V_01.raw
+static_min,fuse20ohm_stress,4.45153,V,4.5..5.5 PCM1808,FAIL,fuse20ohm_stress/PWR_SIM05V_01.raw
+pulse_min,fuse20ohm_stress,4.33137,V,4.5..5.5 PCM1808,FAIL,fuse20ohm_stress/PWR_SIM05V_01.raw
+mcp6022_min,fuse20ohm_stress,4.33137,V,2.5..5.5,PASS,fuse20ohm_stress/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_v4.75_r3.3,4.018004075234671e-06,V,<=10e-6,PASS,wire1_v4.75_r3.3/PWR_SIM05V_01.raw
+static_min,wire1_v4.75_r3.3,4.68816,V,4.5..5.5 PCM1808,PASS,wire1_v4.75_r3.3/PWR_SIM05V_01.raw
+pulse_min,wire1_v4.75_r3.3,4.66288,V,4.5..5.5 PCM1808,PASS,wire1_v4.75_r3.3/PWR_SIM05V_01.raw
+mcp6022_min,wire1_v4.75_r3.3,4.66288,V,2.5..5.5,PASS,wire1_v4.75_r3.3/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_v4.75_r3.3,7.200000000029405e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v4.75_r3.3/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_v4.75_r3.3,7.999996702690026e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v4.75_r3.3/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_v4.75_r3.5,2.529023372943584e-07,V,<=10e-6,PASS,wire1_v4.75_r3.5/PWR_SIM05V_01.raw
+static_min,wire1_v4.75_r3.5,4.68532,V,4.5..5.5 PCM1808,PASS,wire1_v4.75_r3.5/PWR_SIM05V_01.raw
+pulse_min,wire1_v4.75_r3.5,4.65888,V,4.5..5.5 PCM1808,PASS,wire1_v4.75_r3.5/PWR_SIM05V_01.raw
+mcp6022_min,wire1_v4.75_r3.5,4.65888,V,2.5..5.5,PASS,wire1_v4.75_r3.5/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_v4.75_r3.5,7.200000000029405e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v4.75_r3.5/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_v4.75_r3.5,7.999991540863505e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v4.75_r3.5/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_v4.75_r5,9.389126915948509e-07,V,<=10e-6,PASS,wire1_v4.75_r5/PWR_SIM05V_01.raw
+static_min,wire1_v4.75_r5,4.6632,V,4.5..5.5 PCM1808,PASS,wire1_v4.75_r5/PWR_SIM05V_01.raw
+pulse_min,wire1_v4.75_r5,4.62772,V,4.5..5.5 PCM1808,PASS,wire1_v4.75_r5/PWR_SIM05V_01.raw
+mcp6022_min,wire1_v4.75_r5,4.62772,V,2.5..5.5,PASS,wire1_v4.75_r5/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_v4.75_r5,0.00010399999999943788,V,abs<=0.002; khác tải divider,PASS,wire1_v4.75_r5/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_v4.75_r5,0.00011998338425467381,V,abs<=0.002; khác tải divider,PASS,wire1_v4.75_r5/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_v4.75_r15,1.5677510951661588e-06,V,<=10e-6,PASS,wire1_v4.75_r15/PWR_SIM05V_01.raw
+static_min,wire1_v4.75_r15,4.52233,V,4.5..5.5 PCM1808,PASS,wire1_v4.75_r15/PWR_SIM05V_01.raw
+pulse_min,wire1_v4.75_r15,4.42969,V,4.5..5.5 PCM1808,FAIL,wire1_v4.75_r15/PWR_SIM05V_01.raw
+mcp6022_min,wire1_v4.75_r15,4.42969,V,2.5..5.5,PASS,wire1_v4.75_r15/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_v4.75_r15,0.0003820000000001045,V,abs<=0.002; khác tải divider,PASS,wire1_v4.75_r15/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_v4.75_r15,0.0010256251776334935,V,abs<=0.002; khác tải divider,PASS,wire1_v4.75_r15/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_v5_r3.3,1.4938743344572458e-06,V,<=10e-6,PASS,wire1_v5_r3.3/PWR_SIM05V_01.raw
+static_min,wire1_v5_r3.3,4.9381,V,4.5..5.5 PCM1808,PASS,wire1_v5_r3.3/PWR_SIM05V_01.raw
+pulse_min,wire1_v5_r3.3,4.91282,V,4.5..5.5 PCM1808,PASS,wire1_v5_r3.3/PWR_SIM05V_01.raw
+mcp6022_min,wire1_v5_r3.3,4.91282,V,2.5..5.5,PASS,wire1_v5_r3.3/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_v5_r3.3,1.2000000000789157e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5_r3.3/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_v5_r3.3,1.9999967026507193e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5_r3.3/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_v5_r3.5,2.760090699105433e-06,V,<=10e-6,PASS,wire1_v5_r3.5/PWR_SIM05V_01.raw
+static_min,wire1_v5_r3.5,4.93526,V,4.5..5.5 PCM1808,PASS,wire1_v5_r3.5/PWR_SIM05V_01.raw
+pulse_min,wire1_v5_r3.5,4.90883,V,4.5..5.5 PCM1808,PASS,wire1_v5_r3.5/PWR_SIM05V_01.raw
+mcp6022_min,wire1_v5_r3.5,4.90883,V,2.5..5.5,PASS,wire1_v5_r3.5/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_v5_r3.5,1.2000000000789157e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5_r3.5/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_v5_r3.5,2.9999915408751576e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5_r3.5/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_v5_r5,2.5844891471393794e-06,V,<=10e-6,PASS,wire1_v5_r5/PWR_SIM05V_01.raw
+static_min,wire1_v5_r5,4.91312,V,4.5..5.5 PCM1808,PASS,wire1_v5_r5/PWR_SIM05V_01.raw
+pulse_min,wire1_v5_r5,4.87765,V,4.5..5.5 PCM1808,PASS,wire1_v5_r5/PWR_SIM05V_01.raw
+mcp6022_min,wire1_v5_r5,4.87765,V,2.5..5.5,PASS,wire1_v5_r5/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_v5_r5,2.3999999999801958e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5_r5/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_v5_r5,4.998338425465931e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5_r5/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_v5_r15,9.788240040720098e-07,V,<=10e-6,PASS,wire1_v5_r15/PWR_SIM05V_01.raw
+static_min,wire1_v5_r15,4.77213,V,4.5..5.5 PCM1808,PASS,wire1_v5_r15/PWR_SIM05V_01.raw
+pulse_min,wire1_v5_r15,4.67949,V,4.5..5.5 PCM1808,PASS,wire1_v5_r15/PWR_SIM05V_01.raw
+mcp6022_min,wire1_v5_r15,4.67949,V,2.5..5.5,PASS,wire1_v5_r15/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_v5_r15,0.00018199999999968242,V,abs<=0.002; khác tải divider,PASS,wire1_v5_r15/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_v5_r15,0.0003293184522332737,V,abs<=0.002; khác tải divider,PASS,wire1_v5_r15/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_v5.25_r3.3,2.994247253695903e-06,V,<=10e-6,PASS,wire1_v5.25_r3.3/PWR_SIM05V_01.raw
+static_min,wire1_v5.25_r3.3,5.18805,V,4.5..5.5 PCM1808,PASS,wire1_v5.25_r3.3/PWR_SIM05V_01.raw
+pulse_min,wire1_v5.25_r3.3,5.16277,V,4.5..5.5 PCM1808,PASS,wire1_v5.25_r3.3/PWR_SIM05V_01.raw
+mcp6022_min,wire1_v5.25_r3.3,5.16277,V,2.5..5.5,PASS,wire1_v5.25_r3.3/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_v5.25_r3.3,-3.799999999998249e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5.25_r3.3/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_v5.25_r3.3,-3.0000032973376278e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5.25_r3.3/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_v5.25_r3.5,4.2269162623398415e-06,V,<=10e-6,PASS,wire1_v5.25_r3.5/PWR_SIM05V_01.raw
+static_min,wire1_v5.25_r3.5,5.18521,V,4.5..5.5 PCM1808,PASS,wire1_v5.25_r3.5/PWR_SIM05V_01.raw
+pulse_min,wire1_v5.25_r3.5,5.15877,V,4.5..5.5 PCM1808,PASS,wire1_v5.25_r3.5/PWR_SIM05V_01.raw
+mcp6022_min,wire1_v5.25_r3.5,5.15877,V,2.5..5.5,PASS,wire1_v5.25_r3.5/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_v5.25_r3.5,-3.799999999998249e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5.25_r3.5/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_v5.25_r3.5,-3.0000084591641496e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5.25_r3.5/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_v5.25_r5,3.8921090146359916e-06,V,<=10e-6,PASS,wire1_v5.25_r5/PWR_SIM05V_01.raw
+static_min,wire1_v5.25_r5,5.16305,V,4.5..5.5 PCM1808,PASS,wire1_v5.25_r5/PWR_SIM05V_01.raw
+pulse_min,wire1_v5.25_r5,5.12757,V,4.5..5.5 PCM1808,PASS,wire1_v5.25_r5/PWR_SIM05V_01.raw
+mcp6022_min,wire1_v5.25_r5,5.12757,V,2.5..5.5,PASS,wire1_v5.25_r5/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_v5.25_r5,-4.600000000021254e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5.25_r5/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_v5.25_r5,-3.0016615744976605e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5.25_r5/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_v5.25_r15,5.52207576914876e-07,V,<=10e-6,PASS,wire1_v5.25_r15/PWR_SIM05V_01.raw
+static_min,wire1_v5.25_r15,5.02193,V,4.5..5.5 PCM1808,PASS,wire1_v5.25_r15/PWR_SIM05V_01.raw
+pulse_min,wire1_v5.25_r15,4.92929,V,4.5..5.5 PCM1808,PASS,wire1_v5.25_r15/PWR_SIM05V_01.raw
+mcp6022_min,wire1_v5.25_r15,4.92929,V,2.5..5.5,PASS,wire1_v5.25_r15/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_v5.25_r15,-1.7999999999851468e-05,V,abs<=0.002; khác tải divider,PASS,wire1_v5.25_r15/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_v5.25_r15,0.00012931845223285166,V,abs<=0.002; khác tải divider,PASS,wire1_v5.25_r15/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_hot_100us,9.389126915948509e-07,V,<=10e-6,PASS,wire1_hot_100us/PWR_SIM05V_01.raw
+static_min,wire1_hot_100us,4.6632,V,4.5..5.5 PCM1808,PASS,wire1_hot_100us/PWR_SIM05V_01.raw
+pulse_min,wire1_hot_100us,4.63583,V,4.5..5.5 PCM1808,PASS,wire1_hot_100us/PWR_SIM05V_01.raw
+mcp6022_min,wire1_hot_100us,4.63583,V,2.5..5.5,PASS,wire1_hot_100us/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_hot_100us,0.00010399999999943788,V,abs<=0.002; khác tải divider,PASS,wire1_hot_100us/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_hot_100us,-0.00014367019974681483,V,abs<=0.002; khác tải divider,PASS,wire1_hot_100us/PWR_SIM05V_01.raw
+dc_analytic_max_error,wire1_legacy_100us,1.5677510951661588e-06,V,<=10e-6,PASS,wire1_legacy_100us/PWR_SIM05V_01.raw
+static_min,wire1_legacy_100us,4.52233,V,4.5..5.5 PCM1808,PASS,wire1_legacy_100us/PWR_SIM05V_01.raw
+pulse_min,wire1_legacy_100us,4.48237,V,4.5..5.5 PCM1808,FAIL,wire1_legacy_100us/PWR_SIM05V_01.raw
+mcp6022_min,wire1_legacy_100us,4.48237,V,2.5..5.5,PASS,wire1_legacy_100us/PWR_SIM05V_01.raw
+xcheck_static_min_delta,wire1_legacy_100us,0.0003820000000001045,V,abs<=0.002; khác tải divider,PASS,wire1_legacy_100us/PWR_SIM05V_01.raw
+xcheck_pulse_min_delta,wire1_legacy_100us,0.00021963773805033782,V,abs<=0.002; khác tải divider,PASS,wire1_legacy_100us/PWR_SIM05V_01.raw

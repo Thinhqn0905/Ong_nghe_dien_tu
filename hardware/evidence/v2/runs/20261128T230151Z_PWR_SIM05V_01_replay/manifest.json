@@ -1,0 +1,1693 @@
+{
+  "run_id": "20261128T230151Z_PWR_SIM05V_01_replay",
+  "test_id": "PWR_SIM05V_01",
+  "evidence_level": "MODEL_SIM",
+  "started_utc": "2026-11-28T23:01:51.796545+00:00",
+  "command": [
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\simulation\\python\\power_v2\\j6_5v.py",
+    "--case",
+    "replay"
+  ],
+  "tool": {
+    "python": "3.10.11",
+    "numpy": "2.0.2",
+    "matplotlib": "3.10.8",
+    "ltspice": "24.0.12.0"
+  },
+  "baseline_commit": "86d2d5838d7c2b8e546b7678cf0e9d0d9d1c076f",
+  "inputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\simulation\\python\\power_v2\\j6_5v.py",
+      "sha256": "35b5fb0252f28266722d0a25e7edae07fb367e307be071842c36483b0faf742f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\simulation\\ltspice\\power_v2\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\hardware\\schematic\\stethoscope_v1\\stethoscope_v1.net",
+      "sha256": "25ba98137fc563cdc81df6fdd8a405b95b12d17c99b4c419412db190e33e7837"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\hardware\\schematic\\analog_v2\\analog_v2.net",
+      "sha256": "9218b2c55998ea3847f44acb69865b0ad9be8bcb7d407507644dec2603943dc0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\hardware\\handoff\\07_bom.csv",
+      "sha256": "23cc55d79795d0c19dac1700a63be6e43f5ea5667e1b103b326ea8a5323008e6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\docs\\v2\\power\\power_tree.md",
+      "sha256": "62d80baa0285253b65bb50d69f6197af138bb472ff19b9b3e0ccb34f5b245bde"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\decisions\\DECISIONS.md",
+      "sha256": "977a25d44ebb1dfac8e8a69c5de474f1d242002d2420594d58fe3194a5a8ad87"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\docs\\02_output_contract.md",
+      "sha256": "c336f42b65175f84a27742b52c8478b1fb85d3bfd1634f69f1fc93eb79e7d252"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\simulation\\ltspice\\tools\\run.py",
+      "sha256": "6e74d8b84b040498cfb01d06fcbc7991cd0e55e14679209ebb3d8ea35be7e1ef"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\hardware\\schematic\\stethoscope_v1\\check_netlist.py",
+      "sha256": "325633dd02eca148218212e72aed627125cc04f6dfe7562bddca9bf7a76e31f8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\hardware\\schematic\\stethoscope_v1\\generate.py",
+      "sha256": "af0fed8f85983963008109881399fd7f9f34ec00a726cb1d4ed5b73f97bb8e24"
+    },
+    {
+      "path": "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "sha256": "17f5efb978c0df2e164328b7352801fdc1ed0225827e41669bd9da25893fe96d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\simulation\\python\\xcheck_5v\\run.py",
+      "sha256": "6c64118bd178c3e6a45e51d8bfb50a8fa0a33a08e2aa7d93c899fb59e4c937bc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\docs\\v2\\power\\f1_selection.md",
+      "sha256": "c260752b2a27c726d085929705ba16071584f375a8f4a3ba02c790b597696bfb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\reports\\handoff\\v2_w2-xcheck-5v.md",
+      "sha256": "02c851cc6c555c7eb6d88c7f9af95ee2f3b222812e55710c495d4edf22343148"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\Bourns_MF-NSMF_v2-w2-f1-select.pdf",
+      "sha256": "1e98bb9b863b43db0264681e6fd7683c0ecd033b63683fd8e3d7cab3e9c69bcb",
+      "url": "https://www.bourns.com/docs/product-datasheets/mf-nsmf.pdf",
+      "revision_pages": "Rev AF 09/26, tr. 1 R1max, tr. 3 derating Ihold",
+      "accessed_utc": "2026-11-28T23:01:51.245650+00:00",
+      "reuse": "PDF local"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\AO3401A.pdf",
+      "sha256": "0d8e3261ae280e007b5837fff60c55142f2d92af71edc4d02aee6f7a760a785c",
+      "url": "https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf",
+      "revision_pages": "Rev 3.1, 2023-12, tr. 1–3",
+      "accessed_utc": "2026-11-28T23:01:51.247650+00:00",
+      "reuse": "PDF local"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\PCM1808_SLES177B.pdf",
+      "sha256": "4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547",
+      "url": "https://www.ti.com/lit/ds/symlink/pcm1808.pdf",
+      "revision_pages": "SLES177B, tr. 4 §6.3, tr. 6 §6.5, tr. 19 Hình 26",
+      "accessed_utc": "2026-11-28T23:01:51.250650+00:00",
+      "reuse": "PDF local"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\MCP6022_DS20001685F.pdf",
+      "sha256": "628caaef3fbc5d8a00edb0cccbd612ca2a24b15a27b2446b78fc7906cd061738",
+      "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf",
+      "revision_pages": "DS20001685F, tr. 3 §1",
+      "accessed_utc": "2026-11-28T23:01:51.253650+00:00",
+      "reuse": "PDF local"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-review-5v\\simulation\\ltspice\\power_v2\\PWR_SIM05V_01.cir",
+      "sha256": "5bcb6eb4c7ce68fe06163114f2ca95176c601aa698be04434c40ecd49a3a3c38"
+    }
+  ],
+  "parameters": {
+    "cases": {
+      "v4.75_r1": {
+        "VIN": 4.75,
+        "RFUSE": 1,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v4.75_r2": {
+        "VIN": 4.75,
+        "RFUSE": 2,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v4.75_r3": {
+        "VIN": 4.75,
+        "RFUSE": 3,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v4.75_r4": {
+        "VIN": 4.75,
+        "RFUSE": 4,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v4.75_r5": {
+        "VIN": 4.75,
+        "RFUSE": 5,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v5_r1": {
+        "VIN": 5,
+        "RFUSE": 1,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v5_r2": {
+        "VIN": 5,
+        "RFUSE": 2,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v5_r3": {
+        "VIN": 5,
+        "RFUSE": 3,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v5_r4": {
+        "VIN": 5,
+        "RFUSE": 4,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v5_r5": {
+        "VIN": 5,
+        "RFUSE": 5,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v5.25_r1": {
+        "VIN": 5.25,
+        "RFUSE": 1,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v5.25_r2": {
+        "VIN": 5.25,
+        "RFUSE": 2,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v5.25_r3": {
+        "VIN": 5.25,
+        "RFUSE": 3,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v5.25_r4": {
+        "VIN": 5.25,
+        "RFUSE": 4,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "v5.25_r5": {
+        "VIN": 5.25,
+        "RFUSE": 5,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "ron120m": {
+        "VIN": 4.75,
+        "RFUSE": 5,
+        "RON": 0.12,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "c50pct": {
+        "VIN": 4.75,
+        "RFUSE": 5,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 0.5,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "fuse20ohm_stress": {
+        "VIN": 4.75,
+        "RFUSE": 20,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_v4.75_r3.3": {
+        "VIN": 4.75,
+        "RFUSE": 3.3,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_v4.75_r3.5": {
+        "VIN": 4.75,
+        "RFUSE": 3.5,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_v4.75_r5": {
+        "VIN": 4.75,
+        "RFUSE": 5,
+        "RON": 0.12,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_v4.75_r15": {
+        "VIN": 4.75,
+        "RFUSE": 15,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_v5_r3.3": {
+        "VIN": 5,
+        "RFUSE": 3.3,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_v5_r3.5": {
+        "VIN": 5,
+        "RFUSE": 3.5,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_v5_r5": {
+        "VIN": 5,
+        "RFUSE": 5,
+        "RON": 0.12,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_v5_r15": {
+        "VIN": 5,
+        "RFUSE": 15,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_v5.25_r3.3": {
+        "VIN": 5.25,
+        "RFUSE": 3.3,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_v5.25_r3.5": {
+        "VIN": 5.25,
+        "RFUSE": 3.5,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_v5.25_r5": {
+        "VIN": 5.25,
+        "RFUSE": 5,
+        "RON": 0.12,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_v5.25_r15": {
+        "VIN": 5.25,
+        "RFUSE": 15,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.001
+      },
+      "wire1_hot_100us": {
+        "VIN": 4.75,
+        "RFUSE": 5,
+        "RON": 0.12,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.0001
+      },
+      "wire1_legacy_100us": {
+        "VIN": 4.75,
+        "RFUSE": 15,
+        "RON": 0.06,
+        "RWIRE": 1,
+        "CSCALE": 1,
+        "ISTEP": 0.0058,
+        "TRISE": 1e-05,
+        "PWIDTH": 0.0001
+      }
+    },
+    "units": {
+      "VIN": "V",
+      "RFUSE": "ohm",
+      "RON": "ohm",
+      "RWIRE": "ohm",
+      "CSCALE": "ratio",
+      "ISTEP": "A",
+      "TRISE": "s",
+      "PWIDTH": "s"
+    }
+  },
+  "assumptions": [
+    "F1 MF-NSMF020X-2: R1max 3,3 Ω @23 °C; ≤3,5/≤5 Ω @25/60 °C chờ đo. R cố định, không nhiệt/trip.",
+    "Q2 behavioral: 60 mΩ ở -5 V dùng max tại -4,5 V/25 °C; không mô phỏng SOA/nhiệt.",
+    "Ciss/Coss/Crss là typ ở -15 V/1 MHz; diode và chuyển tiếp conductance là giả định.",
+    "Nguồn áp lý tưởng và R dây cố định; bỏ qua current limit/ESL/contact bounce/ESR; inrush chỉ là độ nhạy.",
+    "R vòng dây 1 Ω theo tiêu chí D-V2-16, chia đều trước/sau F1/Q2.",
+    "Tải 14,2→20 mA là phân bổ power tree, chưa có trace A1/16 kHz slave.",
+    "Đảo cực cả tụ hết điện và còn gần 5 V; nạp 5 V/ngắt 20 µs/cắm ngược, tiếp điểm 1 mΩ, nguồn giữ áp âm lý tưởng.",
+    "Chưa có clamp IC, backfeed 3V3/I²S, động học CC hoặc nhiệt/trip PTC; cần trace bench."
+  ],
+  "limitations": [
+    "F1 MF-NSMF020X-2: R1max 3,3 Ω @23 °C; ≤3,5/≤5 Ω @25/60 °C chờ đo. R cố định, không nhiệt/trip.",
+    "Q2 behavioral: 60 mΩ ở -5 V dùng max tại -4,5 V/25 °C; không mô phỏng SOA/nhiệt.",
+    "Ciss/Coss/Crss là typ ở -15 V/1 MHz; diode và chuyển tiếp conductance là giả định.",
+    "Nguồn áp lý tưởng và R dây cố định; bỏ qua current limit/ESL/contact bounce/ESR; inrush chỉ là độ nhạy.",
+    "R vòng dây 1 Ω theo tiêu chí D-V2-16, chia đều trước/sau F1/Q2.",
+    "Tải 14,2→20 mA là phân bổ power tree, chưa có trace A1/16 kHz slave.",
+    "Đảo cực cả tụ hết điện và còn gần 5 V; nạp 5 V/ngắt 20 µs/cắm ngược, tiếp điểm 1 mΩ, nguồn giữ áp âm lý tưởng.",
+    "Chưa có clamp IC, backfeed 3V3/I²S, động học CC hoặc nhiệt/trip PTC; cần trace bench."
+  ],
+  "outcome": "CONDITIONAL",
+  "ltspice_commands": [
+    {
+      "cwd": "v4.75_r1",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v4.75_r2",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v4.75_r3",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v4.75_r4",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v4.75_r5",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v5_r1",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v5_r2",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v5_r3",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v5_r4",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v5_r5",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v5.25_r1",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v5.25_r2",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v5.25_r3",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v5.25_r4",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "v5.25_r5",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "ron120m",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "c50pct",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "fuse20ohm_stress",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_v4.75_r3.3",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_v4.75_r3.5",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_v4.75_r5",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_v4.75_r15",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_v5_r3.3",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_v5_r3.5",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_v5_r5",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_v5_r15",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_v5.25_r3.3",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_v5.25_r3.5",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_v5.25_r5",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_v5.25_r15",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_hot_100us",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    },
+    {
+      "cwd": "wire1_legacy_100us",
+      "argv": [
+        "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+        "-b",
+        "-ascii",
+        "PWR_SIM05V_01.cir"
+      ]
+    }
+  ],
+  "results": {
+    "cases": 32,
+    "fail_metrics": 4,
+    "self_checks": "PASS; giữ FAIL F1 cũ, lỗi cố ý và đảo cực khi tụ tích điện"
+  },
+  "outputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\c50pct\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\c50pct\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\c50pct\\PWR_SIM05V_01.cir",
+      "sha256": "2fcfdf04b23fba5a2afad841a8a52c5ad2f41440f78ec3b5ba163429b86d2e0e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\c50pct\\PWR_SIM05V_01.log",
+      "sha256": "b9f40627f786605e9e388d4deecfe43f29ed315d31e456a0c7395720ae53251d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\c50pct\\PWR_SIM05V_01.op.raw",
+      "sha256": "edac06afe898914aaa4666ed05363fc754059598b8aa8a3992743e6e05b52250"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\c50pct\\PWR_SIM05V_01.raw",
+      "sha256": "d1713402b933b9133b01de76bdbb7a2e23259913fea11c34080fc08fb9d96885"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\c50pct\\waveform.csv",
+      "sha256": "e170adcc1fb6003a6dc589f74bae860a8af97cda4889ccc57d233dd41f2f6662"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\fuse20ohm_stress\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\fuse20ohm_stress\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\fuse20ohm_stress\\PWR_SIM05V_01.cir",
+      "sha256": "1190bae5f1156fad169383ff29aaf202688edc88c2b218945c3873d66548b3bf"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\fuse20ohm_stress\\PWR_SIM05V_01.log",
+      "sha256": "01b221c1a7fa61e2a5fa8a08405b6fa6ec3878ade47c93cc7d49c304e03cda6e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\fuse20ohm_stress\\PWR_SIM05V_01.op.raw",
+      "sha256": "23e96eedc07c1939c41e2e5842e93645f41f85e33c9bc0d49f3dd52436e119a7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\fuse20ohm_stress\\PWR_SIM05V_01.raw",
+      "sha256": "4609537bd8da8a1ca67e080bde119c9428e607eef30763a929e6b9923db5a430"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\fuse20ohm_stress\\waveform.csv",
+      "sha256": "fd37b1482d963797bc50a3dc9b2566322547213cdc94130bad614bfc42eeab78"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\metrics.csv",
+      "sha256": "239c12f12ac98d12555eafccaf2a112ddb4925f4d257813d9c87c8ab00298b58"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\result.pdf",
+      "sha256": "0bab68a841e5a60893ec5a427a9c2c1eef06536e7bf414744657107516cd251c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\result.png",
+      "sha256": "ae3acf2238cba6ca1b58938ae395bf5f949d0d21923953d2b62d4702f48d0471"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\ron120m\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\ron120m\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\ron120m\\PWR_SIM05V_01.cir",
+      "sha256": "1008c12daf3f83a8e7aae0a68a0af1fa340c0740a1e4fc3e063fa949a0814734"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\ron120m\\PWR_SIM05V_01.log",
+      "sha256": "f5c7b981360d3abe90704ab7986843c377bab5e86b737685a4fb905a418b1d8f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\ron120m\\PWR_SIM05V_01.op.raw",
+      "sha256": "f9ce65a183d0185e3795736b143952aae489e4fd412be0096eacfe20dd1f8eca"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\ron120m\\PWR_SIM05V_01.raw",
+      "sha256": "bdeccaa40238033d21250747b72a9fd614037f538e4a0c0a155aec114aa6bb50"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\ron120m\\waveform.csv",
+      "sha256": "73fa4150f877cd327a92e44213e42c328cf3c785411bd343d379f9b5c446a1e5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\run.log",
+      "sha256": "24dd5a316c9b3095f615acda2c4d85d4540d9b3120edbff73eda9fd6c24eacff"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\runner_snapshot.py",
+      "sha256": "35b5fb0252f28266722d0a25e7edae07fb367e307be071842c36483b0faf742f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\summary.csv",
+      "sha256": "4356804124bab9bcc4df9994771104290831ad521c37fe4006e2e88ce9e2a381"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r1\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r1\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r1\\PWR_SIM05V_01.cir",
+      "sha256": "083eae3c36a16abf318b1a15c9afe3031b467a9b6487365557357eb15fd3cc04"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r1\\PWR_SIM05V_01.log",
+      "sha256": "feca077f667e48c957ccd15c628a59efbce7306717d46f775ac85ce8fb58a204"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r1\\PWR_SIM05V_01.op.raw",
+      "sha256": "74e3dd6ed5ee5e1ca0702572615a60d86cbb0649e5131be7b5a76301bfa60d7a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r1\\PWR_SIM05V_01.raw",
+      "sha256": "15b9e1390e5e2b013c69c281467823c17448fb9e332114b02ff2ce22c140a7e6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r1\\waveform.csv",
+      "sha256": "99082958dc3b08d5f8f53d727001a77bc91b9feecb1412ae8f6c8afd8fbfcd52"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r2\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r2\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r2\\PWR_SIM05V_01.cir",
+      "sha256": "0a9342a9c24b22f176476b5335e64d54256e71a611c8573eb8997aeaf1c48323"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r2\\PWR_SIM05V_01.log",
+      "sha256": "c3aaedf11b48ec5ebedbd2af8de54bb206b8f66f19ea7b663550b5a06a738d2a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r2\\PWR_SIM05V_01.op.raw",
+      "sha256": "e7896d64cfd5f28f87f25083012a20efb5424b1164c69cc318f84c103791ba4e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r2\\PWR_SIM05V_01.raw",
+      "sha256": "acdefb9bf887107d153247db8c8617eeb5337487d1aa9b710d8e80f8656fd1a0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r2\\waveform.csv",
+      "sha256": "1f4d7cb1598cc2cb8283dec7e4f37e79d605ef2ae02db314504ee18a863072e8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r3\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r3\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r3\\PWR_SIM05V_01.cir",
+      "sha256": "b680de3ef41ac4d50c4b5b26a1e77ccdb834697b36496b837ed31f984bc59427"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r3\\PWR_SIM05V_01.log",
+      "sha256": "be7c0b95831393edd49f162a6a0fcd6e450593e6d9bc4d9a9994da3010fb1c0f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r3\\PWR_SIM05V_01.op.raw",
+      "sha256": "d2a49eadb443f87282ed24c0067b12b8991a892cba4582cbd7c3343299e6d825"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r3\\PWR_SIM05V_01.raw",
+      "sha256": "46a6169fcb2d68206c53be7041b22caa02acd12ed7df182096bbb58b1e6a75bb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r3\\waveform.csv",
+      "sha256": "4d210ecff2d8d094dbfbdabccfebba1f63b8c325a89b0a5448f08dfd17d0ca20"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r4\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r4\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r4\\PWR_SIM05V_01.cir",
+      "sha256": "b08f1c434e0ca58b76998866a1ba02dde30bd7dc930a086cab6d3d3f569a65ef"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r4\\PWR_SIM05V_01.log",
+      "sha256": "ff606c94eca474fea27c346b955d4c15a83ed9c4aa1f68d980e327ca0d4b79c8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r4\\PWR_SIM05V_01.op.raw",
+      "sha256": "73ff6703b2071c28fcc6e3a3cb0b7ecc80214265424d8653247f17e149306391"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r4\\PWR_SIM05V_01.raw",
+      "sha256": "c1d4bae3f0bdea8a34d1d145779fb4620dfff4a282f996d175338391539e71f7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r4\\waveform.csv",
+      "sha256": "47ed1f663217026c49bc5c1801cd194cb91222040b25202bc97be4260774b0f9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r5\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r5\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r5\\PWR_SIM05V_01.cir",
+      "sha256": "4eb00346524036277dde82f4bea8faf600c86320a29cbdc92330a0f3609f2b1c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r5\\PWR_SIM05V_01.log",
+      "sha256": "5a03ed50d0e36e6740eff5a9c2a2f5280b9794db733ff3b91bffd07dc9602281"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r5\\PWR_SIM05V_01.op.raw",
+      "sha256": "beba609177cc6f123cefb0abbca74b4d5daee4b1dcf258af4535eff49701198a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r5\\PWR_SIM05V_01.raw",
+      "sha256": "658b6578e49179586ce9e1f6a1f9a0f9ea2208d14f2bc4c09b5755b11c412f4c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v4.75_r5\\waveform.csv",
+      "sha256": "6a68b5919156442a4ea9e6f622738ced3f6dea6144757f49324e63150e71cbb4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r1\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r1\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r1\\PWR_SIM05V_01.cir",
+      "sha256": "59a996306c55bb5e351b52685fb1484d3b2b59a3b895e1e400f129ee04ac0db9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r1\\PWR_SIM05V_01.log",
+      "sha256": "656a01f8538a9905e035ae8883973b7b50ecdc29ccdb443b9b869b73fc4a97a9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r1\\PWR_SIM05V_01.op.raw",
+      "sha256": "292b6f8dab14b79d69d0d4a78fea95871b5d4231da64f90ce10ce8f20fa0cb1a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r1\\PWR_SIM05V_01.raw",
+      "sha256": "be70e983ca4bf680898bce090647ef5dbebb6ff38485f2e0e0190674d7d20935"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r1\\waveform.csv",
+      "sha256": "17bda779b9ff709050fe05cf057e5687f4d2d58fb9eb0f8e7ec6e8bbf92cb439"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r2\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r2\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r2\\PWR_SIM05V_01.cir",
+      "sha256": "4fc70ff1dc6ed912492e58eeae7e9932ab79bbcaf3a2be73936fcb25bea870ae"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r2\\PWR_SIM05V_01.log",
+      "sha256": "db24bebe276b4b9904de10f65c933e1d0a4a10c07a1b03781bcd1251a2d627b2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r2\\PWR_SIM05V_01.op.raw",
+      "sha256": "58c5991539e46967a02fecaaad1fd7d08ba30cb726d0367a6a4f850cb0f644d4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r2\\PWR_SIM05V_01.raw",
+      "sha256": "ebdeb311c479b4e1e33016dc471102d2613362b19172612ae1790347aa6c404b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r2\\waveform.csv",
+      "sha256": "5aec8891c82a7d410529be4de7391d8604e7d4e8311f1d12841d4cca506d158b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r3\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r3\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r3\\PWR_SIM05V_01.cir",
+      "sha256": "054999b009b6fbbb91e74279c770f7ad81ca19f357aa655bc96ee51420f29acb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r3\\PWR_SIM05V_01.log",
+      "sha256": "daa92c15f5536b68cf981debba11a522fa060cecaf1a192b95fe4a8fe4d78663"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r3\\PWR_SIM05V_01.op.raw",
+      "sha256": "3bbedfbc5909bc5966ee205a79a0eaaa4c12edfe0137495a615a70b2b20d2198"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r3\\PWR_SIM05V_01.raw",
+      "sha256": "63677304816bbcdf3f37e3777383cbf267e8c74f32046df6991529f20e97691e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r3\\waveform.csv",
+      "sha256": "47b85b4c4b52ce204548284b7ce13e0eb62ab8feaebdb9c3eda7201e43a6dc50"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r4\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r4\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r4\\PWR_SIM05V_01.cir",
+      "sha256": "0493b411322769ffa8d65391f09d9e9af58fab6d59e7849ff88a30e60135b25d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r4\\PWR_SIM05V_01.log",
+      "sha256": "4cb0a3b814861932dc001655e3ccfcc9cf03c3a16104cb923c4ac6547a0f9c63"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r4\\PWR_SIM05V_01.op.raw",
+      "sha256": "5ee0b14fd2ab87f22bb34775f8e35df9d836f3f2df280e7930629eae5425b6f6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r4\\PWR_SIM05V_01.raw",
+      "sha256": "f612222b05a85edeba96f6b833a1c7241528587fc9b78724de03cf56d5295e29"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r4\\waveform.csv",
+      "sha256": "e5d81a2216da16fa7360790ac7b2c944ec53dece4b267c3b08fb635fc50dd42c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r5\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r5\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r5\\PWR_SIM05V_01.cir",
+      "sha256": "e648dbe6ce843ed01947f50e9f2b4b4e3c63666a8445def58f9147433d365c44"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r5\\PWR_SIM05V_01.log",
+      "sha256": "380c7d5cb54c61cdef36e05929937cb1e861bc103230c54c34b2edbe42ac85c5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r5\\PWR_SIM05V_01.op.raw",
+      "sha256": "3d823668532c1b84b96284a2b549ca1832668a2975314581c2d101b8bb0c3fb9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r5\\PWR_SIM05V_01.raw",
+      "sha256": "4ba43125381c6d0b84110360b8477d8b51714d238c8409b4681db9d836e6d4e4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5.25_r5\\waveform.csv",
+      "sha256": "d53d4b88422c6a2697249092388419bbd1443f21c3ab6ad33629c08e3ed683e4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r1\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r1\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r1\\PWR_SIM05V_01.cir",
+      "sha256": "ff560790bc9df013b4648e270131057b8cb0919903938fc535766797e1f856ce"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r1\\PWR_SIM05V_01.log",
+      "sha256": "7ad6115eba990a0096fcf131a563cc58b8ff720cfec21ca7dea1c6b94a0d621a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r1\\PWR_SIM05V_01.op.raw",
+      "sha256": "cead1ddba7d5e4d486f9e55abf6b858ca4c21e60929256e5f6a74c41047a3d35"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r1\\PWR_SIM05V_01.raw",
+      "sha256": "45254688ba2f3a4232fbc58c398e613105deeb44fd1f83f1bd480e6faa435790"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r1\\waveform.csv",
+      "sha256": "216e92a35fd168216106d37bec2dc628a7f3856c4978347d8db30b228f15bbc2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r2\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r2\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r2\\PWR_SIM05V_01.cir",
+      "sha256": "1fa8dae1c523f16a9a0eb9fe0ab40391e49237ed4f73405282373d24374eb5de"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r2\\PWR_SIM05V_01.log",
+      "sha256": "307cff91c99ae32e5acf6ce6ef45b4e8a8fac49e1e21f59d01ae73fc0f313fd0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r2\\PWR_SIM05V_01.op.raw",
+      "sha256": "97e7ad0f5c6f8a3cbd063e0aba67259900acd5646ceff4015fc5d5518659f85d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r2\\PWR_SIM05V_01.raw",
+      "sha256": "8635ce66a74effdc64485fa054e27ff6ec0ab3a9b8ffb7eab6501c8af5f957dc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r2\\waveform.csv",
+      "sha256": "a2a7d21596240924dc31a766d8a2e029be6c7662d845a60ae1fc3ee5f867174a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r3\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r3\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r3\\PWR_SIM05V_01.cir",
+      "sha256": "32b23c86ef46a1e4fd23964f6d6c7b81201da7a859033704ddfe57cd4f35036b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r3\\PWR_SIM05V_01.log",
+      "sha256": "d2c58429c2ab5cba61efaf436f4a44665040760a9d4acb983c653cc4dfb945c7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r3\\PWR_SIM05V_01.op.raw",
+      "sha256": "8f4f29198f75d7c4018b05a466e6d1840f6161083c44713930b02ba8623df2f3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r3\\PWR_SIM05V_01.raw",
+      "sha256": "34b61e60227123fdc11ce3ca7dac771ea3ad61cd206522c9c63d28781793815d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r3\\waveform.csv",
+      "sha256": "dbb5127aad3dfcdccba74af0e1cea7ab1f45a774936bf954b19f859dc7da3a73"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r4\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r4\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r4\\PWR_SIM05V_01.cir",
+      "sha256": "f34ed3be34c7df5a97556284cd86e5fe9ae2c01a11c51ad44c07fdfab2be5e1b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r4\\PWR_SIM05V_01.log",
+      "sha256": "fb14bd4ac5fba004c5b4c17428a1c4e1156c4766a07aa2d09e560a7d9ae9d859"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r4\\PWR_SIM05V_01.op.raw",
+      "sha256": "b715aa096e2553781efdfdc198e36a5c4cd0d7f04f88ad2a8a51c5ae4420f0e2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r4\\PWR_SIM05V_01.raw",
+      "sha256": "17566d13138b7b598a29f94c4e67f3b5363c17732fd7b7431654dfa816eb3ca6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r4\\waveform.csv",
+      "sha256": "7ff60a67e930276d0df19155e4909f033a1909b1b7d0c68b3fbf30c262dbdb35"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r5\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r5\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r5\\PWR_SIM05V_01.cir",
+      "sha256": "5a5f838312faac7318238ea8b5c2ff1b1fdbd34116fba11053ce8f78c836ee1a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r5\\PWR_SIM05V_01.log",
+      "sha256": "5f4450c2e90ccad23846b23157dd8882448ecb72abb7642025c17dbf15a54da3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r5\\PWR_SIM05V_01.op.raw",
+      "sha256": "1a881cd8556b00e1df1063ce6b20c974139e01c54c956d0e715ce622eee39f66"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r5\\PWR_SIM05V_01.raw",
+      "sha256": "c7e9532834a227dc286fabd4f1065ee6788e8ac17cfe53c87898e536fbbd401e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\v5_r5\\waveform.csv",
+      "sha256": "bde29cc5aabdc72ccd8457b04b1634e09851d014a081ff83e7a933fa424fc2b1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_hot_100us\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_hot_100us\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_hot_100us\\PWR_SIM05V_01.cir",
+      "sha256": "d0360bbdad229d681ea73b259b7b7d930a85054dce3610066dffd5171c87502b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_hot_100us\\PWR_SIM05V_01.log",
+      "sha256": "d62600029b4bc820a3f85a5d84c7a06e3860dd74a8bf153fdcc63c6f111cceff"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_hot_100us\\PWR_SIM05V_01.op.raw",
+      "sha256": "8d7fb9bb6206706c59f6573d6f4850dfa7795f0b55d4a6dcfb1e6ff38cd1f639"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_hot_100us\\PWR_SIM05V_01.raw",
+      "sha256": "5be251c190f6be0dfd993748c11d4059d4114ff1f50b0e7789f68f0c154026a6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_hot_100us\\waveform.csv",
+      "sha256": "4724d99e9dffa5b9939493731544f55e523cfe34258bbe2799612b09d0448b2e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_legacy_100us\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_legacy_100us\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_legacy_100us\\PWR_SIM05V_01.cir",
+      "sha256": "94d15665c60cf6a661f82a3e30b92221758a31f154318463d7d95cc9c8505423"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_legacy_100us\\PWR_SIM05V_01.log",
+      "sha256": "0c9227e9b5f8bebb62e4bd86cb3cd0de22da26ebfd964e31c40ee0d33b18edf1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_legacy_100us\\PWR_SIM05V_01.op.raw",
+      "sha256": "b7d5957821ad748068fe6d5635313605f5ceda13fdb9c22422a62e0ccb748673"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_legacy_100us\\PWR_SIM05V_01.raw",
+      "sha256": "51b8a81b00f7233e035cebfff7007f516d8d961d375eb3961a95cc7e9d00af65"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_legacy_100us\\waveform.csv",
+      "sha256": "94ad0ae6d539daa20f5011d1c96649c6bbea23d200a5298ef70cc390e44fcdf9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r15\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r15\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r15\\PWR_SIM05V_01.cir",
+      "sha256": "6e10e12dc5ffc008152e1d787027a06a848de500ffb4d655e630d0c41889656b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r15\\PWR_SIM05V_01.log",
+      "sha256": "fd5e6b9bc52d7c15beea6c0b7b2456edc4628f77f008df5f70203adfe91a5d25"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r15\\PWR_SIM05V_01.op.raw",
+      "sha256": "d804a7872afd676aef28060083f74c87634ee854f8eff5732cf41d6172551e12"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r15\\PWR_SIM05V_01.raw",
+      "sha256": "85ad22e2d6b32ae89694fc54b2e25ab244a03a9a675a00c5052dcbd5cb497f89"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r15\\waveform.csv",
+      "sha256": "bd49625d226595fc6878da88061454cb3b134fcb5bc47f83ca65c211b9dc6956"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.3\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.3\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.3\\PWR_SIM05V_01.cir",
+      "sha256": "9b33c2aa36893568cbc8b188019745233080c5213ff5472eefa40f09fc1ffdf9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.3\\PWR_SIM05V_01.log",
+      "sha256": "657717dbfb1109154d9d55123a83ee0122f5f8cf74750ff00bb889a599a9bdad"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.3\\PWR_SIM05V_01.op.raw",
+      "sha256": "5ea2da85d51a94276ddd578af025a8fde41fd3a02dd5b06dffe15b31c0cc3079"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.3\\PWR_SIM05V_01.raw",
+      "sha256": "bdb71266304ab3f6442d31645ab4d6fdce123fc1192ac9bc7715c8b94791bc99"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.3\\waveform.csv",
+      "sha256": "d36679996f4d5d6a9cca3238f80605aa6deda6cf54cac739ca00b9eecff69c5c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.5\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.5\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.5\\PWR_SIM05V_01.cir",
+      "sha256": "3244a5ccacd0c286e073cb4e4a7560ccbbeed6df249344c410e1f47ab772bf3f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.5\\PWR_SIM05V_01.log",
+      "sha256": "3bb69e6a355e71a62a4886f994dc8e6af65ac0b840e4bcad0bae5114d5822365"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.5\\PWR_SIM05V_01.op.raw",
+      "sha256": "cdc6a59312b1f8ad84c1cc610f5d42e65ed59c8bb2241462dc84963d2999c724"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.5\\PWR_SIM05V_01.raw",
+      "sha256": "ca94b75493d229329888888d3f19f8e007963c35b96defa492802479db6ec36e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r3.5\\waveform.csv",
+      "sha256": "cf1f3dbc20096574b9a78e2611806d53542bb68d7e45eb183ced438a87637251"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r5\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r5\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r5\\PWR_SIM05V_01.cir",
+      "sha256": "1008c12daf3f83a8e7aae0a68a0af1fa340c0740a1e4fc3e063fa949a0814734"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r5\\PWR_SIM05V_01.log",
+      "sha256": "2898a31a5d12c11491651f0775b9bdf7f5720c704e062e7a23aa7595cbaabae0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r5\\PWR_SIM05V_01.op.raw",
+      "sha256": "0ab69ea36f9e3fa41ac3d70f118db09f3c9b8b94acc91d85b0a0b6a4496f04f9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r5\\PWR_SIM05V_01.raw",
+      "sha256": "00eb8f3944b8653505aa28e813240a45d1f941b8a3f1be553cee9571392120da"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v4.75_r5\\waveform.csv",
+      "sha256": "73fa4150f877cd327a92e44213e42c328cf3c785411bd343d379f9b5c446a1e5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r15\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r15\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r15\\PWR_SIM05V_01.cir",
+      "sha256": "7a1316d5565bb3e7f2864fb3e3f7873278d79f02671fa4ee02dd0e04796e9da9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r15\\PWR_SIM05V_01.log",
+      "sha256": "c282e115c42ae8c02f25af5b2179aaab3f53cdbe26ad04c33912636be55856be"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r15\\PWR_SIM05V_01.op.raw",
+      "sha256": "0f8278d01186602850f4b7fe4d4e2a5f1a38b42642425c1472f1fe7c88362198"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r15\\PWR_SIM05V_01.raw",
+      "sha256": "e2971611a231660c7d9c0926450f1d9fbccec454ca82dd26477d1add089c1ee7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r15\\waveform.csv",
+      "sha256": "cd7d1ca7ef651b7c6ee36f11786009365b01100653dc7dd47c89fc6cb1818d4a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.3\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.3\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.3\\PWR_SIM05V_01.cir",
+      "sha256": "c7580a5b97d80112aff61cef1937f336e682367fd00d3195e86ed3e53ff33f02"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.3\\PWR_SIM05V_01.log",
+      "sha256": "da8e8b3b6d14fd5b527b03d90c9d9e386d9f8a564c15d2239e2969a5cef5fafd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.3\\PWR_SIM05V_01.op.raw",
+      "sha256": "772f6f4be9ecc226ac89a95f8d895a52045b78a3ca6c6bd42182591cf996c3e0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.3\\PWR_SIM05V_01.raw",
+      "sha256": "0920a70570f6c5fe1c5389094485c18ea71e6b666f6cadfabcbc237cd7f17d3d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.3\\waveform.csv",
+      "sha256": "26951ce503b8e8fb8e63a95e1cdb059c365aeda18a395ce79d38f3748e4856db"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.5\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.5\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.5\\PWR_SIM05V_01.cir",
+      "sha256": "535546e9347ead5148102cb6fb5ee677d78582f60f81b19fdf0bdce0b329e19e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.5\\PWR_SIM05V_01.log",
+      "sha256": "b6ef955f367ac3800505600dc1f2beebb98e772ec9319fe5cccf6e2f0323f05f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.5\\PWR_SIM05V_01.op.raw",
+      "sha256": "eba75cec3594d15cb1d02535aaa8a848ae219bde4c05c98f692a360f0a5e712e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.5\\PWR_SIM05V_01.raw",
+      "sha256": "6b7047fbf9401b792e9226385a7753b13e5f4ed90889faf8fa1755a4b01ca9ce"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r3.5\\waveform.csv",
+      "sha256": "6c9cf534c3b974376e3ce6c0ba80d35e3799f2205b618020f4436e0c7b831b1f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r5\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r5\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r5\\PWR_SIM05V_01.cir",
+      "sha256": "48dd1ab38905184552a9d3dd7be7009120ebbc66365e09d82f576adfa14001cd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r5\\PWR_SIM05V_01.log",
+      "sha256": "c066f3a4b7fd4d709821d2deca0ab11e0cd36ef43f580d955367983a34455a2c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r5\\PWR_SIM05V_01.op.raw",
+      "sha256": "dcc1f48ecb198d1da8063e2e9b278f0080cd2adee87a3d53199e8d939856ee09"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r5\\PWR_SIM05V_01.raw",
+      "sha256": "dd58ecf9622a264511818d2c50eba3206a3004c377e927c038b6020cb2c1d5ce"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5.25_r5\\waveform.csv",
+      "sha256": "dd7e2af46798ab88abd4258c1d69c18c1f82774a4c6c4c63df270b25ced69422"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r15\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r15\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r15\\PWR_SIM05V_01.cir",
+      "sha256": "ae0eb280a065ee13420d46fbc1925e85e3dac4c094ce315357b88e7b4bf80312"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r15\\PWR_SIM05V_01.log",
+      "sha256": "d8670716342dbe650243fcd4b889b1f0c75e808a345513cb5e6e6cb4930ea966"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r15\\PWR_SIM05V_01.op.raw",
+      "sha256": "792a67f7eb27ee52de1916ac340947f174ace2eb0f78d10a48b23dd13221c99b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r15\\PWR_SIM05V_01.raw",
+      "sha256": "db036722a0dad8bdfefb992f04a12cb6ae0556ef2144a3c5ffc6e87b0ca51938"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r15\\waveform.csv",
+      "sha256": "1f5ad8c61fed60324fdb827082e5e3c877d60c13bb674d63b9d28b7890cd322d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.3\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.3\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.3\\PWR_SIM05V_01.cir",
+      "sha256": "f827f723c15eef9dddf36f2b147474f8fb631119cd00803a328015f34342be7c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.3\\PWR_SIM05V_01.log",
+      "sha256": "fe8e903f2fe1245812a4be0114301bf8d0494c70e0226fd1f01b039b295744d4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.3\\PWR_SIM05V_01.op.raw",
+      "sha256": "0848901e35180f1be4ed60db19f3c1a6e1a41a9a757da684e470f521817ac057"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.3\\PWR_SIM05V_01.raw",
+      "sha256": "b4cd8a1338a101dc7867a1f7b74ef7ce8c45379803b4b16cca77d0f43df6258f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.3\\waveform.csv",
+      "sha256": "0904e5d8222f491a5f32e39069d37094a287ca4a8b6d6f5c0659fecd7e07de7d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.5\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.5\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.5\\PWR_SIM05V_01.cir",
+      "sha256": "b66a16101ba04c8d9499df2a747948fd49cd1ce2b0781297d8346d03972500c5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.5\\PWR_SIM05V_01.log",
+      "sha256": "93c08445c1c632bb3f46c0dff5bd595ecbe7b7c0896f1f0cc45c2f13ad165e95"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.5\\PWR_SIM05V_01.op.raw",
+      "sha256": "3cd8d89e0b4c488aa5f85762c3cf5e9e5de602cf6e10add45181ceff027b310c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.5\\PWR_SIM05V_01.raw",
+      "sha256": "af10e9d70407093beb690c481477c9b8f483f7efe01e4cba5c9db7fc6271952c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r3.5\\waveform.csv",
+      "sha256": "ced38025f1a5921a143d606ef63a171ed9455087a9de8a3c8583a1cff8229c23"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r5\\console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r5\\j6_5v_behavioral.inc",
+      "sha256": "65899e9eff12a843ef47fbc7f42b7ba91c6f66de44551bf2d53190e88647b851"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r5\\PWR_SIM05V_01.cir",
+      "sha256": "9687e711c64a6ce40078759f7e37916e54eae50fbb809b90e4210e3d73235524"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r5\\PWR_SIM05V_01.log",
+      "sha256": "16e92a14a5cf02502b2218dcb2f8a6db86a5bee09bdb05385ce6ebb2ebd9f612"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r5\\PWR_SIM05V_01.op.raw",
+      "sha256": "1e4cbddfea482c0468c355b0ce8250b0f7a8acf2da7571c2d394d258a9723c18"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r5\\PWR_SIM05V_01.raw",
+      "sha256": "3db7db1ed0cad72052ea3f6c792c97a69e56a26e45b21af58e142db4745752cc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\wire1_v5_r5\\waveform.csv",
+      "sha256": "19c91d2d92ea08aacccad2b7c90701094e5e4c49fc0ae7297f1c9de99b41edf6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T230151Z_PWR_SIM05V_01_replay\\xcheck.csv",
+      "sha256": "0e93580b611953702c83de795a2bc892356987d3f87c987515d00eaa0848675b"
+    }
+  ]
+}

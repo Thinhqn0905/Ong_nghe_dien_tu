@@ -1,0 +1,615 @@
+{
+  "run_id": "20261128T193613Z_FW_FT2R_build",
+  "test_id": "V2_W4_FW_BYPASS",
+  "evidence_level": "FIRMWARE_BUILD",
+  "started_utc": "2026-11-28T19:36:13+00:00",
+  "tools": {
+    "python_host": "3.10.11",
+    "idf": "ESP-IDF v6.1.1",
+    "gcc": "gcc.exe (MinGW.org GCC-6.3.0-1) 6.3.0",
+    "xtensa": "xtensa-esp-elf-gcc.exe (crosstool-NG esp-15.2.0_20251204) 15.2.0"
+  },
+  "source": {
+    "git_head": "f209feed603b9bee5fb4d0d57621064424fbff26"
+  },
+  "inputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\experiments\\tools\\bench.py",
+      "sha256": "a361f8f9acb64dbf6cd9b1330620293abf66a7df3a89a357bd97fb12771ab0fa",
+      "bytes": 32142
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\experiments\\tools\\bench_v2.py",
+      "sha256": "1ca8ac881c189cea2ca638408589c01ecd541c6420b42e02b5d4d965903e600b",
+      "bytes": 30825
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\experiments\\tools\\bench_wire.py",
+      "sha256": "7fea4df0dfad85559b89ec3ba2c0cbab7bfa0b45c1f9dfe24ac58d5409b8e9db",
+      "bytes": 10208
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\experiments\\tools\\check_bench_v2.py",
+      "sha256": "55a20da076a6731fa3e886a5172209b85ff8429c6fb81de7c013f37e82ba5606",
+      "bytes": 19908
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\experiments\\tools\\check_capture_v2.py",
+      "sha256": "9ec85cddca62a8f3b2d24ae72bf6ab9d15e70e184908523a8c2e7e9103c9e08c",
+      "bytes": 13706
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\CMakeLists.txt",
+      "sha256": "a77c19dd93777d466039237d1033aefa56c9bce6fe65148b44a9f5e4c2e9e7b4",
+      "bytes": 220
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\battery_adc.c",
+      "sha256": "6fb761480c657fe152d9e63d4616e6d8d8d9856e978ae9d9071b768580977574",
+      "bytes": 2818
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\battery_adc.h",
+      "sha256": "9a530735dc12c03e77fc4c83506b391aba5f58497781407259719131ec99714a",
+      "bytes": 135
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\battery_state.c",
+      "sha256": "74b63f3bcf96b7030aeec67954452df1fba2dccbcf9870e341d9dd96f0727945",
+      "bytes": 1410
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\battery_state.h",
+      "sha256": "be74983879dc9e148e75936a1b1e8e11d7d9c5339ed56001d1b8e71c6823ce61",
+      "bytes": 706
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\capture.c",
+      "sha256": "44750438dbbedf781c800815cf2bd9cf1268e151f14156d0ad06c8b9e4098cee",
+      "bytes": 8276
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\capture_backend.c",
+      "sha256": "c2aaa01cf86f2123e583354c40d4e9f5289d8c585903a6d74cdb59ce5ec8481b",
+      "bytes": 2908
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\capture_backend.h",
+      "sha256": "ce37e526681ed76d31b07308996fa1ae10406fc7beaacf71b84acfe630105a19",
+      "bytes": 333
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\capture_format.h",
+      "sha256": "5c75765c7bfcf1d31595751b754c0f8a12f140a5610c4e05fee9a53a62ea1ca0",
+      "bytes": 2699
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\capture_profile.c",
+      "sha256": "db2c87248235d7fb777524d498508be02acfca560b1755870887a044b813ec79",
+      "bytes": 1391
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\CMakeLists.txt",
+      "sha256": "e40caa35d9a6a0da1caba62a5f6f04f0e3b691d1bee06c79acaddb49c5328de3",
+      "bytes": 255
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\Kconfig.projbuild",
+      "sha256": "36e93039553fdb16b6b49b74a72fb205e67f6e68f68163820c2d53fb76220916",
+      "bytes": 3692
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\sdkconfig.defaults",
+      "sha256": "0e89bfc34d039d3463e1815c88d066e6f4a155cdf674c017c509e586a30eee2f",
+      "bytes": 330
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\sdkconfig.defaults.bench_ft2r",
+      "sha256": "6277b44ba72ef478b2652283178acb3d49687ab9e0fd17fdfa6ddf8664e32c0a",
+      "bytes": 69
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\sdkconfig.defaults.inmp441",
+      "sha256": "4caba15fb627789102e52eb3d21a832b3208f6ede4c716a8598ede7283a8eaf6",
+      "bytes": 34
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\sdkconfig.defaults.pcm1808",
+      "sha256": "21b35d0fb452cb1633a6037e3c40b7aca75f0cd69eb9e84fc38a1896438e536d",
+      "bytes": 151
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\tests\\build_gate_d.ps1",
+      "sha256": "58d82154f9022a4db3b5d3aaa286dd57d067acc92cffb577bc78eb7984f65f2d",
+      "bytes": 4012
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\tests\\capture_fixture.c",
+      "sha256": "7175a6a6fe49a0e289ba1ddc2c64ba34411ad1fa3d4cae7a4955a3c286ea1270",
+      "bytes": 1256
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\tests\\check_battery_state.c",
+      "sha256": "7b43f621a791ab95573367cbe51d29284623ed5d1bd88f90e0998c17bc28dfd2",
+      "bytes": 4889
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\docs\\v2\\MASTER_PROMPT_V2.md",
+      "sha256": "4f928d563967ddff8854f1c77cb3940e8106de8d804465a37f6d22c68618c436",
+      "bytes": 59587
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\decisions\\DECISIONS.md",
+      "sha256": "d87f7743570992c66269e0bb0e77e94bd76f3af561c51b1a322108ccef52857e",
+      "bytes": 11434
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\docs\\02_output_contract.md",
+      "sha256": "c336f42b65175f84a27742b52c8478b1fb85d3bfd1634f69f1fc93eb79e7d252",
+      "bytes": 2423
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\hardware\\breadboard\\fixture_two_rail.md",
+      "sha256": "20adcc95962b5647fbbae2bcedee8967fb69db801ecff9a034c4876cdee6b693",
+      "bytes": 10768
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\reports\\handoff\\v2_w5-fixture.md",
+      "sha256": "5055f7fb92da9529a2862f0c360e7697512d26dcf9b7ca0ca86dfcf9f6293c30",
+      "bytes": 7097
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193404Z_V2_W4_FW_BYPASS_visual\\verify_builds.py",
+      "sha256": "e1939973a5406559bd6d8fb2178ac084ae5431f4dd1f6e6651ade7d61895bef5",
+      "bytes": 10902
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\AP2112.pdf",
+      "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+      "bytes": 755270,
+      "url": "https://www.diodes.com/datasheet/download/AP2112.pdf",
+      "read_date_utc": "2026-11-28"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\INMP441.pdf",
+      "sha256": "ddcc8ac55f9ff15e93760b5d01814bccbef0cebbb3857e0fb3954b2b4973d150",
+      "bytes": 477735,
+      "url": "https://product.tdk.cn/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf",
+      "read_date_utc": "2026-11-28"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\PCM1808_SLES177B.pdf",
+      "sha256": "4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547",
+      "bytes": 687929,
+      "url": "https://www.ti.com/lit/ds/symlink/pcm1808.pdf",
+      "read_date_utc": "2026-11-28"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ESP32-S3-WROOM-1.pdf",
+      "sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435",
+      "bytes": 1280501,
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+      "read_date_utc": "2026-11-28"
+    }
+  ],
+  "parameters": {
+    "fs_hz": 16000,
+    "frames": 1875,
+    "vbat_units": "mV",
+    "adc_period_ms": 100
+  },
+  "assumptions": [
+    "Fixtures host sinh từ header C và cấu hình của các build ESP32-S3."
+  ],
+  "limitations": [
+    "Replay tổng hợp. Rail, ADC thật, UART0/1 và thu trên fixture: PENDING_HARDWARE."
+  ],
+  "command": [
+    "py",
+    "-3.10",
+    "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T193404Z_V2_W4_FW_BYPASS_visual/verify_builds.py",
+    "repeat",
+    "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192848Z_V2_W4_FW_BYPASS_gate_d_a",
+    "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T193613Z_FW_FT2R_build",
+    "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192751Z_REGRESS_V2",
+    "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192751Z_REGRESS_V2"
+  ],
+  "build_entry": {
+    "path": "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\hardware\\breadboard\\fixture_two_rail.md",
+    "section": "Firmware thu cho FT-2R"
+  },
+  "presets": {
+    "inmp441": {
+      "build": {
+        "evidence_level": "FIRMWARE_BUILD",
+        "outcome": "PASS",
+        "config": {
+          "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192751Z_REGRESS_V2\\fw_inmp441\\build\\config\\sdkconfig.h",
+          "sha256": "336543061bc0e23d12d1af79cc9cdae7d90a3e1d4e7bbe4679dfc0de187cfde1",
+          "bytes": 36222
+        },
+        "image": {
+          "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192751Z_REGRESS_V2\\fw_inmp441\\build\\capture_i2s.bin",
+          "sha256": "5f42c9026679da8aa81cc75fb96b590011556bb2bdcd3a21d517d47fd9f9c52e",
+          "bytes": 223312
+        }
+      },
+      "host": {
+        "evidence_level": "SYNTHETIC_TEST",
+        "outcome": "PASS",
+        "battery_default_checks": 54,
+        "battery_bypass_checks": 0,
+        "battery_csv": {
+          "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\inmp441\\battery_state.csv",
+          "sha256": "5d5173bcd7c8a57a62953517c0f941dc97e1c421a5d60318ef91c59e74d05878",
+          "bytes": 2084
+        },
+        "fixture": {
+          "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\inmp441\\capture_fixture.bin",
+          "sha256": "1438eb71c5d4a1f78f65f552eaa9902d117dce7b3c149efcb5045f386840e67e",
+          "bytes": 2108
+        }
+      }
+    },
+    "pcm1808": {
+      "build": {
+        "evidence_level": "FIRMWARE_BUILD",
+        "outcome": "PASS",
+        "config": {
+          "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192751Z_REGRESS_V2\\fw_pcm1808\\build\\config\\sdkconfig.h",
+          "sha256": "46f64658e2325eed2bd2e9d3072ad22d845d170370b394df8be940b032804410",
+          "bytes": 36405
+        },
+        "image": {
+          "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192751Z_REGRESS_V2\\fw_pcm1808\\build\\capture_i2s.bin",
+          "sha256": "5ebed969a8fcb8dff5a5e43b905d488e097a24c47d612e1d64e895cdf60b31cd",
+          "bytes": 223344
+        }
+      },
+      "host": {
+        "evidence_level": "SYNTHETIC_TEST",
+        "outcome": "PASS",
+        "battery_default_checks": 54,
+        "battery_bypass_checks": 0,
+        "battery_csv": {
+          "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\pcm1808\\battery_state.csv",
+          "sha256": "5d5173bcd7c8a57a62953517c0f941dc97e1c421a5d60318ef91c59e74d05878",
+          "bytes": 2084
+        },
+        "fixture": {
+          "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\pcm1808\\capture_fixture.bin",
+          "sha256": "a174bd19bf8e28249ff8bbe9b5a34332629b99a72ea3d731a4a6734bf8cec95a",
+          "bytes": 2112
+        }
+      }
+    },
+    "bench_ft2r": {
+      "build": {
+        "evidence_level": "FIRMWARE_BUILD",
+        "outcome": "PASS",
+        "config": {
+          "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\build\\config\\sdkconfig.h",
+          "sha256": "f2c2bd450e9342a3d393f15e54cfe566fd96734c88ae79b56b959a63d09ea31b",
+          "bytes": 36449
+        },
+        "image": {
+          "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\build\\capture_i2s.bin",
+          "sha256": "f291b550cdaf37c06819fd9faa59f3d126a6055fa1ec9769eb9b09aeaad198fb",
+          "bytes": 223456
+        }
+      },
+      "host": {
+        "evidence_level": "SYNTHETIC_TEST",
+        "outcome": "PASS",
+        "battery_default_checks": 54,
+        "battery_bypass_checks": 14,
+        "battery_csv": {
+          "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\bench_ft2r\\battery_state.csv",
+          "sha256": "74e631da83f4f3347df7ed49ab5a2cccf3b222d5fe0166fe945065e4d90ba74d",
+          "bytes": 2688
+        },
+        "fixture": {
+          "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\bench_ft2r\\capture_fixture.bin",
+          "sha256": "55f6bcbdca2cd8b05cf1cdb0b83f9a6f7a985fca85ee9fe01b35e21af7429a44",
+          "bytes": 2120
+        }
+      }
+    }
+  },
+  "replay": {
+    "inmp441": {
+      "sample_count": 480000,
+      "metadata": {
+        "wire_version": 2,
+        "backend_id": "INMP441_I2S",
+        "adc_mpn": "INMP441",
+        "fs_hz": 16000,
+        "frame_format": "philips_s24_slot32_stereo",
+        "channel": "left",
+        "representation": "dma_i32le",
+        "gain_mdb": 0,
+        "calibration_id": null,
+        "settling_discarded_samples": null,
+        "vbat_bypass": 0
+      },
+      "fault_sequence_gaps": 2,
+      "fault_source_drops": 1,
+      "wire_bytes": 2032500,
+      "replay_elapsed_s": 0.13734540000587003,
+      "bench_cli": {
+        "capture_manifest": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T194546Z_T03_v2_inmp441_capture\\manifest.json",
+        "inspect_manifest": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T194555Z_T03_v2_inmp441_inspect\\manifest.json"
+      }
+    },
+    "pcm1808": {
+      "sample_count": 480000,
+      "metadata": {
+        "wire_version": 3,
+        "backend_id": "ICS40730_ADC_I2S",
+        "adc_mpn": "PCM1808",
+        "fs_hz": 16000,
+        "frame_format": "philips_s24_slot32_stereo",
+        "channel": "left",
+        "representation": "dma_i32le",
+        "gain_mdb": 20000,
+        "calibration_id": null,
+        "settling_discarded_samples": 56064,
+        "vbat_bypass": 0
+      },
+      "fault_sequence_gaps": 2,
+      "fault_source_drops": 1,
+      "wire_bytes": 2040000,
+      "replay_elapsed_s": 0.11357159999897704,
+      "bench_cli": {
+        "capture_manifest": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T194559Z_T03_v2_pcm1808_capture\\manifest.json",
+        "inspect_manifest": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T194603Z_T03_v2_pcm1808_inspect\\manifest.json"
+      }
+    },
+    "bench_ft2r": {
+      "sample_count": 480000,
+      "metadata": {
+        "wire_version": 4,
+        "backend_id": "ICS40730_ADC_I2S",
+        "adc_mpn": "PCM1808",
+        "fs_hz": 16000,
+        "frame_format": "philips_s24_slot32_stereo",
+        "channel": "left",
+        "representation": "dma_i32le",
+        "gain_mdb": 20000,
+        "calibration_id": null,
+        "settling_discarded_samples": 56064,
+        "vbat_bypass": 1
+      },
+      "fault_sequence_gaps": 2,
+      "fault_source_drops": 1,
+      "wire_bytes": 2055000,
+      "replay_elapsed_s": 0.13857399999687914,
+      "bench_cli": {
+        "capture_manifest": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T194606Z_A-B03_v2_bench_ft2r_capture\\manifest.json",
+        "inspect_manifest": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T194609Z_A-B03_v2_bench_ft2r_inspect\\manifest.json"
+      }
+    },
+    "transport": {
+      "raw_bytes_per_s": 64000,
+      "wire_bytes_per_s": 67750.0,
+      "uart_8n1_min_baud": 677500.0,
+      "pcm1808_wire_bytes_per_s": 68000.0,
+      "ft2r_wire_bytes_per_s": 68500.0,
+      "uart_921600_margin_bytes_per_s": 24160.0,
+      "ft2r_uart_margin_bytes_per_s": 23660.0
+    }
+  },
+  "outcome": "PASS",
+  "finished_utc": "2026-11-28T19:46:10.405609+00:00",
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main",
+        "-I",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192751Z_REGRESS_V2\\fw_inmp441\\build\\config",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\battery_state.c",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\tests\\check_battery_state.c",
+        "-o",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\inmp441\\battery_state.exe"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\inmp441\\battery_state-build.log"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main",
+        "-I",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192751Z_REGRESS_V2\\fw_inmp441\\build\\config",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\capture_profile.c",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\tests\\capture_fixture.c",
+        "-o",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\inmp441\\capture_fixture.exe"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\inmp441\\capture_fixture-build.log"
+    },
+    {
+      "argv": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\inmp441\\battery_state.exe"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\inmp441\\battery_state.csv"
+    },
+    {
+      "argv": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\inmp441\\capture_fixture.exe",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\inmp441\\capture_fixture.bin"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\inmp441\\capture_fixture.log"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main",
+        "-I",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192751Z_REGRESS_V2\\fw_pcm1808\\build\\config",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\battery_state.c",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\tests\\check_battery_state.c",
+        "-o",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\pcm1808\\battery_state.exe"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\pcm1808\\battery_state-build.log"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main",
+        "-I",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192751Z_REGRESS_V2\\fw_pcm1808\\build\\config",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\capture_profile.c",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\tests\\capture_fixture.c",
+        "-o",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\pcm1808\\capture_fixture.exe"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\pcm1808\\capture_fixture-build.log"
+    },
+    {
+      "argv": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\pcm1808\\battery_state.exe"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\pcm1808\\battery_state.csv"
+    },
+    {
+      "argv": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\pcm1808\\capture_fixture.exe",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\pcm1808\\capture_fixture.bin"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\pcm1808\\capture_fixture.log"
+    },
+    {
+      "argv": [
+        "E:\\Espressif\\tools\\python_env\\idf6.1_py3.10_env\\Scripts\\python.exe",
+        "-m",
+        "esptool",
+        "--chip",
+        "esp32s3",
+        "image-info",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\build\\capture_i2s.bin"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\image-info.log"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main",
+        "-I",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\build\\config",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\battery_state.c",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\tests\\check_battery_state.c",
+        "-o",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\bench_ft2r\\battery_state.exe"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\bench_ft2r\\battery_state-build.log"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-I",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main",
+        "-I",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\build\\config",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\main\\capture_profile.c",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\firmware\\capture_i2s\\tests\\capture_fixture.c",
+        "-o",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\bench_ft2r\\capture_fixture.exe"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\bench_ft2r\\capture_fixture-build.log"
+    },
+    {
+      "argv": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\bench_ft2r\\battery_state.exe"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\bench_ft2r\\battery_state.csv"
+    },
+    {
+      "argv": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\bench_ft2r\\capture_fixture.exe",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\bench_ft2r\\capture_fixture.bin"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\bench_ft2r\\capture_fixture.log"
+    },
+    {
+      "argv": [
+        "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+        "E:\\PROJECTS\\ong_nghe_wt\\w4-fw-bench-bypass\\experiments\\tools\\check_capture_v2.py",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build"
+      ],
+      "exit_code": 0,
+      "log": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\capture-v2.log"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\capture-v2-results.json",
+      "sha256": "9f3998d5beaf9e434840ba2b6ee30e4ff24c6999f2f6c5d9ae485a01efa2dfed",
+      "bytes": 2842
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\capture-v2.log",
+      "sha256": "e49a03a037a1f25d2509335ddc56dc8696ea5421d8a3447fecb94728e55f9bd8",
+      "bytes": 92
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\image-info.log",
+      "sha256": "dccc482afabdb32ae5e42619a780d348dd94a3822218aa92a32c8665135be9bd",
+      "bytes": 1524
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\sdkconfig",
+      "sha256": "add3f5f32d8748bca6d430607c67232ae42cffeaa16c6650944eef9c4fa928f6",
+      "bytes": 60502
+    }
+  ]
+}

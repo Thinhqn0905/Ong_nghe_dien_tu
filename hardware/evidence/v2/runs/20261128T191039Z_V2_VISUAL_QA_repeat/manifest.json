@@ -1,0 +1,2460 @@
+{
+  "run_id": "20261128T191039Z_V2_VISUAL_QA_repeat",
+  "test_id": "V2_VISUAL_QA",
+  "started_utc": "2026-11-28T19:10:39.037185+00:00",
+  "evidence_level": "SYNTHETIC_TEST",
+  "baseline": "9438fde96f33156032adc417fcee69e1b5193b46",
+  "command": "python C:\\Users\\ADMIN\\AppData\\Local\\Temp\\v2_visual_qa_render.py repeat C:\\Users\\ADMIN\\AppData\\Local\\Temp\\v2_visual_qa_crops.json",
+  "tool": {
+    "python": "3.10.11",
+    "pymupdf": "1.28.2",
+    "pillow": "12.3.0"
+  },
+  "parameters": {
+    "pdf_dpi": 180,
+    "preview_max_px": [
+      1500,
+      1150
+    ],
+    "png_review": "original pixels",
+    "crops": {
+      "QA01_adc_l": [
+        "03_analog_v2_p03",
+        [
+          2320,
+          530,
+          2977,
+          790
+        ]
+      ],
+      "QA02_j_cart": [
+        "05_stethoscope_v1_p09",
+        [
+          1970,
+          270,
+          2700,
+          920
+        ]
+      ],
+      "QA03_usb_esd": [
+        "05_stethoscope_v1_p06",
+        [
+          350,
+          460,
+          2560,
+          1255
+        ]
+      ],
+      "QA04_analog_tp": [
+        "03_analog_v2_p01",
+        [
+          1050,
+          1170,
+          1740,
+          1430
+        ]
+      ],
+      "QA05_esp_pins": [
+        "05_stethoscope_v1_p04",
+        [
+          1130,
+          620,
+          1480,
+          1125
+        ]
+      ],
+      "QA06_footprint": [
+        "04_mic-footprint",
+        [
+          0,
+          0,
+          315,
+          333
+        ]
+      ],
+      "QA07_ics_section": [
+        "07_adapter_v2_ics40730_section",
+        [
+          1180,
+          130,
+          1890,
+          790
+        ]
+      ],
+      "QA07_inmp_section": [
+        "09_adapter_v2_inmp441_section",
+        [
+          1150,
+          130,
+          2000,
+          790
+        ]
+      ],
+      "QA08_v1_arrows": [
+        "10_cross_section",
+        [
+          590,
+          540,
+          2535,
+          1155
+        ]
+      ],
+      "QA09_fig3_pdf": [
+        "01_ics40730_fig3_p01",
+        [
+          15,
+          515,
+          560,
+          790
+        ]
+      ],
+      "QA09_fig3_png": [
+        "02_ics40730_fig3",
+        [
+          15,
+          850,
+          925,
+          1320
+        ]
+      ],
+      "QA10_sim01": [
+        "16_ANA_SIM01",
+        [
+          10,
+          10,
+          1540,
+          590
+        ]
+      ],
+      "QA10_sim05": [
+        "22_ANA_SIM05",
+        [
+          10,
+          10,
+          1540,
+          590
+        ]
+      ],
+      "QA11_sim04": [
+        "19_ANA_SIM04",
+        [
+          10,
+          0,
+          1580,
+          1110
+        ]
+      ],
+      "QA12_burst": [
+        "20_ANA_SIM04_047",
+        [
+          10,
+          365,
+          1570,
+          615
+        ]
+      ],
+      "QA12_charge": [
+        "21_ANA_SIM04_048",
+        [
+          10,
+          15,
+          1570,
+          158
+        ]
+      ],
+      "QA13_sim06": [
+        "23_ANA_SIM06",
+        [
+          1185,
+          72,
+          1580,
+          295
+        ]
+      ],
+      "QA13_sim07": [
+        "25_ANA_SIM07",
+        [
+          1190,
+          70,
+          1580,
+          235
+        ]
+      ],
+      "QA14_budget": [
+        "26_budget",
+        [
+          15,
+          590,
+          1570,
+          1110
+        ]
+      ],
+      "MAIN07_D31_D32_D36": [
+        "05_stethoscope_v1_p07",
+        [
+          308,
+          1420,
+          1350,
+          1610
+        ]
+      ],
+      "MAIN03_D35": [
+        "05_stethoscope_v1_p03",
+        [
+          310,
+          1250,
+          1420,
+          1418
+        ]
+      ],
+      "A1_04_straps": [
+        "03_analog_v2_p04",
+        [
+          1860,
+          945,
+          2900,
+          1605
+        ]
+      ]
+    }
+  },
+  "inputs": [
+    {
+      "path": "docs/v2/dsp/ics40730_fig3.pdf",
+      "sha256": "ce789791d1da25db647634095c25fa86cc193429f6f85796b042c2fc24d57f90",
+      "pages": [
+        {
+          "name": "01_ics40730_fig3_p01",
+          "size_mm": [
+            228.6,
+            114.3
+          ],
+          "text": [
+            "102",
+            "103",
+            "104",
+            "T n s (Hz)",
+            "2",
+            "0",
+            "2",
+            "4",
+            "6",
+            "8",
+            "10",
+            "dB so v i 100 Hz",
+            "ICS-40730: hình hãng và mô hình ",
+            "n gi n",
+            "ICS-40730 Fig. 3 (s hóa)",
+            "HPF fc=20 Hz (gi ",
+            "nh)"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/v2/dsp/ics40730_fig3.png",
+      "sha256": "5c40705d19772bf59b1a11645dbc12cf6783c63fec21a017442df6e9647c7356"
+    },
+    {
+      "path": "hardware/schematic/analog_v2/analog_v2.pdf",
+      "sha256": "410ef349cd58258d456aa7580a03804fd634540dbfc6df71ca53f3b7aca6f56c",
+      "pages": [
+        {
+          "name": "03_analog_v2_p01",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 1/4",
+            "Title: Cartridge analog V2 A1 – 01_Giao_dien_va_diem_do",
+            "File: analog_v2.kicad_sch",
+            "Sheet: /",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "5V_ANA",
+            "GND",
+            "AFE_IN",
+            "VBIAS",
+            "AMP_OUT",
+            "ADC_L",
+            "VMID",
+            "03_Bias_gain",
+            "Tập tin: 03_Bias_gain.kicad_sch",
+            "5V_ANA",
+            "3V3_CART",
+            "GND",
+            "ADC_L",
+            "ADC_VREF",
+            "MCLK",
+            "BCLK",
+            "WS",
+            "ADC_DOUT",
+            "04_PCM1808",
+            "Tập tin: 04_PCM1808.kicad_sch",
+            "3V3_CART",
+            "GND",
+            "MIC_P",
+            "AFE_IN",
+            "VBIAS",
+            "02_Mic_coupling",
+            "Tập tin: 02_Mic_coupling.kicad_sch",
+            "TP8",
+            "5V_ANA",
+            "PWR_FLAG",
+            "TP4",
+            "MCLK",
+            "TP3",
+            "ADC_VREF",
+            "3V3",
+            "1",
+            "GND_PWR",
+            "2",
+            "BCLK",
+            "3",
+            "WS",
+            "4",
+            "GND_IO",
+            "5",
+            "DIN",
+            "6",
+            "MCLK",
+            "7",
+            "5V_ANA",
+            "8",
+            "J1",
+            "B8B-XH-A(LF)(SN)",
+            "PWR_FLAG",
+            "TP12",
+            "AFE_IN",
+            "TP14",
+            "ADC_L",
+            "TP7",
+            "ADC_DOUT",
+            "TP5",
+            "BCLK",
+            "TP1",
+            "VBIAS",
+            "TP6",
+            "WS",
+            "PWR_FLAG",
+            "TP2",
+            "AMP_OUT",
+            "TP11",
+            "MIC_P",
+            "TP13",
+            "VMID",
+            "TP10",
+            "GND",
+            "TP9",
+            "3V3_CART",
+            "VMID",
+            "3V3_CART",
+            "MCLK",
+            "GND",
+            "MIC_P",
+            "BCLK",
+            "AFE_IN",
+            "WS",
+            "VBIAS",
+            "ADC_L",
+            "ADC_DOUT",
+            "AFE_IN",
+            "VBIAS",
+            "AMP_OUT",
+            "ADC_L",
+            "VMID",
+            "5V_ANA",
+            "AFE_IN",
+            "GND",
+            "3V3_CART",
+            "ADC_VREF",
+            "5V_ANA",
+            "3V3_CART",
+            "5V_ANA",
+            "MIC_P",
+            "3V3_CART",
+            "GND",
+            "ADC_L",
+            "GND",
+            "VBIAS",
+            "ADC_VREF",
+            "MCLK",
+            "AMP_OUT",
+            "BCLK",
+            "3V3_CART",
+            "GND",
+            "BCLK",
+            "WS",
+            "GND",
+            "ADC_DOUT",
+            "MCLK",
+            "5V_ANA",
+            "5V_ANA",
+            "WS",
+            "ADC_DOUT",
+            "GND",
+            "ICS-40730",
+            "OUT+ / Cin",
+            "MCP6022",
+            "Bias / gain 10x",
+            "ICD 08: 1=3V3, 2=GND, 3=BCLK, 4=WS, 5=GND, 6=DIN, 7=MCLK GPIO8, 8=5V.",
+            "J1: đầu fixture trên cartridge; nối 1:1 tới main bằng XHP-8/SXH-001T-P0.6, kiểm continuity.",
+            "Chỉ thay cartridge khi tắt mọi nguồn; một DOUT. 5V_ANA chưa duyệt nguồn từ pin/USB thô.",
+            "PROVISIONAL / CONDITIONAL: source tham chiếu, không layout; rail/noise/fit PENDING_HARDWARE.",
+            "CẢNH BÁO: J1.3 = BCLK logic 3V3; 5 V chỉ ở J1.8. Không cắm theo header C1 cũ.",
+            "PCM1808",
+            "Slave I2S"
+          ]
+        },
+        {
+          "name": "03_analog_v2_p02",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 2/4",
+            "Title: Cartridge analog V2 A1 – 02_Mic_coupling",
+            "File: 02_Mic_coupling.kicad_sch",
+            "Sheet: /02_Mic_coupling/",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "VDD",
+            "1",
+            "OUT+",
+            "2",
+            "OUT-",
+            "3",
+            "GND",
+            "4",
+            "U1",
+            "ICS-40730",
+            "C1",
+            "100nF",
+            "R1",
+            "100k 1%",
+            "C2",
+            "2.2uF >=10V",
+            "3V3_CART",
+            "GND",
+            "VBIAS",
+            "AFE_IN",
+            "MIC_P",
+            "A1: OUT- để hở theo DS-000139 tr.8. Không nối chân 3 xuống GND.",
+            "C1 sát chân 1/4. C2 không phân cực; Cin hiệu dụng >= 1,1 uF (D-V2-08).",
+            "Bottom-port: lỗ PCB khuyến nghị Ø2 mm, tối thiểu Ø1,5 mm (tr.11).",
+            "Land 1:1: pad 1/2/3 Ø0,9; pitch 1,2; ring GND Ø2,9/2,3; tâm cách 2,34 mm.",
+            "Không che lỗ bằng keo/paste. Package 4,72 x 3,76 x 3,50 mm (tr.13).",
+            "Footprint PROVISIONAL; stencil và chiều pin 1 cần kỹ sư review trước layout."
+          ]
+        },
+        {
+          "name": "03_analog_v2_p03",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 3/4",
+            "Title: Cartridge analog V2 A1 – 03_Bias_gain",
+            "File: 03_Bias_gain.kicad_sch",
+            "Sheet: /03_Bias_gain/",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "C3",
+            "47uF 10V",
+            "R4",
+            "10k 1%",
+            "C5",
+            "1uF 10V",
+            "C4",
+            "100nF",
+            "R3",
+            "1k 0.1%",
+            "R5",
+            "10k 1%",
+            "OUTA",
+            "1",
+            "INA-",
+            "2",
+            "INA+",
+            "3",
+            "VSS",
+            "4",
+            "INB+",
+            "5",
+            "INB-",
+            "6",
+            "OUTB",
+            "7",
+            "VDD",
+            "8",
+            "U2",
+            "MCP6022-I/SN",
+            "C7",
+            "2.2uF >=10V",
+            "R2",
+            "9k 0.1%",
+            "R6",
+            "100R 1%",
+            "C6",
+            "10nF C0G",
+            "VMID",
+            "AFE_IN",
+            "5V_ANA",
+            "GND",
+            "VBIAS",
+            "AMP_OUT",
+            "ADC_L",
+            "FB",
+            "AA",
+            "G = 1 + 9k/1k = 10. Feedback lấy trước R6. Pin đối chiếu: DS20001685F tr.15.",
+            "VMID = 5V/2, buffer B -> VBIAS. C3 (+) ở VMID; không gắn tụ lớn vào OUTB.",
+            "C7 không phân cực, hiệu dụng >=1,1 uF. RC 100R/10nF ≈159 kHz; không là lọc Nyquist.",
+            "Nguồn 5 V và noise/stability thật: PENDING_HARDWARE. Discard đề xuất >=3,5 s.",
+            "R3",
+            "1k 0.1%",
+            "U2",
+            "MCP6022-I/SN",
+            "OUTA",
+            "1",
+            "INA-",
+            "2",
+            "INA+",
+            "3",
+            "VSS",
+            "4",
+            "INB+",
+            "5",
+            "INB-",
+            "6",
+            "OUTB",
+            "7",
+            "VDD",
+            "8"
+          ]
+        },
+        {
+          "name": "03_analog_v2_p04",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 4/4",
+            "Title: Cartridge analog V2 A1 – 04_PCM1808",
+            "File: 04_PCM1808.kicad_sch",
+            "Sheet: /04_PCM1808/",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "C10",
+            "10uF 10V",
+            "C14",
+            "10uF 10V",
+            "C12",
+            "10uF 10V",
+            "C9",
+            "100nF",
+            "C11",
+            "100nF",
+            "VREF",
+            "1",
+            "AGND",
+            "2",
+            "VCC_5V",
+            "3",
+            "VDD_3V3",
+            "4",
+            "DGND",
+            "5",
+            "SCKI",
+            "6",
+            "LRCK",
+            "7",
+            "BCK",
+            "8",
+            "DOUT",
+            "9",
+            "MD0",
+            "10",
+            "MD1",
+            "11",
+            "FMT",
+            "12",
+            "VINL",
+            "13",
+            "VINR",
+            "14",
+            "U3",
+            "PCM1808PWR",
+            "C13",
+            "100nF",
+            "C8",
+            "2.2uF >=10V",
+            "R9",
+            "10k 1%",
+            "R7",
+            "10k 1%",
+            "R8",
+            "10k 1%",
+            "5V_ANA",
+            "ADC_VREF",
+            "3V3_CART",
+            "GND",
+            "ADC_L",
+            "MCLK",
+            "BCLK",
+            "WS",
+            "ADC_DOUT",
+            "ADC_R",
+            "MD0",
+            "MD1",
+            "FMT",
+            "FMT/MD0/MD1 = 0/0/0 qua R9/R7/R8, mỗi chân 10 kΩ xuống DGND (SLES177B tr.20 §8.2.2.1).",
+            "Slave, Philips I2S 24 bit / slot 32. MCLK GPIO8 =4,096 MHz; BCK GPIO4 =1,024 MHz; LRCK GPIO5 =16 kHz.",
+            "DOUT -> GPIO6, slot trái. 64 BCK/frame; SLES177B tr.14/16/17.",
+            "VREF chỉ decouple C13/C14; không tải làm VBIAS. VCC 5 V, VDD 3,3 V (tr.19 Fig26).",
+            "AGND/DGND cùng GND, nối dưới IC; tụ sát chân theo tr.21 §10.1.2.",
+            "VINR ghép AC xuống GND bằng C8: DESIGN_ASSUMPTION, cần test A-B01; không short DC."
+          ]
+        }
+      ]
+    },
+    {
+      "path": "hardware/schematic/analog_v2/mic-footprint.png",
+      "sha256": "e220e95febac472615d2177266376b532a1a96ec5fcdf6570dd19506772ebfb1"
+    },
+    {
+      "path": "hardware/schematic/stethoscope_v1/stethoscope_v1.pdf",
+      "sha256": "e9ae04762d8d2f9f3fa0caf2bccc1c081f12b8264333a48ed4a14e5c50ce7ad8",
+      "pages": [
+        {
+          "name": "05_stethoscope_v1_p01",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 1/9",
+            "Title: Ống nghe điện tử V2 – Hệ thống và đấu nối giữa các khối",
+            "File: stethoscope_v1.kicad_sch",
+            "Sheet: /",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "USB_VBUS",
+            "3V3_SYS",
+            "GND",
+            "VBAT",
+            "01_Power_Input",
+            "Tập tin: 01_Power_Input.kicad_sch",
+            "3V3_SYS",
+            "GND",
+            "EN",
+            "02_Reset_EN",
+            "Tập tin: 02_Reset_EN.kicad_sch",
+            "USB_VBUS",
+            "USB_DP",
+            "USB_DM",
+            "GND",
+            "05_USB_Programming",
+            "Tập tin: 05_USB_Programming.kicad_sch",
+            "GND",
+            "I2S_SCK",
+            "I2S_WS",
+            "I2S_SD",
+            "MCLK",
+            "3V3_MIC",
+            "08_Cartridge_V2",
+            "Tập tin: 08_Cartridge_V2.kicad_sch",
+            "VBAT",
+            "GND",
+            "VBAT_ADC",
+            "06_Battery_Monitor",
+            "Tập tin: 06_Battery_Monitor.kicad_sch",
+            "VBAT",
+            "3V3_SYS",
+            "EN",
+            "GND",
+            "I2S_SCK",
+            "I2S_WS",
+            "I2S_SD",
+            "07_Testpoints_Connectors",
+            "Tập tin: 07_Testpoints_Connectors.kicad_sch",
+            "3V3_SYS",
+            "GND",
+            "EN",
+            "VBAT_ADC",
+            "I2S_SCK",
+            "I2S_WS",
+            "I2S_SD",
+            "MCLK",
+            "USB_DP",
+            "USB_DM",
+            "03_ESP32_S3",
+            "Tập tin: 03_ESP32_S3.kicad_sch",
+            "3V3_SYS",
+            "GND",
+            "I2S_SCK",
+            "I2S_WS",
+            "I2S_SD",
+            "3V3_MIC",
+            "04_INMP441",
+            "Tập tin: 04_INMP441.kicad_sch",
+            "GND",
+            "3V3_SYS",
+            "USB_DM",
+            "USB_DP",
+            "MCLK",
+            "I2S_SD",
+            "I2S_WS",
+            "I2S_SCK",
+            "VBAT_ADC",
+            "USB_VBUS",
+            "USB Type-C",
+            "Nạp / bench",
+            "ỐNG NGHE ĐIỆN TỬ V2",
+            "Nguồn → ESP32-S3 ↔ cartridge",
+            "USB bench | Pin 3 × AA",
+            "TP1–TP7",
+            "Nguồn / EN",
+            "I²S",
+            "Chia áp VIN",
+            "ADC1_CH0",
+            "J_CART / ICD08",
+            "J6 → F1 → Q2",
+            "5V_ANA riêng",
+            "RC EN 10k/1µF",
+            "Nút RESET",
+            "Chọn AA / USB",
+            "LDO AP2112",
+            "J2 fixture",
+            "INMP441",
+            "ESP32-S3",
+            "I²S, USB, UART",
+            "BOOT / GPIO8 MCLK",
+            "INMP441 hoặc ICS-40730 + AFE/ADC",
+            "Nguồn analog: CONDITIONAL",
+            "Phép đo: PENDING_HARDWARE",
+            "DESIGN_ASSUMPTION",
+            "Chỉ gắn J2 HOẶC J_CART; lắp nguội.",
+            "5V_ANA: chỉ J6, xem trang 9.",
+            "3V3_MIC: sau R5 ở trang 5.",
+            "VBAT = VIN sau SW1.",
+            "Chấm = nối; giao không chấm = rời."
+          ]
+        },
+        {
+          "name": "05_stethoscope_v1_p02",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 2/9",
+            "Title: Ống nghe điện tử V2 – 01_Power_Input",
+            "File: 01_Power_Input.kicad_sch",
+            "Sheet: /01_Power_Input/",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "GND",
+            "GND",
+            "GND",
+            "GND",
+            "PWR_FLAG",
+            "GND",
+            "GND",
+            "C1",
+            "10µF",
+            "AA",
+            "1",
+            "COM",
+            "2",
+            "USB",
+            "3",
+            "SW1",
+            "AA–OFF–USB",
+            "C2",
+            "100nF",
+            "+",
+            "1",
+            "-",
+            "2",
+            "J1",
+            "3 × AA alkaline",
+            "GND",
+            "R25",
+            "10k",
+            "G",
+            "1",
+            "S",
+            "2",
+            "D",
+            "3",
+            "Q1",
+            "AO3401A",
+            "C3",
+            "100nF",
+            "VIN",
+            "1",
+            "GND",
+            "2",
+            "EN",
+            "3",
+            "NC",
+            "4",
+            "VOUT",
+            "5",
+            "U2",
+            "AP2112K-3.3",
+            "PWR_FLAG",
+            "3V3_SYS",
+            "C4",
+            "10µF",
+            "GND",
+            "VBAT",
+            "USB_VBUS",
+            "3V3_SYS",
+            "AA_PLUS",
+            "Q1_GATE",
+            "BAT_RAW",
+            "Nguồn 3,3 V | AP2112 DS tr. 2 và mạch ứng dụng tr. 1",
+            "VBAT là VIN sau SW1, kể cả khi chọn USB. SW1 phải ngắt nguồn cũ trước khi đóng nguồn mới.",
+            "D33: Q1 AO3401A chống lắp ngược pin (cổng qua R25 xuống GND). SW1 break-before-make chặn backfeed USB↔pin.",
+            "PROVISIONAL: mã SW1 và điện dung hiệu dụng.",
+            "D25: AP2112 CONDITIONAL, chỉ BLE. Kiểm VIN khi tải ≥ 3,8 V, dòng xung và nhiệt trên bench."
+          ]
+        },
+        {
+          "name": "05_stethoscope_v1_p03",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 3/9",
+            "Title: Ống nghe điện tử V2 – 02_Reset_EN",
+            "File: 02_Reset_EN.kicad_sch",
+            "Sheet: /02_Reset_EN/",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "3V3_SYS",
+            "R14",
+            "10k 1%",
+            "C6",
+            "1µF",
+            "SW2",
+            "RESET",
+            "GND",
+            "GND",
+            "3V3_SYS",
+            "EN",
+            "GND",
+            "Reset EN: RC 10 kΩ / 1 µF + brownout nội ESP32-S3 (D35)",
+            "Reset theo Espressif ESP32-S3 Schematic Checklist: R14 10 kΩ lên 3V3_SYS, C6 1 µF xuống GND.",
+            "D35: bỏ supervisor rời TL431 + LM393 (SIM02 Rev.D FAIL: EN nhả sớm khi nguồn thấp, không bắt sụt ngắn).",
+            "Firmware bật brownout detector nội ở mức 2,98 V (CONFIG_ESP_BROWNOUT_DET_LVL_SEL_3).",
+            "Rủi ro còn lại: nguồn tăng chậm (SIM02 RC-only FAIL ở ramp 50 ms). Đo ramp VIN/3V3 và EN ở T01.",
+            "Nút RESET kéo EN xuống GND; C6 giới hạn tốc độ, giữ nút ≥ 50 ms."
+          ]
+        },
+        {
+          "name": "05_stethoscope_v1_p04",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 4/9",
+            "Title: Ống nghe điện tử V2 – 03_ESP32_S3",
+            "File: 03_ESP32_S3.kicad_sch",
+            "Sheet: /03_ESP32_S3/",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "R2",
+            "0Ω",
+            "GND",
+            "R3",
+            "0Ω",
+            "C8",
+            "100nF",
+            "GND",
+            "C7",
+            "22µF",
+            "R10",
+            "10k",
+            "GND",
+            "3V3_SYS",
+            "PSRAM",
+            "GND",
+            "1",
+            "3V3",
+            "2",
+            "EN",
+            "3",
+            "IO4",
+            "4",
+            "IO5",
+            "5",
+            "IO6",
+            "6",
+            "IO7",
+            "7",
+            "IO15",
+            "8",
+            "IO16",
+            "9",
+            "IO17",
+            "10",
+            "IO18",
+            "11",
+            "IO8",
+            "12",
+            "USB_D-",
+            "13",
+            "USB_D+",
+            "14",
+            "IO3",
+            "15",
+            "IO46",
+            "16",
+            "IO9",
+            "17",
+            "IO10",
+            "18",
+            "IO11",
+            "19",
+            "IO12",
+            "20",
+            "IO13",
+            "21",
+            "IO14",
+            "22",
+            "IO21",
+            "23",
+            "IO47",
+            "24",
+            "IO48",
+            "25",
+            "IO45",
+            "26",
+            "IO0",
+            "27",
+            "IO35",
+            "28",
+            "IO36",
+            "29",
+            "IO37",
+            "30",
+            "IO38",
+            "31",
+            "IO39",
+            "32",
+            "IO40",
+            "33",
+            "IO41",
+            "34",
+            "IO42",
+            "35",
+            "RXD0",
+            "36",
+            "TXD0",
+            "37",
+            "IO2",
+            "38",
+            "IO1",
+            "39",
+            "U1",
+            "ESP32-S3-WROOM-1-N8R8",
+            "TX",
+            "1",
+            "GND",
+            "2",
+            "J5",
+            "UART1 raw",
+            "GND",
+            "GND",
+            "SW3",
+            "BOOT",
+            "R8",
+            "0Ω",
+            "R9",
+            "0Ω",
+            "GND",
+            "GND",
+            "1",
+            "TX",
+            "2",
+            "RX",
+            "3",
+            "J4",
+            "UART0 TTL 3,3 V",
+            "EN",
+            "I2S_SCK",
+            "3V3_SYS",
+            "I2S_SD",
+            "GND",
+            "VBAT_ADC",
+            "USB_DM",
+            "MCLK",
+            "I2S_WS",
+            "USB_DP",
+            "USB_DP_MCU",
+            "USB_DM_MCU",
+            "UART0_RX",
+            "I2S_WS_MCU",
+            "BOOT_N",
+            "UART1_TX",
+            "UART0_TX",
+            "UART0_RX",
+            "I2S_SCK_MCU",
+            "UART0_TX",
+            "UART1_TX",
+            "ESP32-S3-WROOM-1-N8R8 | Datasheet v1.8 tr. 11–13, sơ đồ module và hướng dẫn layout",
+            "I²S GPIO4/5/6; USB D−/D+ GPIO19/20; UART0 TX/RX GPIO43/44; UART1 TX GPIO17.",
+            "BOOT GPIO0: giữ BOOT, nhấn rồi thả RESET, sau đó thả BOOT. J4 chỉ GND/TX/RX mức 3,3 V, không nối VCC của USB-TTL.",
+            "PROVISIONAL: R nối tiếp, tụ bias hiệu dụng, keep-out anten và footprint. GPIO35–37 dành cho PSRAM.",
+            "C8",
+            "100nF",
+            "U1",
+            "ESP32-S3-WROOM-1-N8R8",
+            "GND",
+            "1",
+            "3V3",
+            "2",
+            "EN",
+            "3",
+            "IO4",
+            "4",
+            "IO5",
+            "5",
+            "IO6",
+            "6",
+            "IO7",
+            "7",
+            "IO15",
+            "8",
+            "IO16",
+            "9",
+            "IO17",
+            "10",
+            "IO18",
+            "11",
+            "IO8",
+            "12",
+            "USB_D-",
+            "13",
+            "USB_D+",
+            "14",
+            "IO3",
+            "15",
+            "IO46",
+            "16",
+            "IO9",
+            "17",
+            "IO10",
+            "18",
+            "IO11",
+            "19",
+            "IO12",
+            "20",
+            "IO13",
+            "21",
+            "IO14",
+            "22",
+            "IO21",
+            "23",
+            "IO47",
+            "24",
+            "IO48",
+            "25",
+            "IO45",
+            "26",
+            "IO0",
+            "27",
+            "IO35",
+            "28",
+            "IO36",
+            "29",
+            "IO37",
+            "30",
+            "IO38",
+            "31",
+            "IO39",
+            "32",
+            "IO40",
+            "33",
+            "IO41",
+            "34",
+            "IO42",
+            "35",
+            "RXD0",
+            "36",
+            "TXD0",
+            "37",
+            "IO2",
+            "38",
+            "IO1",
+            "39"
+          ]
+        },
+        {
+          "name": "05_stethoscope_v1_p05",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 5/9",
+            "Title: Ống nghe điện tử V2 – 04_INMP441",
+            "File: 04_INMP441.kicad_sch",
+            "Sheet: /04_INMP441/",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "C11",
+            "4.7µF",
+            "GND",
+            "R5",
+            "0Ω",
+            "GND",
+            "C9",
+            "100nF",
+            "R4",
+            "100k",
+            "GND",
+            "GND",
+            "VDD",
+            "1",
+            "GND",
+            "2",
+            "SCK",
+            "3",
+            "WS",
+            "4",
+            "SD",
+            "5",
+            "L/R",
+            "6",
+            "J2",
+            "INMP441 HS1271V",
+            "3V3_MIC",
+            "3V3_SYS",
+            "I2S_SD",
+            "I2S_SCK",
+            "I2S_WS",
+            "GND",
+            "3V3_MIC",
+            "Mic số INMP441 | DS-INMP441-00 Rev. 1.1 tr. 8 và hình 7 | Hshop HS1271V",
+            "J2 dùng cho breakout 6 chân, L/R = GND chọn slot trái. PROVISIONAL: thứ tự pad 1–6, đo mẫu thật.",
+            "C9/C11 đặt sát đầu cắm VDD. Xác minh tụ trên breakout và R4 kéo SD thấp lúc tri-state.",
+            "I²S Philips 16 kHz, hai slot 32 bit, BCLK 1,024 MHz. Kiểm T02/T03 bằng logic analyzer."
+          ]
+        },
+        {
+          "name": "05_stethoscope_v1_p06",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 6/9",
+            "Title: Ống nghe điện tử V2 – 05_USB_Programming",
+            "File: 05_USB_Programming.kicad_sch",
+            "Sheet: /05_USB_Programming/",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "GND",
+            "A1",
+            "VBUS",
+            "A4",
+            "CC1",
+            "A5",
+            "D+",
+            "A6",
+            "D-",
+            "A7",
+            "SBU1",
+            "A8",
+            "VBUS",
+            "A9",
+            "GND",
+            "A12",
+            "GND",
+            "B1",
+            "VBUS",
+            "B4",
+            "CC2",
+            "B5",
+            "D+",
+            "B6",
+            "D-",
+            "B7",
+            "SBU2",
+            "B8",
+            "VBUS",
+            "B9",
+            "GND",
+            "B12",
+            "SHIELD",
+            "S1",
+            "J3",
+            "USB-C USB 2.0",
+            "R6",
+            "5.1k",
+            "R7",
+            "5.1k",
+            "GND",
+            "I/O1",
+            "1",
+            "GND",
+            "2",
+            "I/O2",
+            "3",
+            "I/O2",
+            "4",
+            "VBUS",
+            "5",
+            "I/O1",
+            "6",
+            "U5",
+            "USBLC6-2SC6",
+            "GND",
+            "GND",
+            "GND",
+            "USB_VBUS",
+            "USB_DP",
+            "USB_DM",
+            "USB_VBUS",
+            "CC2",
+            "CC1",
+            "USB_DP",
+            "USB_DP",
+            "USB_DM",
+            "USB_DM",
+            "USB-C thiết bị USB 2.0 | Pad theo GCT USB4105, bản vẽ tr. 1",
+            "CC1 và CC2 mỗi chân có Rd 5,1 kΩ riêng. Nối các pad D+ với nhau, và các pad D− với nhau.",
+            "D33: U5 USBLC6-2SC6 bảo vệ ESD D+/D−/VBUS; đặt sát J3, đi dây ngắn tới GND. Có ở icdayroi/thegioiic.",
+            "Shield chờ review layout. Backfeed USB↔pin do SW1 break-before-make chặn.",
+            "Nạp native USB hoặc BOOT/RESET tay. Dùng USB trên bench; header UART ở sheet 03_ESP32_S3 (trang PDF 4)."
+          ]
+        },
+        {
+          "name": "05_stethoscope_v1_p07",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 7/9",
+            "Title: Ống nghe điện tử V2 – 06_Battery_Monitor",
+            "File: 06_Battery_Monitor.kicad_sch",
+            "Sheet: /06_Battery_Monitor/",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "R11",
+            "160k 1%",
+            "VBAT",
+            "C10",
+            "100nF",
+            "R12",
+            "51k 1%",
+            "GND",
+            "VBAT",
+            "VBAT_ADC",
+            "GND",
+            "Đo nguồn sau SW1 | D32 | ESP32-S3-WROOM-1 tr. 12, GPIO1 / ADC1_CH0",
+            "VADC = VBAT × 51/211. Tại VBAT = 5,5 V, biên R ±1% cho VADC tối đa ≈ 1,35 V.",
+            "Espressif ADC: VADC ≤ 1,4 V trong 5 ms đầu sau khi EN đạt 0,75 × VDD ở mỗi lần khởi động.",
+            "D31: < 4,0 V dừng thu; 4,0–4,1 V cảnh báo; > 4,1 V bình thường. D26: không tự thu lại.",
+            "ADC 6 dB, curve fitting; chờ 30 ms (D36, bound 117 mV). T01/C07: kiểm settling, sai số và dòng chích."
+          ]
+        },
+        {
+          "name": "05_stethoscope_v1_p08",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 8/9",
+            "Title: Ống nghe điện tử V2 – 07_Testpoints_Connectors",
+            "File: 07_Testpoints_Connectors.kicad_sch",
+            "Sheet: /07_Testpoints_Connectors/",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "TP1",
+            "TP_VBAT",
+            "TP5",
+            "TP_BCLK",
+            "TP3",
+            "TP_EN",
+            "TP7",
+            "TP_SD",
+            "TP2",
+            "TP_3V3",
+            "TP6",
+            "TP_WS",
+            "TP4",
+            "TP_GND",
+            "3V3_SYS",
+            "VBAT",
+            "EN",
+            "I2S_WS",
+            "I2S_SCK",
+            "I2S_SD",
+            "GND",
+            "Test points T01–T03 | Nguồn theo AP2112 DS tr. 2, I²S theo INMP441 hình 7",
+            "TP_VBAT tại VIN sau SW1. TP_BCLK/WS/SD tại phía breakout. Dùng TP_GND làm tham chiếu.",
+            "TP_EN đo thời điểm EN nhả so với 3V3 khi cấp nguồn (T01).",
+            "PROVISIONAL: footprint, khoảng trống cho đầu probe và vị trí gần tải trên PCB."
+          ]
+        },
+        {
+          "name": "05_stethoscope_v1_p09",
+          "size_mm": [
+            419.99,
+            297.0
+          ],
+          "text": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "Date: ",
+            "KiCad E.D.A. 10.0.8",
+            "Rev: PROVISIONAL",
+            "Size: A3",
+            "Id: 9/9",
+            "Title: Ống nghe điện tử V2 – 08_Cartridge_V2",
+            "File: 08_Cartridge_V2.kicad_sch",
+            "Sheet: /08_Cartridge_V2/",
+            "Schematic tham chiếu | Chuẩn bị review phần cứng",
+            "3V3",
+            "1",
+            "GND_PWR",
+            "2",
+            "BCLK",
+            "3",
+            "WS",
+            "4",
+            "GND_IO",
+            "5",
+            "DIN",
+            "6",
+            "MCLK",
+            "7",
+            "5V_ANA",
+            "8",
+            "J_CART",
+            "B8B-XH-A(LF)(SN)",
+            "TP8",
+            "TP_MCLK",
+            "F1",
+            "100mA",
+            "+",
+            "1",
+            "-",
+            "2",
+            "J6",
+            "5V LAB",
+            "G",
+            "1",
+            "S",
+            "2",
+            "D",
+            "3",
+            "Q2",
+            "AO3401A",
+            "R26",
+            "10k",
+            "PWR_FLAG",
+            "GND",
+            "GND",
+            "TP9",
+            "TP_5V_ANA",
+            "I2S_WS",
+            "I2S_SD",
+            "MCLK",
+            "MCLK",
+            "3V3_MIC",
+            "GND",
+            "I2S_SCK",
+            "5V_LAB_RAW",
+            "5V_LAB_FUSED",
+            "Q2_GATE",
+            "5V_ANA",
+            "V2 / ICD08: J_CART 1=3V3_MIC (3V3_CART), 2=GND, 3=BCLK, 4=WS, 5=GND, 6=DIN, 7=MCLK GPIO8, 8=5V_ANA.",
+            "Giữ J2 cho fixture V1. Chỉ gắn MỘT cartridge: J2 hoặc J_CART; cấm dây Y, cấm hot-swap.",
+            "J6: lab 5,00 V -> F1 -> Q2 chống đảo cực -> 5V_ANA; chung GND, không nối VBAT/USB_VBUS/3V3/GPIO.",
+            "DESIGN_ASSUMPTION: F1 100 mA; nguồn lab giới hạn dòng theo tải. Không bảo vệ quá áp hoặc backfeed phía cartridge.",
+            "Tắt và ngắt mọi nguồn trước khi thay dây; digital bỏ cos chân 7/8, tắt nguồn J6. Analog: đo hai rail ổn định trước clock.",
+            "D-V2-10: bench riêng; boost/pin analog chưa duyệt. Rail, trình tự nguồn, ripple và cáp: PENDING_HARDWARE."
+          ]
+        }
+      ]
+    },
+    {
+      "path": "mechanical/adapter_v2_ics40730_exploded.png",
+      "sha256": "c880a7045d9db0d633098b54c8b818918e51bb1f62dc516f812466bcb694c6a7"
+    },
+    {
+      "path": "mechanical/adapter_v2_ics40730_section.png",
+      "sha256": "45174db8df55aae327394ce4100b99ee2660a1e0e3f41f33f083e71a0c405268"
+    },
+    {
+      "path": "mechanical/adapter_v2_inmp441_exploded.png",
+      "sha256": "a6bc9fb79f52f067d029259e786f1025a6d513185bcdcbb2c1fc9a8ff51ddec7"
+    },
+    {
+      "path": "mechanical/adapter_v2_inmp441_section.png",
+      "sha256": "1a65886fa7bc8a9ec8ee3a198d4c23bdf006c27d31743c55a426b947248a340e"
+    },
+    {
+      "path": "mechanical/cross_section.png",
+      "sha256": "9d967dfa82b68554a727433801af1db8f3453707eba5fef87080b506c43222fa"
+    },
+    {
+      "path": "mechanical/exploded_view.png",
+      "sha256": "cd91d07747928568d2a7e9e2a68191a218948a1abc7969628fb7c3d73c6f8b86"
+    },
+    {
+      "path": "mechanical/references/img/M01-diameters.png",
+      "sha256": "b375b47534166d239f9fe4791040eaccca28fff07aa679d0545685f98f68f0b8"
+    },
+    {
+      "path": "mechanical/references/img/M02-case.png",
+      "sha256": "fe6b0dc1eab150057636a6e2d154539ce2b6bdcfb83b34fb2ea6134fca8b0eb6"
+    },
+    {
+      "path": "mechanical/references/img/M02-lid.png",
+      "sha256": "f1f0d0889ad80783bed3aad9f33cd6fb079eeb81ece6e09d9e2a9575deaeda95"
+    },
+    {
+      "path": "mechanical/references/img/M03-tpu.png",
+      "sha256": "a8eda7272eaa441ef15e17de4ef8f6f80b345e69604d8c8b0cb3dca4f20ad179"
+    },
+    {
+      "path": "simulation/ltspice/analog/evidence/ANA_SIM01.png",
+      "sha256": "80e601ef85bb2b2fcd8e2d81ba87082ca5f3ab2f86f3af0e313d0df9520dd060"
+    },
+    {
+      "path": "simulation/ltspice/analog/evidence/ANA_SIM02.png",
+      "sha256": "0509489b32610bbf7585677b40f1503d6b3eadbef6e7c3d7ad3d31ec57f3ec0b"
+    },
+    {
+      "path": "simulation/ltspice/analog/evidence/ANA_SIM03.png",
+      "sha256": "1b40ee73819da6ecb1ba2dd217733561a8dfab5f48ea4bc2932ece4721808a7d"
+    },
+    {
+      "path": "simulation/ltspice/analog/evidence/ANA_SIM04.png",
+      "sha256": "43ce90b0f0ef26fe2b9806273d0237cef040147678ea3612de60e461bb7303b0"
+    },
+    {
+      "path": "simulation/ltspice/analog/evidence/ANA_SIM04_047.png",
+      "sha256": "c7403ff7bcaa78da92fb161922b69d91f1d4a487ffbb6177940f415f69023e9e"
+    },
+    {
+      "path": "simulation/ltspice/analog/evidence/ANA_SIM04_048.png",
+      "sha256": "52e39d654378d4dff94877f01a947cdd7603c1d27fc1295e24a63185c420c4bb"
+    },
+    {
+      "path": "simulation/ltspice/analog/evidence/ANA_SIM05.png",
+      "sha256": "82c0fdffd855001d332cab32f9180a80516dc0e8bbb29e755bf8229a18bd5a42"
+    },
+    {
+      "path": "simulation/ltspice/analog/evidence/ANA_SIM06.png",
+      "sha256": "0b5e43926519efd915d3d44bcee22e3e0e65196a1475ef051852761a6aff0155"
+    },
+    {
+      "path": "simulation/ltspice/analog/evidence/ANA_SIM06_step.png",
+      "sha256": "ee8662963b4642edfc070cc6acd802441b67f5b5d189c8d4c239998cf79de90b"
+    },
+    {
+      "path": "simulation/ltspice/analog/evidence/ANA_SIM07.png",
+      "sha256": "195f4f6dab0c2f1f2fc1b2e7963f3680b049c57cd13f51390766d37b9fd13654"
+    },
+    {
+      "path": "simulation/ltspice/analog/evidence/budget.png",
+      "sha256": "90a8bfec387b3fb14ff411a18523eb0152601fc886f0c13643e884efce71c985"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "crop/A1_04_straps.png",
+      "sha256": "e358f2858a7ea73d0ec3113575eca9922bdd33d8576e558839d21316b1a4af2d"
+    },
+    {
+      "path": "crop/MAIN03_D35.png",
+      "sha256": "a176195258b02715384fe07896accd5bd42dcb88369a2d366b1a4d259c7c2f04"
+    },
+    {
+      "path": "crop/MAIN07_D31_D32_D36.png",
+      "sha256": "ace1c3f5fd0ca59b8797b0cd8db59d90317fcb7bb5c1f8070f7c88a7fbf58083"
+    },
+    {
+      "path": "crop/QA01_adc_l.png",
+      "sha256": "a0d3363087f545c7159efce57cb47ab352d7ebdc1445ac79dce553e693ddaffd"
+    },
+    {
+      "path": "crop/QA02_j_cart.png",
+      "sha256": "7c24affda9885d41ff94a14b79c1e029263676bcf1d143e47362f913cfebc0c6"
+    },
+    {
+      "path": "crop/QA03_usb_esd.png",
+      "sha256": "cf2b57601b0b9330d0da6a62d1a2bf701ad32b455da58718755cec86e5014384"
+    },
+    {
+      "path": "crop/QA04_analog_tp.png",
+      "sha256": "00f7fc4b733e50805ffa0e5cb0b17b3878e06ef244f23d196568dd7c2e9a394d"
+    },
+    {
+      "path": "crop/QA05_esp_pins.png",
+      "sha256": "4932130ff4de6ba08bceabe52217bb100f83b103319e010a487b836634e0e528"
+    },
+    {
+      "path": "crop/QA06_footprint.png",
+      "sha256": "5d6e7d3cd758b65072a6cb9a7fbdbcf71e3433e41ed1ca3e70a3265a98b3f9ea"
+    },
+    {
+      "path": "crop/QA07_ics_section.png",
+      "sha256": "869fe38d94becdb1360a54b7c252796e6e628bd867c99dfa8653196086118eda"
+    },
+    {
+      "path": "crop/QA07_inmp_section.png",
+      "sha256": "dba084252e524ac37d6cf88ec9015b4262395b102378851ff24bdb8d50789afe"
+    },
+    {
+      "path": "crop/QA08_v1_arrows.png",
+      "sha256": "3237c92ca1797e30ac7e7a7be2404c5ff1d576fed46b69ce8d2318a95bd2f931"
+    },
+    {
+      "path": "crop/QA09_fig3_pdf.png",
+      "sha256": "127bb64482eb30612dc53ad8297a20f2fbdd80d9b794ac60aeeaefe54bd15464"
+    },
+    {
+      "path": "crop/QA09_fig3_png.png",
+      "sha256": "a594bddef94efc7902fedab5d7bfab16311ce416d29df5985d64a4896219707a"
+    },
+    {
+      "path": "crop/QA10_sim01.png",
+      "sha256": "9c3d8b0d87b82f7cc5cbf1e21d5401724afe5b41850e2a24f3372cd1cc17d545"
+    },
+    {
+      "path": "crop/QA10_sim05.png",
+      "sha256": "bb16758295f489206bb6974e2d715d965592ffe6760b85b8210e3db9713d0efd"
+    },
+    {
+      "path": "crop/QA11_sim04.png",
+      "sha256": "717dd8e58bee85ab2728b2473e11aa1d3a16d919b09384f4ae75320f1211c209"
+    },
+    {
+      "path": "crop/QA12_burst.png",
+      "sha256": "bd6c7e4cdcc01ed7a53ec5beac3313892fc63f4fdad6f413f77ac13955fb0496"
+    },
+    {
+      "path": "crop/QA12_charge.png",
+      "sha256": "a9247c9f676dc4653f454efe7621391996059bfe6ca249e190c18c07d55e7fd2"
+    },
+    {
+      "path": "crop/QA13_sim06.png",
+      "sha256": "14b1924efd3e6a283a940b0a58a67040ff7642604c3d96c850f83677c04c7d71"
+    },
+    {
+      "path": "crop/QA13_sim07.png",
+      "sha256": "1e2b3f80598df4649d02fcc683218cd4add8c585425cae9b1e3ce27e4020f111"
+    },
+    {
+      "path": "crop/QA14_budget.png",
+      "sha256": "eefa17703051b8e15219d5fb77b05ae891ac0df7e9e297b2865a0c8e8ca6316d"
+    },
+    {
+      "path": "preview/01_ics40730_fig3_p01.png",
+      "sha256": "6f828c79e25630fc9b8aafca7bd6526f915a1bc7048d6525fb18b0dce6380f69"
+    },
+    {
+      "path": "preview/02_ics40730_fig3.png",
+      "sha256": "6adbc935f6aa5c0b205d3f1894e6d7cad110c22914b9d3029aebf6acc89dcbac"
+    },
+    {
+      "path": "preview/03_analog_v2_p01.png",
+      "sha256": "896cd8698fae46b6e53cede20b65b1136e56f737385f9d7fa164939c993d0610"
+    },
+    {
+      "path": "preview/03_analog_v2_p02.png",
+      "sha256": "c0b8e2bde6f5eeb1d8254f61094782951459ec09f7e8f28f6bb8db159201db0e"
+    },
+    {
+      "path": "preview/03_analog_v2_p03.png",
+      "sha256": "117f4c741b79e3c0dd2ef23051428ff0e0f22a1504af63cebb7a857b01f3da48"
+    },
+    {
+      "path": "preview/03_analog_v2_p04.png",
+      "sha256": "581e48b2ed90e06bfc8560f062e208f615df5ddb1140e93bfe7eb951a0ccc3af"
+    },
+    {
+      "path": "preview/04_mic-footprint.png",
+      "sha256": "5d6e7d3cd758b65072a6cb9a7fbdbcf71e3433e41ed1ca3e70a3265a98b3f9ea"
+    },
+    {
+      "path": "preview/05_stethoscope_v1_p01.png",
+      "sha256": "9233e8628e11b6a4e13b1988f13a5c1e259a36aff13e064bcc402d68b2ccd6ad"
+    },
+    {
+      "path": "preview/05_stethoscope_v1_p02.png",
+      "sha256": "62d708f8fd9cfa9ffb98998e27ddfa9e7705f2b818e6f0a87504d9941af1baf6"
+    },
+    {
+      "path": "preview/05_stethoscope_v1_p03.png",
+      "sha256": "b5a243ec6fc03b714d0fa1c0997b3c8000ecbc079a10fdbe9a872dca771f1633"
+    },
+    {
+      "path": "preview/05_stethoscope_v1_p04.png",
+      "sha256": "c3969dca54be03d88243e5becc480731a493d1fd46d02cf3b3b0cf33254b8c7b"
+    },
+    {
+      "path": "preview/05_stethoscope_v1_p05.png",
+      "sha256": "af1b58238c8db1553a4a98039fafb8f49c4600c88f2b906f10a69bed5b030b91"
+    },
+    {
+      "path": "preview/05_stethoscope_v1_p06.png",
+      "sha256": "101a16d15d0fe5718795e1bd19ca4ce3a3b3fe07b2ee60d8882d39913b941466"
+    },
+    {
+      "path": "preview/05_stethoscope_v1_p07.png",
+      "sha256": "37b5c99f83352407bd1b9fffefdc2eec9308f8449f0935972ad75c68f758256b"
+    },
+    {
+      "path": "preview/05_stethoscope_v1_p08.png",
+      "sha256": "c0285b64336d433d453134761ec9a5a4e9d536486af5b1cb8721ee951a4fdd21"
+    },
+    {
+      "path": "preview/05_stethoscope_v1_p09.png",
+      "sha256": "c7a345df5f1296b7e29e761a187444adc247c08f021028f926b16eb3067c0a2e"
+    },
+    {
+      "path": "preview/06_adapter_v2_ics40730_exploded.png",
+      "sha256": "3696255c92b9097292295103aa99f7a390ac930f8d7a4648aff7b33d75546d33"
+    },
+    {
+      "path": "preview/07_adapter_v2_ics40730_section.png",
+      "sha256": "d33b0a654970a633dec3d3d516ba23073e52892bca5cdebd6623d1526dbb8eb5"
+    },
+    {
+      "path": "preview/08_adapter_v2_inmp441_exploded.png",
+      "sha256": "be659c9676d44e9eaf5edd32c9f73adb12558c6998a110f767d62fcdedd23917"
+    },
+    {
+      "path": "preview/09_adapter_v2_inmp441_section.png",
+      "sha256": "088258a6105f734aab275e50767ca128cdef36a25a98eaaaa0c88e528b3d10f8"
+    },
+    {
+      "path": "preview/10_cross_section.png",
+      "sha256": "01508c7fceea1d8a22e06252e6333fc8025a060e89b951ab6a338d0623a69c47"
+    },
+    {
+      "path": "preview/11_exploded_view.png",
+      "sha256": "795006922475df52909828fc3108d60c66b4b6bfc3796b8412636f4c752edb22"
+    },
+    {
+      "path": "preview/12_M01-diameters.png",
+      "sha256": "b579bac75acef1fcb0bc633e2f6ab198b8d5fc84cb3fe045aa380c67843779f4"
+    },
+    {
+      "path": "preview/13_M02-case.png",
+      "sha256": "13ed2e387ef21f5023f81071d07ca61a9b9c56d83bd256746c62e1a28ae4af69"
+    },
+    {
+      "path": "preview/14_M02-lid.png",
+      "sha256": "be7b5a65c55131837b813d88d6604e7484c35d5b2101307694c10ddaa1e22ac6"
+    },
+    {
+      "path": "preview/15_M03-tpu.png",
+      "sha256": "3ac880262cb84a3c5f551014081817fd43b70ff4f59b8f5734e6974bec2fc2a9"
+    },
+    {
+      "path": "preview/16_ANA_SIM01.png",
+      "sha256": "c573fdfe12917bb33457fc867f400513d4aea2bcbceabeb48fc9cf290cc9b4c4"
+    },
+    {
+      "path": "preview/17_ANA_SIM02.png",
+      "sha256": "db836665631b79026d8c830fb64eb653d7a2e44b4e7207803992a91fb73519c6"
+    },
+    {
+      "path": "preview/18_ANA_SIM03.png",
+      "sha256": "b0e8d0bae5201bc80f71806c9aea5efd53073fab80c6fbd3fbb7a7b9bd6d6852"
+    },
+    {
+      "path": "preview/19_ANA_SIM04.png",
+      "sha256": "bbcb7a021e675b0d5cb44497416c9f0ad56854b78f8675f8c349fb44ea1f1efa"
+    },
+    {
+      "path": "preview/20_ANA_SIM04_047.png",
+      "sha256": "b89b929316f9b11b5991f6882b00656fe08334d25dce1004aef5fc52f5b0118b"
+    },
+    {
+      "path": "preview/21_ANA_SIM04_048.png",
+      "sha256": "7006a8c5ce5eaf2e2f44cff2b0e54ea18a97be2f71af7b05087354373231965e"
+    },
+    {
+      "path": "preview/22_ANA_SIM05.png",
+      "sha256": "59c7a988952b01c12b4255002d02d34cf1cb3818f53eb83847da7d4b6ac57379"
+    },
+    {
+      "path": "preview/23_ANA_SIM06.png",
+      "sha256": "7cea0accbcc649aa4ad7e0ce378410d6033c2322f1404e92dafc899b4cdabd9e"
+    },
+    {
+      "path": "preview/24_ANA_SIM06_step.png",
+      "sha256": "90a4b4f0b958f595e9b0c4581dae4ea499a92430c2bb3fced04af0099cc06324"
+    },
+    {
+      "path": "preview/25_ANA_SIM07.png",
+      "sha256": "a78c6e0adc0d718eaf96de913f1c1d4294f6b579ad248a57f29cb3bd50eafaca"
+    },
+    {
+      "path": "preview/26_budget.png",
+      "sha256": "f2ef6d3be62c0ca048b117fa4af5f1f6ab0b4371f28d366eb1ddd195501c4fa6"
+    },
+    {
+      "path": "render/01_ics40730_fig3_p01.png",
+      "sha256": "293f98a94c5a7d325302250f72d0878af340523bbdda6eaad663cc850b7f5bcb"
+    },
+    {
+      "path": "render/02_ics40730_fig3.png",
+      "sha256": "5c40705d19772bf59b1a11645dbc12cf6783c63fec21a017442df6e9647c7356"
+    },
+    {
+      "path": "render/03_analog_v2_p01.png",
+      "sha256": "9c236bf42cf9af714fb37d7db61756fe12d55127c011e5a6cedbaca0bfc5f559"
+    },
+    {
+      "path": "render/03_analog_v2_p02.png",
+      "sha256": "6f62d9436c9d3e0b37258fb58d9a6d6947520f2f6a87d635799b23bd6d88f2cf"
+    },
+    {
+      "path": "render/03_analog_v2_p03.png",
+      "sha256": "a5518ef5c10f012afa8c1b8026a40052a793dd129c93cfc48cb3189112fc4530"
+    },
+    {
+      "path": "render/03_analog_v2_p04.png",
+      "sha256": "7e9e2a21cc6535f200d8b60e5bead63615e1e434fa8c40dd2933035c815e14bd"
+    },
+    {
+      "path": "render/04_mic-footprint.png",
+      "sha256": "e220e95febac472615d2177266376b532a1a96ec5fcdf6570dd19506772ebfb1"
+    },
+    {
+      "path": "render/05_stethoscope_v1_p01.png",
+      "sha256": "e52e997699fd12005adc129ff5290969b18287d3cf9f4ff7120521f5eaf23e18"
+    },
+    {
+      "path": "render/05_stethoscope_v1_p02.png",
+      "sha256": "9ea51606ef698cebc23f725bcd84dfe17af1aee6ae68b3d4b4d63ff636d075ce"
+    },
+    {
+      "path": "render/05_stethoscope_v1_p03.png",
+      "sha256": "908a084459878edc48df70d832f42162a8968d0993ea42f4d9e239c0988168db"
+    },
+    {
+      "path": "render/05_stethoscope_v1_p04.png",
+      "sha256": "25562963a32abd2d84d9bd4e1ade8881307bf409a76889ac12e7ca69bb4352a3"
+    },
+    {
+      "path": "render/05_stethoscope_v1_p05.png",
+      "sha256": "f9568858ce284a2b5cda5ed63b054027fcd6eb69130f6e3be63738272a3b8b2f"
+    },
+    {
+      "path": "render/05_stethoscope_v1_p06.png",
+      "sha256": "1a3e36b96b88e99fb9b0ff503973c7c76e961d94c876d7d05fe6d31791533740"
+    },
+    {
+      "path": "render/05_stethoscope_v1_p07.png",
+      "sha256": "58f9c162f979c4ad5ae0607556d0847fcce2ad9e27730e7f2e028769fe4d0af9"
+    },
+    {
+      "path": "render/05_stethoscope_v1_p08.png",
+      "sha256": "c353e18007dc3c401238e4b21c3723cd488f95ae49216baf4ec0560039df3971"
+    },
+    {
+      "path": "render/05_stethoscope_v1_p09.png",
+      "sha256": "82661744788b76c25473548639233fe23d5d1725d433ac319027bb48396e1653"
+    },
+    {
+      "path": "render/06_adapter_v2_ics40730_exploded.png",
+      "sha256": "c880a7045d9db0d633098b54c8b818918e51bb1f62dc516f812466bcb694c6a7"
+    },
+    {
+      "path": "render/07_adapter_v2_ics40730_section.png",
+      "sha256": "45174db8df55aae327394ce4100b99ee2660a1e0e3f41f33f083e71a0c405268"
+    },
+    {
+      "path": "render/08_adapter_v2_inmp441_exploded.png",
+      "sha256": "a6bc9fb79f52f067d029259e786f1025a6d513185bcdcbb2c1fc9a8ff51ddec7"
+    },
+    {
+      "path": "render/09_adapter_v2_inmp441_section.png",
+      "sha256": "1a65886fa7bc8a9ec8ee3a198d4c23bdf006c27d31743c55a426b947248a340e"
+    },
+    {
+      "path": "render/10_cross_section.png",
+      "sha256": "9d967dfa82b68554a727433801af1db8f3453707eba5fef87080b506c43222fa"
+    },
+    {
+      "path": "render/11_exploded_view.png",
+      "sha256": "cd91d07747928568d2a7e9e2a68191a218948a1abc7969628fb7c3d73c6f8b86"
+    },
+    {
+      "path": "render/12_M01-diameters.png",
+      "sha256": "b375b47534166d239f9fe4791040eaccca28fff07aa679d0545685f98f68f0b8"
+    },
+    {
+      "path": "render/13_M02-case.png",
+      "sha256": "fe6b0dc1eab150057636a6e2d154539ce2b6bdcfb83b34fb2ea6134fca8b0eb6"
+    },
+    {
+      "path": "render/14_M02-lid.png",
+      "sha256": "f1f0d0889ad80783bed3aad9f33cd6fb079eeb81ece6e09d9e2a9575deaeda95"
+    },
+    {
+      "path": "render/15_M03-tpu.png",
+      "sha256": "a8eda7272eaa441ef15e17de4ef8f6f80b345e69604d8c8b0cb3dca4f20ad179"
+    },
+    {
+      "path": "render/16_ANA_SIM01.png",
+      "sha256": "80e601ef85bb2b2fcd8e2d81ba87082ca5f3ab2f86f3af0e313d0df9520dd060"
+    },
+    {
+      "path": "render/17_ANA_SIM02.png",
+      "sha256": "0509489b32610bbf7585677b40f1503d6b3eadbef6e7c3d7ad3d31ec57f3ec0b"
+    },
+    {
+      "path": "render/18_ANA_SIM03.png",
+      "sha256": "1b40ee73819da6ecb1ba2dd217733561a8dfab5f48ea4bc2932ece4721808a7d"
+    },
+    {
+      "path": "render/19_ANA_SIM04.png",
+      "sha256": "43ce90b0f0ef26fe2b9806273d0237cef040147678ea3612de60e461bb7303b0"
+    },
+    {
+      "path": "render/20_ANA_SIM04_047.png",
+      "sha256": "c7403ff7bcaa78da92fb161922b69d91f1d4a487ffbb6177940f415f69023e9e"
+    },
+    {
+      "path": "render/21_ANA_SIM04_048.png",
+      "sha256": "52e39d654378d4dff94877f01a947cdd7603c1d27fc1295e24a63185c420c4bb"
+    },
+    {
+      "path": "render/22_ANA_SIM05.png",
+      "sha256": "82c0fdffd855001d332cab32f9180a80516dc0e8bbb29e755bf8229a18bd5a42"
+    },
+    {
+      "path": "render/23_ANA_SIM06.png",
+      "sha256": "0b5e43926519efd915d3d44bcee22e3e0e65196a1475ef051852761a6aff0155"
+    },
+    {
+      "path": "render/24_ANA_SIM06_step.png",
+      "sha256": "ee8662963b4642edfc070cc6acd802441b67f5b5d189c8d4c239998cf79de90b"
+    },
+    {
+      "path": "render/25_ANA_SIM07.png",
+      "sha256": "195f4f6dab0c2f1f2fc1b2e7963f3680b049c57cd13f51390766d37b9fd13654"
+    },
+    {
+      "path": "render/26_budget.png",
+      "sha256": "90a8bfec387b3fb14ff411a18523eb0152601fc886f0c13643e884efce71c985"
+    },
+    {
+      "path": "source/AP2112_p02.txt",
+      "sha256": "ecbbb61e0b71353be27b128e80d10f6cfb15295df1ada921beb17ea766b942d6"
+    },
+    {
+      "path": "source/ESP32-S3-WROOM-1_p11.txt",
+      "sha256": "88316fef980ad0206ddafaa64df7b56e2762596d8fff433b4a3b74c4b29be091"
+    },
+    {
+      "path": "source/ESP32-S3-WROOM-1_p12.txt",
+      "sha256": "f30d5e392f26e80fc4f9b9a6a299d49062c2944b4cdf0acd20d1c6b0bec35ed9"
+    },
+    {
+      "path": "source/ESP32-S3-WROOM-1_p13.txt",
+      "sha256": "fce1262d0731f56a5bafc52d5ee98dac95f9ec6ed7e04ad6083ccbd1b60c29d0"
+    },
+    {
+      "path": "source/GCT_USB4105_p01.txt",
+      "sha256": "07df692df07d8d228fece5f13fb1bf884803fe1230de60eac228058ba443d6e7"
+    },
+    {
+      "path": "source/ICS-40730_DS-000139_Rev1.1_p06.png",
+      "sha256": "745d0e8d28bad7fe70dd45ab4df0365ec62bbf92801166d841da4795e7d4c826"
+    },
+    {
+      "path": "source/ICS-40730_DS-000139_Rev1.1_p06.txt",
+      "sha256": "8e40207548d96436b75a432ea3640bbf59e068fcd0a02de00b3934f0f326ff26"
+    },
+    {
+      "path": "source/ICS-40730_DS-000139_Rev1.1_p07.png",
+      "sha256": "648e044ca31db6b0347cac31d3891dc8a528d6307cb42432aee00d16bb52b753"
+    },
+    {
+      "path": "source/ICS-40730_DS-000139_Rev1.1_p07.txt",
+      "sha256": "bd0625abbf7e1adbec17b74a669ca9b155ba165a6614a3563db17bc02c81da52"
+    },
+    {
+      "path": "source/ICS-40730_DS-000139_Rev1.1_p08.txt",
+      "sha256": "c2d5eb59b44db6cfa1010db4b25ea044114794b08f906906bdcb095f4a21f6ef"
+    },
+    {
+      "path": "source/ICS-40730_DS-000139_Rev1.1_p11.png",
+      "sha256": "cb895e898287544a8df3188151a6980b559b7b2eb8cd42ed829795b255fd66c4"
+    },
+    {
+      "path": "source/ICS-40730_DS-000139_Rev1.1_p11.txt",
+      "sha256": "dd2e402ffb4ff21acdf0502ad87cd2397f282f96309205bb84e2e91830247df8"
+    },
+    {
+      "path": "source/ICS-40730_DS-000139_Rev1.1_p13.txt",
+      "sha256": "b615e6e0fb6502ddeaa7e7dbe288a20cc3ca56c1c3e88aa2c23159f1c4481cc8"
+    },
+    {
+      "path": "source/INMP441_p08.txt",
+      "sha256": "aa7fa3cdadde2c15ba57806f693450665c9660b4d9cb4a02786f4cd165b7c87b"
+    },
+    {
+      "path": "source/INMP441_p11.txt",
+      "sha256": "4ccb3b11062208d73f322ac232a308981c19177523827dc71dbdd1b82eab832e"
+    },
+    {
+      "path": "source/INMP441_p19.png",
+      "sha256": "50dd7500f3306347aeb756f954cc08df500fbe375fcda9cb7b03837ed12793a5"
+    },
+    {
+      "path": "source/INMP441_p19.txt",
+      "sha256": "3da6aacd90185a2ab87ff2141dfba7767774f4706f8a33557b2cbc3311ceb94b"
+    },
+    {
+      "path": "source/JST_XH_eXH_p05.txt",
+      "sha256": "f1001124fa649282f00bd066cc5872cb303e52465f560c50c4c798a242bc0de1"
+    },
+    {
+      "path": "source/MCP6022_DS20001685F_p01.txt",
+      "sha256": "b9028468df74bc680bb19cb0db2dda66d7b317f37b0bb2a33fb30dea4702e7f0"
+    },
+    {
+      "path": "source/MCP6022_DS20001685F_p15.txt",
+      "sha256": "c8b0441fb2ac00a33a11a231b9b3910ce54314266272ce87daa13d7eba650e1d"
+    },
+    {
+      "path": "source/PCM1808_SLES177B_p03.txt",
+      "sha256": "9fa90868ca73c2d18994760f7ec613b5f26347a11982e2675fc8316bbf58c03d"
+    },
+    {
+      "path": "source/PCM1808_SLES177B_p15.txt",
+      "sha256": "2ec11c34d8605104c7cd2b4f4b7193828f896d0dd5add9559a8cc56aa12979dd"
+    },
+    {
+      "path": "source/PCM1808_SLES177B_p16.txt",
+      "sha256": "75ef64abb3a01d25f8d05fc92e0d902eccb78013e381d894114cd81df0693409"
+    },
+    {
+      "path": "source/PCM1808_SLES177B_p19.txt",
+      "sha256": "a062bb8988c9edd5f25dc14211c2b2f3198f6c967348d6dce1a2e215da14e6b8"
+    },
+    {
+      "path": "source/PCM1808_SLES177B_p20.txt",
+      "sha256": "e7a94f56aaa00030ea7eaf24561155624c8554aaf7c5452e8a7753e01ae0f0de"
+    },
+    {
+      "path": "source/USBLC6-2_ST_p01.png",
+      "sha256": "3a7267b90b67fa61a45ec872c3f4eeb6a66e364f322bf89c2bf3a890b46b4cdf"
+    },
+    {
+      "path": "source/USBLC6-2_ST_p01.txt",
+      "sha256": "3d8ebaa7d8843631e867de9bef8569df104d5edd536540650bc0fd0cee3f7b78"
+    },
+    {
+      "path": "render_qa.py",
+      "sha256": "a618abf12bcc2111b3771e63f96eb04bb708808c2fd6c1893f02a96123b9dc3c"
+    }
+  ],
+  "limitations": [
+    "Reproduction covers render and crops from tracked bytes. Visual evaluation is manual. No physical print or measurements."
+  ],
+  "reference_inputs": [
+    {
+      "path": "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/ICS-40730_DS-000139_Rev1.1.pdf",
+      "sha256": "184cb0761955eb8d676e963d21ebd7a20c1078461f04607d67f4c6924145b901",
+      "pages": [
+        6,
+        7,
+        8,
+        11,
+        13
+      ]
+    },
+    {
+      "path": "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/INMP441.pdf",
+      "sha256": "ddcc8ac55f9ff15e93760b5d01814bccbef0cebbb3857e0fb3954b2b4973d150",
+      "pages": [
+        8,
+        11,
+        19
+      ]
+    },
+    {
+      "path": "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/PCM1808_SLES177B.pdf",
+      "sha256": "4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547",
+      "pages": [
+        3,
+        15,
+        16,
+        19,
+        20
+      ]
+    },
+    {
+      "path": "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/MCP6022_DS20001685F.pdf",
+      "sha256": "628caaef3fbc5d8a00edb0cccbd612ca2a24b15a27b2446b78fc7906cd061738",
+      "pages": [
+        1,
+        15
+      ]
+    },
+    {
+      "path": "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/ESP32-S3-WROOM-1.pdf",
+      "sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435",
+      "pages": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "path": "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/USBLC6-2_ST.pdf",
+      "sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+      "pages": [
+        1
+      ]
+    },
+    {
+      "path": "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/AP2112.pdf",
+      "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+      "pages": [
+        2
+      ]
+    },
+    {
+      "path": "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/JST_XH_eXH.pdf",
+      "sha256": "9426b136902f11900825077535e5c65032b7fbc31ffb59c5e9e1f463bb20fb90",
+      "pages": [
+        5
+      ]
+    },
+    {
+      "path": "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/GCT_USB4105.pdf",
+      "sha256": "fb331fbabee8392ed2937ed757c1610cb0f174b84625147c0b580a18eea8c0e5",
+      "pages": [
+        1
+      ]
+    }
+  ],
+  "assumptions": [
+    "PDF page size is taken from its page box. Print readability is estimated at fit-to-page."
+  ],
+  "outcome": "Render complete"
+}

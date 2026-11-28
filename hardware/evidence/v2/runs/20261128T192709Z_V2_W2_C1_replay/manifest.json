@@ -1,0 +1,132 @@
+{
+  "run_id": "20261128T192709Z_V2_W2_C1_replay",
+  "test_id": "V2_W2_C1",
+  "evidence_level": "MODEL_SIM",
+  "started_utc": "2026-11-28T19:27:09.423384+00:00",
+  "command": [
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "simulation/python/xcheck_afe/compare_c1.py",
+    "--case",
+    "replay"
+  ],
+  "branch": "v2w/w5-fig-fix",
+  "baseline_commit": "47a1daac59cfdbee6e8bc7bc4f255e067ce506cc",
+  "tool": {
+    "python": "3.10.11",
+    "numpy": "2.0.2",
+    "scipy": "1.15.3"
+  },
+  "inputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\python\\xcheck_afe\\compare_c1.py",
+      "sha256": "9b9f7a741ab56e5166bd95a1c696e3e195c13ac55160f146875ddf3c9e4743c2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\python\\xcheck_afe\\model.py",
+      "sha256": "e73c6bba65f8f6763527e76759229bec7747b59ac5fb74722ae7c1433fd6c58b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\python\\xcheck_afe\\c1_model.py",
+      "sha256": "8b86e24819ec35d0dd03bca1da0f1a04a16d0f6d5a28746d9da0dda0823d5c3e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\python\\xcheck_afe\\run.py",
+      "sha256": "a4ca8bf51d06cf7cf919625fac17e5736440720701648eace1cce7ef11b2dcca"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\docs\\v2\\afe\\design.md",
+      "sha256": "25f3a843ea6dda1bcb3519425c9b9d8122d561558355e32be73b696054139eea"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\docs\\v2\\afe\\reference_netlist.md",
+      "sha256": "6893a7fc773228d7f9f18ef6cc6f995b9363a15cad99fb8a0b7c359d003ac3e2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\decisions\\DECISIONS.md",
+      "sha256": "1717fe66d39dd9f2030fa6392f7abe6cf7d5b2497e4358979307f839c17dde19"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\ltspice\\analog\\a1.cir",
+      "sha256": "5f3d2a96dd0595b8e2be3789af54f84311d330e8f892e5b70aa243b8f5cf4350"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\ltspice\\analog\\opamp_assumed.lib",
+      "sha256": "d7123802edeef528e3efcc5bf835ea6f2e3a0dbe2da2119499bb2bb36ef517dd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\docs\\v2\\afe\\sources.json",
+      "sha256": "5b52e38e093b6fce4353ae3952247a5c232355052a0f765936311ab7a66af2ce"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ICS-40730_DS-000139_Rev1.1.pdf",
+      "sha256": "184cb0761955eb8d676e963d21ebd7a20c1078461f04607d67f4c6924145b901"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\PCM1808_SLES177B.pdf",
+      "sha256": "4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\MCP6022_DS20001685F.pdf",
+      "sha256": "628caaef3fbc5d8a00edb0cccbd612ca2a24b15a27b2446b78fc7906cd061738"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\ltspice\\analog\\evidence\\package_manifest.json",
+      "sha256": "98662f615ff6e12463eabf6a1c0e7b6c08a801fcd5b99db03cf09e8f90336d88"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\ltspice\\analog\\evidence\\headroom.csv",
+      "sha256": "2d33d7f6d260ea5ac9a2f3ded7bf8af3bd7536c02080e95120485494b9de8769"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\ltspice\\analog\\evidence\\noise_budget.csv",
+      "sha256": "44bbf220d5fa23165c89448f2d1c259d45f7dd4225b10970817848555df26a07"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\ltspice\\analog\\evidence\\coupling_corners.csv",
+      "sha256": "26eb5b3ec222cc1e3b3a8bcf8727e83fe6b66d16cb38d9ebee6459e88a65e129"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\ltspice\\analog\\evidence\\budget_summary.json",
+      "sha256": "4d1f5fa6b449cb5b0dd043aad98a90d9ac2689bc32e9a6022d18510d7ff1c665"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\ltspice\\analog\\evidence\\metrics.csv",
+      "sha256": "d28d49ccd20c670b9332fb1c98ee1618634f88a36cb27cf523d286545c573b20"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\ltspice\\analog\\evidence\\manifest.json",
+      "sha256": "dcc01fa646456e62897e218c113e3ee5433435d8cb554f41cde289014d02106a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_071_timing.json",
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708"
+    }
+  ],
+  "parameters": {
+    "fs_hz": 16000,
+    "gain_nominal": 10,
+    "limit_pct": 1,
+    "cin_f": 2.2e-06,
+    "cout_f": 2.2e-06
+  },
+  "assumptions": [
+    "HPF bậc 1, op-amp một cực, VBIAS lý tưởng, PSD mic/ADC thực chưa đo."
+  ],
+  "limitations": [
+    "Ngưỡng clip từ tín hiệu sin tuyến tính; tần số là cấu hình danh định.",
+    "Noise ADC chỉ là kịch bản Gate C1 dựa trên SNR A-weighted tại 48 kHz."
+  ],
+  "outcome": "PASS",
+  "rows": 8492,
+  "mismatches": 0,
+  "outputs": [
+    {
+      "path": "comparison.csv",
+      "sha256": "f0a0243f47a5c49dbe8c0c3a0d8a5c641e2fc82fe95333b91afefc7d13e1de7a"
+    },
+    {
+      "path": "run.log",
+      "sha256": "d10325fa133cc464e760b9370098d90a0e04326c2f1149fe51380bf22c8377e6"
+    }
+  ]
+}

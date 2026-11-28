@@ -1,0 +1,1698 @@
+{
+  "run_id": "20261128T191958Z_V2_FIG_FIX_repeat",
+  "test_id": "V2_FIG_FIX",
+  "evidence_level": "TOOL_CHECK",
+  "started_utc": "2026-11-28T19:19:58+00:00",
+  "command": [
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T191750Z_V2_FIG_FIX/audit_figures.py",
+    "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T191958Z_V2_FIG_FIX_repeat",
+    "--verify-package"
+  ],
+  "outcome": "PASS",
+  "source": {
+    "baseline": "47a1daa",
+    "head": "2562e3d3abe4587debb4a40a431030084aca1d1e"
+  },
+  "tools": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "pillow": "12.3.0",
+    "pymupdf": "1.28.2",
+    "matplotlib": "3.10.8",
+    "numpy": "2.0.2",
+    "pdf_preview_dpi": 180
+  },
+  "parameters": {
+    "visual_assets": 14,
+    "baseline_sim_data_files": 103,
+    "package_entries": 59,
+    "verified_adc_peak_fail_cases": [
+      "ANA_SIM04_045",
+      "ANA_SIM04_046"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\python\\afe\\run.py",
+      "sha256": "9f772f434a19bb89fb6ee30b1ff2479931b9a8096bdcb132ee7107dfba234485"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\simulation\\python\\ana_dsp\\digitize.py",
+      "sha256": "eba373e71ae64a84a70c9606e12a436ed73e3070414d747fec16c6a5b3d7f1e2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\mechanical\\adapter_v1_build.py",
+      "sha256": "60d64283378d5371167cfe912b8550dec348429e09b0a94d3ea8bbe60451bdcf"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\mechanical\\adapter_v2_build.py",
+      "sha256": "0c63f384ee91b579c50c9ad2fa45e8b36291322a05b032b93689eeb591d2410a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\docs\\v2\\afe\\render_mic_footprint.py",
+      "sha256": "3a18457a5d6a4a6ccde2ed06a4dfde3553311802661e9307a9c155953aa3b8bc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w5-fig-fix\\hardware\\schematic\\analog_v2\\AnalogV2.pretty\\ICS-40730_DS000139.kicad_mod",
+      "sha256": "39022ee347cb3c1f09a0fdfa7f8ddd575f0f2a31565de80018c09311a93a6957"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ICS-40730_DS-000139_Rev1.1.pdf",
+      "sha256": "184cb0761955eb8d676e963d21ebd7a20c1078461f04607d67f4c6924145b901"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\PCM1808_SLES177B.pdf",
+      "sha256": "4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\INMP441.pdf",
+      "sha256": "ddcc8ac55f9ff15e93760b5d01814bccbef0cebbb3857e0fb3954b2b4973d150"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\FT-801_Matsuyoshi_att_00115788.pdf",
+      "sha256": "eda449ac27c9562fb37bcb915497241fe5795bc273d8201bfefc9d687dc3f194"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\audit_figures.py",
+      "sha256": "0ef6fc82214ef8086db10a3c6ee47581dfe1c2c18974b4e149fffe333a3dadf4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\manifest.json",
+      "sha256": "fab55f8f913f2e7e8cbee74b7066ab5d8d0257f7d3466e8fcd1b6daea4a6af4c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\manifest.json",
+      "sha256": "dcc01fa646456e62897e218c113e3ee5433435d8cb554f41cde289014d02106a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T161533Z_ADAPTERV1_barb5\\manifest.json",
+      "sha256": "90f4261a60d9db9011a4a3f2a3412c53087580887a65d99016d452f8ba32c07c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T174618Z_W2-CAD_nominal\\manifest.json",
+      "sha256": "6449fda93213c79062f3aff46ff7017497c67ac76816615eb4c90c28296869cf"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\manifest.json",
+      "sha256": "ab44ede539b28e9dc1fc56ae85e1606b8181e9d7bcd67838a674b98c69a12e5b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192003Z_ANA_DSP01_fig3\\manifest.json",
+      "sha256": "b0c7116c108acb8cbfbbbd3512a3ad658d40d628b47044b1a54b04ba60b76669"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\manifest.json",
+      "sha256": "4d4e5f9826c4fbd2223239f9442a81f4ff3c64ec895f93ea89a375a5f1c3d46e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\manifest.json",
+      "sha256": "006b01877747501f46cc2ad4c7c01e60f300bbb92b124025c713867a03d0d796"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191909Z_REGRESS_V2\\manifest.json",
+      "sha256": "06e339ed1b95ac130f100442f72a8af5a1043759d7b0c36c42cc3e6350550d7b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192709Z_V2_W2_C1_replay\\manifest.json",
+      "sha256": "780feb45bdd839a6735910697e5117bd5bb75eca7ae531d1a6132f522fd2b475"
+    },
+    {
+      "path": "simulation\\ltspice\\analog\\evidence\\package_manifest.json",
+      "sha256": "98662f615ff6e12463eabf6a1c0e7b6c08a801fcd5b99db03cf09e8f90336d88"
+    }
+  ],
+  "limitations": [
+    "Chỉ đối chiếu trình bày và tái lập đầu ra, giữ mức MODEL_SIM/DESIGN_ASSUMPTION.",
+    "CAD và footprint PROVISIONAL. Kiểm thực tế PENDING_HARDWARE."
+  ],
+  "geometry_checks": {
+    "V1": "Mũi tên trong tiết diện PVC, tâm ống rỗng.",
+    "V2": "Cả hai gá: mũi tên nằm trong gioăng và hai khoảng mở tương ứng."
+  },
+  "sim_data_identity": [
+    {
+      "sha256": "0624e2dc9d437c42cec88a8775805509c1fa298bd31b21ffd083b53c9d34651b",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\a2_matching.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\a2_matching.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\a2_matching.csv"
+      ]
+    },
+    {
+      "sha256": "0f28aff1241ae3b201a9ff95886f4889d298ecd89da4cb45d51807e183fa3ca8",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM01_001.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM01_001.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM01_001.csv"
+      ]
+    },
+    {
+      "sha256": "1d5ad48113922a20003cc37ba93dbe8cfd41d5f81274c5440fefc4873b06a526",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM01_002.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM01_002.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM01_002.csv"
+      ]
+    },
+    {
+      "sha256": "a57706fc470d3765ecdff2c6edc8c70d333acbecaca88d01a3d1dbc3741d95c2",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM01_003.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM01_003.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM01_003.csv"
+      ]
+    },
+    {
+      "sha256": "6ed6b8416a5d8829bb54fe1feda561d6ebbd7147798cb9958a8362eefa5b98cd",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM02_004.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM02_004.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM02_004.csv"
+      ]
+    },
+    {
+      "sha256": "534b0ec9dbd20d41ded3b33acbdb9795ed86c19b85bc1455b88f28017775cb38",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM02_005.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM02_005.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM02_005.csv"
+      ]
+    },
+    {
+      "sha256": "54ac8e1259f90de189ece51ab948de285f945f773964d57b24ce696e25502fda",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM02_006.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM02_006.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM02_006.csv"
+      ]
+    },
+    {
+      "sha256": "e94bd2012ef0756f5ef923acacf2307c7be5225c76a0e1f36ed2bbafaa0b1b6a",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM02_007.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM02_007.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM02_007.csv"
+      ]
+    },
+    {
+      "sha256": "b1c60d610a8401a10f2e5b4194cb981b14a61d45b3a770fbb34907d0b55a4c7d",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM03_008.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM03_008.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM03_008.csv"
+      ]
+    },
+    {
+      "sha256": "7e4b4359c3e8f606f3292863dc53398457afc517e25aa3767d80d3932bd296b1",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM03_009.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM03_009.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM03_009.csv"
+      ]
+    },
+    {
+      "sha256": "784ccd4baffb4c7e44034398d635712f164ff27b0d0db670d709ef49204f3f46",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM03_010.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM03_010.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM03_010.csv"
+      ]
+    },
+    {
+      "sha256": "bd42495aae55ad19c2b4437bd4fd69046e07afea5b1d7868933e67ef17fcf8dc",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_011.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_011.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_011.csv"
+      ]
+    },
+    {
+      "sha256": "a72535829c75e91088aab5005341244cadebf35be6a4d1ae32681af6839e434a",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_012.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_012.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_012.csv"
+      ]
+    },
+    {
+      "sha256": "c9013ad9b6312df56d163c34cea32a849e14d96a9e5ccba5dd3ec944eeeff7fa",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_013.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_013.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_013.csv"
+      ]
+    },
+    {
+      "sha256": "78add5549db4e6b41b41b7a5854bb3310927f5da9e76b2552fc9117b47b17993",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_014.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_014.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_014.csv"
+      ]
+    },
+    {
+      "sha256": "61ed87701537cb8586493dcaaec6cdb4a5c0f5a53345cd65f5ff00e359c87488",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_015.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_015.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_015.csv"
+      ]
+    },
+    {
+      "sha256": "997ec8a4c501ac5d0780f61fba7e0ce6ae89a08e36ceeaac1e5551a0e74c6f40",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_016.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_016.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_016.csv"
+      ]
+    },
+    {
+      "sha256": "2aee291ff504a4d2ba23c2cf4a0be1a5e119b5998dfd750189082b616f8d916f",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_017.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_017.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_017.csv"
+      ]
+    },
+    {
+      "sha256": "4e93fb55a3e73214110cc01f036d54b0c09b9fa03b2f669f0897b2ab05dcf321",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_018.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_018.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_018.csv"
+      ]
+    },
+    {
+      "sha256": "620686d1ad5b9e79374589ec10df65db3ee698b0dba2574c3237996bb0627b69",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_019.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_019.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_019.csv"
+      ]
+    },
+    {
+      "sha256": "086231aa0c928c60fff443cbe49ca2fdfbfe6fcaa7794369f351496307f6fcd6",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_020.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_020.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_020.csv"
+      ]
+    },
+    {
+      "sha256": "d8a442e142c100f08c8c1558ef46c63927b03aa83c6d044a387b495f957358fc",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_021.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_021.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_021.csv"
+      ]
+    },
+    {
+      "sha256": "085ae0e1ae1c71eb54a39752fc8f5790ea04a800a21bbb640016b6c92c61bc34",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_022.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_022.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_022.csv"
+      ]
+    },
+    {
+      "sha256": "32f4ebc3d22a3920b69b4939ed336b40eb0294638b6f6e5145263fd583c17e78",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_023.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_023.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_023.csv"
+      ]
+    },
+    {
+      "sha256": "a59f66b12ccb8aeb13ba8234ad8af5ae786312fc11b362c71d9ff956abae0216",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_024.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_024.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_024.csv"
+      ]
+    },
+    {
+      "sha256": "bcec581c18c0e68580f1a9062ae32ff76d2d8b87ff5f839bb35f006069700972",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_025.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_025.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_025.csv"
+      ]
+    },
+    {
+      "sha256": "69b61f669a01423593a2aa9badf34d9444bcd0c3a0613ccc213c83b872c130ee",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_026.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_026.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_026.csv"
+      ]
+    },
+    {
+      "sha256": "190d24ed1eb8c9e53a960071973c81dd5f6d29820cd5ae7c83e6049d960bffe0",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_027.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_027.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_027.csv"
+      ]
+    },
+    {
+      "sha256": "4d7d5fbe868b9d0b550f5f3adf5a2645fe3ca54a57f700362a5d3a2efadf0144",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_028.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_028.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_028.csv"
+      ]
+    },
+    {
+      "sha256": "7c151ae7891cf4d019fb2e0423a82d3bb36d0cdcd9418d88fede9f6cb6295a5a",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_029.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_029.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_029.csv"
+      ]
+    },
+    {
+      "sha256": "a8f1d7c229ccbe39986d3bc31d54563eac7e60df9687baf57a4b3b271244440b",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_030.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_030.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_030.csv"
+      ]
+    },
+    {
+      "sha256": "4956c246fd7b0e595cee739df0641774028442241df1ca02d3524506054fe56a",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_031.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_031.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_031.csv"
+      ]
+    },
+    {
+      "sha256": "b8eb96a16477494dab5563e13eb0bd424b15e79b6d49e169a70ef9e62130a924",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_032.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_032.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_032.csv"
+      ]
+    },
+    {
+      "sha256": "2cdf5b6fb52bcd0fd09b66c5ac3fa42f7292c7b010b0887999d1e7edf8b9b8ee",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_033.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_033.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_033.csv"
+      ]
+    },
+    {
+      "sha256": "a811d34135fc714a1a202344d6051ca7170289064686380c4990d80eea8d853c",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_034.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_034.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_034.csv"
+      ]
+    },
+    {
+      "sha256": "1133d502f54d2c226a1b0aedf849298df2dff3df0aa76ebfccc24cb3e3447758",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_035.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_035.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_035.csv"
+      ]
+    },
+    {
+      "sha256": "cbceabe5fab986dcdfc5617815173ce2cd042457429de189bdab82e86887b7b1",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_036.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_036.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_036.csv"
+      ]
+    },
+    {
+      "sha256": "2569adc8b2532f1856e1084278e321b9131d8828f6ba264a54fd6bd5d6828db7",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_037.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_037.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_037.csv"
+      ]
+    },
+    {
+      "sha256": "c47a76468d36d9d72688c72188a74b6ef56d53df5b6f1dc4feac45bdefe285fc",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_038.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_038.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_038.csv"
+      ]
+    },
+    {
+      "sha256": "871fa24027c72cec9373593693fb647d249afbb7afe17e192a024368e35b3f76",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_039.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_039.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_039.csv"
+      ]
+    },
+    {
+      "sha256": "568909c13218132a98628454754d53a8d9e292545ce391785e7f7f4ef7584290",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_040.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_040.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_040.csv"
+      ]
+    },
+    {
+      "sha256": "3f401fc6888192e02d980255e1b2719c3a11d1420fe30ace1d5e38bd71fc1cb5",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_041.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_041.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_041.csv"
+      ]
+    },
+    {
+      "sha256": "fb8f12a4d2092c2826f5d285e8ef5603cc20c2404cf7c4e0e8da25b2ac5d478d",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_042.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_042.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_042.csv"
+      ]
+    },
+    {
+      "sha256": "f5ac97a1d63fef5e0f236bdaa07aef642b7c35c91b48e2db06f253693bbe38b2",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_043.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_043.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_043.csv"
+      ]
+    },
+    {
+      "sha256": "5b04cc7f6ddaddd851e994ee42a35c12c7ea45b30e74ea720e710aa9b75fe028",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_044.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_044.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_044.csv"
+      ]
+    },
+    {
+      "sha256": "3bd7413365a4d4963744b12e7ec7c2348c28899bd94b45b6489a28358038cbfb",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_045.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_045.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_045.csv"
+      ]
+    },
+    {
+      "sha256": "b46d26976afb9014445796a73e00feaaf723149e4c6c5b8e0af79624df4a1006",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_046.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_046.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_046.csv"
+      ]
+    },
+    {
+      "sha256": "62c38167053b8ac0709c754ff8a1c30c23c7037242d0e75c639d88bdfef7515b",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_047.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_047.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_047.csv"
+      ]
+    },
+    {
+      "sha256": "e5fc372650a4b3aca4561910702a3676e67a7d87ed5be0424949cbf09f2f2882",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM04_048.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_048.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_048.csv"
+      ]
+    },
+    {
+      "sha256": "e1f4fd5d55cc17fb909f85b8321119f3ebfaf1c8f49f79c4a114a9044c84dd44",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM05_049.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05_049.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05_049.csv"
+      ]
+    },
+    {
+      "sha256": "c3e755769e171ea6fc3bec219a8a019e22ba7ab370f6e14c4af70ff5b313d2a5",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM05_050.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05_050.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05_050.csv"
+      ]
+    },
+    {
+      "sha256": "cca6cfab9cac0454c3116b3a236e39b461c22c88244f8549080e84c949309d74",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM05_051.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05_051.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05_051.csv"
+      ]
+    },
+    {
+      "sha256": "cf22ec8dc04cf5a70938f13ede7067c3eb5d0669de39e4a1bda276a6e2634f67",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM05_052.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05_052.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05_052.csv"
+      ]
+    },
+    {
+      "sha256": "e1f4fd5d55cc17fb909f85b8321119f3ebfaf1c8f49f79c4a114a9044c84dd44",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM05_053.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05_053.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05_053.csv"
+      ]
+    },
+    {
+      "sha256": "c3e755769e171ea6fc3bec219a8a019e22ba7ab370f6e14c4af70ff5b313d2a5",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM05_054.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05_054.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05_054.csv"
+      ]
+    },
+    {
+      "sha256": "cca6cfab9cac0454c3116b3a236e39b461c22c88244f8549080e84c949309d74",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM05_055.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05_055.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05_055.csv"
+      ]
+    },
+    {
+      "sha256": "cf22ec8dc04cf5a70938f13ede7067c3eb5d0669de39e4a1bda276a6e2634f67",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM05_056.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05_056.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05_056.csv"
+      ]
+    },
+    {
+      "sha256": "e1f4fd5d55cc17fb909f85b8321119f3ebfaf1c8f49f79c4a114a9044c84dd44",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM05_057.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05_057.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05_057.csv"
+      ]
+    },
+    {
+      "sha256": "c3e755769e171ea6fc3bec219a8a019e22ba7ab370f6e14c4af70ff5b313d2a5",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM05_058.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05_058.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05_058.csv"
+      ]
+    },
+    {
+      "sha256": "cca6cfab9cac0454c3116b3a236e39b461c22c88244f8549080e84c949309d74",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM05_059.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05_059.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05_059.csv"
+      ]
+    },
+    {
+      "sha256": "cf22ec8dc04cf5a70938f13ede7067c3eb5d0669de39e4a1bda276a6e2634f67",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM05_060.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05_060.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05_060.csv"
+      ]
+    },
+    {
+      "sha256": "077bcc36fd1121140aab01c2e695717aa1cf88e8b799b0ae89c3cdf8a2e9a5a7",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM06_061.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM06_061.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06_061.csv"
+      ]
+    },
+    {
+      "sha256": "22b0116e01fc01bd4ef3328984d512d29c3d1be99bcb5f78a01a3ba5743f234b",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM06_062.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM06_062.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06_062.csv"
+      ]
+    },
+    {
+      "sha256": "0dc1953a3b47dca0eb4fa34f322572769aaf2613f89f314960fe501523bd2050",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM06_063.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM06_063.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06_063.csv"
+      ]
+    },
+    {
+      "sha256": "eb2a8b34f411611a9d62ff21ee7da4cc6eb9cb5a2433595d113747be207107b6",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM06_064.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM06_064.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06_064.csv"
+      ]
+    },
+    {
+      "sha256": "e7c0cc70025ba25c63add8c1fb052fdb3fa6a0a76b041af2517969723b01323a",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM06_065.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM06_065.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06_065.csv"
+      ]
+    },
+    {
+      "sha256": "b1ebe3f43090efcb11b3a64182aa2f84f5f7bb956b6530085d1b7b5be0cb0c18",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM06_066.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM06_066.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06_066.csv"
+      ]
+    },
+    {
+      "sha256": "04d602c70a72c208d5a37e7c86b399c76cfd12f8fd95b4c4f6d26c7f0f6221e2",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM06_067.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM06_067.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06_067.csv"
+      ]
+    },
+    {
+      "sha256": "eb2c2dd9f7b06d8464177f9c6693811d4584d8c60e294a997784d2354dfdaffe",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM06_068.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM06_068.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06_068.csv"
+      ]
+    },
+    {
+      "sha256": "5de6cc0ca2b7b85e328c5803638f801e86576db455516a203dc9b1b00e2d95d2",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM06_069.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM06_069.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06_069.csv"
+      ]
+    },
+    {
+      "sha256": "a5620d13f5e94a8a5b3ea160e1c6228a5eaf3f428050ada25c8b75dd0f54e363",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM06_070.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM06_070.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06_070.csv"
+      ]
+    },
+    {
+      "sha256": "a2105c0e3c0164026366b775b67ada81efa2d528ecde4e40523ec89b447de87a",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_071.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_071.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_071.csv"
+      ]
+    },
+    {
+      "sha256": "0cec887b4712a87bd0959fa5303b89b51b29af3945525fde7bda92db56893fd8",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_071_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_071_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_071_adc24.csv"
+      ]
+    },
+    {
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_071_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_071_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_071_timing.json"
+      ]
+    },
+    {
+      "sha256": "7593913f69bd81669038c5e3d4ac957437f8aec3c98d01d22fb342e8badf8e43",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_072.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_072.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_072.csv"
+      ]
+    },
+    {
+      "sha256": "f4234714d0cf6da4d943c95e4a404a27d23d90bb36306e6896266d3a79dfb86b",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_072_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_072_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_072_adc24.csv"
+      ]
+    },
+    {
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_072_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_072_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_072_timing.json"
+      ]
+    },
+    {
+      "sha256": "e4ed8d2970f4049ceafde36abbb6aaecf901f533fe81a071dea836ce272393f8",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_073.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_073.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_073.csv"
+      ]
+    },
+    {
+      "sha256": "858cfcafbc77c712969144dfb0bbb625182ef2df99c0c01ae87d7909352e62a9",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_073_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_073_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_073_adc24.csv"
+      ]
+    },
+    {
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_073_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_073_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_073_timing.json"
+      ]
+    },
+    {
+      "sha256": "e8a50d2a64aa12abfbdb411b8aa91c786234bc536e31e0648011ae8b91d45de4",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_074.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_074.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_074.csv"
+      ]
+    },
+    {
+      "sha256": "13b7a23501871b0678d38d0933465d8d9e500ccf7078d56dbe899321877323b0",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_074_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_074_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_074_adc24.csv"
+      ]
+    },
+    {
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_074_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_074_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_074_timing.json"
+      ]
+    },
+    {
+      "sha256": "387209978ca246647641b19a49ca442abc160c90c3b23d2be3eb313e7a7fd190",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_075.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_075.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_075.csv"
+      ]
+    },
+    {
+      "sha256": "11baada5b150655eee71c409e5339d022c609500f273b902780bc0bbf6c20aa2",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_075_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_075_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_075_adc24.csv"
+      ]
+    },
+    {
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_075_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_075_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_075_timing.json"
+      ]
+    },
+    {
+      "sha256": "cb41688d7c77f90349018ec597cbc1c57f0d5fbb8bd64ad977349822f5b10a57",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_076.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_076.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_076.csv"
+      ]
+    },
+    {
+      "sha256": "6771f4928a9555cfc0a70484e759677689cc8ca74cebd20c4ab1be8bb0aa45e7",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_076_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_076_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_076_adc24.csv"
+      ]
+    },
+    {
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_076_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_076_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_076_timing.json"
+      ]
+    },
+    {
+      "sha256": "a4d8de827af9dbcb9059e15b2679ecf55bdf55ee9c7f4ef5540de8d1812df0a9",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_077.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_077.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_077.csv"
+      ]
+    },
+    {
+      "sha256": "1ff88b69ef4b52e14f935f67d9204e909efd46bf673ab1a540f1ea1d2024a35a",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_077_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_077_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_077_adc24.csv"
+      ]
+    },
+    {
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_077_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_077_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_077_timing.json"
+      ]
+    },
+    {
+      "sha256": "189ff65c69726b2529d62863cb47aefe16c99aef6e4b66e6f1b6d9c370eff10c",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_078.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_078.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_078.csv"
+      ]
+    },
+    {
+      "sha256": "e073de79e1652b36afd18a7f7fae903cc5663660c60d5935d043c558a2c0c2d3",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_078_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_078_adc24.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_078_adc24.csv"
+      ]
+    },
+    {
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\ANA_SIM07_078_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07_078_timing.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07_078_timing.json"
+      ]
+    },
+    {
+      "sha256": "4d1f5fa6b449cb5b0dd043aad98a90d9ac2689bc32e9a6022d18510d7ff1c665",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\budget_summary.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\budget_summary.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\budget_summary.json"
+      ]
+    },
+    {
+      "sha256": "4d99aaa97c4a2863b69a0bda8a45dbebf574d99d8b868e28b21d66f3c9abf4eb",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\cases.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\cases.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\cases.json"
+      ]
+    },
+    {
+      "sha256": "1361994f0d91f6a003cdd4c305bf88a028897a157f89f13d36a9dffdea7317b3",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\checks.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\checks.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\checks.csv"
+      ]
+    },
+    {
+      "sha256": "26eb5b3ec222cc1e3b3a8bcf8727e83fe6b66d16cb38d9ebee6459e88a65e129",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\coupling_corners.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\coupling_corners.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\coupling_corners.csv"
+      ]
+    },
+    {
+      "sha256": "2d33d7f6d260ea5ac9a2f3ded7bf8af3bd7536c02080e95120485494b9de8769",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\headroom.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\headroom.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\headroom.csv"
+      ]
+    },
+    {
+      "sha256": "d28d49ccd20c670b9332fb1c98ee1618634f88a36cb27cf523d286545c573b20",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\metrics.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\metrics.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\metrics.csv"
+      ]
+    },
+    {
+      "sha256": "44bbf220d5fa23165c89448f2d1c259d45f7dd4225b10970817848555df26a07",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\noise_budget.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\noise_budget.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\noise_budget.csv"
+      ]
+    },
+    {
+      "sha256": "3986d438f7953d2e5d27afe4c423a3d3b2751e43bc94bc1d6cae82cd5a6695c2",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173812Z_ANA_SIM_release2\\transfer.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\transfer.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\transfer.csv"
+      ]
+    }
+  ],
+  "fig3_csv_identity": {
+    "sha256": "79716bc64ab6da07d956d13c1ba88d86734216fab9c9bf2aaad84ca270d531e2",
+    "paths": [
+      "docs\\v2\\dsp\\ics40730_fig3.csv",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\dsp\\ics40730_fig3.csv",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\dsp\\ics40730_fig3.csv"
+    ]
+  },
+  "cad_data_identity": [
+    {
+      "sha256": "44490bad9fec03033a51ed5565e7f4b26288cba66e13797ab4d5fe831cfd2789",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T161533Z_ADAPTERV1_barb5\\cad_render_data.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\cad1\\cad_render_data.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\cad_render_data.json"
+      ]
+    },
+    {
+      "sha256": "29203825126cc25c97dc7d1bebea710c014aa80fdb9e4574e77701ddd7c78c73",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T161533Z_ADAPTERV1_barb5\\results.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\cad1\\results.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\results.json"
+      ]
+    },
+    {
+      "sha256": "6d41183cd2c59ac192fe67bfaa10d343ea1b5c088f41515072bbb6b3cf7eb7c5",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T161533Z_ADAPTERV1_barb5\\metrics.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\cad1\\metrics.csv",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\metrics.csv"
+      ]
+    },
+    {
+      "sha256": "cc6800dede0c69d04a61f0c7269cd9ab5abd9a006133f5a2fd8bb0254f90f9dd",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T174618Z_W2-CAD_nominal\\cad_render_data.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\cad2\\cad_render_data.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\cad_render_data.json"
+      ]
+    },
+    {
+      "sha256": "1c9463c29c5ccff5349dbcccfaf0344a53b6eef6ad105d11ae2b72c2b6840bbd",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T174618Z_W2-CAD_nominal\\results.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\cad2\\results.json",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\results.json"
+      ]
+    }
+  ],
+  "unchanged_images": [
+    {
+      "sha256": "0509489b32610bbf7585677b40f1503d6b3eadbef6e7c3d7ad3d31ec57f3ec0b",
+      "paths": [
+        "simulation\\ltspice\\analog\\evidence\\ANA_SIM02.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM02.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM02.png"
+      ]
+    },
+    {
+      "sha256": "1b40ee73819da6ecb1ba2dd217733561a8dfab5f48ea4bc2932ece4721808a7d",
+      "paths": [
+        "simulation\\ltspice\\analog\\evidence\\ANA_SIM03.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM03.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM03.png"
+      ]
+    },
+    {
+      "sha256": "ee8662963b4642edfc070cc6acd802441b67f5b5d189c8d4c239998cf79de90b",
+      "paths": [
+        "simulation\\ltspice\\analog\\evidence\\ANA_SIM06_step.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM06_step.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06_step.png"
+      ]
+    },
+    {
+      "sha256": "cd91d07747928568d2a7e9e2a68191a218948a1abc7969628fb7c3d73c6f8b86",
+      "paths": [
+        "mechanical\\exploded_view.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\cad1\\exploded_view.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\exploded_view.png"
+      ]
+    },
+    {
+      "sha256": "c880a7045d9db0d633098b54c8b818918e51bb1f62dc516f812466bcb694c6a7",
+      "paths": [
+        "mechanical\\adapter_v2_ics40730_exploded.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\cad2\\adapter_v2_ics40730_exploded.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2_ics40730_exploded.png"
+      ]
+    },
+    {
+      "sha256": "a6bc9fb79f52f067d029259e786f1025a6d513185bcdcbb2c1fc9a8ff51ddec7",
+      "paths": [
+        "mechanical\\adapter_v2_inmp441_exploded.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\cad2\\adapter_v2_inmp441_exploded.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2_inmp441_exploded.png"
+      ]
+    }
+  ],
+  "rerender_identity": [
+    {
+      "sha256": "614dccdd642cc80676b03a1d7511bd7a7e8f50a48498c821f62fa61c6467534f",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\footprint_final.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\mic-footprint.png"
+      ]
+    },
+    {
+      "sha256": "1b127e2b9199c305617aee363c2da70a2b9d6254b808f55015ea215e752dbf58",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\cad2\\adapter_v2_ics40730_section.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2_ics40730_section.png"
+      ]
+    },
+    {
+      "sha256": "063d9a850c43ed09c3a47bf5bd7495b9711b2f40def96d507c65bacfc0f4950d",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\cad2\\adapter_v2_inmp441_section.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2_inmp441_section.png"
+      ]
+    },
+    {
+      "sha256": "7a3c0e13f60e948743007d0dcc4dce078cb58543a540fc9e9320bb5a6c12ea3d",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\cad1\\cross_section.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\cross_section.png"
+      ]
+    },
+    {
+      "sha256": "39a88689f916aa722ea4df9041d762b7d8d9d32068793aec151981f7747d22c2",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\dsp\\ics40730_fig3.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\dsp\\ics40730_fig3.png"
+      ]
+    },
+    {
+      "sha256": "67f5001dce0a2f0dcb1cd4cf034a04a80406abb4bacf68cc44275b25dd19a0ba",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX\\dsp\\ics40730_fig3.pdf",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\dsp\\ics40730_fig3.pdf"
+      ]
+    },
+    {
+      "sha256": "2b16448e164b7b8cfd472f398c6d27d1f2e8a5ec05be04b68fcb70ac8844b3f8",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM01.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM01.png"
+      ]
+    },
+    {
+      "sha256": "fabd11e781fb7aef604f6b7b242d6764b04159c2fa1c8ca892c65c4393a30d5e",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04.png"
+      ]
+    },
+    {
+      "sha256": "8ebc77e261967e2fb9477bcfb245b40ceda7e230bb1efda81b07c5a2a3cfb496",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_047.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_047.png"
+      ]
+    },
+    {
+      "sha256": "60e6db0857995d4614ca1629ed35d37d91b5edd5d73ab27896dea541dc6ab1d4",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM04_048.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_048.png"
+      ]
+    },
+    {
+      "sha256": "dde7d7f7d52ae40ec6004c109e08567b021aad3b8e477cdcf82955d685e7d2ae",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM05.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05.png"
+      ]
+    },
+    {
+      "sha256": "f83b960e026f6bc276ac8c63492fe5f4d68f8909f8a23fa2e9d734ca7f9ff51a",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM06.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06.png"
+      ]
+    },
+    {
+      "sha256": "1ae403faccfc890010690715fb61d420d2f7d7bd59800e5f7407ef86cd39de75",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\ANA_SIM07.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07.png"
+      ]
+    },
+    {
+      "sha256": "5492b857714991cbbfaa045b1813a258ed757d19200feafe7fdbd146a01d31f0",
+      "paths": [
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a\\budget.png",
+        "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\budget.png"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "qa": "QA06_footprint",
+      "artifact_in_repo": "docs\\v2\\afe\\mic-footprint.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\04_mic-footprint.png",
+        "sha256": "e220e95febac472615d2177266376b532a1a96ec5fcdf6570dd19506772ebfb1"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\mic-footprint.png",
+        "sha256": "614dccdd642cc80676b03a1d7511bd7a7e8f50a48498c821f62fa61c6467534f"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA06_footprint.png",
+        "sha256": "5d6e7d3cd758b65072a6cb9a7fbdbcf71e3433e41ed1ca3e70a3265a98b3f9ea"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA06_footprint.png",
+        "sha256": "b6f25a6027e71454be2bf71aef9ac11cc738bb64b1b953390c6f81a1ea76d1cb"
+      }
+    },
+    {
+      "qa": "QA07_ics",
+      "artifact_in_repo": "mechanical\\adapter_v2_ics40730_section.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\07_adapter_v2_ics40730_section.png",
+        "sha256": "45174db8df55aae327394ce4100b99ee2660a1e0e3f41f33f083e71a0c405268"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2_ics40730_section.png",
+        "sha256": "1b127e2b9199c305617aee363c2da70a2b9d6254b808f55015ea215e752dbf58"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA07_ics.png",
+        "sha256": "26dbf195575759fa27b77b48face3e6e42b4e67d074c569d07906f90bc2e6c90"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA07_ics.png",
+        "sha256": "5fa2859b46951c2a26aadc630bcadfd375582d987ff77873dad4907a253f1092"
+      }
+    },
+    {
+      "qa": "QA07_inmp",
+      "artifact_in_repo": "mechanical\\adapter_v2_inmp441_section.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\09_adapter_v2_inmp441_section.png",
+        "sha256": "1a65886fa7bc8a9ec8ee3a198d4c23bdf006c27d31743c55a426b947248a340e"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2_inmp441_section.png",
+        "sha256": "063d9a850c43ed09c3a47bf5bd7495b9711b2f40def96d507c65bacfc0f4950d"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA07_inmp.png",
+        "sha256": "5cd580e08d69089f0dc12900e29da6ab17a2fc8452242ca029af9545953418a8"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA07_inmp.png",
+        "sha256": "e379d8b3ea7932fd8b68abe505881a7177bc75cdb7c9ba6aeaaade781a02135e"
+      }
+    },
+    {
+      "qa": "QA08_v1",
+      "artifact_in_repo": "mechanical\\cross_section.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\10_cross_section.png",
+        "sha256": "9d967dfa82b68554a727433801af1db8f3453707eba5fef87080b506c43222fa"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\cross_section.png",
+        "sha256": "7a3c0e13f60e948743007d0dcc4dce078cb58543a540fc9e9320bb5a6c12ea3d"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA08_v1.png",
+        "sha256": "76e338c61146dfe3c139cb668667c49a093aa4d76d992ded1f5acf84758ce1e9"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA08_v1.png",
+        "sha256": "540a6363146855410285b5b8c679e915521fadc2716dc2711b1cc0e319c92e03"
+      }
+    },
+    {
+      "qa": "QA09_png",
+      "artifact_in_repo": "docs\\v2\\dsp\\ics40730_fig3.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\02_ics40730_fig3.png",
+        "sha256": "5c40705d19772bf59b1a11645dbc12cf6783c63fec21a017442df6e9647c7356"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\dsp\\ics40730_fig3.png",
+        "sha256": "39a88689f916aa722ea4df9041d762b7d8d9d32068793aec151981f7747d22c2"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA09_png.png",
+        "sha256": "c166977d085a63720fc5cfdf75933eed32d66c32ff9ccaa549cca6ae6f68429f"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA09_png.png",
+        "sha256": "f4d846ecb34468b6c11bcd7dc33781f6fcc65c5ef533835ba9ff8a9c36c65e6a"
+      }
+    },
+    {
+      "qa": "QA09_pdf",
+      "artifact_in_repo": "docs\\v2\\dsp\\ics40730_fig3.pdf",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\01_ics40730_fig3_p01.png",
+        "sha256": "293f98a94c5a7d325302250f72d0878af340523bbdda6eaad663cc850b7f5bcb"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\dsp\\ics40730_fig3.pdf",
+        "sha256": "67f5001dce0a2f0dcb1cd4cf034a04a80406abb4bacf68cc44275b25dd19a0ba"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA09_pdf.png",
+        "sha256": "a2d5e8c642a9c91ff697f9f01197a7f5c272649e4876d07c6ab8dcdf9e76c388"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA09_pdf.png",
+        "sha256": "a12295fc7615afe93005e3a10d6193b65941fc6857277b44666ebe0fb17a71d2"
+      }
+    },
+    {
+      "qa": "QA10_sim01",
+      "artifact_in_repo": "simulation\\ltspice\\analog\\evidence\\ANA_SIM01.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\16_ANA_SIM01.png",
+        "sha256": "80e601ef85bb2b2fcd8e2d81ba87082ca5f3ab2f86f3af0e313d0df9520dd060"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM01.png",
+        "sha256": "2b16448e164b7b8cfd472f398c6d27d1f2e8a5ec05be04b68fcb70ac8844b3f8"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA10_sim01.png",
+        "sha256": "b79d3651078dce01a8bc41e0421386e6b948328afded730912789368559428f8"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA10_sim01.png",
+        "sha256": "ed91b63d8332ab248f9e90044c570322bd3b1b69bbea7aa5b2796e0905f9debf"
+      }
+    },
+    {
+      "qa": "QA11_sim04",
+      "artifact_in_repo": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\19_ANA_SIM04.png",
+        "sha256": "43ce90b0f0ef26fe2b9806273d0237cef040147678ea3612de60e461bb7303b0"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04.png",
+        "sha256": "fabd11e781fb7aef604f6b7b242d6764b04159c2fa1c8ca892c65c4393a30d5e"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA11_sim04.png",
+        "sha256": "7944cceb46762b960215c4272768d5009b6fa95c86bdd285e18ba085cf7e77ed"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA11_sim04.png",
+        "sha256": "b125c53116b4021bda9ecff5aed7bdb5cfbddb0090bc6eac90ce18af59546bc6"
+      }
+    },
+    {
+      "qa": "QA12_burst",
+      "artifact_in_repo": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_047.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\20_ANA_SIM04_047.png",
+        "sha256": "c7403ff7bcaa78da92fb161922b69d91f1d4a487ffbb6177940f415f69023e9e"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_047.png",
+        "sha256": "8ebc77e261967e2fb9477bcfb245b40ceda7e230bb1efda81b07c5a2a3cfb496"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA12_burst.png",
+        "sha256": "f5058da58082a66f269f0f4f42313ccdf859332b949d2fa3afc0194a88e9b104"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA12_burst.png",
+        "sha256": "8d5a96efab105a0817e37e72f341b45a638d91b4569deb2d8132091b84856e00"
+      }
+    },
+    {
+      "qa": "QA12_charge",
+      "artifact_in_repo": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_048.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\21_ANA_SIM04_048.png",
+        "sha256": "52e39d654378d4dff94877f01a947cdd7603c1d27fc1295e24a63185c420c4bb"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM04_048.png",
+        "sha256": "60e6db0857995d4614ca1629ed35d37d91b5edd5d73ab27896dea541dc6ab1d4"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA12_charge.png",
+        "sha256": "e5a8ea1fe3e5aeb091088b1fcba641ce59b3d5c8a59c290603c09a1883c10bbf"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA12_charge.png",
+        "sha256": "ef6d46ab794587f2ed9d6adbc3426733392a69baf62df9f745028b530256db3e"
+      }
+    },
+    {
+      "qa": "QA10_sim05",
+      "artifact_in_repo": "simulation\\ltspice\\analog\\evidence\\ANA_SIM05.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\22_ANA_SIM05.png",
+        "sha256": "82c0fdffd855001d332cab32f9180a80516dc0e8bbb29e755bf8229a18bd5a42"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM05.png",
+        "sha256": "dde7d7f7d52ae40ec6004c109e08567b021aad3b8e477cdcf82955d685e7d2ae"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA10_sim05.png",
+        "sha256": "ed32ff1a00aa631d00380f48d7c936a0543c9e417698e1b54f5aa02a31e379b9"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA10_sim05.png",
+        "sha256": "9cb94b8cf171c241b79c036ce86944f5c0180db151e094c7eb8468ba64e9b3e0"
+      }
+    },
+    {
+      "qa": "QA13_sim06",
+      "artifact_in_repo": "simulation\\ltspice\\analog\\evidence\\ANA_SIM06.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\23_ANA_SIM06.png",
+        "sha256": "0b5e43926519efd915d3d44bcee22e3e0e65196a1475ef051852761a6aff0155"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM06.png",
+        "sha256": "f83b960e026f6bc276ac8c63492fe5f4d68f8909f8a23fa2e9d734ca7f9ff51a"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA13_sim06.png",
+        "sha256": "423d227069124c30a86830305dbcf21364ac6cba619df48c2c3f0d8a254fe189"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA13_sim06.png",
+        "sha256": "b371ef63fb1d2ecd0edf70fe5d62e6c5c13c1747b70c596176359faea44a00aa"
+      }
+    },
+    {
+      "qa": "QA13_sim07",
+      "artifact_in_repo": "simulation\\ltspice\\analog\\evidence\\ANA_SIM07.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\25_ANA_SIM07.png",
+        "sha256": "195f4f6dab0c2f1f2fc1b2e7963f3680b049c57cd13f51390766d37b9fd13654"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\ANA_SIM07.png",
+        "sha256": "1ae403faccfc890010690715fb61d420d2f7d7bd59800e5f7407ef86cd39de75"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA13_sim07.png",
+        "sha256": "db12ceb239dba3660c27b2ad753b43e646eba1dd1783a3f71c445bd88ed8cbe7"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA13_sim07.png",
+        "sha256": "c24f9780bb50d56a30d6552d928f587c4a4a5d459db343ff034711a58499b9a7"
+      }
+    },
+    {
+      "qa": "QA14_budget",
+      "artifact_in_repo": "simulation\\ltspice\\analog\\evidence\\budget.png",
+      "baseline": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T190959Z_V2_VISUAL_QA_review\\render\\26_budget.png",
+        "sha256": "90a8bfec387b3fb14ff411a18523eb0152601fc886f0c13643e884efce71c985"
+      },
+      "render": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_b\\budget.png",
+        "sha256": "5492b857714991cbbfaa045b1813a258ed757d19200feafe7fdbd146a01d31f0"
+      },
+      "crop_before": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA14_budget.png",
+        "sha256": "cebc8b51be2790902a55d26f306d4db2570d4ca06592215e5c261038809c369c"
+      },
+      "crop_after": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA14_budget.png",
+        "sha256": "28531c0faf5f8b0f6df605f8b016212374b570724d8d784ff5dfc3a9b8988c5f"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\adapter_v1.FCStd",
+      "sha256": "ffaec2057099cda353b026b1ac764db55ee849df76edc7df1ecd4c1aa151c4dd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\adapter_v1_Body_PROVISIONAL_PREVIEW.stl",
+      "sha256": "1f9a52050ca4de84b1f7562f600420ed3ef7445f49ff173ec2fb3f27202f2c52"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\adapter_v1_ClampLeft_PROVISIONAL_PREVIEW.stl",
+      "sha256": "aee1341aa1820ddf78b36e9aca8ca3eacd7c1f082e813ed1f1e372f030ee1af9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\adapter_v1_ClampRight_PROVISIONAL_PREVIEW.stl",
+      "sha256": "98ea459652881a9566630f3090a182d117d5967eaaa2210f92d93b1778cbcbf6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\adapter_v1_PROVISIONAL_PREVIEW.step",
+      "sha256": "97a0f05e9a7d9c97581fcdedfe74f0a5e0c07f0de1831302ab4f2ac52bfe0562"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\build_metadata.json",
+      "sha256": "33d5b8a0f96736955d632005d25320ac94f52bf5ce9e701a6b6acd70dec24cd1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\cad_render_data.json",
+      "sha256": "44490bad9fec03033a51ed5565e7f4b26288cba66e13797ab4d5fe831cfd2789"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\cross_section.png",
+      "sha256": "7a3c0e13f60e948743007d0dcc4dce078cb58543a540fc9e9320bb5a6c12ea3d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\exploded_view.png",
+      "sha256": "cd91d07747928568d2a7e9e2a68191a218948a1abc7969628fb7c3d73c6f8b86"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\metrics.csv",
+      "sha256": "6d41183cd2c59ac192fe67bfaa10d343ea1b5c088f41515072bbb6b3cf7eb7c5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1\\results.json",
+      "sha256": "29203825126cc25c97dc7d1bebea710c014aa80fdb9e4574e77701ddd7c78c73"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad1.log",
+      "sha256": "f3740e29ed2ddc38f40a0cd17e73c6b2d451be44e69521d7d7865dd694376b85"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2.FCStd",
+      "sha256": "e538f87f5ab52d41920f3d8eb8b1b7c4af0e81fae3c76753b6d8410f80fcf135"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2_base_PROVISIONAL_PREVIEW.step",
+      "sha256": "3f1d2807c8a8934e74bd4492098e9431bdbccd0554b75fe535cae6feff954c94"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2_base_PROVISIONAL_PREVIEW.stl",
+      "sha256": "935821582b784b32b1038ea2c9520d9b365f47a11814b1554c631d40ce445f15"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2_ics40730_exploded.png",
+      "sha256": "c880a7045d9db0d633098b54c8b818918e51bb1f62dc516f812466bcb694c6a7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2_ics40730_section.png",
+      "sha256": "1b127e2b9199c305617aee363c2da70a2b9d6254b808f55015ea215e752dbf58"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2_inmp441_exploded.png",
+      "sha256": "a6bc9fb79f52f067d029259e786f1025a6d513185bcdcbb2c1fc9a8ff51ddec7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\adapter_v2_inmp441_section.png",
+      "sha256": "063d9a850c43ed09c3a47bf5bd7495b9711b2f40def96d507c65bacfc0f4950d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\cad_render_data.json",
+      "sha256": "cc6800dede0c69d04a61f0c7269cd9ab5abd9a006133f5a2fd8bb0254f90f9dd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\mount_ics40730_PROVISIONAL_PREVIEW.step",
+      "sha256": "139121befefd4bc2afa1bb2ba8c35d56e02c70524ea7e66f45c95c98054e3562"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\mount_ics40730_PROVISIONAL_PREVIEW.stl",
+      "sha256": "6a377f6b19a3e196f511652258d1f4ae708796ddef8f34c955306ab450779058"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\mount_inmp441_PROVISIONAL_PREVIEW.step",
+      "sha256": "84a8d0313782420dd07a124885c80aac254759684824ca2c1eecdfeac7d59432"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\mount_inmp441_PROVISIONAL_PREVIEW.stl",
+      "sha256": "93016f4b7621c64fd9a3490987fe88c0146fc0c763c7773d0071b9e798481a53"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2\\results.json",
+      "sha256": "1c9463c29c5ccff5349dbcccfaf0344a53b6eef6ad105d11ae2b72c2b6840bbd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\cad2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA06_footprint.png",
+      "sha256": "b6f25a6027e71454be2bf71aef9ac11cc738bb64b1b953390c6f81a1ea76d1cb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA07_ics.png",
+      "sha256": "5fa2859b46951c2a26aadc630bcadfd375582d987ff77873dad4907a253f1092"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA07_inmp.png",
+      "sha256": "e379d8b3ea7932fd8b68abe505881a7177bc75cdb7c9ba6aeaaade781a02135e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA08_v1.png",
+      "sha256": "540a6363146855410285b5b8c679e915521fadc2716dc2711b1cc0e319c92e03"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA09_pdf.png",
+      "sha256": "a12295fc7615afe93005e3a10d6193b65941fc6857277b44666ebe0fb17a71d2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA09_png.png",
+      "sha256": "f4d846ecb34468b6c11bcd7dc33781f6fcc65c5ef533835ba9ff8a9c36c65e6a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA10_sim01.png",
+      "sha256": "ed91b63d8332ab248f9e90044c570322bd3b1b69bbea7aa5b2796e0905f9debf"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA10_sim05.png",
+      "sha256": "9cb94b8cf171c241b79c036ce86944f5c0180db151e094c7eb8468ba64e9b3e0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA11_sim04.png",
+      "sha256": "b125c53116b4021bda9ecff5aed7bdb5cfbddb0090bc6eac90ce18af59546bc6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA12_burst.png",
+      "sha256": "8d5a96efab105a0817e37e72f341b45a638d91b4569deb2d8132091b84856e00"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA12_charge.png",
+      "sha256": "ef6d46ab794587f2ed9d6adbc3426733392a69baf62df9f745028b530256db3e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA13_sim06.png",
+      "sha256": "b371ef63fb1d2ecd0edf70fe5d62e6c5c13c1747b70c596176359faea44a00aa"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA13_sim07.png",
+      "sha256": "c24f9780bb50d56a30d6552d928f587c4a4a5d459db343ff034711a58499b9a7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\after\\QA14_budget.png",
+      "sha256": "28531c0faf5f8b0f6df605f8b016212374b570724d8d784ff5dfc3a9b8988c5f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA06_footprint.png",
+      "sha256": "5d6e7d3cd758b65072a6cb9a7fbdbcf71e3433e41ed1ca3e70a3265a98b3f9ea"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA07_ics.png",
+      "sha256": "26dbf195575759fa27b77b48face3e6e42b4e67d074c569d07906f90bc2e6c90"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA07_inmp.png",
+      "sha256": "5cd580e08d69089f0dc12900e29da6ab17a2fc8452242ca029af9545953418a8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA08_v1.png",
+      "sha256": "76e338c61146dfe3c139cb668667c49a093aa4d76d992ded1f5acf84758ce1e9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA09_pdf.png",
+      "sha256": "a2d5e8c642a9c91ff697f9f01197a7f5c272649e4876d07c6ab8dcdf9e76c388"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA09_png.png",
+      "sha256": "c166977d085a63720fc5cfdf75933eed32d66c32ff9ccaa549cca6ae6f68429f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA10_sim01.png",
+      "sha256": "b79d3651078dce01a8bc41e0421386e6b948328afded730912789368559428f8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA10_sim05.png",
+      "sha256": "ed32ff1a00aa631d00380f48d7c936a0543c9e417698e1b54f5aa02a31e379b9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA11_sim04.png",
+      "sha256": "7944cceb46762b960215c4272768d5009b6fa95c86bdd285e18ba085cf7e77ed"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA12_burst.png",
+      "sha256": "f5058da58082a66f269f0f4f42313ccdf859332b949d2fa3afc0194a88e9b104"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA12_charge.png",
+      "sha256": "e5a8ea1fe3e5aeb091088b1fcba641ce59b3d5c8a59c290603c09a1883c10bbf"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA13_sim06.png",
+      "sha256": "423d227069124c30a86830305dbcf21364ac6cba619df48c2c3f0d8a254fe189"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA13_sim07.png",
+      "sha256": "db12ceb239dba3660c27b2ad753b43e646eba1dd1783a3f71c445bd88ed8cbe7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\crop\\before\\QA14_budget.png",
+      "sha256": "cebc8b51be2790902a55d26f306d4db2570d4ca06592215e5c261038809c369c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\dsp\\fig3_pdf_render.png",
+      "sha256": "07654b0c2a58a1e88476791ea7c0f83b879e48668b2ffc30c9be1ec39d699acb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\dsp\\ics40730_fig3.csv",
+      "sha256": "79716bc64ab6da07d956d13c1ba88d86734216fab9c9bf2aaad84ca270d531e2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\dsp\\ics40730_fig3.json",
+      "sha256": "aac45b1d6a6d4fd8524dbb7b5fcfbcf0dcb2a46546a3ea3d0fb5a8fa1b42f138"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\dsp\\ics40730_fig3.pdf",
+      "sha256": "67f5001dce0a2f0dcb1cd4cf034a04a80406abb4bacf68cc44275b25dd19a0ba"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\dsp\\ics40730_fig3.png",
+      "sha256": "39a88689f916aa722ea4df9041d762b7d8d9d32068793aec151981f7747d22c2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\dsp.log",
+      "sha256": "b29aa61b9bc75432699bf617ed85a6ed3805240568d70c87f072eca08bcaf029"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\foot.log",
+      "sha256": "8967665d900396add203cae783c60d291fecc3523efde1c4b1e2b6b56c70790f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\mic-footprint.png",
+      "sha256": "614dccdd642cc80676b03a1d7511bd7a7e8f50a48498c821f62fa61c6467534f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\sim_repeat.log",
+      "sha256": "9e8f1d889928643aed5ef56e0141705a729a68bb82f46c9d424c7a72e9f4973d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191958Z_V2_FIG_FIX_repeat\\sim_verified.log",
+      "sha256": "af6254de6796ebd51c0ff09a2f52ffac4e666710b08efaf1d26862f45d77e8a0"
+    }
+  ]
+}

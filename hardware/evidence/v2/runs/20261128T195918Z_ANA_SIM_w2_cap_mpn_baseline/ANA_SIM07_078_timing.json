@@ -1,0 +1,9 @@
+{
+  "fs_hz": 16000,
+  "mclk_hz": 4096000,
+  "bclk_hz": 1024000,
+  "format": "Philips I2S 24 significant bits / 32-bit slot / stereo",
+  "adc_hpf_applied": false,
+  "mic_lf_applied": true,
+  "quantization_only": true
+}

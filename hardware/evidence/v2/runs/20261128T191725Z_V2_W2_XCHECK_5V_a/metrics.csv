@@ -1,0 +1,7 @@
+metric,case,value,unit,limit,status,source_file
+direct_cap,A1_nominal,1.12e-05,F,,MODEL_SIM,netlist_inputs.json
+ic_min,4.75V_5ohm_0.5ohm_14mA,4.67216,V,4.50..5.50,PASS,dc.csv
+ic_min,4.75V_15ohm_1ohm_100us,4.483698904231404,V,4.50..5.50,FAIL,pulse.csv
+inrush_peak,5V_5ohm_0.5ohm_channel,0.8992805755395684,A,,CONDITIONAL,inrush.csv
+inrush_i2t,5V_5ohm_0.5ohm_channel_CC100,5.28864e-06,A^2*s,,CONDITIONAL,inrush.csv
+reverse_leak_proxy,-5V_cold_25C_proxy,1e-06,A,,CONDITIONAL,reverse.csv

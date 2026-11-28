@@ -1,0 +1,74 @@
+{
+  "source_manifests": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192848Z_V2_W4_FW_BYPASS_gate_d_a\\manifest.json",
+      "sha256": "02dc57c86fff42af6ef2d62fbefaab61a63f718b7b30ee3208b77b135adfcfc0",
+      "bytes": 20064
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193613Z_FW_FT2R_build\\manifest.json",
+      "sha256": "76c0014605ba0704338172f3919c2924970bd577558f1a5c3bef93cbc4ebc472",
+      "bytes": 26010
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192751Z_REGRESS_V2\\manifest.json",
+      "sha256": "8d652259f5057a8fcc6e7db06f207325c7f4efd9c66662429b276c48dfc7433b",
+      "bytes": 60141
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193327Z_REGRESS_V2\\manifest.json",
+      "sha256": "b8c6ece858f5eb3e1a86eb54c443dc7674039f37a542812f65c7f349f05cdbca",
+      "bytes": 60547
+    }
+  ],
+  "inmp441": {
+    "config": "336543061bc0e23d12d1af79cc9cdae7d90a3e1d4e7bbe4679dfc0de187cfde1",
+    "fixture": "1438eb71c5d4a1f78f65f552eaa9902d117dce7b3c149efcb5045f386840e67e",
+    "battery_csv_rows_equal": 54,
+    "synthetic-30s.wire": "63866649e132dd3d75d1181ecacaec1153d99935c87ccf65f3e68960fc2e20ac",
+    "synthetic-30s.wav": "26df7a554298b5cde592cf8dff52aea3244773806ec1b9fc11d299e9bd29f4ef",
+    "synthetic-boundaries.wav": "93189745c89d0cfe257c2442a5fffaaddb0c6cb87a999a9df9c7a1f95522f806",
+    "image_bytes": [
+      223312,
+      223312
+    ]
+  },
+  "pcm1808": {
+    "config": "46f64658e2325eed2bd2e9d3072ad22d845d170370b394df8be940b032804410",
+    "fixture": "a174bd19bf8e28249ff8bbe9b5a34332629b99a72ea3d731a4a6734bf8cec95a",
+    "battery_csv_rows_equal": 54,
+    "synthetic-30s.wire": "e39cac65e3063fc2f04455fc8f4ceaf07829975a5274f0d534743eef45d34f4b",
+    "synthetic-30s.wav": "26df7a554298b5cde592cf8dff52aea3244773806ec1b9fc11d299e9bd29f4ef",
+    "synthetic-boundaries.wav": "93189745c89d0cfe257c2442a5fffaaddb0c6cb87a999a9df9c7a1f95522f806",
+    "image_bytes": [
+      223344,
+      223344
+    ]
+  },
+  "bench_ft2r": {
+    "config": "f2c2bd450e9342a3d393f15e54cfe566fd96734c88ae79b56b959a63d09ea31b",
+    "fixture": "55f6bcbdca2cd8b05cf1cdb0b83f9a6f7a985fca85ee9fe01b35e21af7429a44",
+    "battery_csv_rows_equal": 68,
+    "synthetic-30s.wire": "76848fa3da1cf61940ee89370748956e7d60c3cf5a4adcfd63bd47850e048b86",
+    "synthetic-30s.wav": "26df7a554298b5cde592cf8dff52aea3244773806ec1b9fc11d299e9bd29f4ef",
+    "synthetic-boundaries.wav": "93189745c89d0cfe257c2442a5fffaaddb0c6cb87a999a9df9c7a1f95522f806",
+    "image_bytes": [
+      223456,
+      223456
+    ]
+  },
+  "regression": {
+    "dsp": "PASS",
+    "bench_v1": "PASS",
+    "bench_v2": "PASS",
+    "esp_idf": "PASS",
+    "fw_inmp441": "PASS",
+    "battery_inmp441": "PASS",
+    "fw_pcm1808": "PASS",
+    "battery_pcm1808": "PASS",
+    "schematic_v1": "PASS",
+    "schematic_analog": "PASS",
+    "adapter_v2": "PASS"
+  },
+  "outcome": "PASS"
+}

@@ -1,0 +1,6 @@
+DSP01: PASS: fc60: 20/40/60 Hz đạt checkpoint dB
+DSP04/05: PASS: 2 cutoff, block 257, FFT/PSD/STFT đạt
+ANA_DSP02: PASS: fc20@20=-3.0103 dB; fc60@20=-10.0000 dB
+AB_DSP04: PASS: heart: 16000 mẫu, clip=0; lung: 16000 mẫu, clip=0
+ANA_DSP03_AFE: PASS: nạp tham số C; gain/cực/PSD hợp lệ, chưa xác nhận phần cứng
+DSP_CONTRACT: PASS: pytest exit=0

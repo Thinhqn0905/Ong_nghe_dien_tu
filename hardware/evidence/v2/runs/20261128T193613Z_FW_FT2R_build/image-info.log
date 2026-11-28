@@ -1,0 +1,47 @@
+esptool v5.7.0
+Image size: 223456 bytes
+
+ESP32-S3 Image Header
+=====================
+Image version: 1
+Entry point: 0x403756ec
+Segments: 6
+Flash size: 8MB
+Flash freq: 80m
+Flash mode: DIO
+
+ESP32-S3 Extended Image Header
+==============================
+WP pin: 0xee (disabled)
+Flash pins drive settings: clk_drv: 0x0, q_drv: 0x0, d_drv: 0x0, cs0_drv: 0x0, hd_drv: 0x0, wp_drv: 0x0
+Chip ID: 9 (ESP32-S3)
+Minimal chip revision: v0.0, (legacy min_rev = 0)
+Maximal chip revision: v0.99
+
+Segments Information
+====================
+Segment   Length   Load addr   File offs  Memory types
+-------  -------  ----------  ----------  ------------
+      0  0x0c094  0x3c020020  0x00000018  DROM
+      1  0x03118  0x3fc90c00  0x0000c0b4  BYTE_ACCESSIBLE, MEM_INTERNAL, DRAM
+      2  0x00e3c  0x40374000  0x0000f1d4  MEM_INTERNAL, IRAM
+      3  0x1ab30  0x42000020  0x00010018  IROM
+      4  0x0bd38  0x40374e3c  0x0002ab50  MEM_INTERNAL, IRAM
+      5  0x00024  0x50000000  0x00036890  RTC_DATA
+
+ESP32-S3 Image Footer
+=====================
+Checksum: 0x12 (valid)
+Validation hash: f45a798eca139c091cc3a671e307ffdd2c8a64167868502ac580ff21555eb294 (valid)
+
+Application Information
+=======================
+Project name: capture_i2s
+App version: f209fee-dirty
+Compile time: Nov 29 2026 02:41:17
+ELF file SHA256: f054b289b2d1d10ef5d6ef0119ea28cef842f98a1535745eacd6eb1d6467a2d7
+ESP-IDF: v6.1.1
+Minimal eFuse block revision: 0.0
+Maximal eFuse block revision: 1.99
+MMU page size: 64 KB
+Secure version: 0
