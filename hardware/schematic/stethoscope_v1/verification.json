@@ -1,11 +1,13 @@
 {
-  "task_id": "V2-W4-F1-SWEEP",
+  "task_id": "V2-W4-SERIES-R",
   "status": "CONDITIONAL",
   "evidence_level": "DESIGN_ASSUMPTION",
   "outcome": "PASS",
-  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193602Z_HW_SCH_v2_main",
-  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193204Z_HW_SCH_v2_main",
-  "run_manifest_sha256": "d4ac9c429831779b283df5c1b78629b04b3181550222f6208507099cec4bce7d",
+  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T202002Z_HW_SCH_v2_main",
+  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T201820Z_HW_SCH_v2_main",
+  "run_manifest_sha256": "2c7449dc40fac7532090ff4e1d9bf9898ac8e41936f7fe8b20ea6094b7e61963",
+  "review_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T202142Z_V2-W4-SERIES-R_netdiff_replay",
+  "visual_review": "?? xem ?? c?c trang; trang 4 thay ??i.",
   "metrics": [
     {
       "metric": "erc_errors",
@@ -28,18 +30,18 @@
     {
       "metric": "footprints_exist",
       "case": "v2_main",
-      "value": "49",
+      "value": "50",
       "unit": "linh kiện",
-      "limit": "49",
+      "limit": "50",
       "status": "PASS",
       "source_file": "stethoscope_v1.net"
     },
     {
       "metric": "nets_checked",
       "case": "v2_main",
-      "value": "30",
+      "value": "31",
       "unit": "net",
-      "limit": "30",
+      "limit": "31",
       "status": "PASS",
       "source_file": "stethoscope_v1.net"
     },
@@ -97,25 +99,5 @@
       "status": "PASS",
       "source_file": "page-*.png"
     }
-  ],
-  "visual_review": {
-    "dpi": 150,
-    "pages": 9,
-    "result": "PASS",
-    "detail": "Đã xem trang 1–9 của PDF xuất ở export_run; kiểm riêng nhãn F1, đường J6–Q2 và ghi chú trang 9 ở 150 dpi. Hai lần tái tạo cho PNG trùng byte."
-  },
-  "artifacts": {
-    "generate.py": "93cec35ecfc4069ca10e46b5a1d2cede34fe79d027a5c2c7219cb4eb46860ed1",
-    "check_netlist.py": "5e8d327ac9eba4da3411aba905ff6f3085b0277671e86b1c137caaa2869fccd6",
-    "check_root_wires.py": "9a88a5323cf93d4ebe67abc643f72290e92e1157fbfb2d911b1b5c924ec5ee0c",
-    "verify.py": "c67f7b9b1f91f2a5d5d5cd3bcb98de9f5d0e4f73b487363d235ea3f5f64fedc0",
-    "08_Cartridge_V2.kicad_sch": "b99cdadebc9afc522d4d0a802546a175b6b5aa76dd1bddb6d52b5ff64965beda",
-    "stethoscope_v1.pdf": "4c24ee1a50c53532b938555a94fabe1ece54ef055f31b24acd745b718a8c1b76",
-    "stethoscope_v1.net": "ab43346213d77c6aec16d4554e4fba2bd552bd9d588100f9775149581906b112",
-    "erc.rpt": "1fac2dc48538deba6bc55d7e851844f0e8ce53f70ecc959df5b05f5cb67c9960"
-  },
-  "limitations": [
-    "Kiểm source CAD; ngoại lệ mua PENDING_PROCUREMENT, điện trở và rail trên mẫu PENDING_HARDWARE."
-  ],
-  "export_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193015Z_HW_SCH_v2_main"
+  ]
 }

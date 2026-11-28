@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pymupdf
 
-from check_netlist import read_netlist
+from check_netlist import EXPECTED, VALUES, read_netlist
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -41,7 +41,7 @@ def run(repeat_of):
     manifest = dict(run_id=directory.name, test_id='V2-W2C', evidence_level='DESIGN_ASSUMPTION',
                     started_utc=started.isoformat(), command=[], tools={'Python':sys.version}, inputs={},
                     parameters={'render_dpi':150,'pages':4,'gain_v_v':10,'MCLK_hz':4096000},
-                    assumptions=['A1/D-V2-08/09; strap 000 qua 3 x 10k; ICD08',
+                    assumptions=['A1/D-V2-08/09/20; strap 000 qua 3 x 10k; ICD08',
                                  'Footprint và J1 fixture cartridge PROVISIONAL'],
                     limitations=['ERC/netlist là kiểm CAD, không đo điện/noise/fit',
                                  'Nguồn 5 V, procurement và VINR termination cần bench'],outcome='FAIL')
@@ -61,7 +61,7 @@ def run(repeat_of):
         manifest['tools']['KiCad']=command('kicad.log',KICAD,'version')
         manifest['baseline_commit']=command('baseline.log','git','-C',REPO,'rev-parse','HEAD')
         inputs=directory/'inputs'
-        paths=[*(HERE/p for p in ['generate.py','check_netlist.py','verify.py','pin_audit.json','analog_v2.net']),
+        paths=[*(HERE/p for p in ['generate.py','check_netlist.py','verify.py','pin_audit.json','analog_v2.net','bom_analog.csv']),
                HERE.parent/'stethoscope_v1/generate.py', REPO/'docs/v2/sourcing/sourcing_v2.csv',
                REPO/'docs/v2/afe/sources.json', REPO/'docs/v2/afe/reference_netlist.md', REPO/'decisions/DECISIONS.md',
                REPO/'hardware/handoff/08_pin_map_icd.md',REPO/'hardware/handoff/11_connector_mechanical.md']
@@ -88,7 +88,8 @@ def run(repeat_of):
         assert re.search(r'Errors\s+0\s+Warnings\s+0',(directory/'erc.rpt').read_text(encoding='utf-8'))
         command('netlist.log',KICAD,'sch','export','netlist','--format','kicadxml',sch,'-o',net)
         command('check.log',sys.executable,scripts/'check_netlist.py',net,'--bom',source/'bom_analog.csv')
-        assert read_netlist(net)==read_netlist(scripts/'analog_v2.net'),'Đổi điện học so với netlist trước sửa'
+        assert (source/'bom_analog.csv').read_text(encoding='utf-8') == (scripts/'bom_analog.csv').read_text(encoding='utf-8'), 'BOM lưu trong repo khác BOM sinh lại'
+        assert read_netlist(net)==read_netlist(scripts/'analog_v2.net'),'Netlist sinh lại khác bản lưu trong repo'
         reference=(inputs/'docs/v2/afe/reference_netlist.md').read_text(encoding='utf-8')
         icd=(inputs/'hardware/handoff/08_pin_map_icd.md').read_text(encoding='utf-8')
         header=dict(re.findall(r'^\| ([1-8]) \| `([A-Z0-9_]+)` \|',reference,re.M))
@@ -163,10 +164,10 @@ def run(repeat_of):
             for page in directory.glob('page-*.png'): assert digest(page)==digest(repeat_of/page.name), page
             assert digest(directory/'mic-footprint.png')==digest(repeat_of/'mic-footprint.png')
             manifest['repeat_of']=str(repeat_of)
-        for name,value,unit in [('erc_errors',0,'lỗi'),('erc_warnings',0,'cảnh báo'),('nets',20,'net'),
-                                ('parts_bom_footprints',41,'linh kiện'),('NC',1,'chân'),('pin_audit',34,'chân'),
+        for name,value,unit in [('erc_errors',0,'lỗi'),('erc_warnings',0,'cảnh báo'),('nets',len(EXPECTED),'net'),
+                                ('parts_bom_footprints',len(VALUES),'linh kiện'),('NC',1,'chân'),('pin_audit',34,'chân'),
                                 ('negative_controls',6,'case'),('header_icd_schematic',8,'chân'),
-                                ('versioned_nets_match',20,'net'),('pdf_pages',4,'trang'),('render_dpi',150,'dpi')]:
+                                ('versioned_nets_match',len(EXPECTED),'net'),('pdf_pages',4,'trang'),('render_dpi',150,'dpi')]:
             metrics.append([name,'A1',value,unit,value,'PASS','erc.rpt / check.log / pin_audit.json'])
         manifest['outcome']='PASS'
         manifest['visual_review']='PENDING: cần xem page-1..4.png và mic-footprint.png, ghi handoff'

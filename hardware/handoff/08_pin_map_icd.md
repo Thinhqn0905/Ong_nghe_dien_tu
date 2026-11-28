@@ -10,7 +10,8 @@ Giao diện tham chiếu `CONDITIONAL` cho ESP32-S3-WROOM-1-N8R8. Cùng một c�
 |---|---|---|
 | MAIN.TP1 | `VBAT` | VIN sau SW1, trước AP2112. Cực dương pack tại MAIN.J1.1 là `BAT_RAW`. |
 | MAIN.J7.1 → A1.J1.1 | `3V3_MIC` sau MAIN.R5 | `3V3_CART`, nguồn 3,3 V từ main tới cartridge. |
-| A1.J1.6 → MAIN.J7.6 | `I2S_SD`, gọi là `DIN` theo chiều vào MCU | `ADC_DOUT`, dữ liệu ra từ A1.U3.9 tới MCU GPIO6. |
+| A1.J1.6 → MAIN.J7.6 | `I2S_SD`, gọi là `DIN` theo chiều vào MCU | `ADC_DOUT`, dữ liệu từ A1.U3.9 qua A1.R28 tới MCU GPIO6. |
+| MAIN.J7.7 → A1.J1.7 | `MCLK` sau MAIN.R27 | `MCLK`, clock từ GPIO8 tới SCKI A1.U3.6. |
 
 ## J_CART · đầu nối đề xuất
 
@@ -69,7 +70,7 @@ Tập GPIO cartridge **4, 5, 6, 8** có bốn pad riêng **4, 5, 6, 12**. So v�
 
 ## Dây, trình tự lắp và điểm đo
 
-- **Chiều dài dây điện `DESIGN_ASSUMPTION`.** Mẫu đầu 50 mm, giới hạn thử ban đầu 100 mm, đo theo đường dây từ đầu header main tới đầu hàn hoặc đầu nối trên cartridge. Giữ dây clock và đường hồi gần nhau, cố định bó dây, tránh đường mic/bias và antenna. Chừa vị trí R series tại nguồn phát clock trên main và tại nguồn phát DIN trên cartridge để tinh chỉnh theo trace. [Ghi chú gá và khe dây PROVISIONAL](11_connector_mechanical.md)
+- **Chiều dài dây điện `DESIGN_ASSUMPTION`.** Mẫu đầu 50 mm, giới hạn thử ban đầu 100 mm, đo theo đường dây từ đầu header main tới đầu hàn hoặc đầu nối trên cartridge. Giữ dây clock và đường hồi gần nhau, cố định bó dây, tránh đường mic/bias và antenna. Theo D-V2-20, MAIN.R27 và A1.R28 lắp 0 Ω mặc định, lần lượt ở nguồn phát MCLK và DOUT. MAIN.TP8 và A1.TP7 nằm phía đầu nối sau điện trở. [Ràng buộc PCB](10_pcb_constraints.md#điện-trở-nối-tiếp-mclk-và-din) · [Ghi chú gá và khe dây PROVISIONAL](11_connector_mechanical.md)
 - **Lắp nguội.** Dừng capture, tắt SW1, ngắt AA, USB, nguồn bench và adapter USB–UART đang cấp điện. Xác nhận 3V3_CART và 5V_ANA đã về 0 V trước khi tháo. Tháo cartridge cũ, chọn preset tương ứng, kiểm cực tính và continuity hai GND, kiểm cách ly rail/clock, strap và pin 1, rồi lắp đến hết gờ giữ. Dùng duy nhất một cartridge, một nguồn phát DIN, **cấm hot-swap và cấm dây Y/DIN song song**.
 - **Cấp nguồn và thu.** Chọn AA hoặc USB cho baseline digital theo SW1. Analog chỉ chạy khi đã cấp được rail VDD và VCC đúng tại ADC, chung GND, kiểm chống cấp ngược và trình tự rail trước khi phát clock. Gate nguồn `PENDING_HARDWARE`. Nguồn 3×AA/VIN/USB thô chưa được duyệt làm 5V_ANA. Với bench, rail 5 V điều chỉnh chỉ đi qua đường nguồn fixture đã kiểm cách ly, tránh cấp đồng thời qua module ADC và J_CART. Digital dùng warm-up 512 ms của preset. Analog firmware bỏ mặc định 3,5 s = 56.064 mẫu (`CAPTURE_PCM1808_SETTLING_MS` = 3500, D-V2-11, FIRMWARE_BUILD). Mốc A1 ≥3,5 s tính từ khi hai rail và clock ổn định là DESIGN_ASSUMPTION để kiểm settling AFE. C/D đối chiếu bằng trace trước khi chốt. [Nguồn và giới hạn](09_power_budget.md) · [Firmware w1-fw](../../reports/handoff/v2_w1-fw.md)
 - **Điểm đo V2.** Ghi cả tên board và net theo bảng dưới. Dùng MAIN.TP2 khi cấp CH1 theo FT-2R và đo MAIN.TP9 sau Q2. J6 nhận CH2 5,00 V / 30 mA qua F1 Bourns MF-NSMF020X-2 (PTC 1206, giữ 200 mA tại 23 °C) và Q2 AO3401A đến J_CART.8 theo D-V2-16. Nguồn 3V3 main đi qua AP2112/R5. Cách ly đầu ra LDO nếu fixture cấp trực tiếp 3,30 V theo D-V2-10. Trên cartridge đo rail tại chân IC, GND gần tín hiệu, SCK/BCK, WS/LRCK, SD/DOUT, MIC_P, AFE_IN, VMID, VBIAS, AMP_OUT, ADC_L và ADC_VREF. Dùng probe điện dung thấp, đường mass ngắn, trace clock tại đầu nhận và DIN tại MCU. Kiểm overshoot, 64 BCLK/frame, trễ một bit, slot trái, đồng bộ SCKI và setup/hold. TI đặc tả tải DOUT 20 pF. Ghi LA/scope/raw cùng chiều dài dây và preset. [PCM1808 tr. 4, 7, 21](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [Mạch tham chiếu](reference_circuits.md)

@@ -1,12 +1,13 @@
 {
-  "task_id": "V2-W2-MAIN",
-  "status": "HANDOFF_READY",
+  "task_id": "V2-W4-SERIES-R",
+  "status": "CONDITIONAL",
   "evidence_level": "DESIGN_ASSUMPTION",
   "outcome": "PASS",
-  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T183751Z_V2-W2C_schematic",
-  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T183653Z_V2-W2C_schematic",
-  "run_manifest_sha256": "48952cc3f3c888604b52b930641ef782d8a51a2cc4ee41f9b2cd7208b43f1555",
-  "review_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T184006Z_V2-W2-MAIN_review",
+  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T202132Z_V2-W2C_schematic",
+  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T202002Z_V2-W2C_schematic",
+  "run_manifest_sha256": "36cefad7843ac471bfea75876f5f55d7bbd5299322f3fb8d15e4ba0a4c498ccf",
+  "review_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T202142Z_V2-W4-SERIES-R_netdiff_replay",
+  "visual_review": "?? xem ?? c?c trang; trang 4 thay ??i.",
   "metrics": [
     {
       "metric": "erc_errors",
@@ -29,18 +30,18 @@
     {
       "metric": "nets",
       "case": "A1",
-      "value": "20",
+      "value": "21",
       "unit": "net",
-      "limit": "20",
+      "limit": "21",
       "status": "PASS",
       "source_file": "erc.rpt / check.log / pin_audit.json"
     },
     {
       "metric": "parts_bom_footprints",
       "case": "A1",
-      "value": "41",
+      "value": "42",
       "unit": "linh kiện",
-      "limit": "41",
+      "limit": "42",
       "status": "PASS",
       "source_file": "erc.rpt / check.log / pin_audit.json"
     },
@@ -83,9 +84,9 @@
     {
       "metric": "versioned_nets_match",
       "case": "A1",
-      "value": "20",
+      "value": "21",
       "unit": "net",
-      "limit": "20",
+      "limit": "21",
       "status": "PASS",
       "source_file": "erc.rpt / check.log / pin_audit.json"
     },
@@ -107,26 +108,5 @@
       "status": "PASS",
       "source_file": "erc.rpt / check.log / pin_audit.json"
     }
-  ],
-  "visual_review": {
-    "status": "PASS",
-    "method": "Codex xem tung trang; trang khong doi doi chieu SHA256 pixel",
-    "dpi": 150,
-    "files": {
-      "page-1.png": "a868f9a2b6ff7e9b4f6fba37f08175f4bdba27d950c796d846869b3539dd07d5",
-      "page-2.png": "107450cd8ec5bf554464e7b087b4bbf030501f925e69592fbe5b3e3d14ab32e0",
-      "page-3.png": "ec03f233914963957e65c362b1249f33786bb5c9c46e344db5ee144c814a0857",
-      "page-4.png": "88842f81fa607bc7aa7a5bddb91490c3c0fd27ddd8424e198380ca616307f703"
-    }
-  },
-  "artifacts": {
-    "analog_v2.net": "11a10d36cdbbe9a5b2d1758a445238ed3cad54d8152cd05140ade6f50ca53dad",
-    "analog_v2.pdf": "410ef349cd58258d456aa7580a03804fd634540dbfc6df71ca53f3b7aca6f56c",
-    "erc.rpt": "497ab1b6b1a17575860d1d3987ca0a58aa76283802d01826903e5214f701359d"
-  },
-  "limitations": [
-    "PENDING_HARDWARE: rail, sequence, timing, noise, fit",
-    "CONDITIONAL: AP2112, pin analog, sourcing",
-    "BOM/ICD chung do Codex-E dong bo; khong sua hardware/handoff"
   ]
 }

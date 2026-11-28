@@ -164,7 +164,12 @@ def adc(s):
     s.wire(u[2],(160,156),(160,164),u[5]); s.junction((160,164))
     s.wire((160,164),(160,174)); s.junction((160,174)); port(s,"GND",(95,174),-12)
     port(s,"ADC_L",u[13],-28)
-    for pin,net in [(6,"MCLK"),(8,"BCLK"),(7,"WS"),(9,"ADC_DOUT")]: port(s,net,u[pin],25)
+    for pin,net in [(6,"MCLK"),(8,"BCLK"),(7,"WS")]: port(s,net,u[pin],25)
+    r = s.symbol("Device:R", "R28", "0Ω", 240,94, angle=90, fields=((0,-5),(0,-3)),
+                 mpn=draw.SERIES_JUMPER_MPN, note=draw.SERIES_JUMPER_NOTE)
+    s.wire(u[9], r[1])
+    s.label("ADC_DOUT_SRC", (220,94))
+    port(s,"ADC_DOUT",r[2],29)
     for pin,ref,net,x in [(10,"R7","MD0",255),(11,"R8","MD1",280),(12,"R9","FMT",305)]:
         r=passive(s,ref,"10k 1%",x,150)
         s.wire(u[pin],(x,u[pin][1]),r[1]); s.label(net,(x,u[pin][1]))
@@ -172,7 +177,7 @@ def adc(s):
     s.junction((255,174)); s.junction((280,174))
     s.note("FMT/MD0/MD1 = 0/0/0 qua R9/R7/R8, mỗi chân 10 kΩ xuống DGND (SLES177B tr.20 §8.2.2.1).\n"
            "Slave, Philips I2S 24 bit / slot 32. MCLK GPIO8 =4,096 MHz; BCK GPIO4 =1,024 MHz; LRCK GPIO5 =16 kHz.\n"
-           "DOUT -> GPIO6, slot trái. 64 BCK/frame; SLES177B tr.14/16/17.\n"
+           "DOUT -> R28 (0 Ω) -> GPIO6, slot trái. 64 BCK/frame; SLES177B tr.14/16/17.\n"
            "VREF chỉ decouple C13/C14; không tải làm VBIAS. VCC 5 V, VDD 3,3 V (tr.19 Fig26).\n"
            "AGND/DGND cùng GND, nối dưới IC; tụ sát chân theo tr.21 §10.1.2.\n"
            "VINR ghép AC xuống GND bằng C8: DESIGN_ASSUMPTION, cần test A-B01; không short DC.",34,190,size=1.35)
@@ -257,11 +262,14 @@ def write_bom(output):
             mpn=fields['MPN']
             sources=[r for r in sourcing if r['mpn']==mpn]
             urls=' | '.join(dict.fromkeys(r['url'] for r in sources))
+            note = 'Nguồn có trong sourcing; chưa xác nhận đặt hàng' if sources else 'Chưa có dòng sourcing; không suy đoán nguồn/giá'
+            if ref == 'R28':
+                note = fields['Note']
             rows.append(dict(ref=ref,value=fields['Value'],mpn=mpn or 'PENDING_PROCUREMENT: chưa chốt MPN',
                 package=fields['Footprint'].split(':')[-1],footprint=fields['Footprint'],footprint_status='PROVISIONAL',
                 source_file='docs/v2/sourcing/sourcing_v2.csv' if sources else '',source_url=urls,
                 procurement_status='PENDING_PROCUREMENT',
-                note='Nguồn có trong sourcing; chưa xác nhận đặt hàng' if sources else 'Chưa có dòng sourcing; không suy đoán nguồn/giá'))
+                note=note))
     rows.sort(key=lambda r:(r['ref'].rstrip('0123456789'),int(re.search(r'\d+',r['ref'])[0])))
     target=output/'bom_analog.csv'
     with target.open('w',encoding='utf-8',newline='') as stream:

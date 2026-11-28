@@ -23,6 +23,7 @@ R6,100R 1%,PENDING_PROCUREMENT: chưa chốt MPN,R_0603_1608Metric,Resistor_SMD:
 R7,10k 1%,PENDING_PROCUREMENT: chưa chốt MPN,R_0603_1608Metric,Resistor_SMD:R_0603_1608Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
 R8,10k 1%,PENDING_PROCUREMENT: chưa chốt MPN,R_0603_1608Metric,Resistor_SMD:R_0603_1608Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
 R9,10k 1%,PENDING_PROCUREMENT: chưa chốt MPN,R_0603_1608Metric,Resistor_SMD:R_0603_1608Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
+R28,0Ω,0603WAF0000T5E,R_0603_1608Metric,Resistor_SMD:R_0603_1608Metric,PROVISIONAL,,,PENDING_PROCUREMENT,D-V2-20: lắp 0 Ω mặc định; cho phép DNP khi cần cách ly; thử 22–33 Ω (DESIGN_ASSUMPTION)
 TP1,VBIAS,PENDING_PROCUREMENT: chưa chốt MPN,TestPoint_Pad_D1.5mm,TestPoint:TestPoint_Pad_D1.5mm,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
 TP2,AMP_OUT,PENDING_PROCUREMENT: chưa chốt MPN,TestPoint_Pad_D1.5mm,TestPoint:TestPoint_Pad_D1.5mm,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
 TP3,ADC_VREF,PENDING_PROCUREMENT: chưa chốt MPN,TestPoint_Pad_D1.5mm,TestPoint:TestPoint_Pad_D1.5mm,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
