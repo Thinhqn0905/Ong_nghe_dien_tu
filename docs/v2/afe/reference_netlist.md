@@ -10,7 +10,7 @@ Ngày 2026-11-29 · KiCad `6f008fa` · **CONDITIONAL / DESIGN_ASSUMPTION**. A1 c
 |---|---|---|---|
 | U1 | ICS-40730 | 1 VDD→3V3_CART; 2 OUTPUT+→MIC_P; 3 OUTPUT−→NC; 4 GND→GND | DS-000139 Rev1.1 tr.6 bảng4, tr.8; không short chân3 |
 | C1 | 100 nF | U1.1–U1.4 | Sát mic, tr.9; port dưới không bị che |
-| C2 | 2,2 µF ceramic không phân cực, ≥10 V, hiệu dụng ≥1,1 µF | MIC_P–AFE_IN | Footprint 0805 PROVISIONAL; kiểm leakage, bias/tolerance trên part thật |
+| C2 | TDK C2012X7R1E225K125AB, 2,2 µF / 25 V, X7R không phân cực | MIC_P–AFE_IN | Ceff ≥1,1 µF; pad 0805 chờ kỹ sư duyệt |
 | R1 | 100 kΩ 1% | AFE_IN–VBIAS | Đường DC cho input |
 | U2 | MCP6022-I/SN, SOIC-8 ứng viên | 1 OUTA→AMP_OUT; 2 INA−→FB; 3 INA+→AFE_IN; 4 VSS→GND; 5 INB+→VMID; 6 INB−→VBIAS; 7 OUTB→VBIAS; 8 VDD→5V_ANA | DS20001685F tr.15 bảng3-1; B làm buffer, không bỏ floating |
 | R2 | 9 kΩ 0,1% | AMP_OUT–FB | G=10; mua đúng giá trị hoặc chọn cặp có ratio được đo |
@@ -21,16 +21,16 @@ Ngày 2026-11-29 · KiCad `6f008fa` · **CONDITIONAL / DESIGN_ASSUMPTION**. A1 c
 | C4, C5 | 100 nF + 1 µF | U2.8–U2.4 | Decoupling MCP6022; không phải capacitor tải signal |
 | R6 | 100 Ω 1% | AMP_OUT–AA | Isolation khỏi C6 và ADC; feedback lấy trước R6 |
 | C6 | 10 nF C0G | AA–GND | RC ngoài khoảng159 kHz, theo khoảng gợi ý SLES177B tr.21 §10.1.3 |
-| C7 | 2,2 µF ceramic không phân cực, ≥10 V, hiệu dụng ≥1,1 µF | AA–ADC_L | Footprint 0805 PROVISIONAL; hai đầu cùng xấp xỉ2,5 V, không mặc định chiều electrolytic |
+| C7 | TDK C2012X7R1E225K125AB, 2,2 µF / 25 V, X7R không phân cực | AA–ADC_L | Ceff ≥1,1 µF; pad 0805 chờ kỹ sư duyệt; hai đầu xấp xỉ 2,5 V |
 | C8 | 2,2 µF, ≥10 V | GND–ADC_R | Kênh phải không dùng: nối AC xuống GND, giữ bias nội; không short DC VINR xuống GND. Đây là DESIGN_ASSUMPTION cần A-B01 xác nhận, datasheet không có chỉ thị riêng cho kênh unused |
-| C9,C10 | 100 nF ceramic + 10 µF electrolytic ≥10 V | U3.3–U3.2 | Sát VCC analog; C10 (+) ở 5V_ANA theo SLES177B tr.19/21 |
-| C11,C12 | 100 nF ceramic + 10 µF electrolytic ≥10 V | U3.4–U3.5 | Sát VDD digital; C12 (+) ở 3V3_CART |
-| C13,C14 | 100 nF ceramic + 10 µF electrolytic ≥10 V | U3.1–U3.2 | C14 (+) ở ADC_VREF; chỉ decouple, không dùng làm VBIAS; SLES177B tr.19 Fig26, tr.21 §10.1.4 |
+| C9,C10 | 100 nF ceramic + Nichicon UWT1C100MCL1GB, 10 µF / 16 V | U3.3–U3.2 | Sát VCC analog; C10 pad 1 (+) ở 5V_ANA, pad 2 (−) về GND; SLES177B tr. 19/21 |
+| C11,C12 | 100 nF ceramic + Nichicon UWT1C100MCL1GB, 10 µF / 16 V | U3.4–U3.5 | Sát VDD digital; C12 pad 1 (+) ở 3V3_CART, pad 2 (−) về GND |
+| C13,C14 | 100 nF ceramic + Nichicon UWT1C100MCL1GB, 10 µF / 16 V | U3.1–U3.2 | C14 pad 1 (+) ở ADC_VREF, pad 2 (−) về GND; VREF chỉ dùng cho bypass; SLES177B tr. 19 H. 26, tr. 21 §10.1.4 |
 | R7 | 10 kΩ 1% | U3.10 → MD0 → R7.1, R7.2 → GND | DGND tại U3.5 |
 | R8 | 10 kΩ 1% | U3.11 → MD1 → R8.1, R8.2 → GND | DGND tại U3.5 |
 | R9 | 10 kΩ 1% | U3.12 → FMT → R9.1, R9.2 → GND | DGND tại U3.5 |
 
-Phần lõi AFE là 6R+4C (C2/C3/C6/C7), hai amplifier trong một IC. Tổng schematic gồm **9R + 14C + 3IC + J1 + 14TP = 41 linh kiện**. Dùng [BOM KiCad A1](../../../hardware/schematic/analog_v2/bom_analog.csv) cho giá trị và footprint của revision này, và [hồ sơ sourcing](../sourcing/sourcing_v2.csv) cho đầu mối ba IC. MPN thụ động và TP chưa chốt. Footprint **PROVISIONAL**. Schematic cố định 10×, thay điện trở khi tắt nguồn và kiểm lại nếu thử gain khác.
+Phần lõi AFE là 6R+4C (C2/C3/C6/C7), hai amplifier trong một IC. Tổng schematic gồm **10R + 14C + 3IC + J1 + 14TP = 42 linh kiện**. C2/C7 và C10/C12/C14 đã gán MPN theo D-V2-21, giữ `PENDING_PROCUREMENT` và footprint **PROVISIONAL**. Schematic cố định 10×, thay điện trở khi tắt nguồn và kiểm lại nếu thử gain khác. [BOM KiCad A1](../../../hardware/schematic/analog_v2/bom_analog.csv) · [Chọn tụ A1](cap_selection.md) · [Nguồn IC](../sourcing/sourcing_v2.csv)
 
 | Gain | R2 | R3 | Cách lắp |
 |---|---|---|---|

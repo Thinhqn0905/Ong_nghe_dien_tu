@@ -1,12 +1,12 @@
 # Chọn tụ ghép và tụ bypass A1 (CR12)
 
-**Kết luận đề xuất:** C2/C7 dùng ứng viên TDK `C2012X7R1E225K125AB`. C10/C12/C14 dùng ứng viên Nichicon `UWT1C100MCL1GB`. Cả năm vị trí giữ `PENDING_PROCUREMENT`. Tụ TDK đạt sàng lọc Ceff với biên 0,50 µF và đúng cỡ 0805. Kỹ sư cần duyệt kích thước land reflow cho mã này. Tụ Nichicon khớp cỡ vỏ, land và cực tính hiện hành. [D-V2-04 và D-V2-08](../../../decisions/DECISIONS.md) · [BOM KiCad A1](../../../hardware/schematic/analog_v2/bom_analog.csv)
+**Áp dụng D-V2-21.** C2/C7 dùng TDK `C2012X7R1E225K125AB`. C10/C12/C14 dùng Nichicon `UWT1C100MCL1GB`. Cả năm vị trí giữ `PENDING_PROCUREMENT`. Tụ TDK đạt sàng lọc Ceff với biên 0,50 µF và đúng cỡ 0805. Kỹ sư cần duyệt kích thước land reflow cho mã này. Tụ Nichicon khớp cỡ vỏ, land và cực tính hiện hành. [D-V2-04, D-V2-08 và D-V2-21](../../../decisions/DECISIONS.md) · [BOM KiCad A1](../../../hardware/schematic/analog_v2/bom_analog.csv)
 
 ## Điện áp DC và mã ứng viên
 
 Điện áp ghi theo **pad 1 − pad 2**, với nguồn bench 5,00 V và 3,30 V, gain 10×, 25 °C. A1 dùng OUT+ của ICS-40730 ở 0,72 V điển hình, VBIAS bằng VCC/2 và tâm đầu vào PCM1808 bằng 0,5 × VCC điển hình. Các nguồn `v5`, `v33`, `adc_ref` của mô hình cho điểm DC tương ứng của C10, C12, C14. Mô hình A1 giản lược phần bên trong PCM1808 và mạng bypass. [Netlist A1](../../../simulation/ltspice/analog/a1.cir) · [Sơ đồ kết nối](reference_netlist.md) · [TI SLES177B, tr. 6](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
 
-| Ref | Chức năng và hai pad | V_DC bench | C danh định | Ceff ước tính tại V_DC | MPN đề xuất, vật liệu và vỏ | Nguồn kỹ thuật | Trạng thái |
+| Ref | Chức năng và hai pad | V_DC mô hình bench | C danh định | Ceff ước tính tại V_DC | MPN, vật liệu và vỏ | Nguồn kỹ thuật | Trạng thái |
 |---|---|---:|---|---|---|---|---|
 | C2 | Ghép mic vào AFE. MIC_P → AFE_IN | −1,780 V | 2,2 µF ±10% | ≈2,22 µF điển hình, 1,60 µF khi sàng lọc | `C2012X7R1E225K125AB`, X7R 25 V, không phân cực, 0805 | TDK tr. 1–2 | `PENDING_PROCUREMENT` |
 | C7 | Ghép AFE vào ADC. AA → ADC_L | ≈0 V | 2,2 µF ±10% | ≈2,20 µF điển hình, 1,60 µF khi sàng lọc | `C2012X7R1E225K125AB`, X7R 25 V, không phân cực, 0805 | TDK tr. 1–2 | `PENDING_PROCUREMENT` |

@@ -26,6 +26,20 @@ MIC = "https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mi
 AMP = "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf"
 ADC = "https://www.ti.com/lit/ds/symlink/pcm1808.pdf"
 JST = "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+TDK_COUPLING = "C2012X7R1E225K125AB"
+UWT_BYPASS = "UWT1C100MCL1GB"
+CAP_MPN = {"C2": TDK_COUPLING, "C7": TDK_COUPLING,
+           **dict.fromkeys(("C10", "C12", "C14"), UWT_BYPASS)}
+CAP_DATASHEET = {
+    TDK_COUPLING: "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E225K125AB",
+    UWT_BYPASS: "https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-uwt.pdf",
+}
+CAP_SOURCING = {
+    TDK_COUPLING: ("https://www.lcsc.com/zh-TW/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_tdk-c2012x7r1e225k125ab_C2170308.html",
+                   "Pad 0805 và stencil chờ kỹ sư duyệt."),
+    UWT_BYPASS: ("https://www.lcsc.com/fr/product-detail/C445074.html",
+                 "Pad 1 (+) về nút dương, pad 2 (−) về GND."),
+}
 TP_NETS = ["VBIAS", "AMP_OUT", "ADC_VREF", "MCLK", "BCLK", "WS", "ADC_DOUT",
            "5V_ANA", "3V3_CART", "GND", "MIC_P", "AFE_IN", "VMID", "ADC_L"]
 
@@ -71,9 +85,11 @@ def passive(s, ref, value, x, y, *, horizontal=False, polarized=False, reverse=F
     fp = f'{"Resistor" if resistor else "Capacitor"}_SMD:{"R" if resistor else "C"}_{size}Metric'
     if polarized:
         fp = "Capacitor_SMD:CP_Elec_5x5.4" if ref=="C3" else "Capacitor_SMD:CP_Elec_4x5.4"
+    mpn = CAP_MPN.get(ref, "")
+    note = "D-V2-21; PROVISIONAL; LCSC ngoại lệ chờ duyệt" if mpn else "PROVISIONAL; exact MPN chưa được sourcing xác nhận"
     pins = s.symbol(lib, ref, value, x, y, angle=(270 if reverse else 90) if horizontal else 0,
                     fields=((0,-9),(0,-6)) if horizontal else ((10,-1),(10,2)),
-                    footprint=fp, note="PROVISIONAL; exact MPN chưa được sourcing xác nhận")
+                    footprint=fp, mpn=mpn, datasheet=CAP_DATASHEET.get(mpn, ""), note=note)
     return pins
 
 
@@ -85,7 +101,7 @@ def microphone(s):
     s.wire(u[1],(74,62),c1[1]); port(s,"3V3_CART",(74,62),-25)
     s.wire(u[4],(74,74),c1[2]); port(s,"GND",(74,74),-25)
     s.junction((74,62)); s.junction((74,74)); s.nc(u[3])
-    c2=passive(s,"C2","2.2uF >=10V",159,62,horizontal=True)
+    c2=passive(s,"C2","2.2uF 25V",159,62,horizontal=True)
     s.wire(u[2],(141,62),c2[1]); s.wire((141,62),(141,42)); port(s,"MIC_P",(141,42),12)
     s.junction((141,62))
     r1=passive(s,"R1","100k 1%",197,92)
@@ -132,7 +148,7 @@ def amplifier(s):
     port(s,"VMID",(70,113),-25)
     r6=passive(s,"R6","100R 1%",245,75,horizontal=True)
     c6=passive(s,"C6","10nF C0G",270,100)
-    c7=passive(s,"C7","2.2uF >=10V",300,75,horizontal=True)
+    c7=passive(s,"C7","2.2uF 25V",300,75,horizontal=True)
     s.wire((215,75),(225,75),r6[1]); s.junction((225,75))
     s.wire((225,75),(225,90)); port(s,"AMP_OUT",(225,90),12)
     s.wire(r6[2],(270,75),c7[1]); s.junction((270,75)); s.label("AA",(270,75))
@@ -148,13 +164,13 @@ def adc(s):
     u = s.symbol("Stetho:PCM1808", "U3", "PCM1808PWR",195,100,
                  fields=((0,-77),(0,-74)),mpn="PCM1808PWR",datasheet=ADC,
                  footprint="Package_SO:TSSOP-14_4.4x5mm_P0.65mm",note="SLES177B tr.3,16,17,19,21; slave")
-    for pin,net,y,parts in [
-        (3,"5V_ANA",52,[("C9","100nF"),("C10","10uF 10V")]),
-        (4,"3V3_CART",82,[("C11","100nF"),("C12","10uF 10V")]),
-        (1,"ADC_VREF",142,[("C13","100nF"),("C14","10uF 10V")])]:
+    for pin,net,y,ceramic,bulk in [
+        (3,"5V_ANA",52,"C9","C10"),
+        (4,"3V3_CART",82,"C11","C12"),
+        (1,"ADC_VREF",142,"C13","C14")]:
         s.wire(u[pin],(155,y),(125,y),(105,y)); port(s,net,(105,y),-22)
-        for x,(ref,value) in zip([155,125],parts):
-            c=passive(s,ref,value,x,y+7,polarized=value=="10uF 10V")
+        for x,ref,value,polarized in [(155,ceramic,"100nF",False),(125,bulk,"10uF 16V",True)]:
+            c=passive(s,ref,value,x,y+7,polarized=polarized)
             s.wire((x,y),c[1]); s.junction((x,y))
             s.wire(c[2],(x,y+16),(95 if x==125 else 125,y+16)); s.junction((125,y+16))
     c8=passive(s,"C8","2.2uF >=10V",145,131)
@@ -253,7 +269,6 @@ def write_bom(output):
     rows=[]
     for sch in output.glob('*.kicad_sch'):
         text=sch.read_text(encoding='utf-8')
-        import re
         for match in re.finditer(r'\(symbol \(lib_id ',text):
             block=draw.balanced(text,match.start())
             fields={k:json.loads('"'+v+'"') for k,v in re.findall(r'\(property "(\w+)" "((?:[^"\\]|\\.)*)"',block)}
@@ -262,12 +277,17 @@ def write_bom(output):
             mpn=fields['MPN']
             sources=[r for r in sourcing if r['mpn']==mpn]
             urls=' | '.join(dict.fromkeys(r['url'] for r in sources))
+            source_file = 'docs/v2/sourcing/sourcing_v2.csv' if sources else ''
             note = 'Nguồn có trong sourcing; chưa xác nhận đặt hàng' if sources else 'Chưa có dòng sourcing; không suy đoán nguồn/giá'
-            if ref == 'R28':
+            if mpn in CAP_SOURCING:
+                urls, detail = CAP_SOURCING[mpn]
+                source_file = 'docs/v2/afe/cap_selection.md'
+                note = f'D-V2-21. LCSC ngoại lệ chờ owner duyệt. {detail}'
+            elif ref == 'R28':
                 note = fields['Note']
             rows.append(dict(ref=ref,value=fields['Value'],mpn=mpn or 'PENDING_PROCUREMENT: chưa chốt MPN',
                 package=fields['Footprint'].split(':')[-1],footprint=fields['Footprint'],footprint_status='PROVISIONAL',
-                source_file='docs/v2/sourcing/sourcing_v2.csv' if sources else '',source_url=urls,
+                source_file=source_file,source_url=urls,
                 procurement_status='PENDING_PROCUREMENT',
                 note=note))
     rows.sort(key=lambda r:(r['ref'].rstrip('0123456789'),int(re.search(r'\d+',r['ref'])[0])))

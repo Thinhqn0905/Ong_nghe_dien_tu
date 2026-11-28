@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>E:\PROJECTS\ong_nghe_dien_tu\runs\20261128T202132Z_V2-W2C_schematic\source\analog_v2.kicad_sch</source>
-    <date>2026-11-29T03:21:39</date>
+    <source>E:\PROJECTS\ong_nghe_wt\w4-cap-apply\hardware\schematic\analog_v2\analog_v2.kicad_sch</source>
+    <date>2026-11-29T05:04:22</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -518,18 +518,19 @@
       </units>
     </comp>
     <comp ref="C2">
-      <value>2.2uF &gt;=10V</value>
+      <value>2.2uF 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E225K125AB</datasheet>
       <fields>
-        <field name="MPN"/>
-        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="MPN">C2012X7R1E225K125AB</field>
+        <field name="Note">D-V2-21; PROVISIONAL; LCSC ngoại lệ chờ duyệt</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
-        <field name="Datasheet"/>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E225K125AB</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="MPN" value="C2012X7R1E225K125AB"/>
+      <property name="Note" value="D-V2-21; PROVISIONAL; LCSC ngoại lệ chờ duyệt"/>
       <property name="Sheetname" value="02_Mic_coupling"/>
       <property name="Sheetfile" value="02_Mic_coupling.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -715,18 +716,19 @@
       </units>
     </comp>
     <comp ref="C7">
-      <value>2.2uF &gt;=10V</value>
+      <value>2.2uF 25V</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <datasheet>https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E225K125AB</datasheet>
       <fields>
-        <field name="MPN"/>
-        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="MPN">C2012X7R1E225K125AB</field>
+        <field name="Note">D-V2-21; PROVISIONAL; LCSC ngoại lệ chờ duyệt</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
-        <field name="Datasheet"/>
+        <field name="Datasheet">https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E225K125AB</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="MPN" value="C2012X7R1E225K125AB"/>
+      <property name="Note" value="D-V2-21; PROVISIONAL; LCSC ngoại lệ chờ duyệt"/>
       <property name="Sheetname" value="03_Bias_gain"/>
       <property name="Sheetfile" value="03_Bias_gain.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -972,18 +974,19 @@
       </units>
     </comp>
     <comp ref="C10">
-      <value>10uF 10V</value>
+      <value>10uF 16V</value>
       <footprint>Capacitor_SMD:CP_Elec_4x5.4</footprint>
+      <datasheet>https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-uwt.pdf</datasheet>
       <fields>
-        <field name="MPN"/>
-        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="MPN">UWT1C100MCL1GB</field>
+        <field name="Note">D-V2-21; PROVISIONAL; LCSC ngoại lệ chờ duyệt</field>
         <field name="Footprint">Capacitor_SMD:CP_Elec_4x5.4</field>
-        <field name="Datasheet"/>
+        <field name="Datasheet">https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-uwt.pdf</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="MPN" value="UWT1C100MCL1GB"/>
+      <property name="Note" value="D-V2-21; PROVISIONAL; LCSC ngoại lệ chờ duyệt"/>
       <property name="Sheetname" value="04_PCM1808"/>
       <property name="Sheetfile" value="04_PCM1808.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1028,18 +1031,19 @@
       </units>
     </comp>
     <comp ref="C12">
-      <value>10uF 10V</value>
+      <value>10uF 16V</value>
       <footprint>Capacitor_SMD:CP_Elec_4x5.4</footprint>
+      <datasheet>https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-uwt.pdf</datasheet>
       <fields>
-        <field name="MPN"/>
-        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="MPN">UWT1C100MCL1GB</field>
+        <field name="Note">D-V2-21; PROVISIONAL; LCSC ngoại lệ chờ duyệt</field>
         <field name="Footprint">Capacitor_SMD:CP_Elec_4x5.4</field>
-        <field name="Datasheet"/>
+        <field name="Datasheet">https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-uwt.pdf</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="MPN" value="UWT1C100MCL1GB"/>
+      <property name="Note" value="D-V2-21; PROVISIONAL; LCSC ngoại lệ chờ duyệt"/>
       <property name="Sheetname" value="04_PCM1808"/>
       <property name="Sheetfile" value="04_PCM1808.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1084,18 +1088,19 @@
       </units>
     </comp>
     <comp ref="C14">
-      <value>10uF 10V</value>
+      <value>10uF 16V</value>
       <footprint>Capacitor_SMD:CP_Elec_4x5.4</footprint>
+      <datasheet>https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-uwt.pdf</datasheet>
       <fields>
-        <field name="MPN"/>
-        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="MPN">UWT1C100MCL1GB</field>
+        <field name="Note">D-V2-21; PROVISIONAL; LCSC ngoại lệ chờ duyệt</field>
         <field name="Footprint">Capacitor_SMD:CP_Elec_4x5.4</field>
-        <field name="Datasheet"/>
+        <field name="Datasheet">https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-uwt.pdf</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
-      <property name="MPN" value=""/>
-      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="MPN" value="UWT1C100MCL1GB"/>
+      <property name="Note" value="D-V2-21; PROVISIONAL; LCSC ngoại lệ chờ duyệt"/>
       <property name="Sheetname" value="04_PCM1808"/>
       <property name="Sheetfile" value="04_PCM1808.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>

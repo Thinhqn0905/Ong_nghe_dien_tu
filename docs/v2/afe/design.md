@@ -66,7 +66,7 @@ PCM1808 slave được phépFs16kHz, SCKI256Fs=4,096MHz theo SLES177B tr.14 bả
 
 MCLK period244,14ns, half122,07ns đạt high/low≥8ns và duty40–60%; BCLK half488,28ns≥1,5MCLKperiod366,21ns (tr.7). Scope xác minh rise/fall≤20ns, LRCKsetup50ns/hold10ns trước BCK rising; DOUTvalid≤40ns sauBCK falling. Timing số từ datasheet không thay build/LA. **MCLK GPIO8 theo D-V2-09**, giữGPIO4/5/6 theoD28; timing thực CONDITIONAL đến khi đo. Tắt/ tháo digital cartridge tránh contention.
 
-**Cập nhật schematic Wave 2:** [Reference netlist hiện hành](reference_netlist.md) dùng đúng pinout ICD 08, không dùng header A1 cũ. MD0/MD1/FMT nối cứng GND theo brief Wave 2, bỏ R7/R8/R9. Schematic cố định gain 10×; Cin/Cout 2,2 µF theo D-V2-08; C10/C12/C14 điện phân theo TI tr.19/21. Không thay topology hay model C1.
+**Schematic A1 hiện hành.** Pinout theo ICD 08. MD0/MD1/FMT kéo xuống DGND qua R7/R8/R9, mỗi điện trở 10 kΩ. Gain cố định 10×. D-V2-21 gán TDK C2012X7R1E225K125AB cho C2/C7 và Nichicon UWT1C100MCL1GB cho C10/C12/C14. Các giá trị điện dung danh định vẫn là 2,2 µF và 10 µF theo thiết kế C1. [Reference netlist](reference_netlist.md) · [Chọn tụ A1](cap_selection.md)
 
 Startup tr.16/17: reset1024SCKI=0,25ms, DOUTvalid sau8960/Fs=560ms, fade-in48/fin=2,4s cho20Hz; trường hợp khôngzero-cross timeout8192/Fs rồi48/Fs. Đề xuất discard≥3,5s sau hai rail ổn và clock liên tục; không ghi mặc định chỉ30ms (30ms là VBAT D36). Clock halt≥4µs gây reset, sync loss cần bỏ dữ liệu/đánh dấu discontinuity, chờ lại ổn. D phải verify alignment/sign extension/rawint32, kênh phải vẫn clock nhưng bỏ ở monooutput, lưugain/calibration/nativeFs. Group delay digital nominal17,4/Fs=1,0875ms, khác startup.
 

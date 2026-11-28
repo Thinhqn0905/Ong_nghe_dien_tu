@@ -1,5 +1,7 @@
 # Tự kiểm schematic A1 — V2-W2C
 
+Hồ sơ lịch sử Wave 2. Đối chiếu revision áp D-V2-21 tại [handoff Wave 4](../../../reports/handoff/v2_w4-cap-apply.md).
+
 Ngày 2026-11-29 (Asia/Bangkok). **CONDITIONAL / DESIGN_ASSUMPTION**. PASS dưới đây chỉ là kiểm source CAD, tài liệu và khả năng tái tạo; không phải đo phần cứng. Nguồn đầy đủ URL/revision/hash/ngày truy cập: [sources.json](sources.json) và manifest run. Bảng kỳ vọng net được viết trong `check_netlist.py` trước khi tạo `generate.py` của V2.
 
 | Dòng yêu cầu | Đối chiếu độc lập | Kết quả/artifact |
