@@ -1,5 +1,9 @@
 # Tự xem hình — V2-W1C
 
+Bản trình bày hiện hành của tám hình AFE được kê trong trường `presentation` của [manifest đóng gói](../../../simulation/ltspice/analog/evidence/package_manifest.json). Handoff QA06–QA14 ghi kết quả xem ảnh và đối chiếu dữ liệu khi render lại. Preview footprint ICS-40730 dùng trong tài liệu có hướng nhìn từ mặt đặt linh kiện, số pad và dấu chân 1. [Handoff QA06–QA14](../../../reports/handoff/v2_w5-fig-fix.md) · [Preview footprint](mic-footprint.png)
+
+## Lịch sử render Gate C1
+
 2026-11-29, w1-afe. Đã mở và xem từng PNG dưới đây bằng image viewer của worker. Bản được xem thuộc `20261128T173642Z_ANA_SIM_release1`; bản bàn giao `20261128T173812Z_ANA_SIM_release2` có cùng byte cho toàn bộ 11 PNG, xác nhận trong `simulation/ltspice/analog/evidence/reproduction.json`. Bản sao review ở thư mục evidence đó.
 
 | Hình | Nội dung đã kiểm | Kết quả trình bày |
