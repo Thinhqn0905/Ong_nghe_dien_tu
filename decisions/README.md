@@ -8,4 +8,4 @@
 
 Bắt đầu từ ID trong brief hoặc handoff, đọc trạng thái và truy về report/manifest. Đầu vào là đề bài, chỉ đạo và bằng chứng có provenance. Kết quả tra cứu là quyết định đang áp dụng và các điều kiện còn phải xác minh. Thư mục này dùng để tra cứu, không cần công cụ chạy.
 
-Ví dụ D30 chọn TL431 + LM393 để tiếp tục kiểm reset và D31 thay ngưỡng D24. Bằng chứng mô phỏng, build và bench vẫn đi theo từng run. G2 cần T04–T06 và việc đồng bộ phần cứng/firmware theo các quyết định mới xem ở [handoff](../reports/README.md).
+D35 thay phương án reset D30 bằng R14 10 kΩ/C6 1 µF trên EN, SW2 RESET và brownout nội ESP32-S3 mức danh định 2,98 V. D31/D32 áp dụng cho ngưỡng pin và cầu chia. D33/D34 áp dụng cho bảo vệ đầu vào và đầu nối. G2 cần T04–T06 trên phantom. [Handoff V1](../hardware/handoff/README.md)

@@ -1,4 +1,6 @@
-# Review BOM, schematic và bàn giao phần cứng V1
+# HISTORY — Review BOM, schematic và bàn giao phần cứng V1 trước D35
+
+Review dưới đây giữ nguyên kết quả của revision đã kiểm. BOM đặt hàng và tình trạng từng finding ở [handoff D35](../handoff/wave3_bom-fix.md).
 
 **Kết luận:** schematic tham chiếu áp dụng D30–D32. BOM đặt hàng còn **PROVISIONAL**. Thiếu footprint, mã mua và xác nhận giá cho một số vị trí. Hai bảng nguồn hiện hành thiếu các dòng của supervisor rời và còn một ghi chú sai về R12. Các kiểm tra bên dưới ở mức TOOL_CHECK, SOURCE_REPORTED hoặc DERIVED. Nghiệm thu phần cứng chờ T01.
 
