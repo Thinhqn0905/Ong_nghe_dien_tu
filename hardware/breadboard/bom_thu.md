@@ -9,14 +9,20 @@ Số lượng cho một setup mỗi lần. Xác nhận nhãn, lô, rating và co
 | Chung | Nguồn giới hạn dòng có 3,3/5 V, DMM, scope ≥3 kênh và LA, đầu dò và ESD | 1 bộ | Đo riêng mass, rail, logic. Lưu trace đã time-align |
 | D-B01/02 | HS1271V / INMP441 | 1 | Kiểm chân theo ảnh và chữ trên mẫu |
 | D-B01/02 | Tụ 100 nF, R 100 kΩ | 1 mỗi loại | Chỉ thêm nếu breakout thiếu |
-| D-B01/02, P-B02 | R 160 kΩ, 51 kΩ 1% và C 100 nF | 1 bộ | Sense VIN → GPIO1 theo D32, không cấp nguồn qua cầu chia |
-| A-B01 | PCM1808 trên fixture đã hàn hoặc module được phép | 1 | Kiểm rail, clock, strap, linh kiện có sẵn. Header theo mẫu |
-| A-B01 | C 1 µF ghép AC cho VINL/R, C 0,1 µF và 10 µF cho VCC, VDD, VREF | 2. 3 mỗi loại | Theo TI Hình 26, chỉ bổ sung phần thiếu của fixture. Kiểm cực tụ, ground return |
-| A-B01/02 | Generator, terminator, attenuator, shield và dây | 1 bộ | Đo mức thật và nhiễu ở BW sử dụng. Trở nguồn A-B02 phải theo topology |
-| A-B02 | AFE và linh kiện coupling/bias/gain/filter, connector/adapter | Chờ | PLACEHOLDER Codex-C. Điền revision, BOM và nguồn được duyệt |
-| A-B03 | ICS-40730, carrier bottom-port đã lắp, tụ 100 nF | 1 bộ | Carrier có lỗ âm xuyên, kiểm polarity/package pin 1. Xem [reference carrier](../../mechanical/assembly_guide.md) |
+| D-B01/02, A-B01–03, P-B02 | R 160 kΩ, 51 kΩ 1% và C 100 nF | 1 bộ | Sense VIN → GPIO1 theo D32, lấy ở đầu nguồn trước LDO của MCU đã xác minh |
+| A-B01–03 | PCM1808PWR TSSOP-14 trên carrier đã hàn hoặc module được phép | 1 | Trace nhãn → chân IC. Kiểm rail tách biệt, clock ngoài, strap thấp và linh kiện có sẵn |
+| A-B01–03 | C7/C8 2,2 µF ≥10 V, C9/C11/C13 100 nF, C10/C12/C14 10 µF 10 V | 2 / 3 / 3 | C7/C8 ghép VINL/R, C hiệu dụng ≥1,1 µF cho đường tín hiệu A1. Ba cặp decouple VCC, VDD, VREF. Đếm linh kiện sẵn trên module |
+| A-B01–03 | B8B-XH-A(LF)(SN), XHP-8, SXH-001T-P0.6 và dây theo ICD | 1 header / 1 housing / 8 cos | Nếu dùng J_CART, bước 2,50 mm. Kiểm pin 1, đủ hai dây hồi GND, liên tục từng sợi |
+| A-B01/02 | Generator sine, kết cuối, attenuator, dây shielded và dây hồi ngắn | 1 bộ | Đo Vrms dưới tải, ratio từng tần số, trở ra gồm generator và nhiễu ở băng đo |
+| A-B02/03 | MCP6022-I/SN SOIC-8 đã hàn carrier | 1 | VDD 5 V, hai nửa dùng cho gain và đệm VBIAS |
+| A-B02/03 | R1 100 kΩ 1%, R2 9 kΩ 0,1%, R3 1 kΩ 0,1%, R4/R5 10 kΩ 1%, R6 100 Ω 1% | 1 / 1 / 1 / 2 / 1 | Bias đầu vào, hồi tiếp gain 10×, chia VMID và cách ly tải |
+| A-B02/03 | C2 2,2 µF ≥10 V, C3 47 µF 10 V, C4 100 nF, C5 1 µF 10 V, C6 10 nF C0G | 1 mỗi loại | C2 hiệu dụng ≥1,1 µF. C3 cực dương tại VMID. C7/C8 dùng lại từ A-B01 |
+| A-B02 | Trở nguồn giả và kết cuối MIC_P khoảng 180 Ω | 1 bộ | Trở ra tổng của pad khi kích, trở kết cuối tương đương khi đo nền |
+| A-B03 | ICS-40730, carrier bottom-port đã lắp, C1 100 nF | 1 bộ | `BLOCKING_ANALOG_BENCH`, `PENDING_PROCUREMENT`. Kiểm lỗ âm thông, pin 1, lô và nhãn carrier. [Procurement](../../docs/v2/sourcing/procurement_decision.md) · [Carrier](../../mechanical/assembly_guide.md) |
 | P-B01 | AP2112K-3.3TRG1 SOT-25 và fixture, tụ 1 µF X7R/X5R | 1 + 2 | Tụ thử theo datasheet, đo C hiệu dụng, kiểm revision cụm nguồn sau đó |
 | P-B01/02 | Tải điện tử hoặc RL tải có rating, probe nhiệt, nguồn lập trình ramp/dip | 1 bộ | Tải 10/33/100/150 mA. Giới hạn nhiệt và công suất theo fixture đã duyệt |
 | P-B02 | R 10 kΩ, C 1 µF, nút RESET thường hở. Fixture chọn nguồn AA/OFF/USB nếu thử đúng baseline | 1 bộ | Xác minh mạng EN của board, tránh lắp song song với RC có sẵn. Q1/SW1 và đầu vào theo [handoff V1](../HANDOFF_V1.md) |
 | G1–G4 | FT-801 nguyên bản, ống PVC Y-05, 1 thân, 2 loại kẹp, gioăng, 2 bộ vít M3/đệm/ê-cu, dây rút, tee kiểm kín | 1 bộ | Ba chiều dài 15/30/60 mm tự do. Các thông số fit chờ G0 |
 | G1–G4 | Phantom/fixture, bộ kích và reference dải 20–2000 Hz, gauge lực, gá đỡ thân và dây | 1 bộ | Kiểm nguồn ở 20–60 Hz và thông tin hiệu chuẩn reference. Giữ setup ảnh/rating |
+
+Giá trị và designator analog theo [BOM A1](../../docs/v2/afe/bom_analog.csv) và [netlist A1](../schematic/analog_v2/analog_v2.net). A-B01 thực hiện khi có PCM1808 và fixture phù hợp. A-B02 thêm MCP6022 cùng mạng A1 và dùng lại ADC đã hiệu chuẩn. Hai ca điện độc lập với việc có mẫu ICS-40730.
