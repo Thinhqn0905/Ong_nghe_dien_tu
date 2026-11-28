@@ -1,0 +1,422 @@
+(kicad_sch (version 20250114) (generator "codex")
+  (uuid "965324d4-b2d5-5b70-9356-783513b2c8a8") (paper "A3")
+  (title_block (title "Cartridge analog V2 A1 – 04_PCM1808") (rev "PROVISIONAL")
+    (comment 1 "Schematic tham chiếu | Chuẩn bị review phần cứng"))
+  (lib_symbols (symbol "Stetho:PCM1808"
+      (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
+      (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "PCM1808" (at 0 0 0) (effects (font (size 1.27 1.27))))
+      (symbol "PCM1808_0_1"
+        (rectangle (start -22.8600 46.9900) (end 22.8600 -46.9900)
+          (stroke (width 0.254) (type default)) (fill (type background))))
+      (symbol "PCM1808_1_1" (pin power_in line (at -27.9400 38.1000 0) (length 5.08) (name "VCC 5V" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at -27.9400 27.9400 0) (length 5.08) (name "VDD 3V3" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin input line (at -27.9400 10.1600 0) (length 5.08) (name "VINL" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27)))))
+(pin input line (at -27.9400 0.0000 0) (length 5.08) (name "VINR" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27)))))
+(pin passive line (at -27.9400 -15.2400 0) (length 5.08) (name "VREF" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at -27.9400 -30.4800 0) (length 5.08) (name "AGND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at -27.9400 -40.6400 0) (length 5.08) (name "DGND" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin input line (at 27.9400 38.1000 180) (length 5.08) (name "SCKI" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+(pin input line (at 27.9400 27.9400 180) (length 5.08) (name "BCK" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+(pin input line (at 27.9400 17.7800 180) (length 5.08) (name "LRCK" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+(pin output line (at 27.9400 7.6200 180) (length 5.08) (name "DOUT" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
+(pin input line (at 27.9400 -12.7000 180) (length 5.08) (name "MD0" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))
+(pin input line (at 27.9400 -22.8600 180) (length 5.08) (name "MD1" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27)))))
+(pin input line (at 27.9400 -33.0200 180) (length 5.08) (name "FMT" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27))))))) (symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Device:C_Polarized"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C_Polarized"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "CP_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_Polarized_0_1"
+			(rectangle
+				(start -2.286 0.508)
+				(end 2.286 1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 2.286) (xy -0.762 2.286)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 2.794) (xy -1.27 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 2.286 -0.508)
+				(end -2.286 -1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "C_Polarized_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+  (symbol (lib_id "Stetho:PCM1808") (at 196.8500 105.4100 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "U3" (at 196.8500 48.2600 0) (effects (font (size 1.27 1.27)))) (property "Value" "PCM1808PWR" (at 196.8500 52.0700 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm" (at 196.8500 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/pcm1808.pdf" (at 196.8500 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "PCM1808PWR" (at 196.8500 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "SLES177B tr.3,16,17,19,21; slave" (at 196.8500 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "397ff40b-8be1-56ca-9b4a-e26140c2d039") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/965324d4-b2d5-5b70-9356-783513b2c8a8" (reference "U3") (unit 1)))))
+(wire (pts (xy 168.9100 67.3100) (xy 146.0500 67.3100)) (stroke (width 0) (type default)) (uuid "a5dad8d3-6684-52ab-8f2e-590b2ba8900c"))
+(hierarchical_label "5V_ANA" (shape passive) (at 146.0500 67.3100 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "195588e1-0b45-5645-aa8e-38848b7e295e"))
+(wire (pts (xy 168.9100 77.4700) (xy 146.0500 77.4700)) (stroke (width 0) (type default)) (uuid "a339680e-e41d-5b72-a035-7f50ec0ed702"))
+(hierarchical_label "3V3_CART" (shape passive) (at 146.0500 77.4700 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d1328b56-0998-5174-bde7-7d6224491fbf"))
+(wire (pts (xy 168.9100 95.2500) (xy 146.0500 95.2500)) (stroke (width 0) (type default)) (uuid "3b28a636-8f04-5479-bebd-341d10763d6c"))
+(hierarchical_label "ADC_L" (shape passive) (at 146.0500 95.2500 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cfba0de9-7428-5e62-8a26-989797145236"))
+(wire (pts (xy 168.9100 135.8900) (xy 146.0500 135.8900)) (stroke (width 0) (type default)) (uuid "2ac59b82-3d41-5585-9ba2-7e9499820258"))
+(hierarchical_label "GND" (shape passive) (at 146.0500 135.8900 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4b578268-8d3a-537e-aadf-ff773ce7cb00"))
+(wire (pts (xy 168.9100 146.0500) (xy 146.0500 146.0500)) (stroke (width 0) (type default)) (uuid "73af5f2b-4217-57d4-ae05-57285d30fbd9"))
+(label "GND" (at 146.0500 146.0500 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ea5d2ff5-e83d-5b90-bcfd-f04ecf5c04bc"))
+(wire (pts (xy 168.9100 105.4100) (xy 146.0500 105.4100)) (stroke (width 0) (type default)) (uuid "6f3397c7-76e1-551b-bb76-574b63f95535"))
+(label "ADC_R" (at 146.0500 105.4100 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5239e4aa-5a43-5a35-b892-d4545086cc19"))
+(wire (pts (xy 168.9100 120.6500) (xy 146.0500 120.6500)) (stroke (width 0) (type default)) (uuid "c0615cd7-57fc-53a0-8ca9-930e391e9445"))
+(hierarchical_label "ADC_VREF" (shape passive) (at 146.0500 120.6500 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "cd6d43aa-1c63-5d73-a7d3-c8b7cda990f8"))
+(wire (pts (xy 224.7900 67.3100) (xy 256.5400 67.3100)) (stroke (width 0) (type default)) (uuid "c3d99536-4afa-5a54-ba10-cc3a683647cd"))
+(hierarchical_label "MCLK" (shape passive) (at 256.5400 67.3100 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4471d152-2396-5745-b2c4-c9aeeb400cc0"))
+(wire (pts (xy 224.7900 77.4700) (xy 256.5400 77.4700)) (stroke (width 0) (type default)) (uuid "8fe0e6b7-c35d-5a3f-a3f1-4be0dff5fa67"))
+(hierarchical_label "BCLK" (shape passive) (at 256.5400 77.4700 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "20becc5c-c685-5c89-93c5-a61c77abaebc"))
+(wire (pts (xy 224.7900 87.6300) (xy 256.5400 87.6300)) (stroke (width 0) (type default)) (uuid "78c9c220-3650-5e89-bd7f-212eddc181d7"))
+(hierarchical_label "WS" (shape passive) (at 256.5400 87.6300 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "3f5b74b4-3d31-5bf2-a242-665f2166238c"))
+(wire (pts (xy 224.7900 97.7900) (xy 256.5400 97.7900)) (stroke (width 0) (type default)) (uuid "41b2be75-6276-5878-aa91-b0dbcc193773"))
+(hierarchical_label "ADC_DOUT" (shape passive) (at 256.5400 97.7900 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "19114a1c-0547-5525-b07e-129bbc9b9a7a"))
+(wire (pts (xy 224.7900 118.1100) (xy 256.5400 118.1100)) (stroke (width 0) (type default)) (uuid "cc47b2d9-55b2-597d-851f-2778b3282c1d"))
+(label "GND" (at 256.5400 118.1100 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cb2b0d7e-8801-5ac1-9979-1b4f7d3ee558"))
+(wire (pts (xy 224.7900 128.2700) (xy 256.5400 128.2700)) (stroke (width 0) (type default)) (uuid "b1b14e4e-be16-5971-b41c-b0d0d1cc5db2"))
+(label "GND" (at 256.5400 128.2700 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b5d22a09-9d62-5bcd-a3e7-fe25cae885ba"))
+(wire (pts (xy 224.7900 138.4300) (xy 256.5400 138.4300)) (stroke (width 0) (type default)) (uuid "260d16e5-9a5e-5028-8c30-ceda00543589"))
+(label "GND" (at 256.5400 138.4300 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "017a0630-a3ce-5971-a150-0caf591707eb"))
+(symbol (lib_id "Device:C") (at 73.6600 173.9900 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C8" (at 86.3600 172.7200 0) (effects (font (size 1.27 1.27)))) (property "Value" "2.2uF >=10V" (at 86.3600 176.5300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 73.6600 173.9900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 73.6600 173.9900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 73.6600 173.9900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 73.6600 173.9900 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "c731f18e-0c96-567f-a9f2-65794980c226") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/965324d4-b2d5-5b70-9356-783513b2c8a8" (reference "C8") (unit 1)))))
+(wire (pts (xy 73.6600 170.1800) (xy 73.6600 158.7500)) (stroke (width 0) (type default)) (uuid "6e473d2f-e575-5489-8769-7931bd2ab297"))
+(label "ADC_R" (at 73.6600 158.7500 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "578672f1-5a2c-58e7-94f6-542ceb1b2aff"))
+(wire (pts (xy 73.6600 177.8000) (xy 73.6600 189.2300)) (stroke (width 0) (type default)) (uuid "db5f89ce-4b47-50ed-af4c-830fe307766c"))
+(label "GND" (at 73.6600 189.2300 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "de826f2d-8776-5e37-aa8b-ab921fe05e3d"))
+(symbol (lib_id "Device:C") (at 49.5300 88.9000 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C9" (at 62.2300 87.6300 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 62.2300 91.4400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 49.5300 88.9000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 49.5300 88.9000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 49.5300 88.9000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 49.5300 88.9000 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "161122e7-ba1b-54bc-8bb0-fbf5c6db4978") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/965324d4-b2d5-5b70-9356-783513b2c8a8" (reference "C9") (unit 1)))))
+(wire (pts (xy 49.5300 85.0900) (xy 49.5300 73.6600)) (stroke (width 0) (type default)) (uuid "bc2fee79-fa39-522c-9b4b-c0a9025d2cfb"))
+(label "5V_ANA" (at 49.5300 73.6600 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "049841e6-8cb7-50f5-a9d6-53ac3f7eaba8"))
+(wire (pts (xy 49.5300 92.7100) (xy 49.5300 104.1400)) (stroke (width 0) (type default)) (uuid "9a142f90-577b-5f68-8534-5add91ddb760"))
+(label "GND" (at 49.5300 104.1400 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3fa11276-c6f7-57cb-9326-8de63a53579f"))
+(symbol (lib_id "Device:C_Polarized") (at 49.5300 135.8900 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C10" (at 62.2300 134.6200 0) (effects (font (size 1.27 1.27)))) (property "Value" "10uF 10V" (at 62.2300 138.4300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:CP_Elec_4x5.4" (at 49.5300 135.8900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 49.5300 135.8900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 49.5300 135.8900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 49.5300 135.8900 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "7d072c1f-c7f7-5016-98a4-343a1bcd1bb8") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/965324d4-b2d5-5b70-9356-783513b2c8a8" (reference "C10") (unit 1)))))
+(wire (pts (xy 49.5300 132.0800) (xy 49.5300 120.6500)) (stroke (width 0) (type default)) (uuid "69f68b88-d0c3-5572-b66b-b591196aa210"))
+(label "5V_ANA" (at 49.5300 120.6500 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ed6e1735-39bf-519e-80cb-ddd5dbaf6945"))
+(wire (pts (xy 49.5300 139.7000) (xy 49.5300 151.1300)) (stroke (width 0) (type default)) (uuid "b9ef1880-64ec-5289-865b-88f4786df09d"))
+(label "GND" (at 49.5300 151.1300 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fd4c8184-0da1-524c-b670-3a1365490528"))
+(symbol (lib_id "Device:C") (at 327.6600 156.2100 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C11" (at 340.3600 154.9400 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 340.3600 158.7500 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 327.6600 156.2100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 327.6600 156.2100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 327.6600 156.2100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 327.6600 156.2100 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "08399fdb-714f-57a8-8889-14cf8d24c1ec") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/965324d4-b2d5-5b70-9356-783513b2c8a8" (reference "C11") (unit 1)))))
+(wire (pts (xy 327.6600 152.4000) (xy 327.6600 140.9700)) (stroke (width 0) (type default)) (uuid "41ace76c-9d79-5ab5-bf7c-e30bc3da3da6"))
+(label "3V3_CART" (at 327.6600 140.9700 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9f8b1efe-365f-5f2b-bd91-dff7fe4fa381"))
+(wire (pts (xy 327.6600 160.0200) (xy 327.6600 171.4500)) (stroke (width 0) (type default)) (uuid "2ce61ac0-86a8-5817-bb69-09b679696748"))
+(label "GND" (at 327.6600 171.4500 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c4873f51-c509-5912-bf73-b3e3d9b44920"))
+(symbol (lib_id "Device:C_Polarized") (at 327.6600 205.7400 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C12" (at 340.3600 204.4700 0) (effects (font (size 1.27 1.27)))) (property "Value" "10uF 10V" (at 340.3600 208.2800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:CP_Elec_4x5.4" (at 327.6600 205.7400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 327.6600 205.7400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 327.6600 205.7400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 327.6600 205.7400 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "cd188fa2-609c-5970-b6b4-2be4c0f83aa6") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/965324d4-b2d5-5b70-9356-783513b2c8a8" (reference "C12") (unit 1)))))
+(wire (pts (xy 327.6600 201.9300) (xy 327.6600 190.5000)) (stroke (width 0) (type default)) (uuid "037bdd92-9a3e-58e6-9493-016254c16ede"))
+(label "3V3_CART" (at 327.6600 190.5000 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2a48fad7-a331-59b3-b0f8-eb1a83c55b22"))
+(wire (pts (xy 327.6600 209.5500) (xy 327.6600 220.9800)) (stroke (width 0) (type default)) (uuid "2e090669-f20b-581f-8bdb-7c4e7554f467"))
+(label "GND" (at 327.6600 220.9800 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "44f39908-22d8-5e9a-ae05-ee7d4f342ef4"))
+(symbol (lib_id "Device:C") (at 146.0500 201.9300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C13" (at 158.7500 200.6600 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 158.7500 204.4700 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 146.0500 201.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 146.0500 201.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 146.0500 201.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 146.0500 201.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "6d24ca17-cef9-545d-b25e-03e335c19a04") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/965324d4-b2d5-5b70-9356-783513b2c8a8" (reference "C13") (unit 1)))))
+(wire (pts (xy 146.0500 198.1200) (xy 146.0500 186.6900)) (stroke (width 0) (type default)) (uuid "71d1ef6b-a83f-5634-8e08-f8d5a3e8579c"))
+(label "ADC_VREF" (at 146.0500 186.6900 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "15664dd5-5741-567c-8f9c-5b813c43eb24"))
+(wire (pts (xy 146.0500 205.7400) (xy 146.0500 217.1700)) (stroke (width 0) (type default)) (uuid "75415a1a-a0c6-5a35-b4ad-fd15828da93c"))
+(label "GND" (at 146.0500 217.1700 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1df0c146-76a4-5be3-9054-f63145d5c074"))
+(symbol (lib_id "Device:C_Polarized") (at 224.7900 201.9300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C14" (at 237.4900 200.6600 0) (effects (font (size 1.27 1.27)))) (property "Value" "10uF 10V" (at 237.4900 204.4700 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:CP_Elec_4x5.4" (at 224.7900 201.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 224.7900 201.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 224.7900 201.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 224.7900 201.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "a09bc9e4-3bd2-5144-b921-7232cb13b2bb") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/965324d4-b2d5-5b70-9356-783513b2c8a8" (reference "C14") (unit 1)))))
+(wire (pts (xy 224.7900 198.1200) (xy 224.7900 186.6900)) (stroke (width 0) (type default)) (uuid "0c3cbb7a-2b9e-54e1-8bae-e6315417845f"))
+(label "ADC_VREF" (at 224.7900 186.6900 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1e50c422-a10e-58a3-9540-5589ae31b238"))
+(wire (pts (xy 224.7900 205.7400) (xy 224.7900 217.1700)) (stroke (width 0) (type default)) (uuid "61839835-97ea-51ba-8db9-ab1b4f064310"))
+(label "GND" (at 224.7900 217.1700 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "651f5a23-5bd5-52bb-ab3e-818286c6694e"))
+(text "FMT/MD0/MD1 = 0/0/0 nối cứng GND. Slave, Philips I2S, 24 bit / slot 32 bit.\nSCKI/MCLK GPIO8 =4,096 MHz; BCK GPIO4 =1,024 MHz; LRCK GPIO5 =16 kHz.\nDOUT -> GPIO6, slot trái. 64 BCK/frame; SLES177B tr.14/16/17.\nVREF chỉ decouple C13/C14; không tải làm VBIAS. VCC 5 V, VDD 3,3 V (tr.19 Fig26).\nAGND/DGND cùng GND, nối dưới IC; tụ sát chân theo tr.21 §10.1.2.\nVINR ghép AC xuống GND bằng C8: DESIGN_ASSUMPTION, cần test A-B01; không short DC." (at 43.1800 241.3000 0) (effects (font (size 1.35 1.35)) (justify left top)) (uuid "7efe611c-ce35-53eb-9ad4-ed7c9c338dc3"))
+  (embedded_fonts no)
+)

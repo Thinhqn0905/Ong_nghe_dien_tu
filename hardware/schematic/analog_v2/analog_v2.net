@@ -1,0 +1,1439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>E:\PROJECTS\ong_nghe_dien_tu\runs\20261128T180757Z_V2-W2C_schematic\source\analog_v2.kicad_sch</source>
+    <date>2026-11-29T01:08:44</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Cartridge analog V2 A1 – 01_Giao_dien_va_diem_do</title>
+        <company/>
+        <rev>PROVISIONAL</rev>
+        <date/>
+        <source>analog_v2.kicad_sch</source>
+        <comment number="1" value="Schematic tham chiếu | Chuẩn bị review phần cứng"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/02_Mic_coupling/" tstamps="/ccf5a8d2-6d79-5cb3-bf79-046da470ef86/">
+      <title_block>
+        <title>Cartridge analog V2 A1 – 02_Mic_coupling</title>
+        <company/>
+        <rev>PROVISIONAL</rev>
+        <date/>
+        <source>02_Mic_coupling.kicad_sch</source>
+        <comment number="1" value="Schematic tham chiếu | Chuẩn bị review phần cứng"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/03_Bias_gain/" tstamps="/c93af371-f46e-51c8-af4d-d4261bdce398/">
+      <title_block>
+        <title>Cartridge analog V2 A1 – 03_Bias_gain</title>
+        <company/>
+        <rev>PROVISIONAL</rev>
+        <date/>
+        <source>03_Bias_gain.kicad_sch</source>
+        <comment number="1" value="Schematic tham chiếu | Chuẩn bị review phần cứng"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/04_PCM1808/" tstamps="/965324d4-b2d5-5b70-9356-783513b2c8a8/">
+      <title_block>
+        <title>Cartridge analog V2 A1 – 04_PCM1808</title>
+        <company/>
+        <rev>PROVISIONAL</rev>
+        <date/>
+        <source>04_PCM1808.kicad_sch</source>
+        <comment number="1" value="Schematic tham chiếu | Chuẩn bị review phần cứng"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="J1">
+      <value>B8B-XH-A(LF)(SN)</value>
+      <footprint>Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical</footprint>
+      <datasheet>https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</datasheet>
+      <fields>
+        <field name="MPN">B8B-XH-A(LF)(SN)</field>
+        <field name="Note">PROVISIONAL fixture cartridge; câble XHP-8 1:1 vers J_CART main; ICD08</field>
+        <field name="Footprint">Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical</field>
+        <field name="Datasheet">https://www.jst-mfg.com/product/pdf/eng/eXH.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Stetho" part="J_CART_8" description=""/>
+      <property name="MPN" value="B8B-XH-A(LF)(SN)"/>
+      <property name="Note" value="PROVISIONAL fixture cartridge; câble XHP-8 1:1 vers J_CART main; ICD08"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c633281f-7f2e-5a90-8733-4cd97d479f50</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP1">
+      <value>VBIAS</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5898493e-44b5-54b6-87b8-5d0fd5a96e59</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>AMP_OUT</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d62101ad-93be-5161-945f-8b09e50ebfbc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>ADC_VREF</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f794aa77-fd7c-5f86-a21a-d5c917dedd13</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP4">
+      <value>MCLK</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5f8ae676-ab3e-530d-a882-f752f33707e6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP5">
+      <value>BCLK</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7ab58f38-e54a-517d-bea8-00b02f14dff4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP6">
+      <value>WS</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f7d66706-3ac8-5936-b04a-f9db5087e429</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP7">
+      <value>ADC_DOUT</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2126e575-a0fb-546f-9b1d-971f4eccdba9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP8">
+      <value>5V_ANA</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ea7bc4e4-d330-50d1-b0a3-b1432f785f55</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP9">
+      <value>3V3_CART</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6b3a68c2-8725-5814-ab4a-2b7a1680abcb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP10">
+      <value>GND</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5247d536-8204-5bdd-a329-ca3624db3a48</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP11">
+      <value>MIC_P</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4178cf25-52aa-5c4d-8d82-209774849aae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP12">
+      <value>AFE_IN</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31565d58-06ee-5ecf-83b9-889ec64f927e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP13">
+      <value>VMID</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>836f3c7e-7854-5675-a748-ac2c4525a5a9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP14">
+      <value>ADC_L</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL, probe điện dung thấp</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>62447ab7-e81c-53b6-8f6f-9f5487f5d0db</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C1">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="02_Mic_coupling"/>
+      <property name="Sheetfile" value="02_Mic_coupling.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/02_Mic_coupling/" tstamps="/ccf5a8d2-6d79-5cb3-bf79-046da470ef86/"/>
+      <tstamps>815120ac-2883-5344-80fd-2f3c39794d20</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>2.2uF &gt;=10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="02_Mic_coupling"/>
+      <property name="Sheetfile" value="02_Mic_coupling.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/02_Mic_coupling/" tstamps="/ccf5a8d2-6d79-5cb3-bf79-046da470ef86/"/>
+      <tstamps>d11b2f38-6e22-5a31-a5ac-6a7e644ead82</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>100k 1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="02_Mic_coupling"/>
+      <property name="Sheetfile" value="02_Mic_coupling.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/02_Mic_coupling/" tstamps="/ccf5a8d2-6d79-5cb3-bf79-046da470ef86/"/>
+      <tstamps>d4314ef5-a6fa-5939-ad80-d98ae934d595</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>ICS-40730</value>
+      <footprint>AnalogV2:ICS-40730_DS000139</footprint>
+      <datasheet>https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf</datasheet>
+      <fields>
+        <field name="MPN">ICS-40730</field>
+        <field name="Note">DS-000139 Rev1.1 tr.6,11,13; bottom-port</field>
+        <field name="Footprint">AnalogV2:ICS-40730_DS000139</field>
+        <field name="Datasheet">https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Stetho" part="ICS-40730" description=""/>
+      <property name="MPN" value="ICS-40730"/>
+      <property name="Note" value="DS-000139 Rev1.1 tr.6,11,13; bottom-port"/>
+      <property name="Sheetname" value="02_Mic_coupling"/>
+      <property name="Sheetfile" value="02_Mic_coupling.kicad_sch"/>
+      <sheetpath names="/02_Mic_coupling/" tstamps="/ccf5a8d2-6d79-5cb3-bf79-046da470ef86/"/>
+      <tstamps>edd0c3bc-0c46-5b1c-a0f4-0c775bec542e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>47uF 10V</value>
+      <footprint>Capacitor_SMD:CP_Elec_5x5.4</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:CP_Elec_5x5.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="03_Bias_gain"/>
+      <property name="Sheetfile" value="03_Bias_gain.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/03_Bias_gain/" tstamps="/c93af371-f46e-51c8-af4d-d4261bdce398/"/>
+      <tstamps>c3603429-0064-5d4f-82a7-82eb58023819</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="03_Bias_gain"/>
+      <property name="Sheetfile" value="03_Bias_gain.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/03_Bias_gain/" tstamps="/c93af371-f46e-51c8-af4d-d4261bdce398/"/>
+      <tstamps>e119d1d5-6056-5d8b-9d32-5bc63a48b56d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>1uF 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="03_Bias_gain"/>
+      <property name="Sheetfile" value="03_Bias_gain.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/03_Bias_gain/" tstamps="/c93af371-f46e-51c8-af4d-d4261bdce398/"/>
+      <tstamps>6a255c42-9c0c-585b-9b8b-c1bda9d1a4d8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>10nF C0G</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="03_Bias_gain"/>
+      <property name="Sheetfile" value="03_Bias_gain.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/03_Bias_gain/" tstamps="/c93af371-f46e-51c8-af4d-d4261bdce398/"/>
+      <tstamps>d9516cca-1e18-583d-987b-78f061e9c8d5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>2.2uF &gt;=10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="03_Bias_gain"/>
+      <property name="Sheetfile" value="03_Bias_gain.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/03_Bias_gain/" tstamps="/c93af371-f46e-51c8-af4d-d4261bdce398/"/>
+      <tstamps>2a0f4905-1d29-5bd4-9f21-5a97090fec33</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>9k 0.1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="03_Bias_gain"/>
+      <property name="Sheetfile" value="03_Bias_gain.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/03_Bias_gain/" tstamps="/c93af371-f46e-51c8-af4d-d4261bdce398/"/>
+      <tstamps>4c3ed1d1-21ff-5460-86f1-80218335ceee</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>1k 0.1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="03_Bias_gain"/>
+      <property name="Sheetfile" value="03_Bias_gain.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/03_Bias_gain/" tstamps="/c93af371-f46e-51c8-af4d-d4261bdce398/"/>
+      <tstamps>f680f14f-ee97-534d-9dc3-185aaf160338</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>10k 1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="03_Bias_gain"/>
+      <property name="Sheetfile" value="03_Bias_gain.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/03_Bias_gain/" tstamps="/c93af371-f46e-51c8-af4d-d4261bdce398/"/>
+      <tstamps>1495eafe-b9ac-54eb-ac54-59852ae5f862</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>10k 1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="03_Bias_gain"/>
+      <property name="Sheetfile" value="03_Bias_gain.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/03_Bias_gain/" tstamps="/c93af371-f46e-51c8-af4d-d4261bdce398/"/>
+      <tstamps>8f93b397-42ff-593a-b245-b6e5f8743d19</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>100R 1%</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="03_Bias_gain"/>
+      <property name="Sheetfile" value="03_Bias_gain.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/03_Bias_gain/" tstamps="/c93af371-f46e-51c8-af4d-d4261bdce398/"/>
+      <tstamps>17f2e852-f872-561c-a3cb-1fea714efe8b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>MCP6022-I/SN</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <datasheet>https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf</datasheet>
+      <fields>
+        <field name="MPN">MCP6022-I/SN</field>
+        <field name="Note">DS20001685F tr.15 bảng3-1</field>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Stetho" part="MCP6022" description=""/>
+      <property name="MPN" value="MCP6022-I/SN"/>
+      <property name="Note" value="DS20001685F tr.15 bảng3-1"/>
+      <property name="Sheetname" value="03_Bias_gain"/>
+      <property name="Sheetfile" value="03_Bias_gain.kicad_sch"/>
+      <sheetpath names="/03_Bias_gain/" tstamps="/c93af371-f46e-51c8-af4d-d4261bdce398/"/>
+      <tstamps>42067d1a-7217-5c04-923b-bbadb2e6bd06</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="8"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="1"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>2.2uF &gt;=10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="04_PCM1808"/>
+      <property name="Sheetfile" value="04_PCM1808.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/04_PCM1808/" tstamps="/965324d4-b2d5-5b70-9356-783513b2c8a8/"/>
+      <tstamps>c731f18e-0c96-567f-a9f2-65794980c226</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="04_PCM1808"/>
+      <property name="Sheetfile" value="04_PCM1808.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/04_PCM1808/" tstamps="/965324d4-b2d5-5b70-9356-783513b2c8a8/"/>
+      <tstamps>161122e7-ba1b-54bc-8bb0-fbf5c6db4978</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>10uF 10V</value>
+      <footprint>Capacitor_SMD:CP_Elec_4x5.4</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:CP_Elec_4x5.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="04_PCM1808"/>
+      <property name="Sheetfile" value="04_PCM1808.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/04_PCM1808/" tstamps="/965324d4-b2d5-5b70-9356-783513b2c8a8/"/>
+      <tstamps>7d072c1f-c7f7-5016-98a4-343a1bcd1bb8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="04_PCM1808"/>
+      <property name="Sheetfile" value="04_PCM1808.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/04_PCM1808/" tstamps="/965324d4-b2d5-5b70-9356-783513b2c8a8/"/>
+      <tstamps>08399fdb-714f-57a8-8889-14cf8d24c1ec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>10uF 10V</value>
+      <footprint>Capacitor_SMD:CP_Elec_4x5.4</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:CP_Elec_4x5.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="04_PCM1808"/>
+      <property name="Sheetfile" value="04_PCM1808.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/04_PCM1808/" tstamps="/965324d4-b2d5-5b70-9356-783513b2c8a8/"/>
+      <tstamps>cd188fa2-609c-5970-b6b4-2be4c0f83aa6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="04_PCM1808"/>
+      <property name="Sheetfile" value="04_PCM1808.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/04_PCM1808/" tstamps="/965324d4-b2d5-5b70-9356-783513b2c8a8/"/>
+      <tstamps>6d24ca17-cef9-545d-b25e-03e335c19a04</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>10uF 10V</value>
+      <footprint>Capacitor_SMD:CP_Elec_4x5.4</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Note">PROVISIONAL; exact MPN chưa được sourcing xác nhận</field>
+        <field name="Footprint">Capacitor_SMD:CP_Elec_4x5.4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Note" value="PROVISIONAL; exact MPN chưa được sourcing xác nhận"/>
+      <property name="Sheetname" value="04_PCM1808"/>
+      <property name="Sheetfile" value="04_PCM1808.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/04_PCM1808/" tstamps="/965324d4-b2d5-5b70-9356-783513b2c8a8/"/>
+      <tstamps>a09bc9e4-3bd2-5144-b921-7232cb13b2bb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>PCM1808PWR</value>
+      <footprint>Package_SO:TSSOP-14_4.4x5mm_P0.65mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/pcm1808.pdf</datasheet>
+      <fields>
+        <field name="MPN">PCM1808PWR</field>
+        <field name="Note">SLES177B tr.3,16,17,19,21; slave</field>
+        <field name="Footprint">Package_SO:TSSOP-14_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/pcm1808.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Stetho" part="PCM1808" description=""/>
+      <property name="MPN" value="PCM1808PWR"/>
+      <property name="Note" value="SLES177B tr.3,16,17,19,21; slave"/>
+      <property name="Sheetname" value="04_PCM1808"/>
+      <property name="Sheetfile" value="04_PCM1808.kicad_sch"/>
+      <sheetpath names="/04_PCM1808/" tstamps="/965324d4-b2d5-5b70-9356-783513b2c8a8/"/>
+      <tstamps>397ff40b-8be1-56ca-9b4a-e26140c2d039</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector" part="TestPoint">
+      <description>test point</description>
+      <footprints>
+        <fp>Pin*</fp>
+        <fp>Test*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TestPoint</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">test point</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C_Polarized">
+      <description>Polarized capacitor</description>
+      <footprints>
+        <fp>CP_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Polarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Stetho" part="ICS-40730">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ICS-40730</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="power_in"/>
+        <pin num="2" name="OUT+" type="output"/>
+        <pin num="3" name="OUT-" type="output"/>
+        <pin num="4" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Stetho" part="J_CART_8">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">J_CART_8</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="3V3" type="passive"/>
+        <pin num="2" name="GND_PWR" type="passive"/>
+        <pin num="3" name="BCLK" type="passive"/>
+        <pin num="4" name="WS" type="passive"/>
+        <pin num="5" name="GND_IO" type="passive"/>
+        <pin num="6" name="DIN" type="passive"/>
+        <pin num="7" name="MCLK" type="passive"/>
+        <pin num="8" name="5V_ANA" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Stetho" part="MCP6022">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MCP6022</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OUTA" type="output"/>
+        <pin num="2" name="INA-" type="input"/>
+        <pin num="3" name="INA+" type="input"/>
+        <pin num="4" name="VSS" type="power_in"/>
+        <pin num="5" name="INB+" type="input"/>
+        <pin num="6" name="INB-" type="input"/>
+        <pin num="7" name="OUTB" type="output"/>
+        <pin num="8" name="VDD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Stetho" part="PCM1808">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">PCM1808</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VREF" type="passive"/>
+        <pin num="2" name="AGND" type="power_in"/>
+        <pin num="3" name="VCC_5V" type="power_in"/>
+        <pin num="4" name="VDD_3V3" type="power_in"/>
+        <pin num="5" name="DGND" type="power_in"/>
+        <pin num="6" name="SCKI" type="input"/>
+        <pin num="7" name="LRCK" type="input"/>
+        <pin num="8" name="BCK" type="input"/>
+        <pin num="9" name="DOUT" type="output"/>
+        <pin num="10" name="MD0" type="input"/>
+        <pin num="11" name="MD1" type="input"/>
+        <pin num="12" name="FMT" type="input"/>
+        <pin num="13" name="VINL" type="input"/>
+        <pin num="14" name="VINR" type="input"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="Stetho">
+      <uri>${KIPRJMOD}/lib/AnalogV2.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/3V3_CART" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="3V3_1" pintype="passive"/>
+      <node ref="TP9" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="VDD_1" pintype="power_in"/>
+      <node ref="U3" pin="4" pinfunction="VDD_3V3_4" pintype="power_in"/>
+    </net>
+    <net code="2" name="/03_Bias_gain/AA" class="Default">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+    </net>
+    <net code="3" name="/03_Bias_gain/FB" class="Default">
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="INA-_2" pintype="input"/>
+    </net>
+    <net code="4" name="/04_PCM1808/ADC_R" class="Default">
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="U3" pin="14" pinfunction="VINR_14" pintype="input"/>
+    </net>
+    <net code="5" name="/5V_ANA" class="Default">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="J1" pin="8" pinfunction="5V_ANA_8" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="TP8" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="8" pinfunction="VDD_8" pintype="power_in"/>
+      <node ref="U3" pin="3" pinfunction="VCC_5V_3" pintype="power_in"/>
+    </net>
+    <net code="6" name="/ADC_DOUT" class="Default">
+      <node ref="J1" pin="6" pinfunction="DIN_6" pintype="passive"/>
+      <node ref="TP7" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="9" pinfunction="DOUT_9" pintype="output"/>
+    </net>
+    <net code="7" name="/ADC_L" class="Default">
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="TP14" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="13" pinfunction="VINL_13" pintype="input"/>
+    </net>
+    <net code="8" name="/ADC_VREF" class="Default">
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="VREF_1" pintype="passive"/>
+    </net>
+    <net code="9" name="/AFE_IN" class="Default">
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="TP12" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="INA+_3" pintype="input"/>
+    </net>
+    <net code="10" name="/AMP_OUT" class="Default">
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="OUTA_1" pintype="output"/>
+    </net>
+    <net code="11" name="/BCLK" class="Default">
+      <node ref="J1" pin="3" pinfunction="BCLK_3" pintype="passive"/>
+      <node ref="TP5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="BCK_8" pintype="input"/>
+    </net>
+    <net code="12" name="/GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="GND_PWR_2" pintype="passive"/>
+      <node ref="J1" pin="5" pinfunction="GND_IO_5" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="TP10" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U2" pin="4" pinfunction="VSS_4" pintype="power_in"/>
+      <node ref="U3" pin="10" pinfunction="MD0_10" pintype="input"/>
+      <node ref="U3" pin="11" pinfunction="MD1_11" pintype="input"/>
+      <node ref="U3" pin="12" pinfunction="FMT_12" pintype="input"/>
+      <node ref="U3" pin="2" pinfunction="AGND_2" pintype="power_in"/>
+      <node ref="U3" pin="5" pinfunction="DGND_5" pintype="power_in"/>
+    </net>
+    <net code="13" name="/MCLK" class="Default">
+      <node ref="J1" pin="7" pinfunction="MCLK_7" pintype="passive"/>
+      <node ref="TP4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="SCKI_6" pintype="input"/>
+    </net>
+    <net code="14" name="/MIC_P" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="TP11" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="OUT+_2" pintype="output"/>
+    </net>
+    <net code="15" name="/VBIAS" class="Default">
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="INB-_6" pintype="input"/>
+      <node ref="U2" pin="7" pinfunction="OUTB_7" pintype="output"/>
+    </net>
+    <net code="16" name="/VMID" class="Default">
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="TP13" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="INB+_5" pintype="input"/>
+    </net>
+    <net code="17" name="/WS" class="Default">
+      <node ref="J1" pin="4" pinfunction="WS_4" pintype="passive"/>
+      <node ref="TP6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U3" pin="7" pinfunction="LRCK_7" pintype="input"/>
+    </net>
+    <net code="18" name="unconnected-(U1-OUT--Pad3)" class="Default">
+      <node ref="U1" pin="3" pinfunction="OUT-_3" pintype="output+no_connect"/>
+    </net>
+  </nets>
+</export>

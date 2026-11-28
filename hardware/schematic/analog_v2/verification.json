@@ -1,0 +1,119 @@
+{
+  "task_id": "V2-W2C",
+  "outcome": "PASS",
+  "evidence_level": "DESIGN_ASSUMPTION",
+  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T180757Z_V2-W2C_schematic",
+  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T180648Z_V2-W2C_schematic",
+  "tools": {
+    "Python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "KiCad": "10.0.8",
+    "PyMuPDF": "1.28.2"
+  },
+  "run_manifest_sha256": "a83bbbaffb5357711f41a39206598edb24ef7a508a3cfd15ec14391263a2e099",
+  "metrics": [
+    {
+      "metric": "erc_errors",
+      "case": "A1",
+      "value": "0",
+      "unit": "lỗi",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "erc_warnings",
+      "case": "A1",
+      "value": "0",
+      "unit": "cảnh báo",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "nets",
+      "case": "A1",
+      "value": "17",
+      "unit": "net",
+      "limit": "17",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "parts_bom_footprints",
+      "case": "A1",
+      "value": "38",
+      "unit": "linh kiện",
+      "limit": "38",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "NC",
+      "case": "A1",
+      "value": "1",
+      "unit": "chân",
+      "limit": "1",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "pin_audit",
+      "case": "A1",
+      "value": "34",
+      "unit": "chân",
+      "limit": "34",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "negative_controls",
+      "case": "A1",
+      "value": "3",
+      "unit": "case",
+      "limit": "3",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "pdf_pages",
+      "case": "A1",
+      "value": "4",
+      "unit": "trang",
+      "limit": "4",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "render_dpi",
+      "case": "A1",
+      "value": "150",
+      "unit": "dpi",
+      "limit": "150",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    }
+  ],
+  "visual_review": {
+    "status": "PASS",
+    "reviewed_utc": "2026-11-28T18:09:42.532858+00:00",
+    "dpi": 150,
+    "files": {
+      "page-1.png": "919bf8518a87439f44fb7fe84e4f9cee8373d8ab62d794959bd277432e2901ee",
+      "page-2.png": "359b0b53a80e533955032d849616fcc92df6960f9d234cb55177aa460e92b997",
+      "page-3.png": "078413ad95dfb20d37dc572e96780681bcb2659787ca9e017a202772141eab05",
+      "page-4.png": "b7c2e70772d9ed999134ca55f953416c88f320f4fe5f7abc9abb77944d39f84e",
+      "mic-footprint.png": "e220e95febac472615d2177266376b532a1a96ec5fcdf6570dd19506772ebfb1"
+    },
+    "log": "reports/handoff/v2_w2-sch-analog.md, mục Tự kiểm"
+  },
+  "artifacts": {
+    "analog_v2.net": "f81e91f27359469e9a878bd7e68fe1c6a2796bb01d171c74f1487bbb964f4244",
+    "analog_v2.pdf": "7cb26b7e0f494a36259533c3e2cf760f46130e019bdc4cbe9b028938eab13874",
+    "erc.rpt": "026f0bba779ffb745e17868a7ac8837e4d46fb96869d232925f45b4414883e69",
+    "mic-footprint.png": "e220e95febac472615d2177266376b532a1a96ec5fcdf6570dd19506772ebfb1"
+  },
+  "limitations": [
+    "CONDITIONAL; chưa đo điện/noise/fit",
+    "Footprint PROVISIONAL; sourcing linh kiện phụ PENDING_PROCUREMENT"
+  ]
+}
