@@ -1,5 +1,7 @@
 # C05–C08 — nguồn pin và ADC pin yếu, draft tích hợp
 
+**Lưu vết Rev.B:** các ngưỡng STOP 3.8 V, GPIO chưa chọn và chờ 30 ms trong phần dưới là contract khảo sát cũ. D23/D24/D28 hiện hành chốt GPIO1 ADC1_CH0, atten 6 dB, chờ ≥20 ms; STOP <3.9 V, cảnh báo 3.9–4.0 V, bình thường >4.0 V. Dùng [ngân sách ADC mới](C07_adc_error_budget.md) và [giới hạn nhiệt mới](C06_ap2112_thermal_limits.md) khi bàn giao. Giữ nguyên kết quả/FAIL Rev.B; C07 vẫn PENDING_HARDWARE, không coi ngưỡng hiện hành đã bảo đảm VIN ≥3.8 V.
+
 Giữ **3×AA alkaline + AP2112K-3.3TRG1** theo D17. Selector break-before-make chỉ nối một nguồn; không ghép USB song song pin. Ghi chú này không thay topology và không thêm charger/buck-boost.
 
 ```text
