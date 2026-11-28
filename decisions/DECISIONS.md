@@ -30,3 +30,4 @@ Các quyết định D01–D08 nằm trong mục 13 của đề bài. Mốc 16 k
 | D27 | Breakout INMP441 tham chiếu: Hshop SKU HS1271V (https://hshop.vn/cam-bien-am-thanh-inmp441-i2s-omnidirectional-microphone); kích thước/pinout xác nhận trên mẫu thật, CAD giữ PROVISIONAL | Người dùng |
 | D28 | Pin map sơ bộ: I²S SCK GPIO4, WS GPIO5, SD GPIO6; VBAT ADC GPIO1 (ADC1_CH0); USB D−/D+ GPIO19/20; UART0 console 43/44; stream UART1 TX GPIO17 (giữ theo firmware); BOOT GPIO0; INMP441 L/R → GND. Tránh GPIO0/3/45/46 và GPIO35–37 (N8R8 Octal PSRAM) | Người dùng + firmware hiện tại |
 | D29 | Không thêm IC mới vào BOM khi chưa cần hoặc chưa xác nhận được nguồn mua; supervisor thay MAX809T phải có bán thật ở Hshop/icdayroi/thegioiic | Người dùng |
+| D30 | Supervisor: mạch ghép TL431 + LM393 (linh kiện có ở shop VN), thay MAX809T; cần chỉnh/kiểm ngưỡng, hysteresis, nhiệt và power-up chậm. Ưu tiên model SPICE hãng (TI TL431/LM393) khi mô phỏng | Người dùng chọn, 2026-11-28 |
