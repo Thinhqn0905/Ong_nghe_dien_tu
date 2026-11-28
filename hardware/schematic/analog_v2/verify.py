@@ -61,9 +61,9 @@ def run(repeat_of):
         manifest['tools']['KiCad']=command('kicad.log',KICAD,'version')
         manifest['baseline_commit']=command('baseline.log','git','-C',REPO,'rev-parse','HEAD')
         inputs=directory/'inputs'
-        paths=[*(HERE/p for p in ['generate.py','check_netlist.py','verify.py','pin_audit.json']),
+        paths=[*(HERE/p for p in ['generate.py','check_netlist.py','verify.py','pin_audit.json','analog_v2.net']),
                HERE.parent/'stethoscope_v1/generate.py', REPO/'docs/v2/sourcing/sourcing_v2.csv',
-               REPO/'docs/v2/afe/sources.json', REPO/'decisions/DECISIONS.md',
+               REPO/'docs/v2/afe/sources.json', REPO/'docs/v2/afe/reference_netlist.md', REPO/'decisions/DECISIONS.md',
                REPO/'hardware/handoff/08_pin_map_icd.md',REPO/'hardware/handoff/11_connector_mechanical.md']
         for path in paths:
             target=inputs/path.relative_to(REPO); target.parent.mkdir(parents=True,exist_ok=True)
@@ -88,6 +88,15 @@ def run(repeat_of):
         assert re.search(r'Errors\s+0\s+Warnings\s+0',(directory/'erc.rpt').read_text(encoding='utf-8'))
         command('netlist.log',KICAD,'sch','export','netlist','--format','kicadxml',sch,'-o',net)
         command('check.log',sys.executable,scripts/'check_netlist.py',net,'--bom',source/'bom_analog.csv')
+        assert read_netlist(net)==read_netlist(scripts/'analog_v2.net'),'Đổi điện học so với netlist trước sửa'
+        reference=(inputs/'docs/v2/afe/reference_netlist.md').read_text(encoding='utf-8')
+        icd=(inputs/'hardware/handoff/08_pin_map_icd.md').read_text(encoding='utf-8')
+        header=dict(re.findall(r'^\| ([1-8]) \| `([A-Z0-9_]+)` \|',reference,re.M))
+        assert len(header)==8 and header==dict(re.findall(r'^\| ([1-8]) \| ([A-Z0-9_]+)',icd,re.M))
+        nets,_=read_netlist(net)
+        for pin,name in header.items():
+            name={'GND_PWR':'GND','GND_IO':'GND','DIN':'ADC_DOUT'}.get(name,name)
+            assert f'J1:{pin}' in nets[name],(pin,name)
         # Kỳ vọng pin độc lập; đọc symbol thực, không lấy mapping từ bộ sinh.
         audit=json.loads((scripts/'pin_audit.json').read_text(encoding='utf-8'))
         sys.path.insert(0,str(scripts))
@@ -114,12 +123,13 @@ def run(repeat_of):
             path=(source/'AnalogV2.pretty' if lib=='AnalogV2' else LIBROOT/'footprints'/f'{lib}.pretty')/(name+'.kicad_mod')
             assert path.is_file(), path
             manifest['inputs'][str(path)]=digest(path)
-        for case in ['swap_connector_1_8','wrong_gain','ground_out_minus']:
+        for case in ['swap_connector_1_8','swap_connector_3_8','wrong_gain','ground_out_minus']:
             tree=ET.parse(net)
-            if case=='swap_connector_1_8':
+            if case.startswith('swap_connector_'):
+                first=case.split('_')[-2]
                 for node in tree.findall('nets/net/node'):
-                    if node.attrib['ref']=='J1' and node.attrib['pin'] in {'1','8'}:
-                        node.set('pin',{'1':'8','8':'1'}[node.attrib['pin']])
+                    if node.attrib['ref']=='J1' and node.attrib['pin'] in {first,'8'}:
+                        node.set('pin',{first:'8','8':first}[node.attrib['pin']])
             elif case=='wrong_gain':
                 next(c for c in tree.findall('components/comp') if c.attrib['ref']=='R2').find('value').text='19k 0.1%'
             else:
@@ -146,7 +156,8 @@ def run(repeat_of):
             manifest['repeat_of']=str(repeat_of)
         for name,value,unit in [('erc_errors',0,'lỗi'),('erc_warnings',0,'cảnh báo'),('nets',17,'net'),
                                 ('parts_bom_footprints',38,'linh kiện'),('NC',1,'chân'),('pin_audit',34,'chân'),
-                                ('negative_controls',3,'case'),('pdf_pages',4,'trang'),('render_dpi',150,'dpi')]:
+                                ('negative_controls',4,'case'),('header_icd_schematic',8,'chân'),
+                                ('baseline_nets_unchanged',17,'net'),('pdf_pages',4,'trang'),('render_dpi',150,'dpi')]:
             metrics.append([name,'A1',value,unit,value,'PASS','erc.rpt / check.log / pin_audit.json'])
         manifest['outcome']='PASS'
         manifest['visual_review']='PENDING: cần xem page-1..4.png và mic-footprint.png, ghi handoff'

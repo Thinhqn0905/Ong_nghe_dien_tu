@@ -9,7 +9,9 @@
 | 3 | MCP6022-I/SN 5 V, buffer VBIAS, gain 10×, RC và Cout 2,2 µF |
 | 4 | PCM1808PWR VCC 5 V/VDD 3,3 V, strap cứng 000, VREF và decoupling |
 
-Các nhãn cùng tên trong một sheet nối cùng net. Sheet con dùng `port` phân cấp tới trang 1; GND chỉ có một net, hai dây hồi J1.2/J1.5. PWR_FLAG khai báo nguồn ngoài ở đầu nối cho ERC, không phải linh kiện tạo rail.
+Linh kiện trong từng cụm nối bằng dây: C1 sát U1, C2/R1 trên đường tín hiệu; R2/R3 hồi tiếp quanh U2, R4/R5/C3 chung nút VMID; các tụ nguồn/VREF và C8 cạnh chân U3 tương ứng. Nhãn chỉ dành cho net đi xa/điểm đo/liên trang. Sheet con dùng `port` phân cấp tới trang 1; GND chỉ có một net, hai dây hồi J1.2/J1.5. PWR_FLAG khai báo nguồn ngoài ở đầu nối cho ERC, không phải linh kiện tạo rail.
+
+**Cảnh báo header cũ:** J1.3 là BCLK logic 3,3 V, **5 V chỉ ở J1.8**. Không cắm fixture Gate C1 cũ theo số chân; kiểm continuity theo [bảng từng chân và cảnh báo](../../../docs/v2/afe/reference_netlist.md#giao-diện-j1-theo-icd-08-và-d-v2-09) trước khi cấp nguồn.
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
@@ -21,7 +23,7 @@ py -3.10 hardware/schematic/analog_v2/check_netlist.py hardware/schematic/analog
 
 `generate.py` dùng lại `Sheet`, `label`, `port`, kiểm dây và symbol chuẩn từ `../stethoscope_v1/generate.py`; revision V1 được hash/snapshot trong run. Nguồn code nội bộ cùng repo; baseline `40abf84`. Symbol/footprint chuẩn KiCad 10.0.8 dùng theo [giấy phép KiCad libraries](https://www.kicad.org/libraries/license/); không sao chép mã vendor ngoài repo. Symbol custom và footprint mic là bản vẽ mới từ datasheet có provenance trong [sources.json](../../../docs/v2/afe/sources.json), không nhập CAD không rõ giấy phép.
 
-`verify.py` tạo run mới ở repo chính, snapshot bộ sinh và đầu vào, kiểm `%PDF`/hash datasheet, ERC 0/0, 17 net đầy đủ đầu chân, 1 NC, 38 giá trị/BOM/footprint, 34 chân custom và ba lỗi cố ý. PDF được render từng trang 150 dpi; lần chạy lặp so source/net/PNG/footprint. Manifest giữ lệnh, version, input/output hash và mọi lỗi. Phải tự xem ảnh rồi ghi kết quả ở handoff; script không tự tuyên bố đã xem.
+`verify.py` tạo run mới ở repo chính, snapshot bộ sinh và đầu vào, kiểm `%PDF`/hash datasheet, ERC 0/0, 17 net đầy đủ đầu chân không đổi so netlist versioned, 1 NC, 38 giá trị/BOM/footprint, 34 chân custom và bốn lỗi cố ý (gồm đảo J1.3/.8). Bảng header trong reference netlist phải khớp đủ 8 chân ICD và netlist KiCad. PDF được render từng trang 150 dpi; lần chạy lặp so source/net/PNG/footprint. Manifest giữ lệnh, version, input/output hash và mọi lỗi. Phải tự xem ảnh rồi ghi kết quả ở handoff; script không tự tuyên bố đã xem.
 
 Footprint mic: `AnalogV2.pretty/ICS-40730_DS000139.kicad_mod`, DS-000139 Rev1.1 tr.6/11/13. Nhìn từ trên PCB: ba pad bên trái 1/2/3 từ trên xuống, vòng GND bên phải; đây là hình tr.6 xoay 90°. Pad Ø0,9/pitch 1,2; tâm hàng pad tới ring 2,34; ring đồng Ø2,9/2,3; lỗ NPTH Ø2. Paste pad nhỏ Ø0,65, ring Ø2,75/2,45 chia bốn cung với khe khoảng 0,15 theo Fig9. Kỹ sư phải review chiều đặt, mask/paste/NPTH, DFM và mẫu thật. Không coi footprint này là đã duyệt sản xuất.
 
@@ -29,4 +31,4 @@ J1 là đầu fixture có header trên cartridge và dây nối circuit 1:1 tớ
 
 [BOM](../../../docs/v2/afe/bom_analog.csv) là danh sách tham chiếu: ba IC có lead từ bảng sourcing; MPN thụ động/TP chưa chốt, JST chưa có dòng sourcing. C2/C7 cần hiệu dụng ≥1,1 µF, không phân cực; C3 phân cực (+) VMID. C10/C12/C14 là điện phân 10 µF theo SLES177B tr.19/21, cực (+) về VCC/VDD/VREF. Nguồn 5 V/sequence, tín hiệu cáp, noise, VINR AC-ground và fit vẫn **PENDING_HARDWARE**. Chỉ thay cartridge khi tắt nguồn, dùng một DOUT.
 
-[Tự kiểm từng dòng](../../../docs/v2/afe/schematic_review.md) · [Handoff](../../../reports/handoff/v2_w2-sch-analog.md)
+[Tự kiểm từng dòng](../../../docs/v2/afe/schematic_review.md) · [Handoff sửa trình bày/header](../../../reports/handoff/v2_w2-sch-analog-fix.md) · [Handoff ban đầu](../../../reports/handoff/v2_w2-sch-analog.md)

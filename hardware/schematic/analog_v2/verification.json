@@ -1,15 +1,17 @@
 {
-  "task_id": "V2-W2C",
+  "task_id": "V2-W2CFIX",
   "outcome": "PASS",
   "evidence_level": "DESIGN_ASSUMPTION",
-  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T180757Z_V2-W2C_schematic",
-  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T180648Z_V2-W2C_schematic",
+  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T182219Z_V2-W2C_schematic",
+  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T182113Z_V2-W2C_schematic",
+  "baseline_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T181442Z_V2-W2C_schematic",
+  "review_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T182430Z_V2-W2CFIX_review",
   "tools": {
     "Python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
     "KiCad": "10.0.8",
     "PyMuPDF": "1.28.2"
   },
-  "run_manifest_sha256": "a83bbbaffb5357711f41a39206598edb24ef7a508a3cfd15ec14391263a2e099",
+  "run_manifest_sha256": "cfe866508861a9e7dabf8febc05d1bc71bb61cc5c9a2a5b5bbd097c889a62b00",
   "metrics": [
     {
       "metric": "erc_errors",
@@ -68,9 +70,27 @@
     {
       "metric": "negative_controls",
       "case": "A1",
-      "value": "3",
+      "value": "4",
       "unit": "case",
-      "limit": "3",
+      "limit": "4",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "header_icd_schematic",
+      "case": "A1",
+      "value": "8",
+      "unit": "chân",
+      "limit": "8",
+      "status": "PASS",
+      "source_file": "erc.rpt / check.log / pin_audit.json"
+    },
+    {
+      "metric": "baseline_nets_unchanged",
+      "case": "A1",
+      "value": "17",
+      "unit": "net",
+      "limit": "17",
       "status": "PASS",
       "source_file": "erc.rpt / check.log / pin_audit.json"
     },
@@ -95,25 +115,30 @@
   ],
   "visual_review": {
     "status": "PASS",
-    "reviewed_utc": "2026-11-28T18:09:42.532858+00:00",
+    "reviewed_utc": "2026-11-28T18:24:30.616022+00:00",
     "dpi": 150,
     "files": {
-      "page-1.png": "919bf8518a87439f44fb7fe84e4f9cee8373d8ab62d794959bd277432e2901ee",
-      "page-2.png": "359b0b53a80e533955032d849616fcc92df6960f9d234cb55177aa460e92b997",
-      "page-3.png": "078413ad95dfb20d37dc572e96780681bcb2659787ca9e017a202772141eab05",
-      "page-4.png": "b7c2e70772d9ed999134ca55f953416c88f320f4fe5f7abc9abb77944d39f84e",
+      "page-1.png": "a868f9a2b6ff7e9b4f6fba37f08175f4bdba27d950c796d846869b3539dd07d5",
+      "page-2.png": "107450cd8ec5bf554464e7b087b4bbf030501f925e69592fbe5b3e3d14ab32e0",
+      "page-3.png": "ec03f233914963957e65c362b1249f33786bb5c9c46e344db5ee144c814a0857",
+      "page-4.png": "e59eacee61ec6d4f8efd5f944977bf10b254440bfe47e84d96605831f22cbe5c",
       "mic-footprint.png": "e220e95febac472615d2177266376b532a1a96ec5fcdf6570dd19506772ebfb1"
     },
-    "log": "reports/handoff/v2_w2-sch-analog.md, mục Tự kiểm"
+    "reviewed_runs": [
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T182113Z_V2-W2C_schematic",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T182219Z_V2-W2C_schematic"
+    ],
+    "log": "reports/handoff/v2_w2-sch-analog-fix.md, m?c T? ki?m"
   },
   "artifacts": {
-    "analog_v2.net": "f81e91f27359469e9a878bd7e68fe1c6a2796bb01d171c74f1487bbb964f4244",
-    "analog_v2.pdf": "7cb26b7e0f494a36259533c3e2cf760f46130e019bdc4cbe9b028938eab13874",
-    "erc.rpt": "026f0bba779ffb745e17868a7ac8837e4d46fb96869d232925f45b4414883e69",
+    "analog_v2.net": "97c438bc61e06a21531d9b3c9cb9ccc13e44e9a89e0759915379e33e4c1c950b",
+    "analog_v2.pdf": "434987fc9d6a1a6a6b71833407263d1ab05a94ca9f7766daced2483359d03bec",
+    "erc.rpt": "134badb52d30aec8a9dc56fd176b4ceeebf8233ccbb9751bab625dab4bb59d3b",
     "mic-footprint.png": "e220e95febac472615d2177266376b532a1a96ec5fcdf6570dd19506772ebfb1"
   },
   "limitations": [
-    "CONDITIONAL; chưa đo điện/noise/fit",
-    "Footprint PROVISIONAL; sourcing linh kiện phụ PENDING_PROCUREMENT"
+    "CONDITIONAL; ch?a ?o ?i?n/noise/fit/timing",
+    "Footprint PROVISIONAL; sourcing PENDING_PROCUREMENT",
+    "C?c c?u header A1 c? ngo?i ph?m vi c?n coordinator ??ng b?"
   ]
 }
