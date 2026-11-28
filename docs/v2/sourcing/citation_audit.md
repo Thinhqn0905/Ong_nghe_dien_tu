@@ -19,7 +19,7 @@ Hai lượt `20261128T180017Z_V2-W5A_citations` và `20261128T180231Z_V2-W5A_cit
 
 ## Finding và mức độ
 
-Vị trí dòng theo baseline `fdecd13`. Mức **cao** dành cho thông tin có thể làm lắp sai hoặc áp sai ngưỡng. Mức **vừa** dành cho thiếu nguồn, phạm vi thông số hoặc truy xuất không rõ. Mức **thấp** dành cho link và chỉ mục có đường dẫn đối chiếu.
+Vị trí dòng theo baseline `fdecd13`. Mức **cao** dành cho thông tin có thể làm lắp sai hoặc áp sai ngưỡng. Mức **vừa** dành cho thiếu nguồn, phạm vi thông số hoặc truy xuất không rõ. Mức **thấp** dành cho link và chỉ mục có đường dẫn đối chiếu. Coordinator xử lý F01–F03 ở `474e445`. Trạng thái các mục thuộc sourcing được cập nhật bên dưới.
 
 | ID | Mức | Vị trí và quan sát | Xử lý / trạng thái |
 |---|---|---|---|
@@ -27,13 +27,27 @@ Vị trí dòng theo baseline `fdecd13`. Mức **cao** dành cho thông tin có 
 | F02 | Cao | `reports/handoff/v2_w1-afe.md:91,101` còn GPIO7 MCLK trong phần giao tiếp/đề xuất. `hardware/handoff/08_pin_map_icd.md:31` còn mô tả A1 theo GPIO7; `docs/v2/afe/design.md:67` dùng GPIO8 nhưng còn ghi “đề xuất chưa freeze”. D-V2-09 chốt GPIO8/pad 12 cho thử analog có điều kiện; GPIO7 là LED tùy chọn V1. | Thêm chú thích D-V2-09 tại hồ sơ Wave 1 và ICD; cập nhật câu về GPIO8 ở design. Giữ log/test cũ cùng revision. |
 | F03 | Cao | `docs/v2/MASTER_PROMPT_V2.md:5` gắn barb Ø5 mm với “ống binaural FT-801”. PDF FT-801 tr. 1 ghi 5 mm ở ống kim loại gọng tai và ID 4 mm ở ống PVC Y. Bản nguồn thiếu OD ống PVC và kích thước shaft. | Ghi barb Ø5 mm là `DESIGN_ASSUMPTION` theo D-V2-07. Đo OD/ID, shaft, fit và độ kín ở G0. |
 | F04 | Vừa | `mechanical/references/ft801_verified_specs.md:12` gộp website ALPK2 và PDF vào cùng nguồn kích thước. Website xác nhận No.Y-05; số 4 mm và 600 mm nằm trên PDF tr. 1. | Đề xuất ghi vị trí nguồn riêng cho từng trường. [ALPK2 FT-801](https://alpk2.jp/en/product/double-head-stethoscope-standard-no-ft-801/) · [Hướng dẫn FT-801](https://www.matsuyoshi.co.jp/assets/pdf/att/att_00115788.pdf) |
-| F05 | Vừa | `docs/v2/sourcing/procurement_decision.md:27`, `docs/v2/sourcing/provenance_review.md:21`, `reports/handoff/v2_w2-procurement.md:60,75` dẫn AN-000012 Rev. 1.4. URL legacy trả 404. Bản hãng do Mouser lưu đọc được qua web, tr. 1 Hình 5 có 13,5 × 5,0 mm và Bảng 1 ghi bốn dây. GET trong script vẫn `UNVERIFIED` và thiếu bản PDF đã pin cục bộ. | `BLOCKED` đối với đối chiếu PDF cục bộ. Giữ nguồn dự phòng và pin PDF đúng revision khi lấy được byte có thể tái lập. [AN-000012 Rev. 1.4](https://www.mouser.com/datasheet/2/400/AN_000012_v1_4-2307930.pdf) |
+| F05 | Vừa | `docs/v2/sourcing/procurement_decision.md:27`, `docs/v2/sourcing/provenance_review.md:21`, `reports/handoff/v2_w2-procurement.md:60,75` dẫn AN-000012 Rev. 1.4. GET trước đây trả 404 hoặc `UNVERIFIED`. | Đã đóng ở sourcing bằng PDF TDK InvenSense tải từ Mouser, có `%PDF`, SHA256 và ngày truy cập. Tr. 1 Hình 1/5, Bảng 1–2 và tr. 2 Hình 9 đối chiếu đúng flex. [Hồ sơ nguồn](source_audit.md#nguồn-flex-ev_ics-40730-fx) |
 | F06 | Vừa | `hardware/HANDOFF_V1.md:31` ghi PDF ST chưa tải. Trang 1 của `USBLC6-2_ST.pdf` có nội dung datasheet ST. `USBLC6-2.pdf` có vỏ PDF nhưng chứa trang chặn truy cập. | Đề xuất dùng đúng `USBLC6-2_ST.pdf`, pin revision/hash và kiểm pinout trước khi đóng vấn đề. Giữ file lỗi để truy nguyên. |
 | F07 | Thấp | `docs/v2/sourcing/g0_shopping_list.md:19` dẫn DevKitC-1 `user_guide.html` trả 404. | Đã sửa sang bảng ordering của guide v1.0, có hàng N8R8. [Espressif DevKitC-1 v1.0](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html#ordering-information) |
 | F08 | Thấp | `docs/v2/sourcing/sensor_specs.md:82` gắn nhãn AN-1165 vào trang sản phẩm ICS-40730. | Đã sửa sang PDF Rev. 1.0 được pin trong `source_audit.md`; giữ nguyên số liệu. |
-| F09 | Thấp | `docs/v2/sourcing/provenance_review.md:12` và `reports/handoff/v2_w2-procurement.md:51` ghi phát hiện PCM186x 28 chân từ revision trước. `docs/v2/afe/design.md:14` hiện ghi TSSOP-30. | Giữ phát hiện lịch sử kèm mốc sửa `40abf84`. TI SLAS831D, PDF tr. 136 xác nhận DBT 30 chân. |
-| F10 | Thấp | `docs/v2/sourcing/source_audit.md:28` lưu product brief ICS-40730 và AN-1165 legacy đã ghi nhận lỗi. | Giữ URL lịch sử cùng trạng thái. Khi trích kỹ thuật, dùng DS-000139 Rev. 1.1 và PDF AN-1165 đã pin. |
-| F11 | Vừa | Link kit cân Hshop ở `mechanical/phantom_bom_vn.md:13` và MCP6002 ở hai domain tại `docs/v2/sourcing/sourcing_v2.csv:15–16` trả 404. | `PENDING_PROCUREMENT` cho mã/giá/tồn tương ứng cho đến khi có listing kiểm được. |
+| F09 | Thấp | `docs/v2/sourcing/provenance_review.md:12` và `reports/handoff/v2_w2-procurement.md:51` ghi phát hiện PCM186x 28 chân từ revision trước. `docs/v2/afe/design.md:14` hiện ghi TSSOP-30. | Review sourcing đã gắn mốc sửa `40abf84`. TI SLAS831D, PDF tr. 136 xác nhận DBT 30 chân. |
+| F10 | Thấp | `docs/v2/sourcing/source_audit.md:28` ghi nhận lỗi GET của brief ICS-40730 và AN-1165 legacy. | Đã làm rõ phạm vi brief Rev. 0.1 và dùng DS-000139 Rev. 1.1 cùng AN-1165 Rev. 1.0 đã pin cho trích dẫn kỹ thuật. URL lỗi tra theo baseline và `http.json` của run gốc. |
+| F11 | Vừa | Link kit cân Hshop ở `mechanical/phantom_bom_vn.md:13` và MCP6002 ở hai domain tại `docs/v2/sourcing/sourcing_v2.csv:15–16` trả 404. | CSV đã bỏ hai listing lỗi và ghi đầu mối Shopee nhiều biến thể. MCP6002T-E/SN SOIC-8 giữ `PENDING_PROCUREMENT` đến khi xác nhận đúng SKU, giá, số lượng và giao hàng. |
+
+## Còn mở
+
+Vị trí dưới đây theo `474e445`. Đề xuất chuyển owner của từng file.
+
+| ID | File:dòng | Đề xuất |
+|---|---|---|
+| F04 | `mechanical/references/ft801_verified_specs.md:12` | Dẫn ALPK2 cho No.Y-05 và PDF tr. 1 dòng Yチューブ cho ID 4 mm, chiều dài 60 cm. [ALPK2](https://alpk2.jp/en/product/double-head-stethoscope-standard-no-ft-801/) · [PDF FT-801](https://www.matsuyoshi.co.jp/assets/pdf/att/att_00115788.pdf) |
+| F05 | `reports/handoff/v2_w2-procurement.md:14,60,75` | Gắn mốc cập nhật bản AN-000012 đã pin, dẫn tr. 1 Hình 1/5 và Bảng 1–2. Giữ lỗi tải của phiên cũ trong lịch sử run. [Hồ sơ nguồn mới](source_audit.md#nguồn-flex-ev_ics-40730-fx) |
+| F06 | `hardware/HANDOFF_V1.md:31` | Dùng `references/datasheets/USBLC6-2_ST.pdf`, ghi revision và SHA256 sau khi xác minh, đối chiếu pinout USBLC6-2SC6 với symbol. Giữ artifact tải lỗi để truy nguyên. |
+| F09 | `reports/handoff/v2_w2-procurement.md:51,68` | Ghi rõ finding 28 chân thuộc revision cũ và đã sửa ở `40abf84`. Dẫn TI SLAS831D, PDF tr. 136 cho TSSOP-30. |
+| F11 | `mechanical/phantom_bom_vn.md:13` | URL đề xuất cho combo load cell 1 kg, HX711 và gá mica. [Linh Kiện Điện Tử Đức Huy](https://dientuduchuy.com/products/combo-loadcell-1kg-hx711-loadcell-khung-mica) |
+| F11 | `docs/v2/MASTER_PROMPT_V2.md:95` | Cập nhật seed MCP6002 từ CSV hiện hành, cùng trạng thái `PENDING_PROCUREMENT`. [CSV nguồn mua](sourcing_v2.csv) |
+| #34 | `hardware/handoff/08_pin_map_icd.md:44` | Dẫn Kconfig ESP-IDF 6.1.1 và mức cấu hình firmware cho 2,98 V danh định theo D35. Giữ `PENDING_HARDWARE` cho ngưỡng silicon ở T01. |
 
 ## Đối chiếu nội dung
 
