@@ -130,7 +130,7 @@ def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path
             source_net = netlist.read_text(encoding="utf-8")
             for label, bad in {
                 "mclk_gpio7": re.sub(r'(\(node\s+\(ref "U1"\)\s+\(pin )"12"', r'\g<1>"7"', source_net),
-                "cart_5v_clock_swap": re.sub(r'(\(node\s+\(ref "J_CART"\)\s+\(pin )"8"', r'\g<1>"3"', source_net),
+                "cart_5v_clock_swap": re.sub(r'(\(node\s+\(ref "J7"\)\s+\(pin )"8"', r'\g<1>"3"', source_net),
                 "missing_protection": re.sub(r'(\(node\s+\(ref "Q2"\)\s+\(pin )"3"', r'\g<1>"2"', source_net),
             }.items():
                 assert bad != source_net, label

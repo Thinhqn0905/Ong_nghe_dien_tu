@@ -49,16 +49,16 @@ NC = {"U2:4", "J3:A8", "J3:B8"} | {
 # ICD08/D-V2-09/10: chỉ thêm đầu chân, giữ nguyên 25 net V1.
 V2_EXPECTED = dict(EXPECTED)
 for net, pins in {
-    "3V3_MIC": "J_CART:1", "GND": "J_CART:2 J_CART:5 J6:2 R26:2",
-    "I2S_SCK": "J_CART:3", "I2S_WS": "J_CART:4", "I2S_SD": "J_CART:6",
+    "3V3_MIC": "J7:1", "GND": "J7:2 J7:5 J6:2 R26:2",
+    "I2S_SCK": "J7:3", "I2S_WS": "J7:4", "I2S_SD": "J7:6",
 }.items():
     V2_EXPECTED[net] += " " + pins
 V2_EXPECTED.update({
-    "MCLK": "U1:12 J_CART:7 TP8:1",
+    "MCLK": "U1:12 J7:7 TP8:1",
     "5V_LAB_RAW": "J6:1 F1:1",
     "5V_LAB_FUSED": "F1:2 Q2:3",
     "Q2_GATE": "Q2:1 R26:1",
-    "5V_ANA": "Q2:2 J_CART:8 TP9:1",
+    "5V_ANA": "Q2:2 J7:8 TP9:1",
 })
 V2_NC = NC - {"U1:12"}
 
@@ -74,10 +74,10 @@ FOOTPRINTS = {
     "U5": "Package_TO_SOT_SMD:SOT-23-6",
 }
 DNP = set()
-V2_VALUES = {"J_CART": "B8B-XH-A(LF)(SN)", "J6": "5V LAB", "Q2": "AO3401A",
+V2_VALUES = {"J7": "J_CART", "J6": "5V LAB", "Q2": "AO3401A",
              "R26": "10k", "F1": "100mA", "TP8": "TP_MCLK", "TP9": "TP_5V_ANA"}
 V2_FOOTPRINTS = {
-    "J_CART": "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical",
+    "J7": "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical",
     "J6": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
     "Q2": "Package_TO_SOT_SMD:SOT-23", "F1": "Fuse:Fuse_1206_3216Metric",
 }

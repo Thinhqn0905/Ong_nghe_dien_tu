@@ -137,7 +137,7 @@ def amplifier(s):
     s.wire((225,75),(225,90)); port(s,"AMP_OUT",(225,90),12)
     s.wire(r6[2],(270,75),c7[1]); s.junction((270,75)); s.label("AA",(270,75))
     s.wire((270,75),c6[1]); s.wire(c6[2],(270,165)); s.junction((270,165))
-    port(s,"ADC_L",c7[2],17)
+    port(s,"ADC_L",c7[2],5)
     s.note("G = 1 + 9k/1k = 10. Feedback lấy trước R6. Pin đối chiếu: DS20001685F tr.15.\n"
            "VMID = 5V/2, buffer B -> VBIAS. C3 (+) ở VMID; không gắn tụ lớn vào OUTB.\n"
            "C7 không phân cực, hiệu dụng >=1,1 uF. RC 100R/10nF ≈159 kHz; không là lọc Nyquist.\n"

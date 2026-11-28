@@ -6,6 +6,8 @@ Giao diện tham chiếu `CONDITIONAL` cho ESP32-S3-WROOM-1-N8R8. Cùng một c�
 
 ## J_CART · đầu nối đề xuất
 
+Trên schematic main V2, `J7 = J_CART` (reference `J7`, Value `J_CART`).
+
 Main dùng header có vỏ định hướng JST XH **B8B-XH-A(LF)(SN)**, top entry, 8 chân bước 2,50 mm. Bó dây cartridge dùng housing **XHP-8** và terminal **SXH-001T-P0.6**, dự kiến dây AWG26 có OD cách điện 0,9–1,9 mm phù hợp dải terminal. XH giữ bằng gờ ma sát, cần giữ dây riêng tại gá. Main V2 giữ J2 sáu chân cho fixture V1. Chỉ gắn J2 hoặc J_CART mỗi lần. [JST XH, tr. 1, 3–5](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf) · [Kiểu khóa JST](https://www.jst-mfg.com/product/index.php?lang=en&series=277)
 
 Số chân là **No. 1 circuit** theo bản vẽ JST ở cả header và housing. Đánh dấu pin 1 trên main và dây, theo đúng số hốc khi bấm cos. Hai mặt ghép nhìn trực diện có thứ tự phản chiếu. Xác nhận 1→1, …, 8→8 trên jig đối chiếu, hoặc kiểm từng hốc tới pad cartridge nếu đầu kia hàn trực tiếp. Chiều bên dưới nhìn từ main.
