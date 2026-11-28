@@ -1,3 +1,22 @@
+# Lắp adapter V2 FT-801 · PROVISIONAL
+
+Mỗi cụm gồm một [thân chung](adapter_v2.FCStd), một vòng silicone, một PCB và kẹp tương ứng, hai bộ vít xuyên M3/vòng đệm/ê-cu, ống PVC và dây rút. Dùng [hình INMP441](adapter_v2_inmp441_exploded.png) hoặc [hình ICS-40730](adapter_v2_ics40730_exploded.png). Mặt cắt theo trục âm có [INMP441](adapter_v2_inmp441_section.png) và [ICS-40730](adapter_v2_ics40730_section.png).
+
+1. Theo [G0](measurement_checklist.md), xác minh kích thước và dựng coupon trước. Giữ nguyên màng, vành, shaft xoay và mối nối PVC phía đầu nghe. Đỡ thân trên giá riêng để lực dây và thân ít ảnh hưởng tiếp xúc FT-801 với phantom.
+2. Chọn PVC từ đoạn thẳng trước nhánh Y. Mục tiêu là 15, 30 hoặc 60 mm **tự do giữa hai vai sau lắp**. Chiều dài cắt bằng chiều dài tự do cộng hai độ ngập thực. Cắt vuông, loại ba via khi còn rời PCB, đánh dấu cả hai độ ngập và thử độ giữ trên coupon. Ca 15 mm bị gập hoặc căng thì ghi BLOCKED và lý do.
+3. Ngắt mọi nguồn và rút cartridge cũ. Soi lòng barb và hốc. Đặt gioăng nằm phẳng và đồng tâm. Đặt mặt dưới PCB về gioăng, linh kiện mic hướng +Z, để hai mép trống tỳ cả hai gối. Với HS1271V, dùng dấu ảnh để chống xoay trong túi tròn. Với ICS-40730, kiểm PCB carrier có lỗ thông và pin 1 đúng hướng trước khi lắp.
+4. Chụp hình qua lòng barb và đối chiếu miệng lỗ PCB với tâm gioăng. Đặt kẹp đúng nhánh, để lỗ vít lệch hướng +X/+Y. Siết đều tới khi kẹp tựa, PCB không cong và mặt kín ép đều. Mở lại kiểm vết ép 360° và xác minh vòng không nở tràn lỗ. Đỡ PCB khi nhấc kẹp vì kẹp tháo rời có thể nhả PCB.
+5. Đưa đầu cắm vào qua cửa giữa từ phía trên khi kẹp đã vào chỗ. Dây đi qua khe +Y hoặc −Y, chừa chùng và dẫn bó dây về tai +Y. Kiểm không chạm PCB/gioăng, không cấn mép nấc và đủ hành trình rút phích. Buộc dây vào tai qua hai lỗ, đỡ phần dây còn lại trên fixture. Nếu đầu cắm không qua được, ghi BLOCKED, đo lại bao đầu cắm/dây và sửa kích thước trước khi dùng.
+6. Kiểm rò thân/ống bằng nắp giả kín có đối chứng tee bịt và tee có lỗ chuẩn theo bước 6 V1 bên dưới. Bỏ PCB khỏi phép thử áp. Với PCB đã lắp dùng kiểm rò bằng âm, lặp tháo lắp và giữ cả kết quả bất thường. Chỉ cấp nguồn sau khi khớp đúng pin map và kiểm short/continuity trên harness.
+
+## Reference chuyển kỹ sư carrier ICS-40730
+
+- TDK DS-000139 Rev 1.1, tr. 6 Hình 2/Bảng 4 (nhìn từ trên, terminal xuống): 1 VDD, 2 OUTPUT+, 3 OUTPUT−, 4 GND. Xác nhận dấu pin 1 tr. 13 Hình 11 và chiều phản chiếu trước khi chuyển giữa hình mặt trên và mặt đáy.
+- Tr. 11 Hình 8: reference pad tỉ lệ 1:1, ba pad tròn Ø0,9 mm trên cột cách tâm vòng 2,34 mm, bước tâm 1,20 mm. Vòng GND Ø2,9 ngoài/Ø2,3 trong. Lỗ PCB đồng tâm port Ø1,5 mm, hãng khuyến nghị lỗ xuyên Ø2 mm. Tr. 11 Hình 9 hướng dẫn stencil, giữ solder paste khỏi lỗ. Dùng quy trình lắp tr. 12 và profile tr. 5. Dùng ảnh soi để xác nhận lỗ sạch. Giữ chất lỏng/khí thổi mạnh và thao tác siêu âm khỏi mic.
+- Giữ mặt dưới carrier phẳng ở vòng gioăng. Vùng tỳ mép PCB và hướng dây theo phiếu G0. VDD có 100 nF sát chân theo tr. 9 Hình 7. Đầu cắm và vùng AFE chờ Codex-C và mẫu thật. Hình bao carrier là 14 × 16 × 1,6 mm PROVISIONAL.
+
+---
+
 ﻿# Lắp adapter FT‑801 ↔ INMP441 V1
 
 Dùng [hình tách lớp](exploded_view.png), [mặt cắt](cross_section.png) và [checklist đo](measurement_checklist.md). Bộ gá gồm thân có barb liền khối, vòng gioăng phẳng, hai kẹp mép, PCB HS1271V, hai bộ vít xuyên M3 + vòng đệm + ê-cu, dây rút, và kẹp ống trơn nếu coupon cho thấy cần. Vít, ê-cu, kẹp ống và dây rút là phần cứng rời. Hình màu tím là không gian dành cho connector và dây.
