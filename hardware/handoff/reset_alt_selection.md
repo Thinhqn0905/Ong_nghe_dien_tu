@@ -1,4 +1,6 @@
-# Chọn phương án reset thay MAX809T
+# HISTORY — không dùng
+
+D35 áp dụng RC R14/C6 + SW2 và brownout nội. Hồ sơ dưới đây ghi phương án cũ theo revision đã thử. [Phương án hiện hành](reference_circuits.md)
 
 **Chính cho mẫu thử** là TL431ACDR + LM393DR, có chỉnh ngưỡng tại 25 °C. **Dự phòng cho mẫu thử** là LM385B-1.2 + LM393DR, cần xác nhận đúng grade B từ listing LM385B12. Cả hai ở trạng thái **PROVISIONAL**. Chốt BOM **BLOCKED** cho đến khi có số đo ngưỡng theo nhiệt độ, power-up chậm và tái kích hoạt reset sau sụt ngắn. Qua tra cứu ngày 28/11/2026, chưa xác minh được supervisor nguyên khối vừa đạt ngưỡng vừa có hàng tại các shop D29. [Tham số mô hình](reset_alt_model_params.md) · [Bằng chứng và tái lập](../../reports/handoff/wave3_reset-alt.md)
 

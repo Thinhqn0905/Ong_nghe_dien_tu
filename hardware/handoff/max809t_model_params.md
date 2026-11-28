@@ -1,4 +1,6 @@
-# Đầu vào mô hình MAX809T cho SIM02
+# HISTORY — không dùng
+
+D35 áp dụng RC R14/C6 + SW2 và brownout nội. Hồ sơ dưới đây ghi phương án cũ theo revision đã thử. [Phương án hiện hành](reference_circuits.md)
 
 **Lịch sử.** D30 chọn [supervisor rời TL431 + LM393](reset_alt_model_params.md). Các số liệu dưới đây giữ cho đối chứng SIM02.
 
