@@ -24,32 +24,38 @@ Khi bắt đầu capture trước lúc cấp nguồn và tăng thời gian bỏ 
 
 VBAT theo D31/D32/D35/D36. GPIO1/ADC1_CH0 dùng cầu 160 kΩ/51 kΩ và chờ 30 ms. Firmware dừng ở <4,0 V theo máy trạng thái, cảnh báo đến 4,1 V và hồi ở ≥4,15 V. EN dùng RC 10 kΩ/1 µF, brownout nội 2,98 V danh định. Firmware mở phiên thu khi bật nguồn hoặc reset ngoài. Supervisor rời thuộc lịch sử thiết kế. [Quyết định](../../../decisions/DECISIONS.md)
 
-## I2S2 và I2S3 trên UART
+Theo D-V2-17, build `sdkconfig.defaults.bench_ft2r` cùng `sdkconfig.defaults` riêng cho FT-2R cấp 3,30 V giới hạn dòng vào MAIN.TP2 sau khi cách ly pin/VOUT U2. Preset bật `CONFIG_CAPTURE_VBAT_BENCH_BYPASS`, giữ đo VBAT và brownout, phát cảnh báo trên UART0 và bỏ lockout VBAT. Hai preset chuẩn `inmp441` và `pcm1808` áp dụng lockout. [Build và điều kiện FT-2R](../../../hardware/breadboard/fixture_two_rail.md#firmware-thu-cho-ft-2r) · [D-V2-17](../../../decisions/DECISIONS.md)
+
+## Header I2S2–I2S4 trên UART
 
 Các trường số little-endian. Offset tính từ đầu frame.
 
 | Offset | Kiểu | Giá trị hoặc ý nghĩa |
 |---:|---|---|
-| 0 | 4 byte | ASCII `I2S2` (INMP441 và capture analog cũ), `I2S3` (PCM1808 Gate C1) |
-| 4, 6 | u16, u16 | Version 2/3, header 60/64 byte tương ứng |
+| 0 | 4 byte | ASCII `I2S2` (INMP441 và capture analog cũ), `I2S3` (PCM1808 chuẩn), `I2S4` (FT-2R) |
+| 4, 6 | u16, u16 | Version 2/3/4, header 60/64/72 byte tương ứng |
 | 8, 12, 16 | u32 × 3 | Sequence modulo 2³², 256 mẫu, Fs danh định 16000 Hz |
 | 20, 21, 22, 23 | u8 × 4 | Backend 1 `INMP441_I2S` hoặc 2 `ICS40730_ADC_I2S`, format 1 `philips_s24_slot32_stereo`, slot 0 trái/1 phải, representation 1 `dma_i32le` |
 | 24 | ASCII 8 byte | `INMP441\0` hoặc `PCM1808\0` |
 | 32, 36 | i32, u32 | Gain milli-dB (INMP441 0, PCM1808 mặc định 20000, −100001 khi chưa biết), ID calibration (0 khi chưa hiệu chuẩn). Các giá trị chưa biết thành `null` trong JSON. |
 | 40, 44, 48, 52 | u32 × 4 | Từ lúc boot, theo thứ tự overflow hàng đợi DMA, timeout DMA, block bỏ tại nguồn, short-read |
-| 56 (chỉ I2S3) | u32 | `settling_discarded_samples`, lặp trong mỗi frame. Capture I2S1/I2S2 có giá trị `null` trong JSON. |
-| 56 / 60 | u32 | CRC32 zlib qua toàn bộ header trước CRC rồi payload |
-| 60 / 64 | 256 × 4 byte | Từ DMA mono chưa unpack, giữ cả byte đệm |
+| 56 (I2S3/I2S4) | u32 | `settling_discarded_samples`, lặp trong mỗi frame. Capture I2S1/I2S2 có giá trị `null` trong JSON. |
+| 60 (I2S4) | u32 | `vbat_bypass`, bằng 1 với FT-2R |
+| 64 (I2S4) | u32 | `vbat_mv`, số đo sense trước LDO. `0xFFFFFFFF` khi đọc lỗi, chuyển thành `null` trong JSON. |
+| 56 / 60 / 68 | u32 | CRC32 zlib qua toàn bộ header trước CRC rồi payload |
+| 60 / 64 / 72 | 256 × 4 byte | Từ DMA mono chưa unpack, giữ cả byte đệm |
 
-Kích thước frame I2S2/I2S3 là 1084/1088 byte. Sequence bắt đầu sau startup và tăng cả khi nguồn bỏ block trong phiên. Timeout có thể đồng thời là short-read. Overflow là số sự kiện hàng đợi, số mẫu bị mất cần đối chiếu thêm. Counter trong frame hợp lệ cuối có thể thiếu lỗi xảy ra sau frame đó. Sequence gap và counter drop có thể cùng chỉ một block. Parser ghi lỗi CRC/header, byte bỏ sau sync, gap, frame thiếu cuối, counter, metadata đổi và `PWR1` boot/STOP. Cửa sổ thu tính từ frame hợp lệ đầu tiên. `PWR1` là record 20 byte, mang trạng thái pin, mV và sequence tiếp theo. Công cụ bench cũng đọc capture I2S1 cũ.
+Kích thước frame I2S2/I2S3/I2S4 là 1084/1088/1096 byte. Sequence bắt đầu sau startup và tăng cả khi nguồn bỏ block trong phiên. Timeout có thể đồng thời là short-read. Overflow là số sự kiện hàng đợi, số mẫu bị mất cần đối chiếu thêm. Counter trong frame hợp lệ cuối có thể thiếu lỗi xảy ra sau frame đó. Sequence gap và counter drop có thể cùng chỉ một block. Parser đọc I2S1–I2S4 và ghi lỗi CRC/header, byte bỏ sau sync, gap, frame thiếu cuối, counter, metadata đổi và `PWR1` boot/STOP. Cửa sổ thu tính từ frame hợp lệ đầu tiên. `PWR1` là record 20 byte, mang trạng thái pin, mV và sequence tiếp theo.
 
-Raw mono = 16.000 × 4 = 64.000 byte/s. Có header, I2S2 dùng 67.750 byte/s, I2S3 dùng 68.000 byte/s. 8N1 tại 921600 baud có ngân sách danh định 92.160 byte/s, dư 24.160 byte/s cho analog trước các packet PWR1. 115200 baud cho 11.520 byte/s. Firmware dùng UART1. USB CDC và phép đo throughput 30 s liên tục còn `PENDING_HARDWARE`. Đối chiếu thực tế trên đúng USB–TTL, cáp và máy host bằng 480.000 mẫu, 1.875 frame và toàn bộ bộ đếm lỗi bằng 0.
+Raw mono = 16.000 × 4 = 64.000 byte/s. Có header, I2S2/I2S3/I2S4 dùng 67.750/68.000/68.500 byte/s. 8N1 tại 921600 baud có ngân sách danh định 92.160 byte/s, dư 24.160 byte/s cho I2S3 hoặc 23.660 byte/s cho I2S4 trước các record PWR1. 115200 baud cho 11.520 byte/s. Firmware dùng UART1. USB CDC và phép đo throughput 30 s liên tục còn `PENDING_HARDWARE`. Đối chiếu thực tế trên đúng USB–TTL, cáp và máy host bằng 480.000 mẫu, 1.875 frame và toàn bộ bộ đếm lỗi bằng 0.
 
 Sau khi đối chiếu LA, giải mã từ DMA thành signed 24 bit, vị trí dự kiến [31:8]. Biên mã −8.388.608 đến 8.388.607, một LSB = 2⁻²³ FS. Giữ từ DMA gốc và xuất WAV mono PCM24 little-endian chứa đúng mẫu đã giải mã. Dùng bản PCM24 hoặc raw để đo noise và dynamic range. Các bản WAV nghe PCM16 dùng hàm lượng tử hóa của DSP, làm tròn đến mã gần nhất (điểm giữa về mã chẵn), bão hòa về [−32768,32767], hệ số 32768 phía âm và 32767 phía dương. Sidecar ghi định dạng, mục đích, lượng tử hóa và loại dither. Mặc định dither là `none`. Thêm `--pcm16-dither-seed 31` vào `inspect` hoặc `bench_v2.py` để dùng TPDF có seed và biên độ 2⁻¹⁵ FS cho PCM16. WAV khai báo 16 kHz danh định. Phân tích tone/PSD dùng Fs đo và mẫu raw trước lượng tử hóa PCM16.
 
 `tone_peak_dbfs` tính theo biên độ đỉnh của sine đã fit, `20 log10(√2 × tone_rms_fs)`. So chỉ số này với độ nhạy danh định **−26 dBFS peak** của INMP441 tại 1 kHz và 94 dB SPL (1 Pa rms). `tone_rms_dbfs` quy chiếu RMS về 1 FS đỉnh, nên cùng sine đó cho xấp xỉ −29,01 dBFS rms. Noise floor dùng quy ước RMS và SNR dùng tỷ số công suất cùng dải. [INMP441 DS-INMP441-00 Rev. 1.1 tr. 10, 12](../../../reports/handoff/v2_w1-fw.md)
 
 ## Capture và hồ sơ đầu vào
+
+Với FT-2R, lưu luồng `.wire` và cảnh báo UART0, rồi kiểm sidecar JSON của `capture` có `wire_version=4` và `vbat_bypass=1`. Sidecar giữ `vbat_mv` của frame hợp lệ cuối. Giá trị có thể gần 0 mV vì CH1 cấp sau LDO. Dùng `.wire` để truy các số đo trong phiên.
 
 Ví dụ PowerShell tại gốc worktree, thực hiện với serial và fixture thật. Mỗi ca nguồn/tần số/lần lắp cần một capture mới. Giữ file đã ghi và hash. Đối với A-B03, lượt tone 1 kHz dùng 480.000 mẫu. Cửa sổ khác dùng bội của 256 và đủ chu kỳ tại tần số thấp nhất.
 
