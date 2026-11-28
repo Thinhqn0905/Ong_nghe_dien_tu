@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T185944Z_HW_SCH_v2_main\\source\\stethoscope_v1.kicad_sch")
-		(date "2026-11-29T02:00:21")
+		(source "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193015Z_HW_SCH_v2_main\\source\\stethoscope_v1.kicad_sch")
+		(date "2026-11-29T02:31:16")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -1901,7 +1901,7 @@
 				)
 			)
 			(libsource
-				(lib "RF_Module")
+				(lib "Stetho")
 				(part "ESP32-S3-WROOM-1")
 				(description "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, onboard antenna, SMD")
 			)
@@ -1939,34 +1939,13 @@
 					(name "A")
 					(pins
 						(pin
-							(num "3")
-						)
-						(pin
-							(num "27")
-						)
-						(pin
-							(num "39")
-						)
-						(pin
 							(num "38")
 						)
 						(pin
 							(num "15")
 						)
 						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
 							(num "7")
-						)
-						(pin
-							(num "12")
 						)
 						(pin
 							(num "17")
@@ -1993,6 +1972,27 @@
 							(num "9")
 						)
 						(pin
+							(num "3")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
 							(num "2")
 						)
 						(pin
@@ -2014,13 +2014,13 @@
 							(num "10")
 						)
 						(pin
-							(num "11")
-						)
-						(pin
 							(num "13")
 						)
 						(pin
 							(num "14")
+						)
+						(pin
+							(num "11")
 						)
 						(pin
 							(num "23")
@@ -2696,16 +2696,16 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
-						)
-						(pin
 							(num "3")
 						)
 						(pin
-							(num "6")
+							(num "5")
 						)
 						(pin
-							(num "5")
+							(num "2")
+						)
+						(pin
+							(num "6")
 						)
 						(pin
 							(num "4")
@@ -3366,19 +3366,18 @@
 		)
 		(comp
 			(ref "F1")
-			(value "100mA")
+			(value "MF-NSMF020X-2")
 			(footprint "Fuse:Fuse_1206_3216Metric")
+			(datasheet "https://www.bourns.com/docs/product-datasheets/mf-nsmf.pdf")
 			(fields
 				(field
-					(name "MPN")
-				)
+					(name "MPN") "MF-NSMF020X-2")
 				(field
-					(name "Note") "DESIGN_ASSUMPTION: cầu chì và I²t cần chọn MPN khi mua")
+					(name "Note") "D-V2-16: Bourns PTC 1206, Ihold 200 mA tại 23 °C")
 				(field
 					(name "Footprint") "Fuse:Fuse_1206_3216Metric")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://www.bourns.com/docs/product-datasheets/mf-nsmf.pdf")
 				(field
 					(name "Description")
 				)
@@ -3390,11 +3389,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "")
+				(value "MF-NSMF020X-2")
 			)
 			(property
 				(name "Note")
-				(value "DESIGN_ASSUMPTION: cầu chì và I²t cần chọn MPN khi mua")
+				(value "D-V2-16: Bourns PTC 1206, Ihold 200 mA tại 23 °C")
 			)
 			(property
 				(name "Sheetname")
@@ -3960,7 +3959,171 @@
 			)
 		)
 		(libpart
-			(lib "RF_Module")
+			(lib "Stetho")
+			(part "AO3401A")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "AO3401A")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Stetho")
+			(part "AP2112K-3.3")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "AP2112K-3.3")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "5")
+					(name "VOUT")
+					(type "power_out")
+				)
+			)
+		)
+		(libpart
+			(lib "Stetho")
+			(part "Battery")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Battery")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Stetho")
+			(part "Breakout_6")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Breakout_6")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "SCK")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "WS")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "SD")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "L/R")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Stetho")
 			(part "ESP32-S3-WROOM-1")
 			(description "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, onboard antenna, SMD")
 			(docs "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf")
@@ -4183,170 +4346,6 @@
 				(pin
 					(num "41")
 					(name "GND")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Stetho")
-			(part "AO3401A")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "AO3401A")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "G")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "S")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "D")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Stetho")
-			(part "AP2112K-3.3")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "AP2112K-3.3")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VIN")
-					(type "power_in")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "3")
-					(name "EN")
-					(type "input")
-				)
-				(pin
-					(num "4")
-					(name "NC")
-					(type "no_connect")
-				)
-				(pin
-					(num "5")
-					(name "VOUT")
-					(type "power_out")
-				)
-			)
-		)
-		(libpart
-			(lib "Stetho")
-			(part "Battery")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "Battery")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "+")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "-")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Stetho")
-			(part "Breakout_6")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "Breakout_6")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "SCK")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "WS")
-					(type "passive")
-				)
-				(pin
-					(num "5")
-					(name "SD")
-					(type "passive")
-				)
-				(pin
-					(num "6")
-					(name "L/R")
 					(type "passive")
 				)
 			)
@@ -4712,10 +4711,6 @@
 		(library
 			(logical "Device")
 			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
-		)
-		(library
-			(logical "RF_Module")
-			(uri "${KICAD10_SYMBOL_DIR}/RF_Module.kicad_sym")
 		)
 		(library
 			(logical "Stetho")

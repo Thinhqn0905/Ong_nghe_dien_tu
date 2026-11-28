@@ -4,7 +4,7 @@ Mở `stethoscope_v1.kicad_pro` bằng KiCad 10 hoặc đọc [PDF A3, 9 trang](
 
 J_CART JST XH 8 chân theo ICD08: **3V3_MIC, GND, BCLK, WS, GND, DIN, MCLK GPIO8, 5V_ANA**. `3V3_MIC` là tên net V1 giữ nguyên, tương ứng 3V3_CART trên cartridge. MCLK nối U1 pad 12 tới J_CART.7 và TP8; TP9 đo 5V_ANA. Giữ J2 fixture V1; **chỉ gắn J2 hoặc J_CART**, một nguồn phát DIN, thay khi đã ngắt mọi nguồn.
 
-J6 cấp lab 5,00 V qua F1 100 mA và Q2 AO3401A chống đảo cực tới J_CART.8, chung GND. Không nối rail này với VBAT/USB_VBUS/3V3/GPIO. F1 và footprint là DESIGN_ASSUMPTION, chưa chọn MPN/I²t. Nguồn lab phải giới hạn dòng, đo rail/sequence trước clock; không cấp đồng thời từ cartridge. Q2 không bảo vệ quá áp hoặc backfeed từ cartridge. Nguồn 3V3 vẫn qua AP2112/R5 của V1, chưa thêm đầu inject lab 3,30 V; fixture cấp thẳng 3,30 V theo D-V2-10 cần cách ly đầu ra LDO trước khi nối. Pin/boost analog và ngưỡng dừng analog còn CONDITIONAL.
+J6 nhận CH2 5,00 V / 30 mA qua F1 Bourns MF-NSMF020X-2 (PTC 1206, giữ 200 mA tại 23 °C) và Q2 AO3401A chống đảo cực tới J_CART.8, chung GND. CH2 giới hạn dòng khi chập. Giữ rail này cách ly khỏi VBAT/USB_VBUS/3V3/GPIO. Đo rail và trình tự nguồn trước clock, chỉ cấp 5 V từ J6. Nguồn mua và đo R/inrush còn PENDING_PROCUREMENT / PENDING_HARDWARE theo [D-V2-16](../../../docs/v2/power/f1_selection.md). Q2 không bảo vệ quá áp hoặc backfeed từ cartridge. Nguồn 3V3 vẫn qua AP2112/R5 của V1, chưa thêm đầu inject lab 3,30 V; fixture cấp thẳng 3,30 V theo D-V2-10 cần cách ly đầu ra LDO trước khi nối. Pin/boost analog và ngưỡng dừng analog còn CONDITIONAL.
 
 ## Tái tạo và kiểm tra
 

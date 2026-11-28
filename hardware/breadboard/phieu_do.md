@@ -32,6 +32,7 @@ Mẫu phiếu trống cho mỗi ca. Điền actual từ file gốc và thực hi
 | Mục cần điền | Actual và file gốc |
 |---|---|
 | Ảnh nhãn module/carrier, pin 1, bảng nhãn → chân IC, hai GND, rail–rail/rail–GND, strap/cách ly clock, giới hạn dòng | ___ |
+| FT-2R theo [D-V2-16](fixture_two_rail.md): MPN/lô F1, R F1 ở 25/60 °C, R vòng, CH2 CV/CC, trace I_CH2 và điện áp tại CH2/J6/TP9/VCC khi bật nguồn và thử bước tải | ___ |
 | Rail dưới tải và ripple tại chân IC, VBAT sense trước LDO, dòng startup/ổn định, thời điểm EN/RX/clock | ___ |
 | MCLK/BCK/WS mức V và Hz, BCK/frame, slot/trễ MSB, raw/proof LA mẫu âm và dương | ___ |
 | A-B01 theo mức: Hz, generator Hi-Z/50 Ω, VINL DC và Vrms/Vpp sau tụ, PCM rms/peak, THD+N, fit/biên, clip/drop | ___ |

@@ -1,12 +1,14 @@
 # Đối chứng độc lập đường 5V_ANA của main V2
 
+**Superseded cho cấu hình F1 và giới hạn dòng bench bởi D-V2-16.** Kết quả quét dưới đây giữ theo baseline `fab47cc55d2432fd7a60feff0c9974de44c625c3` để đối chiếu lịch sử. Tái lập script `simulation/python/xcheck_5v/run.py` với BOM/netlist của baseline đó. Cấu hình main và giới hạn CH2 hiện hành theo [D-V2-16](../power/f1_selection.md).
+
 **CONDITIONAL · MODEL_SIM.** PCM1808 quyết định đáy nguồn 4,50 V tại chân IC. Nếu nguồn lab đặt 4,75 V trước dây, điện trở vòng dây 1 Ω và dự trù Q2 60 mΩ, F1 phải ≤16,80 Ω ở 14 mA hoặc ≤11,44 Ω khi tải 20 mA kéo dài. Đây là ngân sách ở biên 0 mV. Dùng điện trở F1 lớn nhất ở điều kiện làm việc và trừ thêm biên nguồn, tiếp xúc và gợn thực tế trước khi chốt MPN. MCP6022 nằm trong dải áp ở mọi ca vận hành bình thường đã quét.
 
 ## Đầu vào và vị trí đo
 
 - D-V2-12 và netlist main xác nhận J6.1 → F1 → **D** của Q2 (chân 3). **S** (chân 2) → TP9/J_CART.8, nối 1:1 với J1.8 trên cartridge. **G** (chân 1) về GND qua R26 10 kΩ. Diode thân có anode D và cathode S. J6.2 và J_CART.2/.5 về GND. [Netlist main](../../../hardware/schematic/stethoscope_v1/stethoscope_v1.net) · [Netlist cartridge](../../../hardware/schematic/analog_v2/analog_v2.net) · [AOS AO3401A, Rev. 3.1, tr. 1–2](https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf)
 - Dòng 14 mA DC theo brief. Run còn lưu 14,2 mA theo ngân sách D-V2-10. Xung dòng tổng 14 → 20 mA (bước **+6 mA**) có độ rộng 10 µs, 100 µs, 1 ms và 10 ms do worker chọn để thăm dò. Đây là tải mô hình, kể cả với ADC slave 16 kHz. [Ngân sách nguồn](../../../hardware/handoff/09_power_budget.md) · [TI SLES177B, tr. 6 §6.5](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [Microchip DS20001685F, tr. 3 §1](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf)
-- BOM `MAIN_F1` ghi footprint 1206, 100 mA danh định, MPN `PENDING_PROCUREMENT`. Quét **0,5 / 2 / 5 / 10 / 15 / 20 Ω**, nhãn `DESIGN_ASSUMPTION`. Nguồn trước dây 4,75 / 5,00 / 5,25 V. Quét điện trở nối tiếp ngoài F1/Q2 **0,1 / 0,5 / 1 Ω** gồm dây cấp/hồi, tiếp xúc và mạch, chia đều trước J6 và sau TP9 để báo các nút riêng. Khi đo được 4,75 V ngay tại J6 dưới tải, dùng mức đó cho J6 và chỉ trừ phần điện trở sau J6. [BOM dòng MAIN_F1](../../../hardware/handoff/07_bom.csv)
+- BOM tại baseline ghi `MAIN_F1` 1206 với định mức giữ 0,10 A và MPN chờ chọn. Quét **0,5 / 2 / 5 / 10 / 15 / 20 Ω**, nhãn `DESIGN_ASSUMPTION`. Nguồn trước dây 4,75 / 5,00 / 5,25 V. Quét điện trở nối tiếp ngoài F1/Q2 **0,1 / 0,5 / 1 Ω** gồm dây cấp/hồi, tiếp xúc và mạch, chia đều trước J6 và sau TP9 để báo các nút riêng. Khi đo được 4,75 V ngay tại J6 dưới tải, dùng mức đó cho J6 và chỉ trừ phần điện trở sau J6. [Handoff lần quét](../../../reports/handoff/v2_w2-xcheck-5v.md)
 - R26 giữ gate xấp xỉ 0 V ở DC, nên `V_GS = −V_S = −V_TP9`, xấp xỉ −VIN khi sụt áp nhỏ. AOS tr. 2 cho 47 mΩ typ / 60 mΩ max tại −4,5 V, −3,5 A, Tj = 25 °C. Dùng 60 mΩ khi độ lớn VGS ≥4,5 V và 85 mΩ từ điểm −2,5 V (−2,5 A) cho các ca thấp hơn trong miền đã quét. Đây là dự trù từ bảng hãng ở điều kiện thử khác tải 14–20 mA. Tr. 3 Hình 5 là đường điển hình. 120 mΩ là ca nhạy nhiệt giả định, vì số max 75 mΩ tại 125 °C của bảng hãng ứng với −10 V. [AO3401A tr. 2–3](https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf)
 
 ## DC và xung sau khi đã lên nguồn
@@ -40,7 +42,7 @@ Mô hình dùng nguồn bước áp và bỏ tải IC khi nạp. Kịch bản k�
 | 0,5 / 0,1 Ω | Kênh, nguồn áp lý tưởng | 7,58 A | 28,7 W / 3,44 W | 2,12×10⁻⁴ | 17,0 µs |
 | 20 / 1 Ω | Kênh, nguồn áp lý tưởng | 0,237 A | 1,13 W / 3,38 mW | 6,65×10⁻⁶ | 543 µs |
 
-Giới hạn dòng lab ngoài đời phụ thuộc tụ ngõ ra, băng thông CC, dây, độ dốc nguồn và bounce đầu cắm. RLC/ESR, vòng gate và trạng thái tuyến tính Q2 có thể đổi cả đỉnh lẫn thời gian. Việc F1 sống qua xung lặp và Q2 nằm trong SOA chờ MPN, dạng xung và điều kiện nhiệt. Dòng danh định F1 100 mA là thông số linh kiện, còn 50/100 mA trong bảng là giả định về nguồn lab. [CSV inrush, run A](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190838Z_V2_W2_XCHECK_5V_a/inrush.csv>) · [PDF một trang](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190838Z_V2_W2_XCHECK_5V_a/xcheck_5v.pdf>)
+Giới hạn dòng lab ngoài đời phụ thuộc tụ ngõ ra, băng thông CC, dây, độ dốc nguồn và bounce đầu cắm. RLC/ESR, vòng gate và trạng thái tuyến tính Q2 có thể đổi cả đỉnh lẫn thời gian. Việc F1 sống qua xung lặp và Q2 nằm trong SOA chờ MPN, dạng xung và điều kiện nhiệt. Các mức CC trong bảng là giả định nguồn lab của lần đối chứng lịch sử. [CSV inrush, run A](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190838Z_V2_W2_XCHECK_5V_a/inrush.csv>) · [PDF một trang](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190838Z_V2_W2_XCHECK_5V_a/xcheck_5v.pdf>)
 
 ## Cắm ngược J6
 

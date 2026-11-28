@@ -743,9 +743,10 @@ def cartridge(s):
     lab = s.symbol("Stetho:Battery", "J6", "5V LAB", 36,125,
                    fields=((0,-16),(0,-13)), mpn="B2B-XH-A",
                    note="Nguồn lab 5,00 V giới hạn dòng; không nối USB/VBAT/3V3")
-    fuse = s.symbol("Device:Fuse", "F1", "100mA", 74,121, angle=90,
+    fuse = s.symbol("Device:Fuse", "F1", "MF-NSMF020X-2", 74,121, angle=90,
+                    mpn="MF-NSMF020X-2", datasheet="https://www.bourns.com/docs/product-datasheets/mf-nsmf.pdf",
                     footprint="Fuse:Fuse_1206_3216Metric",
-                    note="DESIGN_ASSUMPTION: cầu chì và I²t cần chọn MPN khi mua")
+                    note="D-V2-16: Bourns PTC 1206, Ihold 200 mA tại 23 °C")
     q2 = s.symbol("Stetho:AO3401A", "Q2", "AO3401A", 123,121,
                   fields=((0,-16),(0,-13)), mpn="AO3401A", datasheet=AO3401A,
                   footprint="Package_TO_SOT_SMD:SOT-23", note="Chống đảo cực đầu vào 5 V lab")
@@ -767,7 +768,8 @@ def cartridge(s):
             "V2 / ICD08: J_CART 1=3V3_MIC (3V3_CART), 2=GND, 3=BCLK, 4=WS, 5=GND, 6=DIN, 7=MCLK GPIO8, 8=5V_ANA.\n"
             "Giữ J2 cho fixture V1. Chỉ gắn MỘT cartridge: J2 hoặc J_CART; cấm dây Y, cấm hot-swap.\n"
             "J6: lab 5,00 V -> F1 -> Q2 chống đảo cực -> 5V_ANA; chung GND, không nối VBAT/USB_VBUS/3V3/GPIO.\n"
-            "DESIGN_ASSUMPTION: F1 100 mA; nguồn lab giới hạn dòng theo tải. Không bảo vệ quá áp hoặc backfeed phía cartridge.\n"
+            "D-V2-16: F1 Bourns PTC 1206, Ihold 200 mA (23 °C); CH2 giới hạn 30 mA.\n"
+            "Q2 không bảo vệ quá áp hoặc backfeed phía cartridge.\n"
             "Tắt và ngắt mọi nguồn trước khi thay dây; digital bỏ cos chân 7/8, tắt nguồn J6. Analog: đo hai rail ổn định trước clock.\n"
             "D-V2-10: bench riêng; boost/pin analog chưa duyệt. Rail, trình tự nguồn, ripple và cáp: PENDING_HARDWARE.")
 

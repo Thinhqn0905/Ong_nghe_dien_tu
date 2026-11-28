@@ -25,6 +25,8 @@
 
 **5. Cấp 5 V analog thế nào?** A · Nguồn lab **3,30 V + 5,00 V** khi có fixture đã kiểm. B · Thử MT3608 + LC damping trên pin, còn công đo và chi phí chưa chốt. **Chọn A để lấy chuẩn.** MT3608 `CONDITIONAL`, ripple mô hình 18,8 mVpp vượt mục tiêu 1 mVpp. [D-V2-10:54](../../decisions/DECISIONS.md#L54) · [Review fixture:14](../../reports/review/v2_hw_review_by_D.md#L14)
 
+**Nguồn mua F1 theo D-V2-16.** Main dùng Bourns MF-NSMF020X-2 1206. Owner xét ngoại lệ LCSC C210358 và báo giá giao VN. RXEF050 THT từ IC Đây Rồi là dự phòng cho fixture rời sau xác minh hãng/lô. CH2 giữ 5,00 V / 30 mA. `PENDING_PROCUREMENT` và `PENDING_HARDWARE`. [Hồ sơ F1](power/f1_selection.md)
+
 **6. Đặt ngưỡng pin analog bao nhiêu?** A · Chờ trace, thử **4,05 V** ở bước 150 mA và **4,25 V** ở góc TX +20 dBm. B · Áp sớm một mốc, có thể dừng sớm hoặc thiếu biên, rồi phải sửa firmware. **Chọn A**, chốt ngưỡng/hysteresis sau đo. Digital giữ D31 dừng dưới **4,0 V**. [Ngân sách nguồn:17–18](../../hardware/handoff/09_power_budget.md#L17-L18)
 
 **7. Giữ ADC nào?** A · Giữ A1 (MCP6022 + PCM1808) `CONDITIONAL`, chờ A-B01–03. B · Nếu PCM1808 thất bại có hồ sơ, owner xác nhận carrier và cân nhắc PCM1861DBT, dự trù **217–307 nghìn đ** + cước/thuế, thêm thời gian làm fixture và kiểm clock/rail. **Chọn A**, kích hoạt B theo kết quả đo và báo giá. [Điều khoản ADC:29–35](sourcing/procurement_decision.md#L29-L35)

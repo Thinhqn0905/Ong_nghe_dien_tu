@@ -1,13 +1,11 @@
 {
-  "task_id": "V2-W2-ROOT-WIRES",
-  "status": "HANDOFF_READY",
+  "task_id": "V2-W4-F1-SWEEP",
+  "status": "CONDITIONAL",
   "evidence_level": "DESIGN_ASSUMPTION",
   "outcome": "PASS",
-  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T185042Z_HW_SCH_v2_main",
-  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T184903Z_HW_SCH_v2_main",
-  "run_manifest_sha256": "1a7ae623d98047bc55848ba514e7c81cfd470944256e0d649f3b6361be93e438",
-  "review_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T185123Z_V2-W2-ROOT-WIRES_review",
-  "review_manifest_sha256": "1d69e4354def5a8e6b518be24f47655e6a36bf239738cc5f43ec2eca630291b3",
+  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193602Z_HW_SCH_v2_main",
+  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193204Z_HW_SCH_v2_main",
+  "run_manifest_sha256": "d4ac9c429831779b283df5c1b78629b04b3181550222f6208507099cec4bce7d",
   "metrics": [
     {
       "metric": "erc_errors",
@@ -100,32 +98,24 @@
       "source_file": "page-*.png"
     }
   ],
-  "physical_root_wires": {
-    "sheets": 8,
-    "hierarchical_pins": 43,
-    "nets": 13,
-    "ignores_labels": true,
-    "negative_controls": 2
-  },
   "visual_review": {
     "dpi": 150,
     "pages": 9,
-    "root": "page-1.png",
     "result": "PASS",
-    "notes": "Đã xem từng trang 1–9; trang 2–9 trùng PNG đã xem ở run 184642Z. Trang 1 đã dời ghi chú khỏi GND/khung tên; không dây đè chữ."
+    "detail": "Đã xem trang 1–9 của PDF xuất ở export_run; kiểm riêng nhãn F1, đường J6–Q2 và ghi chú trang 9 ở 150 dpi. Hai lần tái tạo cho PNG trùng byte."
   },
   "artifacts": {
-    "generate.py": "e424e7601afb7d4d00d01f75b665b97306cfa675bba110f2bf1fea6d318efed6",
-    "check_root_wires.py": "30ff29b7d547101527fa0ad9a7ad611ca23dc39057802483b32d97471420d9b2",
-    "verify.py": "e3fde626f5da0bbc6d9357feb9cb57dfb9317e01473b52074f1ece3d00727583",
-    "README.md": "ef7cda0710cbdb56de77006e447830234efb97ccffaa59eb2530bbbf2146b86f",
-    "stethoscope_v1.kicad_sch": "52b8f96676cb45519c168925362f61b4c3a8657ed870b3b589f8a2dc3490ed20",
-    "stethoscope_v1.pdf": "e9ae04762d8d2f9f3fa0caf2bccc1c081f12b8264333a48ed4a14e5c50ce7ad8",
-    "stethoscope_v1.net": "6098db576da0cb94de8ce044a2ce1c7379fa9c5f548c002b83eab48f1f576b76",
-    "erc.rpt": "365dabc5cba1f02cd9ce409450dc563bad0a88a0e475a787c768f6dbc4a52931"
+    "generate.py": "93cec35ecfc4069ca10e46b5a1d2cede34fe79d027a5c2c7219cb4eb46860ed1",
+    "check_netlist.py": "5e8d327ac9eba4da3411aba905ff6f3085b0277671e86b1c137caaa2869fccd6",
+    "check_root_wires.py": "9a88a5323cf93d4ebe67abc643f72290e92e1157fbfb2d911b1b5c924ec5ee0c",
+    "verify.py": "c67f7b9b1f91f2a5d5d5cd3bcb98de9f5d0e4f73b487363d235ea3f5f64fedc0",
+    "08_Cartridge_V2.kicad_sch": "b99cdadebc9afc522d4d0a802546a175b6b5aa76dd1bddb6d52b5ff64965beda",
+    "stethoscope_v1.pdf": "4c24ee1a50c53532b938555a94fabe1ece54ef055f31b24acd745b718a8c1b76",
+    "stethoscope_v1.net": "ab43346213d77c6aec16d4554e4fba2bd552bd9d588100f9775149581906b112",
+    "erc.rpt": "1fac2dc48538deba6bc55d7e851844f0e8ce53f70ecc959df5b05f5cb67c9960"
   },
   "limitations": [
-    "Kiểm source CAD, không phải phép đo phần cứng.",
-    "Nguồn analog CONDITIONAL; bench PENDING_HARDWARE."
-  ]
+    "Kiểm source CAD; ngoại lệ mua PENDING_PROCUREMENT, điện trở và rail trên mẫu PENDING_HARDWARE."
+  ],
+  "export_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193015Z_HW_SCH_v2_main"
 }
