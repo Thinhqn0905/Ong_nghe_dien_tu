@@ -11,3 +11,5 @@ Gaudio, Hahn, West và Elhilali, *IEEE Sensors Journal* 25(14), 26711–26722 (2
 | R04-FR | Ở khoảng 68 dBA, vùng thấp giảm fidelity và tăng leakage so với khoảng 57 dBA. | §IV, tr. 14 và Fig. 6, tr. 25. Đường theo băng Bark dưới 4 kHz, trục tung là distance correlation. |
 
 Cho Phase 1, lấy bố trí hai nguồn và phép giữ kín có kiểm soát. Lỗ tâm trong bài kéo dài cột khí tới phantom, khác về đường truyền so với rò từ môi trường qua adapter. Giữ màng FT-801 nguyên bản và kiểm độ kín tại mối nối trong T07. Kích thước gá, lực ép và kết quả với INMP441 còn cần đo.
+
+Wave 3 đã đối chiếu bản IEEE người dùng cung cấp `references/papers/ieeesensors2025_gaudio.pdf` trong repo chính, SHA256 `333da8a62632239006a7aefeb07e8d084e32965cee06c68172d63dd73ff18c7d`. Bản IEEE xác nhận lớp gelatin 11 cm, thu 44 100 Hz, loa nhiễu khoảng 65 cm và sáu đoạn phổi 5 s (§III-A, tr. 26714, Fig. 3 tr. 26715). Lớp keo 0,4 mm và tải thêm 50 g giữ kín khi dây vặn (§III-B, tr. 26715), cột khí khoảng 2,5 mm (tr. 26716, Figs. 1–2 tr. 26714–26715). Tải và chiều dày phantom r1 sẽ xác định riêng qua pilot.
