@@ -1,0 +1,23 @@
+menu "Bench capture"
+
+config CAPTURE_BCLK_GPIO
+    int "I2S BCLK GPIO"
+    range 0 48
+    default 4
+
+config CAPTURE_WS_GPIO
+    int "I2S WS GPIO"
+    range 0 48
+    default 5
+
+config CAPTURE_SD_GPIO
+    int "I2S SD input GPIO"
+    range 0 48
+    default 6
+
+config CAPTURE_UART_TX_GPIO
+    int "UART1 TX GPIO (921600 baud)"
+    range 0 48
+    default 17
+
+endmenu
