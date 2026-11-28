@@ -13,3 +13,9 @@ python simulation/ltspice/tools/run.py self-check
 ```
 
 Self-check là `TOOL_CHECK`. DSP01–07 có `MODEL_SIM`, SIM01–05 có `CIRCUIT_SIM`. Giữ các case FAIL của reset và nguồn khi đọc Rev.B. SIM06 phụ thuộc G2, nghiệm thu PDN/clock, reset và tải/nhiệt chờ PCB/bench. [Handoff SIM01–05](../reports/handoff/wave1_ltspice.md) · [Kết quả Rev.B](../reports/handoff/wave3_power-reset.md) · [Quy cách đầu ra](../docs/02_output_contract.md)
+
+## V2 dual-path
+
+- LTspice mô phỏng AFE analog A1 theo ma trận ANA_SIM01–07 và nguồn V2 qua các netlist `power_v2`. [Analog A1](ltspice/analog/README.md) · [Netlist power_v2](ltspice/power_v2/) · [Cách chạy nguồn](../docs/v2/power/README.md)
+- Python đối chứng độc lập AFE và rail 5 V. [xcheck_afe](python/xcheck_afe/README.md) · [xcheck_5v](python/xcheck_5v/run.py) · [Đối chứng 5 V](../docs/v2/xcheck/5v_ana.md)
+- `regress_all.py` kiểm DSP bằng tín hiệu tổng hợp. `regress_v2.ps1` chạy bộ hồi quy V2, gồm kiểm DSP, bench tổng hợp, build và CAD. [Runner DSP](python/regress_all.py) · [Runner V2](../scripts/regress_v2.ps1) · [Cách chạy](../scripts/README.md#hồi-quy-v2)

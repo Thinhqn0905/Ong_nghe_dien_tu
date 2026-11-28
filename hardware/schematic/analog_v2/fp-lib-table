@@ -1,0 +1,1 @@
+(fp_lib_table (lib (name "AnalogV2") (type "KiCad") (uri "${KIPRJMOD}/AnalogV2.pretty") (options "") (descr "PROVISIONAL mic DS-000139")))

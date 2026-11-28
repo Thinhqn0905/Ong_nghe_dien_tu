@@ -1,0 +1,10 @@
+* PWR_SIM01: ripple 100 mVpp tai 1.2 MHz
+Vboost boost 0 SINE(5 50m 1.2Meg)
+.include filter_5v.inc
+.options plotwinsize=0 numdgt=10
+.save V(boost) V(direct) V(undamped) V(damped)
+.tran 0 500u 0 10n
+.meas tran direct_pp PP V(direct) FROM 490u TO 500u
+.meas tran undamped_pp PP V(undamped) FROM 490u TO 500u
+.meas tran damped_pp PP V(damped) FROM 490u TO 500u
+.end

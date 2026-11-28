@@ -1,0 +1,17 @@
+PWR_SIM05V_04 - Cam nguoc J6 khi tu con 5 V (MODEL_SIM)
+VJ6 lab 0 PWL(0 5 100u 5 101u {-VIN} 5m {-VIN})
+* Ngat 90 us, cam nguoc 110 us; R tiep diem 1 mohm la gia dinh.
+VCONTACT contact 0 PWL(0 1 90u 1 90.01u 0 110u 0 110.01u 1)
+SJ6 lab vin contact 0 CONTACT
+.model CONTACT SW(Ron=1m Roff=1T Vt=0.5)
+VSTEP step 0 0
+.include j6_5v_behavioral.inc
+.tran 0 5m 0 2u
+.meas TRAN reverse_dc MAX abs(I(VJ6)) FROM 4m TO 5m
+.meas TRAN reverse_peak MAX abs(I(VJ6)) FROM 110u TO 5m
+.meas TRAN rail_min MIN V(ana) FROM 110u TO 5m
+.meas TRAN rail_max MAX V(ana) FROM 110u TO 5m
+.meas TRAN vgs_min MIN V(gate,source) FROM 110u TO 5m
+.meas TRAN vgs_max MAX V(gate,source) FROM 110u TO 5m
+.save V(contact)
+.end

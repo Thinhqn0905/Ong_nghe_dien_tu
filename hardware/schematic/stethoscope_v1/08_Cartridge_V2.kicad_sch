@@ -1,0 +1,728 @@
+(kicad_sch (version 20250114) (generator "codex")
+  (uuid "9f98ff3b-fbac-5903-9ad4-71a5aaf24b0f") (paper "A3")
+  (title_block (title "Ống nghe điện tử V2 – 08_Cartridge_V2") (rev "PROVISIONAL")
+    (comment 1 "Schematic tham chiếu | Chuẩn bị review phần cứng"))
+  (lib_symbols (symbol "Stetho:J_CART_8"
+      (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
+      (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "J_CART_8" (at 0 0 0) (effects (font (size 1.27 1.27))))
+      (symbol "J_CART_8_0_1"
+        (rectangle (start -16.5100 33.0200) (end 16.5100 -33.0200)
+          (stroke (width 0.254) (type default)) (fill (type background))))
+      (symbol "J_CART_8_1_1" (pin passive line (at 21.5900 26.6700 180) (length 5.08) (name "3V3" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 21.5900 19.0500 180) (length 5.08) (name "GND_PWR" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 21.5900 11.4300 180) (length 5.08) (name "BCLK" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 21.5900 3.8100 180) (length 5.08) (name "WS" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 21.5900 -3.8100 180) (length 5.08) (name "GND_IO" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 21.5900 -11.4300 180) (length 5.08) (name "DIN" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 21.5900 -19.0500 180) (length 5.08) (name "MCLK" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 21.5900 -26.6700 180) (length 5.08) (name "5V_ANA" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27))))))) (symbol "Stetho:Battery"
+      (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
+      (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "Battery" (at 0 0 0) (effects (font (size 1.27 1.27))))
+      (symbol "Battery_0_1"
+        (rectangle (start -10.1600 10.1600) (end 10.1600 -10.1600)
+          (stroke (width 0.254) (type default)) (fill (type background))))
+      (symbol "Battery_1_1" (pin passive line (at 15.2400 5.0800 180) (length 5.08) (name "+" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 15.2400 -5.0800 180) (length 5.08) (name "-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))) (symbol "Device:Fuse"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "F"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fuse"
+			(at -1.905 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fuse"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "fuse"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "*Fuse*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Fuse_0_1"
+			(rectangle
+				(start -0.762 -2.54)
+				(end 0.762 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Fuse_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Stetho:AO3401A"
+      (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
+      (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "AO3401A" (at 0 0 0) (effects (font (size 1.27 1.27))))
+      (symbol "AO3401A_0_1"
+        (rectangle (start -6.3500 11.4300) (end 6.3500 -11.4300)
+          (stroke (width 0.254) (type default)) (fill (type background))))
+      (symbol "AO3401A_1_1" (pin passive line (at -11.4300 0.0000 0) (length 5.08) (name "D" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin input line (at -11.4300 -7.6200 0) (length 5.08) (name "G" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 11.4300 0.0000 180) (length 5.08) (name "S" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))) (symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Stetho:GND_local"
+		(power local)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND_local"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_local_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_local_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+  (symbol (lib_id "Stetho:J_CART_8") (at 299.7200 91.4400 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "J7" (at 299.7200 45.7200 0) (effects (font (size 1.27 1.27)))) (property "Value" "J_CART" (at 299.7200 49.5300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical" (at 299.7200 91.4400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf" (at 299.7200 91.4400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "B8B-XH-A(LF)(SN)" (at 299.7200 91.4400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 299.7200 91.4400 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "e3a35d6d-b228-5de8-a189-c751d4930179") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/9f98ff3b-fbac-5903-9ad4-71a5aaf24b0f" (reference "J7") (unit 1)))))
+(wire (pts (xy 321.3100 64.7700) (xy 361.9500 64.7700)) (stroke (width 0) (type default)) (uuid "c3819078-9fdb-5866-92d6-b82b9f11e481"))
+(hierarchical_label "3V3_MIC" (shape passive) (at 361.9500 64.7700 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "d6bf6795-08fa-559e-befa-538450d355b4"))
+(wire (pts (xy 321.3100 72.3900) (xy 361.9500 72.3900)) (stroke (width 0) (type default)) (uuid "a4ae1a28-b75d-50ae-a70c-e303f10c4f3d"))
+(hierarchical_label "GND" (shape passive) (at 361.9500 72.3900 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "36b0c702-5a4c-5d84-b684-d40c99646430"))
+(wire (pts (xy 321.3100 80.0100) (xy 361.9500 80.0100)) (stroke (width 0) (type default)) (uuid "6ceedc5e-dddc-5025-9c65-25d64b10bbd5"))
+(hierarchical_label "I2S_SCK" (shape passive) (at 361.9500 80.0100 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "82beb87a-4ab3-54b4-b436-c42e034e8727"))
+(wire (pts (xy 321.3100 87.6300) (xy 361.9500 87.6300)) (stroke (width 0) (type default)) (uuid "71c7383b-bd77-5a8c-9f1e-d14bfc41e88e"))
+(hierarchical_label "I2S_WS" (shape passive) (at 361.9500 87.6300 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6ef50b8b-4205-5d45-af8c-088a9a20be02"))
+(wire (pts (xy 321.3100 95.2500) (xy 349.2500 95.2500)) (stroke (width 0) (type default)) (uuid "3e3ed5ba-653a-574a-b502-2b6d200ff6db"))
+(wire (pts (xy 349.2500 95.2500) (xy 349.2500 72.3900)) (stroke (width 0) (type default)) (uuid "85bd38b9-a445-5cca-b117-c06d750966fd"))
+(junction (at 349.2500 72.3900) (diameter 0) (color 0 0 0 0) (uuid "974b0109-ff75-5536-858d-02aa995d1074"))
+(wire (pts (xy 321.3100 102.8700) (xy 361.9500 102.8700)) (stroke (width 0) (type default)) (uuid "10f58aca-ae3f-5127-b261-dba70d70b81f"))
+(hierarchical_label "I2S_SD" (shape passive) (at 361.9500 102.8700 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6451cf6b-150b-5998-b442-40748cabcb32"))
+(wire (pts (xy 321.3100 110.4900) (xy 361.9500 110.4900)) (stroke (width 0) (type default)) (uuid "4d3257db-7e38-5155-b605-034f4e03c87f"))
+(hierarchical_label "MCLK" (shape passive) (at 361.9500 110.4900 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4dff1a63-7dd3-576a-b226-7ddb3d4aadff"))
+(wire (pts (xy 321.3100 118.1100) (xy 370.8400 118.1100)) (stroke (width 0) (type default)) (uuid "580d81b9-f7a8-5cb5-a6a9-f8347dbd82ae"))
+(wire (pts (xy 370.8400 118.1100) (xy 370.8400 158.7500)) (stroke (width 0) (type default)) (uuid "2f095143-eed4-5002-93fd-1627de16b8f8"))
+(wire (pts (xy 370.8400 158.7500) (xy 247.6500 158.7500)) (stroke (width 0) (type default)) (uuid "06489728-9f61-5893-a825-d301920ce182"))
+(symbol (lib_id "Stetho:Battery") (at 45.7200 158.7500 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "J6" (at 45.7200 138.4300 0) (effects (font (size 1.27 1.27)))) (property "Value" "5V LAB" (at 45.7200 142.2400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (at 45.7200 158.7500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 45.7200 158.7500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "B2B-XH-A(LF)(SN)" (at 45.7200 158.7500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "Nguồn lab 5,00 V giới hạn dòng; không nối USB/VBAT/3V3" (at 45.7200 158.7500 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "b7cf8186-9bb8-5e39-bd5e-e298c83d42be") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/9f98ff3b-fbac-5903-9ad4-71a5aaf24b0f" (reference "J6") (unit 1)))))
+(symbol (lib_id "Device:Fuse") (at 93.9800 153.6700 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "F1" (at 93.9800 147.3200 90) (effects (font (size 1.27 1.27)))) (property "Value" "MF-NSMF020X-2" (at 93.9800 149.8600 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Fuse:Fuse_1206_3216Metric" (at 93.9800 153.6700 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.bourns.com/docs/product-datasheets/mf-nsmf.pdf" (at 93.9800 153.6700 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "MF-NSMF020X-2" (at 93.9800 153.6700 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "D-V2-16: Bourns PTC 1206, Ihold 200 mA tại 23 °C" (at 93.9800 153.6700 90) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "04422c9b-96d7-5d84-a805-915e0bae82ad") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/9f98ff3b-fbac-5903-9ad4-71a5aaf24b0f" (reference "F1") (unit 1)))))
+(symbol (lib_id "Stetho:AO3401A") (at 156.2100 153.6700 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "Q2" (at 156.2100 133.3500 0) (effects (font (size 1.27 1.27)))) (property "Value" "AO3401A" (at 156.2100 137.1600 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 156.2100 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.aosmd.com/res/datasheets/AO3401A.pdf" (at 156.2100 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "AO3401A" (at 156.2100 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "Chống đảo cực đầu vào 5 V lab" (at 156.2100 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "b71fadb7-bdc8-5e32-8913-7fd03e5eb16b") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/9f98ff3b-fbac-5903-9ad4-71a5aaf24b0f" (reference "Q2") (unit 1)))))
+(wire (pts (xy 60.9600 153.6700) (xy 90.1700 153.6700)) (stroke (width 0) (type default)) (uuid "912f1fd1-a2f6-5bf2-b640-2fc555c1f338"))
+(label "5V_LAB_RAW" (at 63.5000 153.6700 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "651dbb0a-4c1c-5362-94ae-487aa790dfe5"))
+(wire (pts (xy 97.7900 153.6700) (xy 144.7800 153.6700)) (stroke (width 0) (type default)) (uuid "f9b469a2-c9d4-50a4-a68e-df4501320bf4"))
+(label "5V_LAB_FUSED" (at 105.4100 153.6700 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e17145e3-6896-53fa-a736-a51b77834055"))
+(wire (pts (xy 167.6400 153.6700) (xy 247.6500 153.6700)) (stroke (width 0) (type default)) (uuid "a840c447-711d-58ec-b34f-3dba8f477f83"))
+(wire (pts (xy 247.6500 153.6700) (xy 247.6500 158.7500)) (stroke (width 0) (type default)) (uuid "8bd09dea-4cbe-5069-8200-1d70daa923ce"))
+(label "5V_ANA" (at 198.1200 153.6700 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "83ab690b-0c3c-5298-864c-f32b7024621e"))
+(symbol (lib_id "Device:R") (at 144.7800 185.4200 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R26" (at 154.9400 184.1500 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k" (at 154.9400 186.6900 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 144.7800 185.4200 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 144.7800 185.4200 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 144.7800 185.4200 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 144.7800 185.4200 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "b82a07b8-ca35-50d7-ba41-6d2d3548cf56") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/9f98ff3b-fbac-5903-9ad4-71a5aaf24b0f" (reference "R26") (unit 1)))))
+(wire (pts (xy 144.7800 161.2900) (xy 144.7800 181.6100)) (stroke (width 0) (type default)) (uuid "8b2ba370-4329-5b65-b37e-c6b6a65f2a77"))
+(label "Q2_GATE" (at 144.7800 167.6400 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9414f317-e3a4-5e3d-918e-5992ea0e24d8"))
+(wire (pts (xy 144.7800 189.2300) (xy 144.7800 199.3900)) (stroke (width 0) (type default)) (uuid "348bf24f-15cb-5b0b-a19f-e343e8930281"))
+(symbol (lib_id "Stetho:GND_local") (at 144.7800 199.3900 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0901" (at 144.7800 199.3900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 144.7800 205.7400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 144.7800 199.3900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 144.7800 199.3900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 144.7800 199.3900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 144.7800 199.3900 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "55734f20-6a93-5278-b0b0-eaa50418866e") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/9f98ff3b-fbac-5903-9ad4-71a5aaf24b0f" (reference "#PWR0901") (unit 1)))))
+(wire (pts (xy 60.9600 163.8300) (xy 60.9600 199.3900)) (stroke (width 0) (type default)) (uuid "f8659ef5-543b-5b47-a2ad-d1d7bba27c70"))
+(symbol (lib_id "Stetho:GND_local") (at 60.9600 199.3900 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0902" (at 60.9600 199.3900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 60.9600 205.7400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 60.9600 199.3900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 60.9600 199.3900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 60.9600 199.3900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 60.9600 199.3900 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "416ccbf7-8ab8-5c8e-bb08-24fe455081fe") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/9f98ff3b-fbac-5903-9ad4-71a5aaf24b0f" (reference "#PWR0902") (unit 1)))))
+(wire (pts (xy 247.6500 158.7500) (xy 247.6500 173.9900)) (stroke (width 0) (type default)) (uuid "479997e6-a2d0-5af7-ac8d-b5ecde7787b8"))
+(symbol (lib_id "power:PWR_FLAG") (at 247.6500 173.9900 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0903" (at 247.6500 173.9900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 247.6500 167.6400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 247.6500 173.9900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 247.6500 173.9900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 247.6500 173.9900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 247.6500 173.9900 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "b4c94aa4-4a22-54e9-9a75-7cde0781e999") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/9f98ff3b-fbac-5903-9ad4-71a5aaf24b0f" (reference "#PWR0903") (unit 1)))))
+(junction (at 247.6500 158.7500) (diameter 0) (color 0 0 0 0) (uuid "398a8752-9864-5dd8-b7f8-3cffb7ad20cb"))
+(symbol (lib_id "Connector:TestPoint") (at 222.2500 180.3400 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "TP9" (at 222.2500 166.3700 0) (effects (font (size 1.27 1.27)))) (property "Value" "TP_5V_ANA" (at 222.2500 170.1800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 222.2500 180.3400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 222.2500 180.3400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 222.2500 180.3400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL: chọn footprint và vị trí probe" (at 222.2500 180.3400 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "eabf41c7-aa55-578f-b3e1-022b38cd90df") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/9f98ff3b-fbac-5903-9ad4-71a5aaf24b0f" (reference "TP9") (unit 1)))))
+(wire (pts (xy 222.2500 180.3400) (xy 222.2500 203.2000)) (stroke (width 0) (type default)) (uuid "27b08987-8061-54bb-b816-e0de101dbbf5"))
+(wire (pts (xy 222.2500 203.2000) (xy 247.6500 203.2000)) (stroke (width 0) (type default)) (uuid "ab692c0f-c0d7-5b22-81bc-8fd9453e37a5"))
+(wire (pts (xy 247.6500 203.2000) (xy 247.6500 173.9900)) (stroke (width 0) (type default)) (uuid "1ce773d9-5d1d-55f8-901b-838b85d9c885"))
+(junction (at 247.6500 173.9900) (diameter 0) (color 0 0 0 0) (uuid "ed711004-ed9c-50d3-9a67-d07ed94caaf6"))
+(symbol (lib_id "Connector:TestPoint") (at 311.1500 180.3400 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "TP8" (at 311.1500 166.3700 0) (effects (font (size 1.27 1.27)))) (property "Value" "TP_MCLK" (at 311.1500 170.1800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 311.1500 180.3400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 311.1500 180.3400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 311.1500 180.3400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL: chọn footprint và vị trí probe" (at 311.1500 180.3400 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "7796f45f-ca66-516b-9dee-08bebc277f1a") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/9f98ff3b-fbac-5903-9ad4-71a5aaf24b0f" (reference "TP8") (unit 1)))))
+(wire (pts (xy 311.1500 180.3400) (xy 311.1500 199.3900)) (stroke (width 0) (type default)) (uuid "bece478c-876e-5ab1-9b61-7d30c7eeb38e"))
+(wire (pts (xy 311.1500 199.3900) (xy 341.6300 199.3900)) (stroke (width 0) (type default)) (uuid "ef4820c5-f238-5587-9d59-b85ccb1781db"))
+(hierarchical_label "MCLK" (shape passive) (at 341.6300 199.3900 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4dff1a63-7dd3-576a-b226-7ddb3d4aadff"))
+(polyline (pts (xy 30.4800 222.2500) (xy 388.6200 222.2500) (xy 388.6200 247.6500) (xy 30.4800 247.6500) (xy 30.4800 222.2500)) (stroke (width 0.254) (type default)) (fill (type none)) (uuid "30666046-d7e2-53a1-911f-619d3ad3f4ec"))
+(text "V2 / ICD08: J_CART 1=3V3_MIC (3V3_CART), 2=GND, 3=BCLK, 4=WS, 5=GND, 6=DIN, 7=MCLK GPIO8, 8=5V_ANA.\nGiữ J2 cho fixture V1. Chỉ gắn MỘT cartridge: J2 hoặc J_CART; cấm dây Y, cấm hot-swap.\nJ6: lab 5,00 V -> F1 -> Q2 chống đảo cực -> 5V_ANA; chung GND, không nối VBAT/USB_VBUS/3V3/GPIO.\nD-V2-16: F1 Bourns PTC 1206, Ihold 200 mA (23 °C); CH2 giới hạn 30 mA.\nQ2 không bảo vệ quá áp hoặc backfeed phía cartridge.\nTắt và ngắt mọi nguồn trước khi thay dây; digital bỏ cos chân 7/8, tắt nguồn J6. Analog: đo hai rail ổn định trước clock.\nD-V2-10: bench riêng; boost/pin analog chưa duyệt. Rail, trình tự nguồn, ripple và cáp: PENDING_HARDWARE." (at 35.5600 227.3300 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "b5d5a57a-3c25-569e-aac2-600cad4a4889"))
+  (embedded_fonts no)
+)

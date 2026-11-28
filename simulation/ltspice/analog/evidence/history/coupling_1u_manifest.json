@@ -1,0 +1,193 @@
+{
+  "run_id": "20261128T172145Z_ANA_SIM_vendor_initial",
+  "test_id": "ANA_SIM01-07",
+  "evidence_level": "MODEL_SIM",
+  "started_utc": "2026-11-28T17:21:45.859632+00:00",
+  "command": [
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "simulation/python/afe/run.py",
+    "--label",
+    "vendor_initial"
+  ],
+  "baseline_commit": "4d4ab228670fd5f9d9f0939013f9f76e0811011b",
+  "tools": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "2.0.2",
+    "scipy": "1.15.3"
+  },
+  "assumptions": [
+    "Mic LF 20 Hz first-order not a measured response",
+    "ADC is loading+clip model; HPF applied in Python",
+    "ADC noise PSD proxy not specified at Fs16k",
+    "No switching regulator model; ripple is injected at 5 V"
+  ],
+  "limitations": [
+    "No transistor-level ADC, RF/EMI, bench, acoustic validation, process corners or credible THD"
+  ],
+  "inputs": [
+    {
+      "path": "datasheets/ICS-40730_DS-000139_Rev1.1.pdf",
+      "revision": "DS-000139 / 1.1",
+      "urls": [
+        "https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-03/DS-000139-ICS-40730-v1.1.pdf?VersionId=IVQKr8vz7woyQPI5EBsWrZWWRALQNIAC",
+        "https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf"
+      ],
+      "attempts": [],
+      "status": "SOURCE_REPORTED",
+      "sha256": "184cb0761955eb8d676e963d21ebd7a20c1078461f04607d67f4c6924145b901",
+      "pages": 15,
+      "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ICS-40730_DS-000139_Rev1.1.pdf",
+      "accessed_utc": "2026-11-28",
+      "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    },
+    {
+      "path": "datasheets/AN-1165_Rev1.0.pdf",
+      "revision": "AN-1165 / 1.0",
+      "urls": [
+        "https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-03/AN-1165%20%E2%80%93%20Op%20Amps%20for%20MEMS%20Microphone%20Preamp%20Circuits.pdf?VersionId=kIrX2XKkBnGl5CFvqF5u5npSKUgx.U_x",
+        "https://invensense.tdk.com/wp-content/uploads/2015/02/Op-Amps-for-MEMS-Microphone-Preamp-Circuits.pdf"
+      ],
+      "attempts": [],
+      "status": "SOURCE_REPORTED",
+      "sha256": "2d7734b495b4d37144cb34940d9a89225e42ab263356fa676662ca748b80f672",
+      "pages": 9,
+      "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\AN-1165_Rev1.0.pdf",
+      "accessed_utc": "2026-11-28",
+      "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    },
+    {
+      "path": "datasheets/PCM1808_SLES177B.pdf",
+      "revision": "SLES177B",
+      "urls": [
+        "https://www.ti.com/lit/ds/symlink/pcm1808.pdf"
+      ],
+      "attempts": [],
+      "status": "SOURCE_REPORTED",
+      "sha256": "4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547",
+      "pages": 32,
+      "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\PCM1808_SLES177B.pdf",
+      "accessed_utc": "2026-11-28",
+      "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    },
+    {
+      "path": "datasheets/PCM186x_SLAS831D.pdf",
+      "revision": "SLAS831D",
+      "urls": [
+        "https://www.ti.com/lit/ds/symlink/pcm1860.pdf",
+        "https://www.ti.com/lit/ds/symlink/pcm1861.pdf"
+      ],
+      "attempts": [],
+      "status": "SOURCE_REPORTED",
+      "sha256": "c42b9dfac5d8a4f684edc45edc8a3b2b82d3e26ea352f1e019044ed8aad4ab50",
+      "pages": 145,
+      "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\PCM186x_SLAS831D.pdf",
+      "accessed_utc": "2026-11-28",
+      "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    },
+    {
+      "path": "datasheets/MCP6022_DS20001685F.pdf",
+      "revision": "DS20001685F",
+      "urls": [
+        "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf"
+      ],
+      "attempts": [],
+      "status": "SOURCE_REPORTED",
+      "sha256": "628caaef3fbc5d8a00edb0cccbd612ca2a24b15a27b2446b78fc7906cd061738",
+      "pages": 55,
+      "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\MCP6022_DS20001685F.pdf",
+      "accessed_utc": "2026-11-28",
+      "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    },
+    {
+      "path": "MCP6021_MM_B_Microchip.zip",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6021_MM_B.zip",
+      "revision": "B (27-Aug-06, Level 1.17)",
+      "status": "SOURCE_REPORTED",
+      "sha256": "3b4ea5202ef12a5d546f99b8d79d05d32e9faac10bda24225b104f1b72928e44",
+      "member": "MCP6021.txt",
+      "member_sha256": "363ec7efc5a3e6c640b2f9dfedc2de4c810b250a403fa3a4f3c0e7c872e4439e",
+      "subckt": ".SUBCKT MCP6021 1 2 3 4 5",
+      "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\vendor_models\\MCP6021_MM_B_Microchip.zip",
+      "accessed_utc": "2026-11-28",
+      "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w1-afe\\simulation\\python\\afe\\run.py",
+      "sha256": "3d54a7cde04a3ef4c2dcbc83516b84874498bed8fe8ed0f4f4a5296b0da78156"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w1-afe\\simulation\\ltspice\\analog\\a1.cir",
+      "sha256": "9a5c64df35dad120aefbff655a1e257e7a16aef84b50f91c61277a2953c200f4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w1-afe\\docs\\v2\\afe\\sources.json",
+      "sha256": "21c49ac5b8c945a79ac2bae9eb4766c859e1d6e42b8b4f019abd1ab3593d496b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w1-afe\\simulation\\ltspice\\tools\\run.py",
+      "sha256": "6e74d8b84b040498cfb01d06fcbc7991cd0e55e14679209ebb3d8ea35be7e1ef"
+    }
+  ],
+  "outcome": "BLOCKED",
+  "ltspice_commands": [],
+  "error": "",
+  "finished_utc": "2026-11-28T17:21:47.428271+00:00",
+  "outputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\a2_matching.csv",
+      "sha256": "0624e2dc9d437c42cec88a8775805509c1fa298bd31b21ffd083b53c9d34651b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\budget.png",
+      "sha256": "6dbbfa297cdd03d97263c0fecb7d784df68086d8cd912529b44ed33d8f1cdb6e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\budget_summary.json",
+      "sha256": "a77f21207ed1ec4fa247e3ef175aae549b3125378949cdad395044923965d03a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\cases.json",
+      "sha256": "47b8b443de5d733e5d29143bc6b73a57cf8af28b7e6f2ba97695240d0f484d44"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\checks.csv",
+      "sha256": "47c654992823455427d7c95bdcd9fc36a432bdeb05117fda0f05f005ab5ebf1c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\coupling_corners.csv",
+      "sha256": "202cd4b1fab31181cdebcfd1c84b2b1844206788cfafd50924cc46ae14d6bc61"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\headroom.csv",
+      "sha256": "ce0cbbc0f4e4dab789c726d75335aced7c2a434830fd06fd718f369ce4db8166"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\metrics.csv",
+      "sha256": "6d37d3b099a9d916c41b860400eedb26bf3f3633ea21720c296420f23a8afd25"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\noise_budget.csv",
+      "sha256": "d4896f6cbdebb9e7dea6e61373c5f28e8ba385334abc5c77a221250d5f371f2f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\source\\a1.cir",
+      "sha256": "9a5c64df35dad120aefbff655a1e257e7a16aef84b50f91c61277a2953c200f4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\source\\raw_reader.py",
+      "sha256": "6e74d8b84b040498cfb01d06fcbc7991cd0e55e14679209ebb3d8ea35be7e1ef"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\source\\run.py",
+      "sha256": "3d54a7cde04a3ef4c2dcbc83516b84874498bed8fe8ed0f4f4a5296b0da78156"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\source\\sources.json",
+      "sha256": "21c49ac5b8c945a79ac2bae9eb4766c859e1d6e42b8b4f019abd1ab3593d496b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T172145Z_ANA_SIM_vendor_initial\\transfer.csv",
+      "sha256": "526a53f8c8a10e3a262a3642314f1b7a8d64f823142f1e07dea545bf4002e95a"
+    }
+  ]
+}

@@ -33,6 +33,33 @@ Sơ đồ thể hiện kiến trúc mục tiêu D15/D25/D28/D32–D35. AP2112 c�
 - SIM01–05 có bằng chứng `CIRCUIT_SIM`. Wave 1 còn ca FAIL ở SIM02/SIM05. Rev.B khảo sát reset và giới hạn vận hành nguồn. Các kết quả phụ thuộc model và cần T01 trên phần cứng. [Handoff Wave 1](reports/handoff/wave1_ltspice.md) · [Handoff Rev.B](reports/handoff/wave3_power-reset.md)
 - Firmware capture có `BUILD_PASS` trên ESP-IDF v6.1.1 và kiểm host `TOOL_CHECK` trên dữ liệu tổng hợp. T01–T10 chưa có nghiệm thu bench/hệ thống trong các bàn giao này. [Firmware và các điểm mở](firmware/README.md)
 
+## V2 dual-path
+
+V2 dùng chung đầu nghe ALPK2 FT-801 và ESP32-S3-WROOM-1-N8R8. Tắt nguồn trước khi thay cartridge và chỉ nối một đầu ra I²S vào DIN mỗi lần. [Kiến trúc và hợp đồng dữ liệu](docs/v2/01_architecture.md) · [Master Prompt V2](docs/v2/MASTER_PROMPT_V2.md)
+
+```mermaid
+flowchart TD
+    ft["ALPK2 FT-801"] --> adapter["Ống PVC và đế adapter chung"]
+    adapter -->|"Đổi khi tắt nguồn"| digital["Cartridge INMP441"]
+    adapter -->|"Đổi khi tắt nguồn"| analog["Cartridge ICS-40730"]
+    analog --> afe["AFE MCP6022 · ghép AC, bias, gain, lọc"]
+    afe --> adc["ADC PCM1808"]
+    digital -->|"I²S"| mcu["ESP32-S3"]
+    adc -->|"I²S"| mcu
+    mcu --> raw["Raw native và metadata"]
+    raw --> dsp["Mono 16 kHz · DSP tim/phổi · WAV"]
+```
+
+| Gate | Trạng thái và phần còn mở |
+|---|---|
+| A · Nguồn và linh kiện | Hồ sơ tài liệu `HANDOFF_READY`. ICS-40730 và flex EVB tương ứng thuộc PCN EOL, nguồn mua phù hợp còn `PENDING_PROCUREMENT` và chặn bench toàn chuỗi analog. [Handoff A](reports/handoff/v2_w1-sourcing.md) · [Phương án mua](docs/v2/sourcing/procurement_decision.md) |
+| C1 · AFE/ADC | A1 gain 10× `CONDITIONAL`, có netlist và `MODEL_SIM`. Còn schematic KiCad analog, xác nhận rail 5 V và đo nhiễu/clock thực. [Handoff C1](reports/handoff/v2_w1-afe.md) · [Nguồn V2](docs/v2/power/README.md) |
+| D · Firmware | Hai preset có `FIRMWARE_BUILD` và replay `SYNTHETIC_TEST`. Clock, packing trên LA và capture vật lý `PENDING_HARDWARE`. [Handoff D](reports/handoff/v2_w1-fw.md) |
+| E · Cơ khí | Đế chung và hai cartridge đã kiểm hình học danh nghĩa, `CONDITIONAL` đến khi đo mẫu thật ở G0. [Handoff E](reports/handoff/v2_w2-cad-connector.md) |
+| B · DSP | Có hồi quy V1, so sánh A/B `MODEL_SIM` và regression `SYNTHETIC_TEST` với profile C1. So sánh bench/phantom `PENDING_HARDWARE`. [Handoff B](reports/handoff/v2_w1-dsp.md) · [Tích hợp AFE](reports/handoff/v2_w2-fix-s05.md) |
+
+[Chỉ mục V2](docs/v2/README.md) · [Hồ sơ bàn giao phần cứng V2](hardware/handoff/README.md) · [Thử từng khối trên bench](hardware/breadboard/) · [Danh sách chuẩn bị G0](docs/v2/sourcing/g0_shopping_list.md)
+
 ## Bắt đầu trên Windows
 
 1. Mở PowerShell tại gốc repo và dùng Python 3.10. Lệnh kiểm workspace cần chạy ở checkout chính `E:/PROJECTS/ong_nghe_dien_tu` có các thư mục và nguồn local theo catalog. Kiểm tra báo lỗi nếu thiếu thư mục, ví dụ `hardware/pcb_v1/` trong worktree chỉ có file Git. [Yêu cầu đầu vào của trình kiểm](scripts/README.md) · [Nguồn local](references/README.md)

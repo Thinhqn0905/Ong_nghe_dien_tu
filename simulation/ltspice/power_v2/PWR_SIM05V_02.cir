@@ -1,0 +1,11 @@
+PWR_SIM05V_02 - Cam J6 vao tu chua nap (MODEL_SIM)
+VJ6 vin 0 PWL(0 0 100u 0 {100u+TRISE} {VIN} 5m {VIN})
+VSTEP step 0 0
+.include j6_5v_behavioral.inc
+.tran 0 5m 0 2u uic
+.meas TRAN input_peak MAX (-I(VJ6)) FROM 0 TO 5m
+.meas TRAN capacitor_peak MAX (I(C4)+I(C5)+I(C9)+I(C10)) FROM 0 TO 5m
+.meas TRAN input_charge INTEG (-I(VJ6)) FROM 0 TO 5m
+.meas TRAN rail_min MIN V(ana) FROM 4m TO 5m
+.meas TRAN rail_max MAX V(ana) FROM 0 TO 5m
+.end

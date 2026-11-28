@@ -1,0 +1,27 @@
+[
+  {
+    "filename": "ICS-40730_DS-000139.pdf",
+    "revision": "DS-000139 Rev 1.1, 2020-05-19",
+    "url": "https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf",
+    "verified_bytes_url": "https://assets.sourcengine.com/datasheets/355ffe10-ca6d-4fc7-b390-b6b4c8afe707.pdf",
+    "accessed_utc": "2026-11-28T17:26:08Z",
+    "sha256": "143849018450b060f9802537fad51d7d1f385ae3d4d08aeb8a39be5b6dfeaf84",
+    "locations": "p. 3 Table 1, p. 7 Fig. 3, pp. 8–9 Single-Ended Operation and Fig. 7"
+  },
+  {
+    "filename": "PCM1808_SLES177B.pdf",
+    "revision": "SLES177B, 2015-08",
+    "url": "https://www.ti.com/lit/ds/symlink/pcm1808.pdf",
+    "accessed_utc": "2026-11-28T17:25:22Z",
+    "sha256": "4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547",
+    "locations": "pp. 4–6 §§6.3, 6.5; pp. 14–16 Tables 1–3; pp. 18–19 Fig. 26"
+  },
+  {
+    "filename": "MCP6022_DS20001685F.pdf",
+    "revision": "DS20001685F",
+    "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf",
+    "accessed_utc": "2026-11-28T17:25:23Z",
+    "sha256": "628caaef3fbc5d8a00edb0cccbd612ca2a24b15a27b2446b78fc7906cd061738",
+    "locations": "pp. 3–4 §1 Electrical Characteristics; p. 8 Fig. 2-8"
+  }
+]

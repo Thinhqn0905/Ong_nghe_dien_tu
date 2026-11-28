@@ -1,3 +1,20 @@
+# A/B hai cartridge V2 trên phantom · G1–G4
+
+Áp dụng [bench package](../hardware/breadboard/README.md) và [phiếu đo](../hardware/breadboard/phieu_do.md). Chờ G0, xác minh điện độc lập và reference dải thấp. Dùng FT-801 nguyên bản ở mode diaphragm, đánh dấu vị trí/góc, gá lực đo được, đỡ adapter và dây riêng. Ghi tiếng ồn nền, nhiệt độ, drive, reference (MPN, dải, calibration, vị trí và bất định), lịch sử mẫu, nguồn và revision phần mềm. Chỉ thử trên phantom khi đang nối USB hoặc thiết bị lab.
+
+| Gate | Thao tác | Kết quả cần lưu |
+|---|---|---|
+| G1 | Chốt lực và vị trí trước khi A/B. Kiểm reference khả dụng tới 20 Hz và lặp lại ở L30. Kiểm lỗ/thử kín bằng nắp giả ngoài PCB, đo rò âm khi lắp và kiểm uốn/kéo dây. Dùng tee ngoài bịt hoặc lỗ hở chuẩn để kiểm độ nhạy phép phát hiện rò | Ảnh/vạch độ ngập, trace reference và đối chứng, số đo lực/hình học. Bản ghi từng lần tháo lắp. Reference không đủ dải → đánh dấu điểm thiếu. Chỉ báo relative repeatability có điều kiện |
+| G2 | Kín: so hai cartridge với ống 15/30/60 mm cùng lô và mỗi điều kiện ≥3 lần tháo/lắp nếu khả thi. Luân phiên AB/BA trong từng block, tái kiểm lỗ/kín và reference mỗi lần, tắt nguồn khi đổi. Tone 20/30/40/60/100/500/1000/2000 Hz. Lưu 100 Hz cùng mỗi lượt. Đo nhiễu/overload với gain 1×/10×/20×/40× khi topology cho phép. Chốt gain và đo lại gain thực cho từng tần số | Raw độ phân giải gốc + PCM16, đáp tuyến relative tại 100 Hz, transfer tuyệt đối nếu reference đã hiệu chuẩn, năng lượng 20–60 Hz, độ phân tán và bất định. Ghi khác biệt cavity và độ dày PCB. Phân tích theo cả cụm |
+| G3 | Phát S1/S2 và chu kỳ phổi từ nguồn tổng hợp hoặc recording có quyền dùng. Từng cartridge thu ON/OFF cùng khung thời lượng/gain. Đo thêm ca không chạm và ca cọ dây/đổi lực có thao tác lặp lại. Dùng chung cấu hình DSP tim 20–500 Hz/phổi 50–2000 Hz | Raw + PCM16 + DSP WAV, SNR từng band, độ lặp đặc trưng, clipping, số sample rơi, mức handling/noise input-referred nếu hiệu chuẩn được. Lưu file stimulus/hash và giấy phép |
+| G4 | Cân nhắc đáp tuyến/độ lặp, headroom, noise, ease-of-use, công suất, khả năng mua ICS-40730 và dung sai lắp | Ghi cấu hình đề nghị, mẫu bằng chứng, trade-off và blocker. Thiếu đo → PENDING_HARDWARE, phần cần procurement → PENDING_PROCUREMENT |
+
+Khi có reference RMS `R(f)` và gain điện tử `G(f)` đã hiệu chuẩn cùng thang tham chiếu, lấy `H(f) = RMS_output(f)/(G(f) × R(f))`, với thang output quy đổi theo đường thu từng nhánh. Với INMP441, raw FS dùng thang chung đã xác minh, đường gain nội mic thuộc đáp ứng cần đo. Nhánh analog quy đổi PCM sang volt tại ADC bằng điện áp kích đã đo, chia gain AFE đã kiểm. Muốn so tuyệt đối giữa hai nhánh cần thêm hiệu chuẩn acoustic về đơn vị chung (ví dụ đo từng nhánh bằng cùng coupler đã định chuẩn). Giữ đường cong `20 log10[H(f)/H(100 Hz)]` riêng cho mỗi nhánh để đọc roll-off và báo chênh theo cặp. Reference thiếu, drift, clipping, quá gần nền hoặc mất mẫu thì ghi nguyên nhân/tệp, bỏ khỏi phép suy luận tương ứng. Gộp bất định reference/gain/độ lặp và sai khác hình học khi báo chênh. Chênh trong bất định là chưa phân biệt được. Mốc digital −12 dB so với 100 Hz là checkpoint PROVISIONAL từ V1. Đích analog cải thiện 20–60 Hz sau hiệu chuẩn, chưa đặt mức thắng cố định.
+
+Tính SNR band bằng `10 log10[(P_ON − P_OFF)/P_OFF]` với cùng filter, thời lượng, gain và `P_ON > P_OFF > 0`. Khi sai điều kiện, ghi BLOCKED cho phép ước lượng và giữ raw. So hình dạng và năng lượng qua các lượt, dùng cùng thang và cùng pipeline. Giữ lỗi và metadata calibration trong run, không ghi đè.
+
+---
+
 ﻿# Thử âm adapter V1 trên phantom · T04–T07
 
 Dùng [protocol r1](phantom_protocol_t04_t07.md) cho chuẩn nguồn, thao tác đo, phân tích, bất định và G2. T07 r1 mô tả cửa rò trên thân OpenSCAD. Với V1 FreeCAD, đặt cửa rò thử trên tee ngoài. Giữ đầu nghe, màng, shaft và mối nối PVC nguyên bản trong toàn bộ phép so. Tình trạng **BLOCKED** cho đến khi có mẫu, phantom, reference và T01–T03 hợp lệ.

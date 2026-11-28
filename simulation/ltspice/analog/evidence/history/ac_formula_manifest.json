@@ -1,0 +1,2657 @@
+{
+  "run_id": "20261128T173022Z_ANA_SIM_system_final",
+  "test_id": "ANA_SIM01-07",
+  "evidence_level": "MODEL_SIM",
+  "started_utc": "2026-11-28T17:30:22.591395+00:00",
+  "command": [
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "simulation/python/afe/run.py",
+    "--label",
+    "system_final"
+  ],
+  "baseline_commit": "4d4ab228670fd5f9d9f0939013f9f76e0811011b",
+  "tools": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "2.0.2",
+    "scipy": "1.15.3",
+    "ltspice": "LTspice 24.0.12 for Windows"
+  },
+  "opamp_model": "behavioral",
+  "assumptions": [
+    "Mic LF 20 Hz first-order not a measured response",
+    "ADC is loading+clip model; HPF applied in Python budget only",
+    "ADC noise PSD proxy not specified at Fs16k",
+    "No switching regulator model; ripple is injected at 5 V"
+  ],
+  "limitations": [
+    "No transistor-level ADC, RF/EMI, bench, acoustic validation, process corners or credible THD"
+  ],
+  "inputs": [
+    {
+      "path": "datasheets/ICS-40730_DS-000139_Rev1.1.pdf",
+      "revision": "DS-000139 / 1.1",
+      "urls": [
+        "https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-03/DS-000139-ICS-40730-v1.1.pdf?VersionId=IVQKr8vz7woyQPI5EBsWrZWWRALQNIAC",
+        "https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf"
+      ],
+      "attempts": [],
+      "status": "SOURCE_REPORTED",
+      "sha256": "184cb0761955eb8d676e963d21ebd7a20c1078461f04607d67f4c6924145b901",
+      "pages": 15,
+      "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ICS-40730_DS-000139_Rev1.1.pdf",
+      "accessed_utc": "2026-11-28",
+      "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    },
+    {
+      "path": "datasheets/AN-1165_Rev1.0.pdf",
+      "revision": "AN-1165 / 1.0",
+      "urls": [
+        "https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-03/AN-1165%20%E2%80%93%20Op%20Amps%20for%20MEMS%20Microphone%20Preamp%20Circuits.pdf?VersionId=kIrX2XKkBnGl5CFvqF5u5npSKUgx.U_x",
+        "https://invensense.tdk.com/wp-content/uploads/2015/02/Op-Amps-for-MEMS-Microphone-Preamp-Circuits.pdf"
+      ],
+      "attempts": [],
+      "status": "SOURCE_REPORTED",
+      "sha256": "2d7734b495b4d37144cb34940d9a89225e42ab263356fa676662ca748b80f672",
+      "pages": 9,
+      "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\AN-1165_Rev1.0.pdf",
+      "accessed_utc": "2026-11-28",
+      "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    },
+    {
+      "path": "datasheets/PCM1808_SLES177B.pdf",
+      "revision": "SLES177B",
+      "urls": [
+        "https://www.ti.com/lit/ds/symlink/pcm1808.pdf"
+      ],
+      "attempts": [],
+      "status": "SOURCE_REPORTED",
+      "sha256": "4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547",
+      "pages": 32,
+      "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\PCM1808_SLES177B.pdf",
+      "accessed_utc": "2026-11-28",
+      "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    },
+    {
+      "path": "datasheets/PCM186x_SLAS831D.pdf",
+      "revision": "SLAS831D",
+      "urls": [
+        "https://www.ti.com/lit/ds/symlink/pcm1860.pdf",
+        "https://www.ti.com/lit/ds/symlink/pcm1861.pdf"
+      ],
+      "attempts": [],
+      "status": "SOURCE_REPORTED",
+      "sha256": "c42b9dfac5d8a4f684edc45edc8a3b2b82d3e26ea352f1e019044ed8aad4ab50",
+      "pages": 145,
+      "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\PCM186x_SLAS831D.pdf",
+      "accessed_utc": "2026-11-28",
+      "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    },
+    {
+      "path": "datasheets/MCP6022_DS20001685F.pdf",
+      "revision": "DS20001685F",
+      "urls": [
+        "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf"
+      ],
+      "attempts": [],
+      "status": "SOURCE_REPORTED",
+      "sha256": "628caaef3fbc5d8a00edb0cccbd612ca2a24b15a27b2446b78fc7906cd061738",
+      "pages": 55,
+      "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\MCP6022_DS20001685F.pdf",
+      "accessed_utc": "2026-11-28",
+      "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    },
+    {
+      "path": "MCP6021_MM_B_Microchip.zip",
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6021_MM_B.zip",
+      "revision": "B (27-Aug-06, Level 1.17)",
+      "status": "SOURCE_REPORTED",
+      "sha256": "3b4ea5202ef12a5d546f99b8d79d05d32e9faac10bda24225b104f1b72928e44",
+      "member": "MCP6021.txt",
+      "member_sha256": "363ec7efc5a3e6c640b2f9dfedc2de4c810b250a403fa3a4f3c0e7c872e4439e",
+      "subckt": ".SUBCKT MCP6021 1 2 3 4 5",
+      "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\vendor_models\\MCP6021_MM_B_Microchip.zip",
+      "accessed_utc": "2026-11-28",
+      "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w1-afe\\simulation\\python\\afe\\run.py",
+      "sha256": "01030ebcc88bdd60b2f1734369db916a0521fca2a55a647c633125be265e529c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w1-afe\\simulation\\ltspice\\analog\\a1.cir",
+      "sha256": "5f3d2a96dd0595b8e2be3789af54f84311d330e8f892e5b70aa243b8f5cf4350"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w1-afe\\docs\\v2\\afe\\sources.json",
+      "sha256": "21c49ac5b8c945a79ac2bae9eb4766c859e1d6e42b8b4f019abd1ab3593d496b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w1-afe\\simulation\\ltspice\\tools\\run.py",
+      "sha256": "6e74d8b84b040498cfb01d06fcbc7991cd0e55e14679209ebb3d8ea35be7e1ef"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\w1-afe\\simulation\\ltspice\\analog\\opamp_assumed.lib",
+      "sha256": "15c0a810cbb145f05d727a255cfa83ed02b233a6e239a18151072c61b21b4d82"
+    }
+  ],
+  "outcome": "FAIL",
+  "ltspice_commands": [
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_001.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_002.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_003.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_004.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_005.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_006.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_007.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_008.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_009.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_010.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_011.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_012.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_013.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_014.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_015.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_016.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_017.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_018.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_019.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_020.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_021.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_022.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_023.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_024.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_025.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_026.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_027.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_028.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_029.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_030.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_031.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_032.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_033.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_034.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_035.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_036.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_037.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_038.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_039.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_040.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_041.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_042.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_043.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_044.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_045.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_046.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_047.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_048.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_049.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_050.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_051.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_052.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_053.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_054.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_055.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_056.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_057.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_058.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_059.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_060.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_061.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_062.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_063.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_064.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_065.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_066.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_067.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_068.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_069.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_070.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_071.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_072.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_073.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_074.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_075.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_076.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_077.cir"
+    ],
+    [
+      "D:\\Subject_ProjectClass\\AnalogDesign\\LTspice.exe",
+      "-b",
+      "-ascii",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_078.cir"
+    ]
+  ],
+  "budget": {
+    "lf20_relative100_db": -0.021467006476850292,
+    "corner_lf_worst_db": -0.25695013859765226,
+    "adc_fullscale_vrms": 1.0606601717798212,
+    "input_pole_hz": 0.7221317224082803,
+    "adc_coupling_pole_hz_approx": 1.203713077385383,
+    "adc_internal_hpf_hz": 0.304,
+    "aa_unloaded_hz": 159154.94309189534,
+    "startup_reset_s": 0.00025,
+    "startup_valid_s": 0.56,
+    "fade20_s": 2.4,
+    "assumed_discard_s": 3.5,
+    "clipping_rows": 80
+  },
+  "finished_utc": "2026-11-28T17:31:40.976029+00:00",
+  "outputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\a2_matching.csv",
+      "sha256": "0624e2dc9d437c42cec88a8775805509c1fa298bd31b21ffd083b53c9d34651b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01.png",
+      "sha256": "80e601ef85bb2b2fcd8e2d81ba87082ca5f3ab2f86f3af0e313d0df9520dd060"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_001.cir",
+      "sha256": "050f52c299006d29e747e2abb67910cd2eca0d1e711569a55c978e01219b0527"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_001.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_001.csv",
+      "sha256": "0f28aff1241ae3b201a9ff95886f4889d298ecd89da4cb45d51807e183fa3ca8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_001.log",
+      "sha256": "c70aa3f7c8497c3d7cbf6539a6d2fb600727dd42253bc6cac63d716a4e959c02"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_001.op.raw",
+      "sha256": "287f4633c1972ee9021c49d67181c353d91d0c1f5543ebb35b0c865bdcc217e0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_001.raw",
+      "sha256": "3f282b0b9cb9783428a376d6b7a8c27e8e02b4ff120ac49a63fc7cbbf7995431"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_002.cir",
+      "sha256": "2b18eb96fe3946c2f3bfd535af2fdb24460c5695a6a6c88558c9912ff5510d09"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_002.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_002.csv",
+      "sha256": "1d5ad48113922a20003cc37ba93dbe8cfd41d5f81274c5440fefc4873b06a526"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_002.log",
+      "sha256": "750963f892b74231cddbfd3e3510a11a06117180c49b926bbfc5dba9ee412935"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_002.op.raw",
+      "sha256": "cc778b198da51ce09dbc2002c0c4f1fbe0efde9dd6f932c8364f598bea90a4fa"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_002.raw",
+      "sha256": "ffc13f9bc550dccd83598b499117ef091ea9956d1a9f0ce0d7fc470645371654"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_003.cir",
+      "sha256": "2f3d9488b6035dd2efe20bed6e18df5adca2551c48e4f3347a90568a5664b7d2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_003.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_003.csv",
+      "sha256": "a57706fc470d3765ecdff2c6edc8c70d333acbecaca88d01a3d1dbc3741d95c2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_003.log",
+      "sha256": "4a7f00ac26b0a8f4d743101169cc10bbf5eb8cbe554816cd665f7c7e96f95811"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_003.op.raw",
+      "sha256": "a1528103cb0dfc8af1bd98eeb8c3e397743d040d942d6a028d6f29fae2b72458"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM01_003.raw",
+      "sha256": "9a7bb50ef4744219747726454cf409a2790c3a42213d4ddfa4bd6b5c3cfb8d96"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02.png",
+      "sha256": "0509489b32610bbf7585677b40f1503d6b3eadbef6e7c3d7ad3d31ec57f3ec0b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_004.cir",
+      "sha256": "dc3e40ccc6fec1c23984f0d50710bb70d5572a9d4854603f7987a04a8e529d97"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_004.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_004.csv",
+      "sha256": "6ed6b8416a5d8829bb54fe1feda561d6ebbd7147798cb9958a8362eefa5b98cd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_004.log",
+      "sha256": "7c6ab27ec2a6ec5893738a4ecd9d714f42fde76cd9aa5df884861bea2bff3519"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_004.op.raw",
+      "sha256": "da8dea2494168603760b86dc1668a9f2a29f8fdebea65f27e5ad70b68f348b8a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_004.raw",
+      "sha256": "ba2613f7b7ecc351a5a186571410b507e383292ca6a619de58eabba907197911"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_005.cir",
+      "sha256": "b7c3d2a8e361fb80679822c90ef3020ab799a8ebdcb2c9b4b0879d3f851ee934"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_005.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_005.csv",
+      "sha256": "534b0ec9dbd20d41ded3b33acbdb9795ed86c19b85bc1455b88f28017775cb38"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_005.log",
+      "sha256": "0f10e4374ead6287fc827054845fac5e8928fbc7681cf98548ff2e70472a9f1c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_005.op.raw",
+      "sha256": "4de23bb12d22793d728ceb5a44986ca611cf37b5cc784a89adcd9866bf62ff5f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_005.raw",
+      "sha256": "e63bc2af928da780a28fa6c678c1f6f0f73fab1ccf94096d5a4f90875d8acfda"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_006.cir",
+      "sha256": "24a82c655c63eb47ef65ed933c851349f85cfa7f893d1b8a9f05f0f5b0562957"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_006.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_006.csv",
+      "sha256": "54ac8e1259f90de189ece51ab948de285f945f773964d57b24ce696e25502fda"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_006.log",
+      "sha256": "dc5f47932c13d1e17238ad3017647c68533ab202e69f207578e58a40743916af"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_006.op.raw",
+      "sha256": "127ce69267fef634f530cb3460f416567479d1333ea692551497299a5be90b5a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_006.raw",
+      "sha256": "b6644690a344790c6d3f4d8f97d188cebd91c95848203798f3c3e912e7e47bc2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_007.cir",
+      "sha256": "ace078f43c9b33a79b439c680b97d5f963f597467a055b4a1a1b2f56bf74bb22"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_007.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_007.csv",
+      "sha256": "e94bd2012ef0756f5ef923acacf2307c7be5225c76a0e1f36ed2bbafaa0b1b6a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_007.log",
+      "sha256": "3e096777582d877c4ce4cd2f4f9e0b9303586b1ba7c0414df55024aa0cc3df94"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_007.op.raw",
+      "sha256": "3a96a67e903ada142e4b97e04cc10101136f85f4c9f817eb54b37ef75a54ba70"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM02_007.raw",
+      "sha256": "6eaeb6eba902ec076e2d01123683c122f484ca814a147ac1dc1a2855a9ec3cbf"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03.png",
+      "sha256": "1b40ee73819da6ecb1ba2dd217733561a8dfab5f48ea4bc2932ece4721808a7d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_008.cir",
+      "sha256": "cb9e3e5a1deb9a16020bfd990073317a6eaea0f3a4ec1255ee6464db7e8653f6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_008.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_008.csv",
+      "sha256": "b1c60d610a8401a10f2e5b4194cb981b14a61d45b3a770fbb34907d0b55a4c7d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_008.log",
+      "sha256": "66e0bd443dc0a292282880cbe439950fbffcfc02087597a2e762deb92d1649c5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_008.op.raw",
+      "sha256": "98be0a26efe811ad31507f588165adcee617fe6db8f677b42d9b46a8fe78aaa2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_008.raw",
+      "sha256": "0d2e9eef3bbafb9a9396c00401943861950d3572bbe0a06b7a85458cefb92a28"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_009.cir",
+      "sha256": "550f99c276551aaef31d2f7ca0a4afb86f7e23cb764cc2d05b1d795174eacd70"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_009.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_009.csv",
+      "sha256": "7e4b4359c3e8f606f3292863dc53398457afc517e25aa3767d80d3932bd296b1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_009.log",
+      "sha256": "d2fb8b4cdfda059cf6b8db1167d7c54f1c6276b68e588cbafee7b9da509ec1f4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_009.op.raw",
+      "sha256": "fdd02af7f8c98a87e232e12900ea912aaf3ed8f5946c05ab84944b4a767552fc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_009.raw",
+      "sha256": "3e67fb695efab004f108a8b1b1a9360cc8240d3e5b7fe74d11ac82feef791942"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_010.cir",
+      "sha256": "b67b7361eddb2d3b8f95f6e25b234d9983d27b41dd69004821b9c2c69ce3f694"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_010.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_010.csv",
+      "sha256": "784ccd4baffb4c7e44034398d635712f164ff27b0d0db670d709ef49204f3f46"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_010.log",
+      "sha256": "d2fb8b4cdfda059cf6b8db1167d7c54f1c6276b68e588cbafee7b9da509ec1f4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_010.op.raw",
+      "sha256": "de349f6632c7da5b3b1f9f21313ff0660d1a81e9f2bf7c4f18a799c1338ef4b7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM03_010.raw",
+      "sha256": "139244a1b8adde5f83e70ba7293c1a7e7edab676798d6742ab6256055deefd89"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04.png",
+      "sha256": "f0a4d82b18b2dbe2d3e6a1f4a7559bf67aadccab388941eec3a52f61844f73b6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_011.cir",
+      "sha256": "0e1d8a7f9339dcde457ff26b8d3012ff00d7c62dc86424f555f9a7ff01b8de58"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_011.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_011.csv",
+      "sha256": "bd42495aae55ad19c2b4437bd4fd69046e07afea5b1d7868933e67ef17fcf8dc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_011.log",
+      "sha256": "204ffacab1cec50f81402eab4b91f1fde32677be6131538bf843d72bf864fcff"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_011.op.raw",
+      "sha256": "9422289506de5fceb66ea1d837969d2cb4e3353f6fa5efdc9c05966a6eef4564"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_011.raw",
+      "sha256": "73d970ed1617fd996d956335ae3d5fe9c34c45dbc3d7e59a15765a50763522a7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_012.cir",
+      "sha256": "277fbeac786ded9a0db025a773287ff521c1b7fe005da6b6be06075c7d06e908"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_012.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_012.csv",
+      "sha256": "a72535829c75e91088aab5005341244cadebf35be6a4d1ae32681af6839e434a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_012.log",
+      "sha256": "b2d89b257f9cf3782704c56333057bde217129b0c7f82385da84d68eddc3f39f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_012.op.raw",
+      "sha256": "036db07005114acfcb8861517ae32e72b7bf462f6810252795b2790735d5755d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_012.raw",
+      "sha256": "d5022809c88ef3b174534c07d031e8fbc27a481201290b45b2b3a5d1c62db85c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_013.cir",
+      "sha256": "4f5964208ec2c2f73cc2c23c3cfa4df392d8754bed477b2e228715de36e8a70e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_013.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_013.csv",
+      "sha256": "c9013ad9b6312df56d163c34cea32a849e14d96a9e5ccba5dd3ec944eeeff7fa"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_013.log",
+      "sha256": "b2d89b257f9cf3782704c56333057bde217129b0c7f82385da84d68eddc3f39f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_013.op.raw",
+      "sha256": "036db07005114acfcb8861517ae32e72b7bf462f6810252795b2790735d5755d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_013.raw",
+      "sha256": "53d58309fa690dda316099d2adedfb43105098c6aedd7b1627bd944f7c86c6a1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_014.cir",
+      "sha256": "03a5b3a9db6399c41a49a6d397a5a6acf41222b1bd53d7416cdb8ca7eea1b6c6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_014.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_014.csv",
+      "sha256": "78add5549db4e6b41b41b7a5854bb3310927f5da9e76b2552fc9117b47b17993"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_014.log",
+      "sha256": "5cb6bcbb1af3af67715748f5c65abd6c91ba3c467de0d691327a8c50e687a21b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_014.op.raw",
+      "sha256": "e6e71348cc3e342617d35401c2a5a33b3d809f46d7ad7baab7deea3b460d5093"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_014.raw",
+      "sha256": "c891ee232c0a35b45df237ec7f992802eebecfdcb6574495c3960dacec6887d7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_015.cir",
+      "sha256": "e37964357e6852cd0cdd3edfaa5481788ee144d2821778883d2be72914810229"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_015.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_015.csv",
+      "sha256": "61ed87701537cb8586493dcaaec6cdb4a5c0f5a53345cd65f5ff00e359c87488"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_015.log",
+      "sha256": "96a90bc8deb8a6a6e496725219887622aac16d0926f7efabdcb883755687a7ac"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_015.op.raw",
+      "sha256": "a21a62ea88f2a8b4d99e536fea991d82df6aa3006d6b389d78f92a019e9632d2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_015.raw",
+      "sha256": "7e155ad484e9f77c2549d91b40bd55332483addbd361706b2cedd2e86e43e63d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_016.cir",
+      "sha256": "76007a1296574d31e16e21795169e4aed68e8f736902c152f77512129da189d8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_016.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_016.csv",
+      "sha256": "997ec8a4c501ac5d0780f61fba7e0ce6ae89a08e36ceeaac1e5551a0e74c6f40"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_016.log",
+      "sha256": "96a90bc8deb8a6a6e496725219887622aac16d0926f7efabdcb883755687a7ac"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_016.op.raw",
+      "sha256": "a21a62ea88f2a8b4d99e536fea991d82df6aa3006d6b389d78f92a019e9632d2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_016.raw",
+      "sha256": "608304a59aba2a07cb5a460a03148f199c28f9885b27aa039feefd1680fe7baf"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_017.cir",
+      "sha256": "646a1e1d147b391ec7286f2dab856811c80c6dd49f354f8b5a8a7cfe60308e1a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_017.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_017.csv",
+      "sha256": "2aee291ff504a4d2ba23c2cf4a0be1a5e119b5998dfd750189082b616f8d916f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_017.log",
+      "sha256": "b04ff4733057ea0916bb3654f525ff33e5446486d28e083f1ea5b6c45bf62986"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_017.op.raw",
+      "sha256": "34876185ec8037928019634323307f0f60219348a00a225d238df52ba292daa5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_017.raw",
+      "sha256": "8eee816f731801a44de207a57661abbbbd0356be8ef63760c5b3e0f57c4aab43"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_018.cir",
+      "sha256": "697db1de5a74d93be1428ace4c7898c91343c398cd01463784d1a3982f31ce7d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_018.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_018.csv",
+      "sha256": "4e93fb55a3e73214110cc01f036d54b0c09b9fa03b2f669f0897b2ab05dcf321"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_018.log",
+      "sha256": "b6d85fcb9ed33f4522509c3a7087044f4f4f8448cbb4026d0226fcdc175de572"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_018.op.raw",
+      "sha256": "49768c484f856510ae7171b682c8eacda5ecfc96cccb3e3bb412390e565f0d1a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_018.raw",
+      "sha256": "722cd859fb9edde9a3b3e24993999e374cf93ac8f5506f5162ba7c6546372e6b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_019.cir",
+      "sha256": "f07f4fc1f06674aca3181e61f0204619b7e989d3e99a8f4061304e766c88392f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_019.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_019.csv",
+      "sha256": "620686d1ad5b9e79374589ec10df65db3ee698b0dba2574c3237996bb0627b69"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_019.log",
+      "sha256": "2bbde7ff56535c83fd240a267f6d74f10b26364a57d0d0ef483aed199e8e0b31"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_019.op.raw",
+      "sha256": "4aeb093bbea58f4ccfb2ce2b75e217b60115940fd9c92928f8f54066b282b2ef"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_019.raw",
+      "sha256": "bbd36304e57f6b07f74ec10b2bc3fdd911c8e85506bc5116d70da614b7b3ff9b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_020.cir",
+      "sha256": "4451a12bdd4a49efa5d9a88e8bab4be6c14c87facc5b97752294a194481fe571"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_020.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_020.csv",
+      "sha256": "086231aa0c928c60fff443cbe49ca2fdfbfe6fcaa7794369f351496307f6fcd6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_020.log",
+      "sha256": "31cfac220d6edfa6f686abbf7620acfff7699051ceb5f689e472a9f82688601c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_020.op.raw",
+      "sha256": "0774c143e211e348e4906e43d47d107c9ed328ae3b9262c7b8dc17742e8c2862"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_020.raw",
+      "sha256": "5a2a1e144abe439d96785e7128187af33224d7823dc963848859d3f6c5493a69"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_021.cir",
+      "sha256": "a29e42e4318e95cbb208fb3adac56bbc2855eeedb6494963b52c1b1ac1ab16f9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_021.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_021.csv",
+      "sha256": "d8a442e142c100f08c8c1558ef46c63927b03aa83c6d044a387b495f957358fc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_021.log",
+      "sha256": "e9a1115486b6f8382f5002fe2a8c7fc957d219925948fbd75a69942e8477f899"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_021.op.raw",
+      "sha256": "955725eb5994aa6e71fedbe8814ffafcf1396f6706008a7110e991567dd7cfed"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_021.raw",
+      "sha256": "a7b00e853ad6fae980ebb3b946a9808b2c84a8e1c0716d1514fc5e29a6582a4a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_022.cir",
+      "sha256": "fb894a398a641c8b4abd82c7fc761e5e84388e643212cfbeee6539e4b219831c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_022.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_022.csv",
+      "sha256": "085ae0e1ae1c71eb54a39752fc8f5790ea04a800a21bbb640016b6c92c61bc34"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_022.log",
+      "sha256": "e9a1115486b6f8382f5002fe2a8c7fc957d219925948fbd75a69942e8477f899"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_022.op.raw",
+      "sha256": "955725eb5994aa6e71fedbe8814ffafcf1396f6706008a7110e991567dd7cfed"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_022.raw",
+      "sha256": "89087c761ac312099b79676a908ef7ec51fcb6a8f4300af807e5474d444d1bad"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_023.cir",
+      "sha256": "1545218add70490ee1a5974f76a65b23cbf7549fecf54bda235882b662bb4205"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_023.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_023.csv",
+      "sha256": "32f4ebc3d22a3920b69b4939ed336b40eb0294638b6f6e5145263fd583c17e78"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_023.log",
+      "sha256": "ad0ea8adcc0da7cc6e36e755eb48aa6f5006823530d15f20dacd2919dd77b9ea"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_023.op.raw",
+      "sha256": "d13a5d6f83806b5c3389d0992d6675192f3fffd23e6770cad12ff8963a0e98eb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_023.raw",
+      "sha256": "1cbf9f9920e90a1bd41e14fa3bb8e843d875c58814b995bb8fe480b581f1bb4e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_024.cir",
+      "sha256": "f25dcc723ac9c2f5b0b8de895c39e713b6fd769b891db3b6f33411e5d579ed4b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_024.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_024.csv",
+      "sha256": "a59f66b12ccb8aeb13ba8234ad8af5ae786312fc11b362c71d9ff956abae0216"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_024.log",
+      "sha256": "1ecbcd35c2f7e6af3cadbc68822e95f9e1c7bdf0fbcefdcc2aa04864d7f72d20"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_024.op.raw",
+      "sha256": "25189efbb44f75475dbea79b6e5c5b2288eaa6773e75205e4bf2a58286274f82"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_024.raw",
+      "sha256": "f95345842810f797b3a81a1fd3aba29177cd12f28a905e857a490262aeb7e964"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_025.cir",
+      "sha256": "a5015959a2ec9022b82ec552683a72b940e4a4b20c967eeb1582d65bc99c82e1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_025.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_025.csv",
+      "sha256": "bcec581c18c0e68580f1a9062ae32ff76d2d8b87ff5f839bb35f006069700972"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_025.log",
+      "sha256": "28217a46a27b429c51b39b5840e94d9430f321b5de4a74501f0d583412abe1c9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_025.op.raw",
+      "sha256": "25189efbb44f75475dbea79b6e5c5b2288eaa6773e75205e4bf2a58286274f82"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_025.raw",
+      "sha256": "148959430f91e120cd537585535e12d1012a5fd7d09d0e6faafd4dabf4a71bdb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_026.cir",
+      "sha256": "8771c9f2647ac198c5b5ab90754fc7c0c3d32312300e0050f09c2ffde44715bb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_026.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_026.csv",
+      "sha256": "69b61f669a01423593a2aa9badf34d9444bcd0c3a0613ccc213c83b872c130ee"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_026.log",
+      "sha256": "8132a4153aaf08165f2e7f73c276728936793593351adcd66ab0508e829aa293"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_026.op.raw",
+      "sha256": "d1587c856ebfad9f0e93d3af67e198901ca06938b889d2a20001790f73dc0983"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_026.raw",
+      "sha256": "616aadffcfa31757dafdee01ea0cab6d2f41b41ecfca884882e15b72e86d0895"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_027.cir",
+      "sha256": "79df990c352df76f022e823eed7c5ddc5d40e1feeace795b5781ef2e1d4e2c5d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_027.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_027.csv",
+      "sha256": "190d24ed1eb8c9e53a960071973c81dd5f6d29820cd5ae7c83e6049d960bffe0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_027.log",
+      "sha256": "afda54f20f99cbcd3a576b5916c566376005a393ea825be065e16e359f43849f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_027.op.raw",
+      "sha256": "ff9cb89c51f536f7fee541e7c77c972df06282aeb623934f07772ebf43c6aefa"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_027.raw",
+      "sha256": "4da6cb70f9f81ce4da5ae462fb56b45a4cfee73e6480980593553e4bbc3921b1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_028.cir",
+      "sha256": "7e7bd599c0f29881479fc86ea7a7d3312b7bc218cd34bcb16283fb8aeb851b75"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_028.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_028.csv",
+      "sha256": "4d7d5fbe868b9d0b550f5f3adf5a2645fe3ca54a57f700362a5d3a2efadf0144"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_028.log",
+      "sha256": "23d884684f1beaeba038ab44d3e9ee4cae687256254a478475c08fbc7c64fda7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_028.op.raw",
+      "sha256": "ff9cb89c51f536f7fee541e7c77c972df06282aeb623934f07772ebf43c6aefa"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_028.raw",
+      "sha256": "dfe29cb67a356a062416003ba625d15209b7b6bdb1b5fc7d64c8c8fd13a70ab7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_029.cir",
+      "sha256": "b851f7c886fc8467ef8d2576ca3d2cf957259e3b25ab8310bcadec8619eefd0b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_029.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_029.csv",
+      "sha256": "7c151ae7891cf4d019fb2e0423a82d3bb36d0cdcd9418d88fede9f6cb6295a5a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_029.log",
+      "sha256": "0aca20757475e919a5d28473bb1f0b9403b94f02b9665cd6c0908b5b013a0d00"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_029.op.raw",
+      "sha256": "e5a2c1622a0b6928011900729f25a47c034f11ad3edf34f391e80101e4cb7e7c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_029.raw",
+      "sha256": "c13ec3d9c3f02d957fc075d6a20ae6fc4d17243ccc6ca3fd259c37568553a222"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_030.cir",
+      "sha256": "c0d2572b51570e303006114503bd1b234c7360244947c862935552e954b72be3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_030.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_030.csv",
+      "sha256": "a8f1d7c229ccbe39986d3bc31d54563eac7e60df9687baf57a4b3b271244440b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_030.log",
+      "sha256": "b8dfeabc0e81af9319da603b857f3cae8a46cf14398bbd52a9a3ac723228e904"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_030.op.raw",
+      "sha256": "ab241e827a5b2818c34d7ed3de1015018862aa21b03d9415cc770a8c4f9ab2dc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_030.raw",
+      "sha256": "b2cd4da03224ce34ca3aa1b1607019069b29c77355a141a7a598eb774f65f34c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_031.cir",
+      "sha256": "bb2b6f18015f3297bd3f24a7e9795957a6f9a967ffe4a507189a94f05e30ca3a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_031.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_031.csv",
+      "sha256": "4956c246fd7b0e595cee739df0641774028442241df1ca02d3524506054fe56a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_031.log",
+      "sha256": "af05542b2ddefe73e8b907fe7f7f46e5457972176d748f4ccf132fb66c20f77a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_031.op.raw",
+      "sha256": "ab241e827a5b2818c34d7ed3de1015018862aa21b03d9415cc770a8c4f9ab2dc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_031.raw",
+      "sha256": "41496b4eed93fdc8af5ab0ad81e1ef8669b6286aeed36b04a63b1e35c89ac4f7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_032.cir",
+      "sha256": "72cd58bb83630b0bb184628bec1bf4195092b53963c717f045f76eb00dff8185"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_032.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_032.csv",
+      "sha256": "b8eb96a16477494dab5563e13eb0bd424b15e79b6d49e169a70ef9e62130a924"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_032.log",
+      "sha256": "2608e73cb7d61be24bd92fbf7bbd1f48ba136baf760b06a35168489eed405aaa"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_032.op.raw",
+      "sha256": "455854badcde88fe1b41d98a52daa403158d99a3c1671d76238a5f899390fab7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_032.raw",
+      "sha256": "10c8d6999fc89edf2821ca933a8972aa7577285a0c5a1e0ad201d8bab8519012"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_033.cir",
+      "sha256": "b488b853e58ad7bc42f14f3a6a078bd99c7ab4dde515cc1e1b4b3d077c0a628f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_033.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_033.csv",
+      "sha256": "2cdf5b6fb52bcd0fd09b66c5ac3fa42f7292c7b010b0887999d1e7edf8b9b8ee"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_033.log",
+      "sha256": "b7c59fb70ddeca71f5522a481509bb9bab59d0541ddf1af7805b9520f8978e27"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_033.op.raw",
+      "sha256": "8578b6fabd1198bf327ea308feede589108a17a61d032008ead99773dded8c7f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_033.raw",
+      "sha256": "b6eea770777f7d2ae09326fabb2056abd568e9b266d74cae1315961e9abab4c0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_034.cir",
+      "sha256": "8e967164b0804fb6536b518133e3cf1b36a37f2382cc0b939a94a86aa3d97ac8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_034.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_034.csv",
+      "sha256": "a811d34135fc714a1a202344d6051ca7170289064686380c4990d80eea8d853c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_034.log",
+      "sha256": "7fdf266e81bd591da0cb6b0ddd30af2658e93358f8cdf76d74ba489fdf92be15"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_034.op.raw",
+      "sha256": "8578b6fabd1198bf327ea308feede589108a17a61d032008ead99773dded8c7f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_034.raw",
+      "sha256": "4843ba0acdf24622c4200469d1984269b31eb37f8bba0b9293bacd007cec3022"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_035.cir",
+      "sha256": "d28ac6c042d68d0357066b587a88a9af42b38e9832a4b91b458d93fc2007cfe2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_035.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_035.csv",
+      "sha256": "1133d502f54d2c226a1b0aedf849298df2dff3df0aa76ebfccc24cb3e3447758"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_035.log",
+      "sha256": "00436209fd5a784b2b3dc09fdffbb015415f68c34598fd4edb1c10f87645652c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_035.op.raw",
+      "sha256": "a355d340ac0d114a809595b7fe0ae7a0fc1fce4e85134d64e5c15d87852aee13"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_035.raw",
+      "sha256": "e9868d711a1a717beb976a975be7bfd39e572babff03aa33eda32d8cf9cb5411"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_036.cir",
+      "sha256": "c8340f4c83086fc34692d6c991dc23734bcc78a695df1131c6ebfd192f8084fb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_036.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_036.csv",
+      "sha256": "cbceabe5fab986dcdfc5617815173ce2cd042457429de189bdab82e86887b7b1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_036.log",
+      "sha256": "92592c7f0eba19d69dd7b0cc8365ebf5b565febd67f12921ad2ab70bff042ff2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_036.op.raw",
+      "sha256": "13edb70fa60e14e2ad7b88fe8ca66222960b911ab8c5db908273bb1d8d876334"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_036.raw",
+      "sha256": "d56add690e892ead0584bd38ef18ab3596457c168d38860714b703c7a9741f05"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_037.cir",
+      "sha256": "af8d7dd4d0c3b1eef8d925ee61982450736c87918cd4e9f8d4fe3d3f6b7cc9ed"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_037.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_037.csv",
+      "sha256": "2569adc8b2532f1856e1084278e321b9131d8828f6ba264a54fd6bd5d6828db7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_037.log",
+      "sha256": "7f7dbe38cde339638b2d397523b486c1d1040bbbbbf9c1256adadff6589acbfb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_037.op.raw",
+      "sha256": "13edb70fa60e14e2ad7b88fe8ca66222960b911ab8c5db908273bb1d8d876334"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_037.raw",
+      "sha256": "103c7bb37e8f53668d64896d7bee3412e4b48d4745dd71997d00685d42081336"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_038.cir",
+      "sha256": "21903b1aaf493efdd76c6653620a1f7e949de024cc7404f0cba63d42a8148e94"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_038.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_038.csv",
+      "sha256": "c47a76468d36d9d72688c72188a74b6ef56d53df5b6f1dc4feac45bdefe285fc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_038.log",
+      "sha256": "b892dd1590c8752a8f5988f6f759cd7c8bd60d7200a4c34509b23530e15a652b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_038.op.raw",
+      "sha256": "e47b5b1e6eb2080b445861af5e0d47d356557ec996e2de6c471adfe5d09f03a0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_038.raw",
+      "sha256": "8dee8905a0351cb08075427e54ebd2e4a4a3a4eb73c218776567d87e58e0e930"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_039.cir",
+      "sha256": "a390ab45575b2912d8783b7d68cba073ed7ba6c35cc70a38afd196ee1843b926"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_039.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_039.csv",
+      "sha256": "871fa24027c72cec9373593693fb647d249afbb7afe17e192a024368e35b3f76"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_039.log",
+      "sha256": "0b2da9b412e457df8c83780ff4687ff11f8055cdedc08c0ef72a2f4f2fb683f6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_039.op.raw",
+      "sha256": "0d2eda7cf765a0609970f9b63f38969b26c200e07688ffefc913fb3f24720536"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_039.raw",
+      "sha256": "e9a75a2b2f4d4d76d504f5fed5edf2e1a75b0a5a3fbdbe7c96d31767c1b2bde8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_040.cir",
+      "sha256": "641c6a3fb42dd35b0104b363d4744b87baa266728f9c1a217eb38c56c7eec6b8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_040.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_040.csv",
+      "sha256": "568909c13218132a98628454754d53a8d9e292545ce391785e7f7f4ef7584290"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_040.log",
+      "sha256": "2a5ecbce77ad2a1763dbd5268deb73fc6bdeaeff8a79774fc67e9c73be4179eb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_040.op.raw",
+      "sha256": "bcef079994964b9ca3abde4de2e2518cefce51035f2966e78ab4646dff9fca54"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_040.raw",
+      "sha256": "945dcd547a9c2c620a5053acd39a34603abe19bbe18f25d607dcda4f8b4409a0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_041.cir",
+      "sha256": "6632633a83386d04bba9ecaef99ccd16cf8870144414a85ac7cf6b70cf294522"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_041.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_041.csv",
+      "sha256": "3f401fc6888192e02d980255e1b2719c3a11d1420fe30ace1d5e38bd71fc1cb5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_041.log",
+      "sha256": "39cd7f6be2107d1e841ee731b5366c92aa5cf3c8061af56f0e243435aebd722e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_041.op.raw",
+      "sha256": "bcef079994964b9ca3abde4de2e2518cefce51035f2966e78ab4646dff9fca54"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_041.raw",
+      "sha256": "81ab02d290d939c9070f1ba6eee27e283f2c713fb9af292589c20c01f591422b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_042.cir",
+      "sha256": "adbcfbf46e943aa6c3afdd5ee665152e418192333f9efa1c3efac8d0a3106e6f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_042.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_042.csv",
+      "sha256": "fb8f12a4d2092c2826f5d285e8ef5603cc20c2404cf7c4e0e8da25b2ac5d478d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_042.log",
+      "sha256": "cb112ea370ee9c6901936e39808d84a73fd8575852da83a86eba30f224a9cee8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_042.op.raw",
+      "sha256": "be43cdf645d7f99693659f3f008a3d5afad99a0cc6b8218362d4124f9d0e3cf4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_042.raw",
+      "sha256": "aec024e0719a5ed3497e7d0cc8994d18bc298662c512155531fbd4034b3cc6f2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_043.cir",
+      "sha256": "1558b302b439520438753358064204a5c1d074780f5e213d35e4cad968b2d961"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_043.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_043.csv",
+      "sha256": "f5ac97a1d63fef5e0f236bdaa07aef642b7c35c91b48e2db06f253693bbe38b2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_043.log",
+      "sha256": "f8c8ececa33091c9b4ebacaad592cc04de3fc378b671534044000e93f6e82bfd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_043.op.raw",
+      "sha256": "fba1570e72fdebf33ed810b246ef1109d72b9622d5d060d703c67ae989f96a37"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_043.raw",
+      "sha256": "65b298523a0801839e6b7ebafd5d6a7b519db7e7a7e8ea4f4707a339d8f63156"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_044.cir",
+      "sha256": "0fdbb592f4ae1992abc5c9d99aaeeb2e90d8c16d1ab53687ba2bea3a7ace310e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_044.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_044.csv",
+      "sha256": "5b04cc7f6ddaddd851e994ee42a35c12c7ea45b30e74ea720e710aa9b75fe028"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_044.log",
+      "sha256": "04f4228cd89bb04a1bf4a15356d30b81614f3c94ff0a0351fe82207eb768eff5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_044.op.raw",
+      "sha256": "d0b72d01ba23d9dacb057f2002bc5d0891ce9e9012d484fde3ba787a90551d8a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_044.raw",
+      "sha256": "170adedd3346a8ed3d363ad3afe98fde06694027b85f4d225b9611d5acda0bc5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_045.cir",
+      "sha256": "fd1fcdc32f6fbe18959fa3fbb36b388f0cd9735c0b2da56a6903bfd3638db0b7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_045.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_045.csv",
+      "sha256": "3bd7413365a4d4963744b12e7ec7c2348c28899bd94b45b6489a28358038cbfb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_045.log",
+      "sha256": "6ee573f3b19ea7d317975f544407f0e413b0796e0e915c0922bc30696b35b66b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_045.op.raw",
+      "sha256": "e5b207961f1264c34b4e9b809d21cf4e8e146d099b4614b7511fe2677aef5f22"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_045.raw",
+      "sha256": "ff4b144b90712d8a0f13d778986944bb7020a9669cea670cad9b2f912c536287"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_046.cir",
+      "sha256": "3274fad5ba9d08ac9827655d0c8eed69dea3510a15c2f23241ce0f0732e73a51"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_046.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_046.csv",
+      "sha256": "b46d26976afb9014445796a73e00feaaf723149e4c6c5b8e0af79624df4a1006"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_046.log",
+      "sha256": "c5da8f1626fec6d7ca821e029fced023d58f8626558a0a07bf44ebc3eb3fbec1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_046.op.raw",
+      "sha256": "a8d3abad46825ca5e7b08c32cb9ee7191bf2e957e207a3ee301323771e76c53e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_046.raw",
+      "sha256": "2c5c8267bdbbabec9fe36f4a3027829479fdb7c5e71df7a19b9f4c910073ad09"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_047.cir",
+      "sha256": "84181548bcef166727d3ffb6af483414d97b06274e4ff040023f057655ba3173"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_047.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_047.csv",
+      "sha256": "62c38167053b8ac0709c754ff8a1c30c23c7037242d0e75c639d88bdfef7515b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_047.log",
+      "sha256": "6cb115c0628a5bcea8bb21ad321201bcfc63db742c5722664422bde32add9273"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_047.op.raw",
+      "sha256": "40350522225ab7a579c2180675aa4696d89f23042bd754cfbc7da31161ee922d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_047.raw",
+      "sha256": "5f9a5511abfef75fc4e4132346b997d5c4a8086d320d12eb709bb57a4b6e02f7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_048.cir",
+      "sha256": "ab9fe19c6fb3490fd0957a7b19dbaefe729a3a021515503cbcd38ba7326295bd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_048.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_048.csv",
+      "sha256": "8700653d320811c95b237fcc1f6a13589668e713897b8c6599787b5bc2075a27"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_048.log",
+      "sha256": "501e6b2ae503b91525d57b8312875f2f55ce680ed23296172efae4f5bab9e02e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_048.op.raw",
+      "sha256": "fbada2d9e5c5bbee5533c2815b77fba8768b9501ad055db361e6d713c33dc463"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM04_048.raw",
+      "sha256": "eabef33836fd9c8536e562d5471d658d3ad0cf3cbb68658899de7c755d7988d6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05.png",
+      "sha256": "329bd09438c3dd0bab7e81ad0505d1abd917edfc983a2b30db3b88b31663fb0f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_049.cir",
+      "sha256": "da0866c2893054b29f05a502a77933ceb67b57ec64ca998d0f6940057937b92f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_049.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_049.csv",
+      "sha256": "e1f4fd5d55cc17fb909f85b8321119f3ebfaf1c8f49f79c4a114a9044c84dd44"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_049.log",
+      "sha256": "840f0c6d162cc8df1f529a284a4b324e13293b741acce4d5214a6421606951a5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_049.op.raw",
+      "sha256": "da2c6f884b9d1962b2535a738730b2acbabf9ca02e1b43844059e29832e27592"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_049.raw",
+      "sha256": "20f8844a0f8defc68da8b8cccaeb9b9f778c7b4dc0397fca9792965b33007ae3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_050.cir",
+      "sha256": "250760d649d9dd2a76e4001ffccb0c5b3d859cb568c85363bb2b2320aada076d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_050.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_050.csv",
+      "sha256": "c3e755769e171ea6fc3bec219a8a019e22ba7ab370f6e14c4af70ff5b313d2a5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_050.log",
+      "sha256": "0443337fc3910b960af6a08692346621e7bce0baf9dbf856e2d2420f53418e69"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_050.op.raw",
+      "sha256": "84285ce3a7476754544a6161550026f53c318b6f19f543f5bb12194173fd04a6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_050.raw",
+      "sha256": "b87fda715edd924b5f9ec0d3bf97b114a3f26dca43084628046700d29ecc54b1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_051.cir",
+      "sha256": "5ea09f1b812de1ba0581771107e45f01bbafbee4c9f2c081aa8617f1b55d1651"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_051.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_051.csv",
+      "sha256": "cca6cfab9cac0454c3116b3a236e39b461c22c88244f8549080e84c949309d74"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_051.log",
+      "sha256": "0443337fc3910b960af6a08692346621e7bce0baf9dbf856e2d2420f53418e69"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_051.op.raw",
+      "sha256": "6cf8d92a52c95f101ba71589250aa00c3aef1ab143b587f12bbd1d23d9aaf996"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_051.raw",
+      "sha256": "cfd277db7807957593c98e0f338f3045afa81a402dd0b531e681fc4dc44e1f4d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_052.cir",
+      "sha256": "60909ee2991fe810ba310e9fce61339e189f7545522173338de3301b05d45b42"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_052.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_052.csv",
+      "sha256": "cf22ec8dc04cf5a70938f13ede7067c3eb5d0669de39e4a1bda276a6e2634f67"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_052.log",
+      "sha256": "a0fca41e00a531c7f9c36d9b74cb9d7cd961bf2acf31c9b47f9588361c6ed7eb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_052.op.raw",
+      "sha256": "0096ab8506aaa4e2838c6cb767485adf3dc0a1eeb8db585b36f0565ef7836bdb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_052.raw",
+      "sha256": "5e7da508ab1b4790eed60e706ddcdf5e26eb1a6486a5dfb242fa70b4d62746fb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_053.cir",
+      "sha256": "8ceb0b7f9ade778788785706421c14489ac36ce0fddf32fcb43768defa8fd19c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_053.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_053.csv",
+      "sha256": "e1f4fd5d55cc17fb909f85b8321119f3ebfaf1c8f49f79c4a114a9044c84dd44"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_053.log",
+      "sha256": "bd7fb36ed375c42076ddd45eab2e5d14bce129c126572a1f0f8ee806c86d901a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_053.op.raw",
+      "sha256": "19885b463a111e6ba8b24693902b65851b04752a851ef95f67047dbe913949b2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_053.raw",
+      "sha256": "3844b254b1c148ba224e234f30a81a98916bc9de8f1a48b787cc2d3e938c1548"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_054.cir",
+      "sha256": "ab4eda9c73f3376d69393d796376adf29f4097316b6d1419e168635b482f73a1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_054.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_054.csv",
+      "sha256": "c3e755769e171ea6fc3bec219a8a019e22ba7ab370f6e14c4af70ff5b313d2a5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_054.log",
+      "sha256": "be7a49f5f53221f155d90abd3a120a1eb73c92375892a678f8e74e1079cecf80"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_054.op.raw",
+      "sha256": "aa067b411309df135f0e8cb0925b0c5b9566baa2dd77bb851553cc1dfeca5b1d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_054.raw",
+      "sha256": "0e1a541d0f39f6b7accf44bdae13d8e548b60a44052e48f0a4e538a748010322"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_055.cir",
+      "sha256": "0ce2bab6e178c309036fe4621779605d6cbce55ff83576bb9e70b747b9595e56"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_055.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_055.csv",
+      "sha256": "cca6cfab9cac0454c3116b3a236e39b461c22c88244f8549080e84c949309d74"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_055.log",
+      "sha256": "7fcb963a2b1d77ef468a827413489611743e4ed41ff7007d93685cfbd34a60e1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_055.op.raw",
+      "sha256": "1438209d6514cf74ed9e1843c999236f535a7af69dbfb647994a5af60420bf38"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_055.raw",
+      "sha256": "f6a3acb94cf71cd4228d8456409808ff7c7cae865e5714ccea19203b71208cbd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_056.cir",
+      "sha256": "f2c02867c452e0ac3dfac2750a9e429f41fe754059554fda7201c03e5967ba58"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_056.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_056.csv",
+      "sha256": "cf22ec8dc04cf5a70938f13ede7067c3eb5d0669de39e4a1bda276a6e2634f67"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_056.log",
+      "sha256": "17cbaea6d0755848a7ee8e2753be433cebfe5a7549a119a0d764afc55b62d6ef"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_056.op.raw",
+      "sha256": "62a23028413bf6743e0526f29a3b22a1411a3fb129a0e770b2a542a68796d8d8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_056.raw",
+      "sha256": "03fd9cd289dcb6ecd0e80301cf1cbdce277fc87bc345ae1e1e0478e379ceeed3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_057.cir",
+      "sha256": "e59e9a44466c52796fb2f0ec806ff319e734222cb3f089deaa94802616eb41f5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_057.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_057.csv",
+      "sha256": "e1f4fd5d55cc17fb909f85b8321119f3ebfaf1c8f49f79c4a114a9044c84dd44"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_057.log",
+      "sha256": "26dd00ece8778a6d31d82e38e3aee4ce6ac1762fa070d0ae733fd828633b2a16"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_057.op.raw",
+      "sha256": "2fd0c2800cbce1708d830ed95ae5b8a420639ceb3e927fefd0d08c28d9fe23d7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_057.raw",
+      "sha256": "ab405b979ad2d390c66f5de0fbaf163217549c54c65a9b464ffd523664c2afbb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_058.cir",
+      "sha256": "300aad5961fedf57ff6501628a087a42964ed25dcd88d4ad175aae4fb8bf949e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_058.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_058.csv",
+      "sha256": "c3e755769e171ea6fc3bec219a8a019e22ba7ab370f6e14c4af70ff5b313d2a5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_058.log",
+      "sha256": "26dd00ece8778a6d31d82e38e3aee4ce6ac1762fa070d0ae733fd828633b2a16"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_058.op.raw",
+      "sha256": "92c76abd203c2e5f0f1a8f0b7ebcdfc92ef688047ed75c05c515ca943ca172b7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_058.raw",
+      "sha256": "b3d220139f984d2cf6d0988b16c8e0b63ea7a866446ef70d7e4cf689bfa0accb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_059.cir",
+      "sha256": "3772d15bdc30a21d94d4efbb46847f0420c29ec888f1918ffca41fcbe70bc241"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_059.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_059.csv",
+      "sha256": "cca6cfab9cac0454c3116b3a236e39b461c22c88244f8549080e84c949309d74"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_059.log",
+      "sha256": "1f25bffabb7ed4e03749e00f0311a5a9391f4204432dc0386d4ac2e26e30a537"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_059.op.raw",
+      "sha256": "2e1c0919f9e1ea215f4a7ce7557ec17aa45d25a3adfb6af91be91552ad907e15"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_059.raw",
+      "sha256": "7a5bbe2a8305db9b0a3a29543e61ab895fa8403f7e74972c35b4701415b7507f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_060.cir",
+      "sha256": "aef136844c03438ffff0534a842c91ee4bf3372ecdc0c5f328bf2dfd5e60fedd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_060.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_060.csv",
+      "sha256": "cf22ec8dc04cf5a70938f13ede7067c3eb5d0669de39e4a1bda276a6e2634f67"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_060.log",
+      "sha256": "57556c802ae0c75f5698afe7d62e1e023ba9fd62e8f42ccd191ed2878fa88ef4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_060.op.raw",
+      "sha256": "24ead69a33422ae0f984cb051b9f5ccdb86b034dfcaf53191c89df9d451a1346"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM05_060.raw",
+      "sha256": "43b6eb7a49dbb5cc9f9ef120cd76b7ee6ec7a3ee1ed36718c7118b9ed92ab809"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06.png",
+      "sha256": "a745dcf6d9ce2321c56dde6a87ef57dd480a255235b876cd93a56d6b8061dc68"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_061.cir",
+      "sha256": "5d756095d87935206d8bebc4a6eceb321ea739f514e92f0c4453a01098b936e7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_061.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_061.csv",
+      "sha256": "077bcc36fd1121140aab01c2e695717aa1cf88e8b799b0ae89c3cdf8a2e9a5a7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_061.log",
+      "sha256": "1057bd924d07a16b474f39dbb9a1a0452b0fa289354272887700c945f3389bc1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_061.op.raw",
+      "sha256": "48178b4aa4dbb01a8824d5325d4d2b80c70d3b185cb0027f70e1cc1a0fac8fab"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_061.raw",
+      "sha256": "d4527ded61d46cb8757da845ef1b88bf7c10e40333b631e1c11a51da359f4641"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_062.cir",
+      "sha256": "8edbed47280b40a5e18f1ba3c1ac2b7bec6e6efb503f85752284772c9a587f3b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_062.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_062.csv",
+      "sha256": "22b0116e01fc01bd4ef3328984d512d29c3d1be99bcb5f78a01a3ba5743f234b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_062.log",
+      "sha256": "ba644261517c76d0b332e144bcc336d2e52668c842dff6f43bcd51ea52123a7a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_062.op.raw",
+      "sha256": "40f66e6eec0d1ba699a36a21c5c05d315a157ed567e427af40589a91b0bd6f0b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_062.raw",
+      "sha256": "39afcd3337a848af9712430f30c2019daa717914ff4218c8442a5ce0660ca3dc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_063.cir",
+      "sha256": "127107f49041d3a07bc5f27aa7ef22ff474cbc580d688f146232d77ce9fea93f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_063.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_063.csv",
+      "sha256": "0dc1953a3b47dca0eb4fa34f322572769aaf2613f89f314960fe501523bd2050"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_063.log",
+      "sha256": "2732e1cdeb1f22192fb5fdd134b4e4ff52f72c38c0a2774b8edd72ca747bdebd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_063.op.raw",
+      "sha256": "d906db22fe1fc8eb9069ad64f0d3100309a3e12d47d385827bbba8c4ffa19fd9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_063.raw",
+      "sha256": "d7b56be444a414ff4e66c413d6d47374fef493b784cf9dd5dfd002bed260a66d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_064.cir",
+      "sha256": "1e150232ffe6f8745c3b29963d359b42a82129e6844142758e23132288db106c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_064.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_064.csv",
+      "sha256": "eb2a8b34f411611a9d62ff21ee7da4cc6eb9cb5a2433595d113747be207107b6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_064.log",
+      "sha256": "7953dd6c7d1abeb9cdb233f4fd1d152e7dafc855dd65dec2d784899a2fd8c55c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_064.op.raw",
+      "sha256": "84a829433d567ad69750e4dc1f2969eac8d482c2ea5ba2464fb3b795705cad47"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_064.raw",
+      "sha256": "f7ea33832b7177c4bb7ec68d088fd9c2514638296a2a144215e775ffe66f1452"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_065.cir",
+      "sha256": "51cf9e6e5fb89d84163932e2a7e3d323937e70a61e2ff208539904000b99dd65"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_065.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_065.csv",
+      "sha256": "e7c0cc70025ba25c63add8c1fb052fdb3fa6a0a76b041af2517969723b01323a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_065.log",
+      "sha256": "2a68da0e5e76b43ead3cb9abb5edba0c86884407dad00eab349d65ba0a61728e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_065.op.raw",
+      "sha256": "ec987d140da635b693b9a6c95e7ce1d7651c411922b829148622e670a205c3af"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_065.raw",
+      "sha256": "37da64254969eb72d27b0858fff2ad2d3ce7cf85555db6e527278ebbd63e044f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_066.cir",
+      "sha256": "0cbb1c9db9c4ca521a016c361d9759eeba64745f8a6e93725fee28f16e4cbc86"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_066.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_066.csv",
+      "sha256": "b1ebe3f43090efcb11b3a64182aa2f84f5f7bb956b6530085d1b7b5be0cb0c18"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_066.log",
+      "sha256": "542643db4bf3a98cc6e146c9f6ef63addb4b4af0fa0157bbff29ee043c2d7618"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_066.op.raw",
+      "sha256": "8a5132387b3c0fefddcd9244f24c579564df10d5c3334fb6de269ca8c105fa95"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_066.raw",
+      "sha256": "bdef3610a991fcc190a924cc2ec3ddda17bfd82ddfb3b1ca433acf6f093e6247"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_067.cir",
+      "sha256": "1ed7a714321ef4530075fcfbeebe3a33475432d1d6548facb7b20aa4176cd941"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_067.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_067.csv",
+      "sha256": "04d602c70a72c208d5a37e7c86b399c76cfd12f8fd95b4c4f6d26c7f0f6221e2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_067.log",
+      "sha256": "6d0cea7e081e76beac9e21b9f8918a994a1688da4a18f17d5b51acf51128ef8b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_067.op.raw",
+      "sha256": "dfe964e8e43b32e369e68b25baa15f643daccfff38b951eb97954b0043a7f1df"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_067.raw",
+      "sha256": "5d8a6045ba2cfe7f4d369af4c2a17b614929108e8166016fc40d0e7def001f5c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_068.cir",
+      "sha256": "34189677ee60240318baaa67445b927ee0784a730cc0954f9d8bea6249b519a3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_068.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_068.csv",
+      "sha256": "eb2c2dd9f7b06d8464177f9c6693811d4584d8c60e294a997784d2354dfdaffe"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_068.log",
+      "sha256": "03ddd2546e6e4885b255114aa1ae84a24f47d104afe3d0759dea5bf8b4e6395b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_068.op.raw",
+      "sha256": "6fd7ed2f05cdfdbf09a2a076a6834e29a603c1333dbec263883d6d651b0ff340"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_068.raw",
+      "sha256": "a604463cf2b93571f99ae71088ceda08d49863cfb3b4e35e336d7bca70c581c3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_069.cir",
+      "sha256": "b33165aeafd4896cb31d6bb71bec9636c53991d80a847137bec17dc263f6992c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_069.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_069.csv",
+      "sha256": "5de6cc0ca2b7b85e328c5803638f801e86576db455516a203dc9b1b00e2d95d2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_069.log",
+      "sha256": "d94bda3fa912ba3fc47d2c017347afbe5e7adb8037dbd9fc2b466636a18e3d08"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_069.op.raw",
+      "sha256": "3f3718dfdf2fd428870f7235f6d724b88e0798b3f229ec5ecd22d99e2f1e4454"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_069.raw",
+      "sha256": "b7a5ff2989fe5e4720ddd8300ce0481f1f46646dc789dcc9b3d695cf978e2032"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_070.cir",
+      "sha256": "931a85a29c155ec5b6508fa71007bf78b1ae252b4c4edb9d3425bcf5b2f729c3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_070.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_070.csv",
+      "sha256": "a5620d13f5e94a8a5b3ea160e1c6228a5eaf3f428050ada25c8b75dd0f54e363"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_070.log",
+      "sha256": "23b401bc47d95d01870aaa0c1b9ddf37282e107930ff68aac7aa0bb179a0d7d0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_070.op.raw",
+      "sha256": "a4a1643db59127b42cf41c13b7aebc7a9d4c1ea436d103d3f4342038c670fca1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM06_070.raw",
+      "sha256": "5a732cb8167faa99eb1563cf144e3d4a5854cdb23a0987db32eef6a536b160f5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07.png",
+      "sha256": "9e57db3be0ad9d619b9b409032fc699eef069c2240cd4954bd8a8143708e66db"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_071.cir",
+      "sha256": "ff75885810ae27f2dc30b61e1b4ff3b6ea8d0910f7cb8fa02eb0648b7126bba5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_071.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_071.csv",
+      "sha256": "a2105c0e3c0164026366b775b67ada81efa2d528ecde4e40523ec89b447de87a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_071.log",
+      "sha256": "7ea024f7758c1f5a6d392fff1cdaf91d4877dd823b519b4064b5e3e5f18faafd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_071.op.raw",
+      "sha256": "a4a1643db59127b42cf41c13b7aebc7a9d4c1ea436d103d3f4342038c670fca1"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_071.raw",
+      "sha256": "17106db9ebb5a89cc27993a1c815317d8cb5b5aa18c309feb62d2f07a80b6bcc"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_071_adc24.csv",
+      "sha256": "0cec887b4712a87bd0959fa5303b89b51b29af3945525fde7bda92db56893fd8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_071_timing.json",
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_072.cir",
+      "sha256": "51a1c008fe1da338dc0b02a2916e175ac73fed6fff533f2473f08503300e7a3f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_072.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_072.csv",
+      "sha256": "7593913f69bd81669038c5e3d4ac957437f8aec3c98d01d22fb342e8badf8e43"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_072.log",
+      "sha256": "6fd19232de1659aa1c6031e7298a030d2a0c37d7c59cbc72e6a6c6aa9b018bd9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_072.op.raw",
+      "sha256": "cc25cc5444c09c07ab3ee232aaeea58072304b85156c3686a77dc8f1da426bf3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_072.raw",
+      "sha256": "f9faa14da29b1cea1673e8edc967d1f092d2bf18585c5aebc7b4ef59b44cdfd0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_072_adc24.csv",
+      "sha256": "f4234714d0cf6da4d943c95e4a404a27d23d90bb36306e6896266d3a79dfb86b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_072_timing.json",
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_073.cir",
+      "sha256": "ee33cd69a80b11d9ceada19232e73691a3f03131d681f3cf26b14c842e3e6e72"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_073.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_073.csv",
+      "sha256": "e4ed8d2970f4049ceafde36abbb6aaecf901f533fe81a071dea836ce272393f8"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_073.log",
+      "sha256": "5f8fbeea2b032f457b98b3e6beb5b459c3968a109c6e8021a06993f843b664fe"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_073.op.raw",
+      "sha256": "6a30d392ac8894fea0c5d9200d5e4876448b37de4dc454ff9ba765284af9101f"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_073.raw",
+      "sha256": "1b8d970716376d6444abb915f6268b5f0602dcdd0291fc5c31b9e80f4a127480"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_073_adc24.csv",
+      "sha256": "858cfcafbc77c712969144dfb0bbb625182ef2df99c0c01ae87d7909352e62a9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_073_timing.json",
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_074.cir",
+      "sha256": "70d1b1f71a3d45f05aa0e59504438f8a3773004275b624d1e327937b3d16c673"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_074.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_074.csv",
+      "sha256": "e8a50d2a64aa12abfbdb411b8aa91c786234bc536e31e0648011ae8b91d45de4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_074.log",
+      "sha256": "05651694033f8ff318ee939bba9e5449988ad5544a361c783869121ef2b39f04"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_074.op.raw",
+      "sha256": "6768ff515c2b047eca09e2fedb185f4d342af899a023c6f9592689788eba5dee"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_074.raw",
+      "sha256": "0313c0b34099e588be7682fed03c186c0ccc0e9d7531893b4c3803b9ac81357b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_074_adc24.csv",
+      "sha256": "13b7a23501871b0678d38d0933465d8d9e500ccf7078d56dbe899321877323b0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_074_timing.json",
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_075.cir",
+      "sha256": "295d301276ed61e178230e0028e0b69c436ba6cd0374372e45d9b57606e3d048"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_075.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_075.csv",
+      "sha256": "387209978ca246647641b19a49ca442abc160c90c3b23d2be3eb313e7a7fd190"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_075.log",
+      "sha256": "fdd93736b4ae53d2a615b9f2ecfd756278592b085afaf80f0d73ded4efc657c3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_075.op.raw",
+      "sha256": "be1876ddf52df839e5c1b46ae5e95b44307f839e3c7e70b3dca0b0f7ed740f40"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_075.raw",
+      "sha256": "2b4ce10a29afdf840fe538d3d35e745d0aa4166d40ee982e8bf909af15284d90"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_075_adc24.csv",
+      "sha256": "11baada5b150655eee71c409e5339d022c609500f273b902780bc0bbf6c20aa2"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_075_timing.json",
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_076.cir",
+      "sha256": "d1b3f8506c0fb3a737b8af05f2496e5b35de9e4c3462de1eb0d77bda2e013da9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_076.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_076.csv",
+      "sha256": "cb41688d7c77f90349018ec597cbc1c57f0d5fbb8bd64ad977349822f5b10a57"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_076.log",
+      "sha256": "349d4f2485d744f6d562fc65118163d59fd44f2514ca1691ef5d58424432a031"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_076.op.raw",
+      "sha256": "1ad2a1ae6a3a70f8f0fcfe73e21a6f378fb369df9eac3b78eec28fd7b8e74c43"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_076.raw",
+      "sha256": "c26e4b993fb5a54a8591fa2a9609a1c84b73868f5197f2b8570dae6a6133b64d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_076_adc24.csv",
+      "sha256": "6771f4928a9555cfc0a70484e759677689cc8ca74cebd20c4ab1be8bb0aa45e7"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_076_timing.json",
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_077.cir",
+      "sha256": "75dbc4e1216ef32bef7907dfdd82ca31d4c11a34179b67439e0aeca139a8779b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_077.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_077.csv",
+      "sha256": "a4d8de827af9dbcb9059e15b2679ecf55bdf55ee9c7f4ef5540de8d1812df0a9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_077.log",
+      "sha256": "0fc51d3769a3eb096b77254d1018530c65b8697e01b1db5e49296e7b4dcf30fd"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_077.op.raw",
+      "sha256": "4da5a65d1f4365d38c49a5ce01b7430e6da09caa3f34951c9302b75f2f828580"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_077.raw",
+      "sha256": "995447d34a7a2f6630b9f3de3c03aa72ebd18a9d0dffdfd6d36745afeb7f105b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_077_adc24.csv",
+      "sha256": "1ff88b69ef4b52e14f935f67d9204e909efd46bf673ab1a540f1ea1d2024a35a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_077_timing.json",
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_078.cir",
+      "sha256": "a32de727dd1cba99d9d1c3cae45d7a291c2eda86f15bb014d17be89ddd825160"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_078.console.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_078.csv",
+      "sha256": "189ff65c69726b2529d62863cb47aefe16c99aef6e4b66e6f1b6d9c370eff10c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_078.log",
+      "sha256": "bc50184cbe20f1ae7fc7658dcdb285f404fe804b4ee66b8b6441f4a33ce3e268"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_078.op.raw",
+      "sha256": "c920b2ba065b38b059e82a66254a1cd1d637ba9faad57448c3fdc57444e2cf2c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_078.raw",
+      "sha256": "94536244a927747991ac89d732b07fd7be93dd9a8117d4422c8754257bcce4e6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_078_adc24.csv",
+      "sha256": "e073de79e1652b36afd18a7f7fae903cc5663660c60d5935d043c558a2c0c2d3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\ANA_SIM07_078_timing.json",
+      "sha256": "16f8f1f42ac46b05120b30638f5c210a469b005bfa8b9705917ce8b305e93708"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\budget.png",
+      "sha256": "11008a50b84eac8fbd9d086a1d5d2266e8081cb404e53017c96c760c24b833e9"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\budget_summary.json",
+      "sha256": "b06bc03d26522e60112215b3f453e8d21cd7c73d96f44671187687f80de235da"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\cases.json",
+      "sha256": "4d99aaa97c4a2863b69a0bda8a45dbebf574d99d8b868e28b21d66f3c9abf4eb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\checks.csv",
+      "sha256": "9a5e642c77fa380ae042cbc0ad8b444bb0ffe9cb4e5f21094d0d6c135bc37274"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\coupling_corners.csv",
+      "sha256": "3630bd30adbbb09667287a2a2b35817196a9924670ec1bd61780698d02f952e6"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\headroom.csv",
+      "sha256": "8875e3f39814e849dfe39201521f1ce5a6850931451b12c3b1edeeeedffeb965"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\MCP6021.txt",
+      "sha256": "363ec7efc5a3e6c640b2f9dfedc2de4c810b250a403fa3a4f3c0e7c872e4439e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\metrics.csv",
+      "sha256": "081fb8a4a33402dedfda1cb5ecabd44d13d8fa89a9e0d14848a1854fd74f2daf"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\noise_budget.csv",
+      "sha256": "7aea684203caf1d52835c1333e448da5bdc1577b0c872d318f4a623246496ab0"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\opamp_assumed.lib",
+      "sha256": "15c0a810cbb145f05d727a255cfa83ed02b233a6e239a18151072c61b21b4d82"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\source\\a1.cir",
+      "sha256": "5f3d2a96dd0595b8e2be3789af54f84311d330e8f892e5b70aa243b8f5cf4350"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\source\\opamp_assumed.lib",
+      "sha256": "15c0a810cbb145f05d727a255cfa83ed02b233a6e239a18151072c61b21b4d82"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\source\\raw_reader.py",
+      "sha256": "6e74d8b84b040498cfb01d06fcbc7991cd0e55e14679209ebb3d8ea35be7e1ef"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\source\\run.py",
+      "sha256": "01030ebcc88bdd60b2f1734369db916a0521fca2a55a647c633125be265e529c"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\source\\sources.json",
+      "sha256": "21c49ac5b8c945a79ac2bae9eb4766c859e1d6e42b8b4f019abd1ab3593d496b"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T173022Z_ANA_SIM_system_final\\transfer.csv",
+      "sha256": "9d65bb15db6371efb04a20214e122f79c32578fe8587b0cefbcc34eae754c7bb"
+    }
+  ]
+}

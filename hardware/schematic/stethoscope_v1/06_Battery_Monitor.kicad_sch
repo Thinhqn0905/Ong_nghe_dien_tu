@@ -1,6 +1,6 @@
 (kicad_sch (version 20250114) (generator "codex")
   (uuid "dc1ec151-7ecc-5855-9cb8-518ca02e94d0") (paper "A3")
-  (title_block (title "Ống nghe điện tử V1 – 06_Battery_Monitor") (rev "PROVISIONAL")
+  (title_block (title "Ống nghe điện tử V2 – 06_Battery_Monitor") (rev "PROVISIONAL")
     (comment 1 "Schematic tham chiếu | Chuẩn bị review phần cứng"))
   (lib_symbols (symbol "Device:R"
 		(pin_numbers
@@ -578,6 +578,6 @@
 (symbol (lib_id "Stetho:GND_local") (at 191.7700 184.1500 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0702" (at 191.7700 184.1500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 191.7700 190.5000 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 191.7700 184.1500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 191.7700 184.1500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 191.7700 184.1500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 191.7700 184.1500 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "fe352bcd-4c5c-5579-9e51-7302b73891e9") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/dc1ec151-7ecc-5855-9cb8-518ca02e94d0" (reference "#PWR0702") (unit 1)))))
 (junction (at 191.7700 173.9900) (diameter 0) (color 0 0 0 0) (uuid "3b428d60-7034-54fa-8b01-c8e4aa04f861"))
 (polyline (pts (xy 44.4500 200.6600) (xy 356.8700 200.6600) (xy 356.8700 234.9500) (xy 44.4500 234.9500) (xy 44.4500 200.6600)) (stroke (width 0.254) (type default)) (fill (type none)) (uuid "a53b4bfe-1813-517c-abdc-435607d9b2c7"))
-(text "Đo nguồn sau SW1 | D32 | ESP32-S3-WROOM-1 tr. 12, GPIO1 / ADC1_CH0\nVADC = VBAT × 51/211. Tại VBAT = 5,5 V, biên R ±1% cho VADC tối đa ≈ 1,35 V.\nEspressif ADC: VADC ≤ 1,4 V trong 5 ms đầu sau khi EN đạt 0,75 × VDD ở mỗi lần khởi động.\nD31: < 4,0 V dừng thu; 4,0–4,1 V cảnh báo; > 4,1 V bình thường. D26: không tự thu lại.\nADC 6 dB, curve fitting; chờ ≥ 20 ms (tạm). T01/C07: kiểm settling, sai số và dòng chích." (at 49.5300 205.7400 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "87f90efd-9ef2-58b8-8337-2d60deab99f2"))
+(text "Đo nguồn sau SW1 | D32 | ESP32-S3-WROOM-1 tr. 12, GPIO1 / ADC1_CH0\nVADC = VBAT × 51/211. Tại VBAT = 5,5 V, biên R ±1% cho VADC tối đa ≈ 1,35 V.\nEspressif ADC: VADC ≤ 1,4 V trong 5 ms đầu sau khi EN đạt 0,75 × VDD ở mỗi lần khởi động.\nD31: < 4,0 V dừng thu; 4,0–4,1 V cảnh báo; > 4,1 V bình thường. D26: không tự thu lại.\nADC 6 dB, curve fitting; chờ 30 ms (D36, bound 117 mV). T01/C07: kiểm settling, sai số và dòng chích." (at 49.5300 205.7400 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "87f90efd-9ef2-58b8-8337-2d60deab99f2"))
   (embedded_fonts no)
 )

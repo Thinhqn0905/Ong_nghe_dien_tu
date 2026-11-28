@@ -1,8 +1,8 @@
 (kicad_sch (version 20250114) (generator "codex")
   (uuid "7bec816d-2ccc-52c7-a7e9-396a18617d02") (paper "A3")
-  (title_block (title "Ống nghe điện tử V1 – 03_ESP32_S3") (rev "PROVISIONAL")
+  (title_block (title "Ống nghe điện tử V2 – 03_ESP32_S3") (rev "PROVISIONAL")
     (comment 1 "Schematic tham chiếu | Chuẩn bị review phần cứng"))
-  (lib_symbols (symbol "RF_Module:ESP32-S3-WROOM-1"
+  (lib_symbols (symbol "Stetho:ESP32-S3-WROOM-1"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -228,8 +228,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 0 0)
-				(length 2.54)
+				(at -19.0500 0 0)
+				(length 6.3500)
 				(name "IO7"
 					(effects
 						(font
@@ -246,8 +246,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -20.32 0)
-				(length 2.54)
+				(at -19.0500 -20.32 0)
+				(length 6.3500)
 				(name "IO15"
 					(effects
 						(font
@@ -264,8 +264,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -22.86 0)
-				(length 2.54)
+				(at -19.0500 -22.86 0)
+				(length 6.3500)
 				(name "IO16"
 					(effects
 						(font
@@ -300,8 +300,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 15.24 180)
-				(length 2.54)
+				(at 19.0500 15.24 180)
+				(length 6.3500)
 				(name "IO18"
 					(effects
 						(font
@@ -374,8 +374,8 @@
 				(alternate "IO20" bidirectional line)
 			)
 			(pin bidirectional line
-				(at -15.24 10.16 0)
-				(length 2.54)
+				(at -19.0500 10.16 0)
+				(length 6.3500)
 				(name "IO3"
 					(effects
 						(font
@@ -392,8 +392,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -17.78 180)
-				(length 2.54)
+				(at 19.0500 -17.78 180)
+				(length 6.3500)
 				(name "IO46"
 					(effects
 						(font
@@ -410,8 +410,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -5.08 0)
-				(length 2.54)
+				(at -19.0500 -5.08 0)
+				(length 6.3500)
 				(name "IO9"
 					(effects
 						(font
@@ -428,8 +428,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -7.62 0)
-				(length 2.54)
+				(at -19.0500 -7.62 0)
+				(length 6.3500)
 				(name "IO10"
 					(effects
 						(font
@@ -446,8 +446,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -10.16 0)
-				(length 2.54)
+				(at -19.0500 -10.16 0)
+				(length 6.3500)
 				(name "IO11"
 					(effects
 						(font
@@ -464,8 +464,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -12.7 0)
-				(length 2.54)
+				(at -19.0500 -12.7 0)
+				(length 6.3500)
 				(name "IO12"
 					(effects
 						(font
@@ -482,8 +482,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -15.24 0)
-				(length 2.54)
+				(at -19.0500 -15.24 0)
+				(length 6.3500)
 				(name "IO13"
 					(effects
 						(font
@@ -500,8 +500,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -17.78 0)
-				(length 2.54)
+				(at -19.0500 -17.78 0)
+				(length 6.3500)
 				(name "IO14"
 					(effects
 						(font
@@ -518,8 +518,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 7.62 180)
-				(length 2.54)
+				(at 19.0500 7.62 180)
+				(length 6.3500)
 				(name "IO21"
 					(effects
 						(font
@@ -536,8 +536,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -20.32 180)
-				(length 2.54)
+				(at 19.0500 -20.32 180)
+				(length 6.3500)
 				(name "IO47"
 					(effects
 						(font
@@ -554,8 +554,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -22.86 180)
-				(length 2.54)
+				(at 19.0500 -22.86 180)
+				(length 6.3500)
 				(name "IO48"
 					(effects
 						(font
@@ -572,8 +572,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -15.24 180)
-				(length 2.54)
+				(at 19.0500 -15.24 180)
+				(length 6.3500)
 				(name "IO45"
 					(effects
 						(font
@@ -608,8 +608,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 5.08 180)
-				(length 2.54)
+				(at 19.0500 5.08 180)
+				(length 6.3500)
 				(name "IO35"
 					(effects
 						(font
@@ -626,8 +626,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 2.54 180)
-				(length 2.54)
+				(at 19.0500 2.54 180)
+				(length 6.3500)
 				(name "IO36"
 					(effects
 						(font
@@ -644,8 +644,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 0 180)
-				(length 2.54)
+				(at 19.0500 0 180)
+				(length 6.3500)
 				(name "IO37"
 					(effects
 						(font
@@ -662,8 +662,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -2.54 180)
-				(length 2.54)
+				(at 19.0500 -2.54 180)
+				(length 6.3500)
 				(name "IO38"
 					(effects
 						(font
@@ -680,8 +680,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -5.08 180)
-				(length 2.54)
+				(at 19.0500 -5.08 180)
+				(length 6.3500)
 				(name "IO39"
 					(effects
 						(font
@@ -698,8 +698,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -7.62 180)
-				(length 2.54)
+				(at 19.0500 -7.62 180)
+				(length 6.3500)
 				(name "IO40"
 					(effects
 						(font
@@ -716,8 +716,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -10.16 180)
-				(length 2.54)
+				(at 19.0500 -10.16 180)
+				(length 6.3500)
 				(name "IO41"
 					(effects
 						(font
@@ -734,8 +734,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 15.24 -12.7 180)
-				(length 2.54)
+				(at 19.0500 -12.7 180)
+				(length 6.3500)
 				(name "IO42"
 					(effects
 						(font
@@ -788,8 +788,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 12.7 0)
-				(length 2.54)
+				(at -19.0500 12.7 0)
+				(length 6.3500)
 				(name "IO2"
 					(effects
 						(font
@@ -1589,7 +1589,7 @@
           (stroke (width 0.254) (type default)) (fill (type background))))
       (symbol "UART1_2_1_1" (pin passive line (at -16.5100 3.8100 0) (length 5.08) (name "TX" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
 (pin passive line (at -16.5100 -3.8100 0) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))))
-  (symbol (lib_id "RF_Module:ESP32-S3-WROOM-1") (at 184.1500 129.5400 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "U1" (at 210.8200 93.9800 0) (effects (font (size 1.27 1.27)))) (property "Value" "ESP32-S3-WROOM-1-N8R8" (at 215.9000 97.7900 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "RF_Module:ESP32-S3-WROOM-1" (at 184.1500 129.5400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf" (at 184.1500 129.5400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "ESP32-S3-WROOM-1-N8R8" (at 184.1500 129.5400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 184.1500 129.5400 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "5a875545-0a71-547f-862c-6e7eeaa90393") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/7bec816d-2ccc-52c7-a7e9-396a18617d02" (reference "U1") (unit 1)))))
+  (symbol (lib_id "Stetho:ESP32-S3-WROOM-1") (at 184.1500 129.5400 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "U1" (at 210.8200 93.9800 0) (effects (font (size 1.27 1.27)))) (property "Value" "ESP32-S3-WROOM-1-N8R8" (at 215.9000 97.7900 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "RF_Module:ESP32-S3-WROOM-1" (at 184.1500 129.5400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf" (at 184.1500 129.5400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "ESP32-S3-WROOM-1-N8R8" (at 184.1500 129.5400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 184.1500 129.5400 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "5a875545-0a71-547f-862c-6e7eeaa90393") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/7bec816d-2ccc-52c7-a7e9-396a18617d02" (reference "U1") (unit 1)))))
 (wire (pts (xy 133.3500 77.4700) (xy 113.0300 77.4700)) (stroke (width 0) (type default)) (uuid "69f43e75-0537-5f5f-9657-0e3b4ece2d22"))
 (hierarchical_label "3V3_SYS" (shape input) (at 113.0300 77.4700 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b2083c7b-7a5b-5e0e-a33b-3d2f57c9ab03"))
 (wire (pts (xy 133.3500 77.4700) (xy 156.2100 77.4700)) (stroke (width 0) (type default)) (uuid "97a50ca6-2fd4-500a-9708-bdc2065c9600"))
@@ -1642,10 +1642,17 @@
 (label "I2S_WS_MCU" (at 134.6200 130.8100 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1b563f44-f8ab-5141-982a-0a1834a4d3d9"))
 (wire (pts (xy 111.7600 130.8100) (xy 90.1700 130.8100)) (stroke (width 0) (type default)) (uuid "91958270-3e83-59e0-8a63-8dda53a22151"))
 (hierarchical_label "I2S_WS" (shape output) (at 90.1700 130.8100 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0ed406da-c962-57ee-bbc7-a58743b84362"))
-(wire (pts (xy 168.9100 127.0000) (xy 165.1000 127.0000)) (stroke (width 0) (type default)) (uuid "7ba07e8d-456b-558e-aff0-e67750daff19"))
-(wire (pts (xy 165.1000 127.0000) (xy 165.1000 139.7000)) (stroke (width 0) (type default)) (uuid "345eae03-3a72-57b3-bc41-1feecab660a0"))
-(wire (pts (xy 165.1000 139.7000) (xy 133.3500 139.7000)) (stroke (width 0) (type default)) (uuid "f9fec0db-c662-55ab-8d82-b0c72de6c47b"))
-(hierarchical_label "I2S_SD" (shape input) (at 133.3500 139.7000 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c0dcc7c4-aec0-5cee-a557-1058a49ccdb0"))
+(wire (pts (xy 168.9100 127.0000) (xy 160.0200 127.0000)) (stroke (width 0) (type default)) (uuid "cf956d91-eb57-5c0b-9eb6-f0e692d0fada"))
+(wire (pts (xy 160.0200 127.0000) (xy 160.0200 140.9700)) (stroke (width 0) (type default)) (uuid "943c42d1-d0c7-5429-81d2-64a1379c0b46"))
+(wire (pts (xy 160.0200 140.9700) (xy 133.3500 140.9700)) (stroke (width 0) (type default)) (uuid "7e53bb9b-1c17-579c-951b-ca10e917d0b9"))
+(hierarchical_label "I2S_SD" (shape input) (at 133.3500 140.9700 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c0dcc7c4-aec0-5cee-a557-1058a49ccdb0"))
+(symbol (lib_id "Device:R") (at 115.5700 151.1300 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R27" (at 115.5700 144.7800 90) (effects (font (size 1.27 1.27)))) (property "Value" "0Ω" (at 115.5700 147.3200 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 115.5700 151.1300 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 115.5700 151.1300 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "0603WAF0000T5E" (at 115.5700 151.1300 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "D-V2-20: lắp 0 Ω mặc định; cho phép DNP khi cần cách ly; thử 22–33 Ω (DESIGN_ASSUMPTION)" (at 115.5700 151.1300 90) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "bff0fada-cf27-537b-a22b-4c44550a802a") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/7bec816d-2ccc-52c7-a7e9-396a18617d02" (reference "R27") (unit 1)))))
+(wire (pts (xy 168.9100 132.0800) (xy 157.4800 132.0800)) (stroke (width 0) (type default)) (uuid "8142efa1-8e3e-5f56-a177-e200afbb511f"))
+(wire (pts (xy 157.4800 132.0800) (xy 157.4800 151.1300)) (stroke (width 0) (type default)) (uuid "f839634d-9576-564a-ac48-a45b6805916a"))
+(wire (pts (xy 157.4800 151.1300) (xy 119.3800 151.1300)) (stroke (width 0) (type default)) (uuid "5fb5ea60-434e-5fb7-a4c8-a962f59512c8"))
+(label "MCLK_MCU" (at 134.6200 151.1300 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ac613b2b-8fd5-504f-815e-87c38a205a11"))
+(wire (pts (xy 111.7600 151.1300) (xy 90.1700 151.1300)) (stroke (width 0) (type default)) (uuid "bf709b46-ca9a-5b22-a1af-26bbdcaae7de"))
+(hierarchical_label "MCLK" (shape output) (at 90.1700 151.1300 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0ed7853b-1e59-587c-866c-0040cdda4653"))
 (symbol (lib_id "Device:R") (at 279.4000 133.3500 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R9" (at 279.4000 127.0000 90) (effects (font (size 1.27 1.27)))) (property "Value" "0Ω" (at 279.4000 129.5400 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 279.4000 133.3500 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 279.4000 133.3500 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 279.4000 133.3500 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL: 0/22/33 Ω" (at 279.4000 133.3500 90) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "091af3fa-70b8-51d0-9cbc-c3c6f2935b89") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/7bec816d-2ccc-52c7-a7e9-396a18617d02" (reference "R9") (unit 1)))))
 (wire (pts (xy 199.3900 116.8400) (xy 228.6000 116.8400)) (stroke (width 0) (type default)) (uuid "8c13dd0b-7c46-5565-bc34-c2c7cb217472"))
 (wire (pts (xy 228.6000 116.8400) (xy 228.6000 133.3500)) (stroke (width 0) (type default)) (uuid "362327fd-88af-5bc3-912e-e55f13a49978"))
@@ -1683,32 +1690,31 @@
 (symbol (lib_id "Stetho:GND_local") (at 284.4800 88.9000 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0406" (at 284.4800 88.9000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 284.4800 95.2500 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 284.4800 88.9000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 284.4800 88.9000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 284.4800 88.9000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 284.4800 88.9000 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "097697fe-3e11-5c73-a074-5bd34e28f481") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/7bec816d-2ccc-52c7-a7e9-396a18617d02" (reference "#PWR0406") (unit 1)))))
 (wire (pts (xy 326.3900 175.2600) (xy 284.4800 175.2600)) (stroke (width 0) (type default)) (uuid "c83c6098-aabd-5526-afd4-0f4cc0c12eab"))
 (symbol (lib_id "Stetho:GND_local") (at 284.4800 175.2600 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0407" (at 284.4800 175.2600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 284.4800 181.6100 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 284.4800 175.2600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 284.4800 175.2600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 284.4800 175.2600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 284.4800 175.2600 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "4b8ca79f-f38f-5954-a67f-ccb39d5b7bdd") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/7bec816d-2ccc-52c7-a7e9-396a18617d02" (reference "#PWR0407") (unit 1)))))
-(no_connect (at 168.9100 129.5400) (uuid "33d51e6e-3a98-5e4c-bda3-4e278bafbfc9"))
-(no_connect (at 168.9100 149.8600) (uuid "7b8e4f47-2f59-5a4b-9534-869e431447a5"))
-(no_connect (at 168.9100 152.4000) (uuid "d4ca0ba3-0344-5f2d-8dc6-bcca0cf68669"))
-(no_connect (at 199.3900 114.3000) (uuid "ee7d7cfb-83d6-5954-a655-2eb66103d37a"))
-(no_connect (at 168.9100 132.0800) (uuid "00a34aaa-f846-5927-902e-f0f3597bf235"))
-(no_connect (at 168.9100 119.3800) (uuid "0dc9568d-f618-5528-be13-37abb1f934e4"))
-(no_connect (at 199.3900 147.3200) (uuid "9418ff7e-1883-53aa-9d39-ff128e7f7c35"))
-(no_connect (at 168.9100 134.6200) (uuid "730ba6c7-e35f-5636-9320-6f12a4045de4"))
-(no_connect (at 168.9100 137.1600) (uuid "67936fb6-598c-5475-ae54-9cbdd240e704"))
-(no_connect (at 168.9100 139.7000) (uuid "8a1a81de-4a8d-550d-b18e-aab12260ef8e"))
-(no_connect (at 168.9100 142.2400) (uuid "96e443c6-bcd6-5daa-a018-c132bacb380f"))
-(no_connect (at 168.9100 144.7800) (uuid "bd5cc451-c237-5143-be80-8a0b93a31bdb"))
-(no_connect (at 168.9100 147.3200) (uuid "c1117482-11c1-5bef-8af9-71eb7f64a790"))
-(no_connect (at 199.3900 121.9200) (uuid "884e9866-28df-5842-9e6a-7829ace0a9dd"))
-(no_connect (at 199.3900 149.8600) (uuid "07771b25-cde0-5ab1-adbd-7aa570f1ade2"))
-(no_connect (at 199.3900 152.4000) (uuid "019276fc-4598-5e68-8712-a53ddb743378"))
-(no_connect (at 199.3900 144.7800) (uuid "3d34e12a-ca69-56ec-a2d0-b6b51e7e486e"))
-(no_connect (at 199.3900 124.4600) (uuid "92a14c39-91be-56bb-8aeb-a7ca3055725e"))
-(no_connect (at 199.3900 127.0000) (uuid "ee8d77c7-617c-5eb0-927f-cd8c5733b977"))
-(no_connect (at 199.3900 129.5400) (uuid "4dd6e23a-63dd-50db-9a16-1e2ec483420e"))
-(no_connect (at 199.3900 132.0800) (uuid "1d2ccb5f-184f-5c0c-831b-7208a453550d"))
-(no_connect (at 199.3900 134.6200) (uuid "bd934e5f-6d8c-52ef-b8b9-321ec4cff1de"))
-(no_connect (at 199.3900 137.1600) (uuid "8e4c789c-4ee5-5a66-ad37-2dc8a11009c7"))
-(no_connect (at 199.3900 139.7000) (uuid "333117e9-3066-5093-8c4a-1557b82b4862"))
-(no_connect (at 199.3900 142.2400) (uuid "ed5a954e-e5da-5b6a-8cc5-8b5b778227a2"))
-(no_connect (at 168.9100 116.8400) (uuid "584c11b2-b10c-521b-8cd9-fbe32250b80f"))
+(no_connect (at 165.1000 129.5400) (uuid "f9f8452b-800a-5b9d-9048-91124f361cea"))
+(no_connect (at 165.1000 149.8600) (uuid "8403eb6e-aa3a-5e94-8119-8763386c52b6"))
+(no_connect (at 165.1000 152.4000) (uuid "d1374eeb-ac7c-542c-ba39-2e3d0dc6bd5a"))
+(no_connect (at 203.2000 114.3000) (uuid "36f9a4a3-8d43-5795-9db7-f2a4d5d30ff7"))
+(no_connect (at 165.1000 119.3800) (uuid "ffc97f16-d59a-5c36-bd66-c2699f1934ce"))
+(no_connect (at 203.2000 147.3200) (uuid "f167cc23-78a4-5b30-a04d-9d562dcd606a"))
+(no_connect (at 165.1000 134.6200) (uuid "7ba830dc-dc9e-5fdf-b1b6-31990b1ddf19"))
+(no_connect (at 165.1000 137.1600) (uuid "f5d72c2b-2b9d-5b36-abb3-159728a4e743"))
+(no_connect (at 165.1000 139.7000) (uuid "86edea52-083f-591c-8ff5-27b627006b2b"))
+(no_connect (at 165.1000 142.2400) (uuid "eebea331-528c-55f4-b6d9-ed28ac8ef2f7"))
+(no_connect (at 165.1000 144.7800) (uuid "8fec64f6-791d-5cef-b135-5303e2d4f7e3"))
+(no_connect (at 165.1000 147.3200) (uuid "790aee01-746e-589d-8f8c-1817c1f1cb55"))
+(no_connect (at 203.2000 121.9200) (uuid "ece5d7d5-24ce-546e-81fd-a785e5e73f8b"))
+(no_connect (at 203.2000 149.8600) (uuid "909807a3-9c68-5e3c-8a50-ae7e812b1954"))
+(no_connect (at 203.2000 152.4000) (uuid "0e16d994-6ae4-55af-a05a-0c30edc907a5"))
+(no_connect (at 203.2000 144.7800) (uuid "5350ba78-fb1a-5fda-a272-4489778e0448"))
+(no_connect (at 203.2000 124.4600) (uuid "1c75f327-541e-5a7f-ab2c-d3c74e497986"))
+(no_connect (at 203.2000 127.0000) (uuid "48009fb3-4b65-54ef-87ca-6620f169bc11"))
+(no_connect (at 203.2000 129.5400) (uuid "704aab6c-6f80-5b94-bdd0-5d30dae9299b"))
+(no_connect (at 203.2000 132.0800) (uuid "15dc40fe-7fad-5f56-aed8-505d3b592b3d"))
+(no_connect (at 203.2000 134.6200) (uuid "3946a51b-3d42-5ce8-90a7-52ee5ad5f36c"))
+(no_connect (at 203.2000 137.1600) (uuid "e3d70f4f-c7c8-5582-bb9a-ab6fd71a2f55"))
+(no_connect (at 203.2000 139.7000) (uuid "b3bafd43-eef8-55c6-b658-63baa1933cde"))
+(no_connect (at 203.2000 142.2400) (uuid "2e2d27ad-2921-5d53-b70d-4d25f136d1a3"))
+(no_connect (at 165.1000 116.8400) (uuid "71b17576-ff61-5510-91bc-b089b9d26013"))
 (polyline (pts (xy 44.4500 209.5500) (xy 358.1400 209.5500) (xy 358.1400 236.2200) (xy 44.4500 236.2200) (xy 44.4500 209.5500)) (stroke (width 0.254) (type default)) (fill (type none)) (uuid "fa8df054-8f54-56ef-8989-b3c19eb335d6"))
 (text "ESP32-S3-WROOM-1-N8R8 | Datasheet v1.8 tr. 11–13, sơ đồ module và hướng dẫn layout\nI²S GPIO4/5/6; USB D−/D+ GPIO19/20; UART0 TX/RX GPIO43/44; UART1 TX GPIO17.\nBOOT GPIO0: giữ BOOT, nhấn rồi thả RESET, sau đó thả BOOT. J4 chỉ GND/TX/RX mức 3,3 V, không nối VCC của USB-TTL.\nPROVISIONAL: R nối tiếp, tụ bias hiệu dụng, keep-out anten và footprint. GPIO35–37 dành cho PSRAM." (at 49.5300 214.6300 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "6c753173-4edb-57f9-b663-b5f206e19669"))
   (embedded_fonts no)

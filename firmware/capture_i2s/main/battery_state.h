@@ -1,11 +1,13 @@
 #pragma once
 
+#include <stdbool.h>
 #include <stdint.h>
 
 typedef enum {
     BATTERY_NORMAL = 0,
     BATTERY_WARN = 1,
     BATTERY_STOP = 2,
+    BATTERY_BYPASS = 3,
 } battery_status_t;
 
 typedef struct {
@@ -13,6 +15,7 @@ typedef struct {
     uint32_t warn_mv;
     uint32_t hysteresis_mv;
     unsigned debounce_reads;
+    bool vbat_bypass;
 } battery_limits_t;
 
 typedef struct {
