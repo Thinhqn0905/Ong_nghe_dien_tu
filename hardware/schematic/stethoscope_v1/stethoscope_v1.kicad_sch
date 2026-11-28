@@ -324,7 +324,7 @@
 (text "Mic I²S\nHS1271V" (at 334.0100 59.6900 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "fe2073fc-ea2d-57f3-add9-30de9c3bb30c"))
 (text "USB Type-C\nNạp / bench" (at 332.7400 143.5100 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "2e9048fc-e1f3-54c5-816a-27f152a3837d"))
 (text "Chia áp VIN\nADC1_CH0" (at 36.8300 189.2300 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "4aaf77fe-727b-5119-ae76-735c8f6601c5"))
-(text "7 điểm đo\nT01–T03" (at 335.2800 201.9300 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "1bd38313-fd03-5fae-b754-145162c9d903"))
+(text "TP1–TP7\nTP8–TP12: sheet 02" (at 335.2800 201.9300 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "1bd38313-fd03-5fae-b754-145162c9d903"))
 (wire (pts (xy 104.1400 66.0400) (xy 113.0300 66.0400)) (stroke (width 0) (type default)) (uuid "a9d908ce-b44b-5809-8421-9985d8710c46"))
 (wire (pts (xy 113.0300 19.0500) (xy 113.0300 66.0400)) (stroke (width 0) (type default)) (uuid "87e92f24-6981-5973-9b99-cb5de2d3fe44"))
 (wire (pts (xy 306.0700 142.2400) (xy 300.9900 142.2400)) (stroke (width 0) (type default)) (uuid "f7339f70-88e4-550e-bc33-c69a14bcadab"))

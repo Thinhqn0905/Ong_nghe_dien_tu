@@ -1,6 +1,6 @@
 # Protocol phantom T04–T07 và G2 r1
 
-Các mức kích, dung sai và tiêu chí thao tác bổ sung dưới đây là **PROVISIONAL**, dùng để duyệt trước đợt đo. Mức cảnh báo 12 dB và mục tiêu SNR 10 dB theo [Phase 1](../docs/01_phase1_sensor_simulation.md) và [Wave 3](../flow/wave3/WAVE3_BRIEF.md). Thử trên phantom theo §1.2 [đề bài](../ong_nghe_dien_tu.md). Payload INMP441 24 bit ở slot trái của I²S Philips, Fs 16 kHz. Phân tích G2 trên bản raw đã unpack và bỏ DC, giữ gain chung, tắt AGC và mọi bù EQ trên đường thu. Lọc băng khi tính metric T05/T06.
+Các mức kích, dung sai và tiêu chí thao tác bổ sung dưới đây là **PROVISIONAL**, dùng để duyệt trước đợt đo. Mức cảnh báo 12 dB và mục tiêu SNR 10 dB theo [Phase 1](../docs/01_phase1_sensor_simulation.md) và Wave 3 (`flow/wave3/WAVE3_BRIEF.md`, local). Thử trên phantom theo §1.2 [đề bài](../ong_nghe_dien_tu.md). Payload INMP441 24 bit ở slot trái của I²S Philips, Fs 16 kHz. Phân tích G2 trên bản raw đã unpack và bỏ DC, giữ gain chung, tắt AGC và mọi bù EQ trên đường thu. Lọc băng khi tính metric T05/T06.
 
 ## Chuẩn bị bàn đo
 

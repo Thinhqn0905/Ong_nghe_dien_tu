@@ -1,6 +1,8 @@
 # Đầu vào mô hình MAX809T cho SIM02
 
-Đích là **MAX809TEUR+T** của Analog Devices/Maxim, package SOT-23-3, dải vận hành −40…+105 °C. Trang dưới đây là số in trong tài liệu ADI 19-0344 Rev.11. Dữ liệu hãng thuộc `SOURCE_REPORTED`, phép tính mạch và giả thiết sweep thuộc `DERIVED/PROVISIONAL`. Codex-C tiếp tục với mô hình behavioral push-pull và lưu run riêng. [Datasheet ADI](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX803-MAX810Z.pdf) · [Trang MAX809T](https://www.analog.com/en/products/max809t.html)
+**Lịch sử.** D30 chọn [supervisor rời TL431 + LM393](reset_alt_model_params.md). Các số liệu dưới đây giữ cho đối chứng SIM02.
+
+Đích của phương án cũ là **MAX809TEUR+T** của Analog Devices/Maxim, package SOT-23-3, dải vận hành −40…+105 °C. Trang dưới đây là số in trong tài liệu ADI 19-0344 Rev.11. Dữ liệu hãng thuộc `SOURCE_REPORTED`, phép tính mạch và giả thiết sweep thuộc `DERIVED/PROVISIONAL`. Mô hình đối chứng dùng ngõ ra behavioral push-pull. [Datasheet ADI](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX803-MAX810Z.pdf) · [Trang MAX809T](https://www.analog.com/en/products/max809t.html)
 
 | Tham số | Giá trị hoặc điều kiện | Trang |
 |---|---|---|

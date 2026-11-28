@@ -1,17 +1,18 @@
-# Luồng làm việc
+# Điều phối worker
 
-| Thư mục | Nội dung |
+| Tệp hoặc thư mục | Vai trò |
 |---|---|
-| `requirements/` | Checklist G0, mapping yêu cầu và test ID |
-| `Instruction/`, `.claude/rules/` | Quy tắc phiên, phạm vi, roadmap và bằng chứng |
-| `docs/` | Spec Phase 1 và contract xuất mô phỏng |
-| `references/` | Datasheet, paper, nguồn upstream, sample và manifest tải |
-| `simulation/python/`, `simulation/matlab/` | Mô hình cảm biến và replay, mỗi bài có entry point |
-| `simulation/ltspice/` | Schematic/netlist điện, tệp model theo provenance |
-| `mechanical/`, `hardware/schematic/`, `hardware/pcb_v1/` | Kích thước đo, adapter, reference schematic, PCB V1 |
-| `firmware/`, `dsp/`, `app/` | Firmware ESP32-S3, thuật toán xử lý, app cuối |
-| `experiments/raw/`, `experiments/processed/`, `experiments/reports/` | Capture gốc, dữ liệu dẫn xuất và báo cáo bench |
-| `runs/` | Artifact mô phỏng theo run ID |
-| `decisions/`, `reports/evidence/` | Quyết định, kết quả kiểm tra và bằng chứng giao phiên |
+| [`wave1/launch.ps1`](wave1/launch.ps1) | Đọc quy tắc chung và brief, chạy Codex trong worktree của gói |
+| [`wave1/COMMON.md`](wave1/COMMON.md), [`wave3/COMMON.md`](wave3/COMMON.md) | Phạm vi ghi, vị trí nguồn local và yêu cầu bàn giao của mỗi wave |
+| [`wave3/WAVE3_BRIEF.md`](wave3/WAVE3_BRIEF.md), [`wave3/docs.md`](wave3/docs.md) | Phân công Wave 3 và brief của gói docs |
+| [`install_esp_idf.ps1`](install_esp_idf.ps1) | Cài ESP-IDF v6.1.1 và toolchain ESP32-S3 trên ổ E |
 
-Thứ tự Phase 1: tài liệu và baseline → model cảm biến → replay DSP → mô phỏng điện → chuẩn bị phantom → kiểm tra trên fixture hoặc PCB V1.
+Coordinator chuẩn bị profile Codex, brief và worktree tại `E:/PROJECTS/ong_nghe_wt/<gói>`. Lệnh cho gói `fig5` của Wave 1 chạy từ gốc repo trên Windows có Codex CLI và profile `.codex-A`.
+
+```powershell
+.\flow\wave1\launch.ps1 -Profile .codex-A -Pkg fig5
+```
+
+Tham số `-Wave` chọn thư mục brief, mặc định là `wave1`. `-Brief` dùng khi tên tệp brief khác tên gói. Launcher đọc brief từ checkout chính `E:/PROJECTS/ong_nghe_dien_tu` và ghi log cùng tệp `.last.md` dưới `runs/_<wave>_logs/`. Wave 3 dùng profile default cho gói docs.
+
+Worker tự kiểm theo brief, ghi run và [handoff](../reports/handoff), rồi commit file trong phạm vi. Coordinator kiểm lại, xử lý tích hợp và cập nhật trạng thái chung (`STATUS.md`, local) cùng [quyết định](../decisions/DECISIONS.md). Bằng chứng và các blocker được giữ theo từng gói và test ID. Xem quy tắc phiên (`Instruction/README.md`, local) và [bảng thư mục ở README gốc](../README.md).

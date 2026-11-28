@@ -49,6 +49,6 @@ TL431ACDR có hãng và grade ghi rõ. Chọn phương án này để thử trư
 
 ## Nối EN ở bản thử
 
-- Đầu ra open-collector của LM393 kênh B nối trực tiếp EN. Có thể dùng jumper 0 Ω tại vị trí R1 nếu tận dụng board mẫu. DNP R13 100 kΩ vì điện trở kéo xuống này thuộc cách xử lý ngõ ra push-pull MAX809T khi mất drive. Kéo EN lên 3V3 tại WROOM bằng **10 kΩ ±1%**, ~0,33 mA khi kéo thấp ở 3,3 V.
+- Đầu ra open-collector của LM393 kênh B nối trực tiếp EN. Đã bỏ R13 100 kΩ khỏi schematic vì điện trở kéo xuống này chỉ phục vụ ngõ ra push-pull MAX809T khi mất drive. Kéo EN lên 3V3 tại WROOM bằng **10 kΩ ±1%**, ~0,33 mA khi kéo thấp ở 3,3 V.
 - Đặt 100 nF cạnh LM393 và giữ C_EN DNP ở bản thử đầu tiên. Tụ 1 µF của bộ định thời nằm ở nút TD. Nút RESET tay hoặc ngõ kéo xuống open-drain/open-collector cùng nối EN, dùng chung GND. Kiểm nạp USB-Serial/JTAG, BOOT/RESET tay và UART0 theo thiết kế hiện tại. Nút tay chỉ kéo EN, timer rời chỉ tái kích khi mạch phát hiện rail tụt đủ lâu.
-- Nếu phải giữ schematic draft trong khi chờ quyết định, ghi reset supervisor **PROVISIONAL** và chưa phát hành BOM/PCB theo phương án mới. Trình tự mô phỏng và phép đo T01 nằm trong handoff. [Mạch tham khảo hiện tại](reference_circuits.md) · [Điều kiện kiểm](../../reports/handoff/wave3_reset-alt.md#tự-kiểm)
+- D30 đã được đưa vào schematic draft với giá trị **PROVISIONAL**. Chốt BOM/PCB sau khi có bằng chứng ngưỡng, nhiệt và timing. Trình tự mô phỏng và phép đo T01 nằm trong handoff. [Mạch tham khảo hiện tại](reference_circuits.md) · [Điều kiện kiểm](../../reports/handoff/wave3_reset-alt.md#tự-kiểm)
