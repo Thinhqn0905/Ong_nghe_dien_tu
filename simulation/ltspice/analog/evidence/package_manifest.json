@@ -7,7 +7,7 @@
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM01.png",
-      "sha256": "80e601ef85bb2b2fcd8e2d81ba87082ca5f3ab2f86f3af0e313d0df9520dd060"
+      "sha256": "2b16448e164b7b8cfd472f398c6d27d1f2e8a5ec05be04b68fcb70ac8844b3f8"
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM01_001.cir",
@@ -43,7 +43,7 @@
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04.png",
-      "sha256": "43ce90b0f0ef26fe2b9806273d0237cef040147678ea3612de60e461bb7303b0"
+      "sha256": "fabd11e781fb7aef604f6b7b242d6764b04159c2fa1c8ca892c65c4393a30d5e"
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_011.cir",
@@ -79,7 +79,7 @@
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_047.png",
-      "sha256": "c7403ff7bcaa78da92fb161922b69d91f1d4a487ffbb6177940f415f69023e9e"
+      "sha256": "8ebc77e261967e2fb9477bcfb245b40ceda7e230bb1efda81b07c5a2a3cfb496"
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_048.cir",
@@ -91,11 +91,11 @@
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM04_048.png",
-      "sha256": "52e39d654378d4dff94877f01a947cdd7603c1d27fc1295e24a63185c420c4bb"
+      "sha256": "60e6db0857995d4614ca1629ed35d37d91b5edd5d73ab27896dea541dc6ab1d4"
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM05.png",
-      "sha256": "82c0fdffd855001d332cab32f9180a80516dc0e8bbb29e755bf8229a18bd5a42"
+      "sha256": "dde7d7f7d52ae40ec6004c109e08567b021aad3b8e477cdcf82955d685e7d2ae"
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM05_049.cir",
@@ -107,7 +107,7 @@
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM06.png",
-      "sha256": "0b5e43926519efd915d3d44bcee22e3e0e65196a1475ef051852761a6aff0155"
+      "sha256": "f83b960e026f6bc276ac8c63492fe5f4d68f8909f8a23fa2e9d734ca7f9ff51a"
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM06_061.cir",
@@ -123,7 +123,7 @@
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM07.png",
-      "sha256": "195f4f6dab0c2f1f2fc1b2e7963f3680b049c57cd13f51390766d37b9fd13654"
+      "sha256": "1ae403faccfc890010690715fb61d420d2f7d7bd59800e5f7407ef86cd39de75"
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\ANA_SIM07_071.cir",
@@ -135,7 +135,7 @@
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\budget.png",
-      "sha256": "90a8bfec387b3fb14ff411a18523eb0152601fc886f0c13643e884efce71c985"
+      "sha256": "5492b857714991cbbfaa045b1813a258ed757d19200feafe7fdbd146a01d31f0"
     },
     {
       "path": "simulation\\ltspice\\analog\\evidence\\budget_summary.json",
@@ -237,5 +237,20 @@
       "path": "simulation\\ltspice\\analog\\evidence\\transfer.csv",
       "sha256": "3986d438f7953d2e5d27afe4c423a3d3b2751e43bc94bc1d6cae82cd5a6695c2"
     }
-  ]
+  ],
+  "presentation": {
+    "test_id": "V2_FIG_FIX",
+    "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T191750Z_V2_FIG_FIX",
+    "simulation_render_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T192153Z_ANA_SIM_w5_fig_fix_verified_a",
+    "files": [
+      "ANA_SIM01.png",
+      "ANA_SIM04.png",
+      "ANA_SIM04_047.png",
+      "ANA_SIM04_048.png",
+      "ANA_SIM05.png",
+      "ANA_SIM06.png",
+      "ANA_SIM07.png",
+      "budget.png"
+    ]
+  }
 }

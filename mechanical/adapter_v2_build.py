@@ -493,6 +493,7 @@ def render(run):
     from matplotlib.collections import PolyCollection
     from matplotlib.colors import to_rgb
     from matplotlib.patches import Patch
+    from matplotlib import patheffects
     import numpy as np
 
     colors = {"base": "#418899", "gasket": "#eb9634", "pvc": "#a3aebd",
@@ -562,13 +563,18 @@ def render(run):
         gap = parameters["BoardGap"]
         top = gap + board_t
         detail.set(xlim=(-4.2, 4.2), ylim=(-1.6, top+parameters[prefix+"ChipZ"]+0.85))
-        detail.set_title("Vùng gioăng, lỗ PCB và cổng âm")
-        detail.annotate("Cổng package", xy=(0, top+parameters["PortEntry"]/2), xytext=(1.2, gap+board_t/2),
-                        arrowprops={"arrowstyle": "->", "color": "#172b36"}, fontsize=9)
-        detail.annotate("Lỗ PCB", xy=(0, gap+board_t/2), xytext=(1.35, gap*0.85),
-                        arrowprops={"arrowstyle": "->", "color": "#172b36"}, fontsize=9)
-        detail.annotate("Gioăng nén", xy=(-(parameters["GasketID"]+parameters["GasketOD"])/4, gap/2), xytext=(-4, -0.85),
-                        arrowprops={"arrowstyle": "->", "color": "#172b36"}, fontsize=9)
+        detail.set_title("Chi tiết đường âm · PROVISIONAL")
+        gasket_mid = (parameters["GasketID"]+parameters["GasketOD"])/4
+        callouts = [
+            ("Cổng âm mic", (0, top+parameters["PortEntry"]/2), (4, top+0.85)),
+            ("Lỗ PCB", (0, gap+board_t/2), (4, gap+board_t/2)),
+            ("Gioăng nén", (gasket_mid, gap/2), (4, -0.85)),
+        ]
+        for label, target, position in callouts:
+            note = detail.annotate(label, xy=target, xytext=position, ha="right", va="center", fontsize=9,
+                                   bbox={"facecolor": "white", "edgecolor": "#80939c", "pad": 2},
+                                   arrowprops={"arrowstyle": "->", "color": "#172b36"})
+            note.arrow_patch.set_path_effects([patheffects.withStroke(linewidth=2.6, foreground="white")])
         route.set_title("Mặt cắt Y–Z qua X = 0 · Tuyến dây và J_CART")
         rear = parameters["MainY"]-parameters["XHMatedHeight"]
         edge = parameters["DeckL"]/2
