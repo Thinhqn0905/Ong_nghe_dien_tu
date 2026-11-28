@@ -25,28 +25,20 @@ AA−, USB GND, WROOM GND ──────────────────
 ## Reset và nạp · RST-01–03, MCU-01
 
 ```text
-3V3_SYS ── MAX809TEUR+T VCC (pad 3)
-     └── 100 nF ── GND ── MAX809T GND (pad 1)
-
-MAX809T /RESET (pad 2) ── RESET_N ── R1 8,2 kΩ ── EN WROOM (pad 3), TP_EN
-                             │                     ├── nút RESET ── GND
-                         R13 100 kΩ                └── C6 DNP ────── GND
-                             │
-                            GND
-
+3V3_SYS ── TL431ACDR + bộ chia chuẩn ── VREF
+3V3_SYS ── bộ chia có chỉnh ngưỡng ──── S
+LM393 A: S (+), VREF (−) → GOOD, hồi tiếp GOOD → S tạo hysteresis
+GOOD ── R23 47 kΩ ── TD ── C12 1 µF ── GND
+TD ── R24 1,2 kΩ ── BAT54S (anode → cathode) ── GOOD
+LM393 B: TD (+), VREF (−) → EN (WROOM pad 3, TP_EN)
+3V3_SYS ── R14 10 kΩ ±1% ── EN ── nút RESET ── GND
 3V3_SYS ── 10 kΩ ── GPIO0 ── nút BOOT ── GND
 ```
 
-- **Ngưỡng và rail:** SOT-23 suffix T có ngưỡng 3,04/3,08/3,11 V (min/typ/max ở 25 °C) và 3,00–3,15 V ở −40…+85 °C. Đáy mục tiêu 3,135 V thấp hơn corner 3,15 V 15 mV trước ripple. Ở +85…+105 °C, dùng 2,92–3,23 V làm bao kiểm bảo thủ từ dòng SOT-23 −40…+125 °C của datasheet, trong giới hạn vận hành của mã EUR. Yêu cầu startup là vượt ngưỡng max theo nhiệt độ và đủ guard band cho ripple/drop, rồi giữ qua timeout. Timeout 140/240/560 ms ở −40…+85 °C, 100–840 ms ở +85…+105 °C. Xem điều kiện và sweep trong [tham số model](max809t_model_params.md).
-- **Xung đột:** U3 lái HIGH trong vận hành. Nối trực tiếp RESET_N và EN sẽ đặt ngõ ra HIGH xuống mass khi SW2 hoặc mạch nạp UART kéo EN thấp. R1 8,2 kΩ ±1% giới hạn dòng qua nút khi giữ lâu. Với R13 100 kΩ ±1% tại RESET_N, giả thiết HIGH DC ≤VCC và VCC ≤3,6 V, tải U3 khi EN nối mass ≤`3,6/8118 + 3,6/99000 ≈ 480 µA` (462 µA tại 3,465 V). Dữ liệu VOH ≥0,8×VCC tại 500 µA là mốc thiết kế. Mức 20 mA ở bảng Absolute Maximum là giới hạn stress. R13 xả dòng rò ở vùng VCC thấp theo Fig. 2. Bỏ pull-up 10 kΩ của mạch TLV để tránh cầu chia kéo EN lên khi U3 assert.
-- **EN khi nút nhấn:** với điện trở đường kéo xuống ≤100 Ω (giả thiết kiểm T01), `V_EN ≤ VCC×100/(8118+100) + 10 µA×100 Ω` ≈45 mV tại 3,6 V, dưới 0,25×VDD. Mạch kéo xuống bổ sung, nếu về sau cần, phải chịu dòng qua R1 và có `V_EN ≤0,25×VDD` ở tải thực, kể cả thời gian giữ ≥50 µs.
-- **EN do supervisor điều khiển:** dùng ngân sách rò EN và fixture ±10 µA để screening. Khi nhả, tải DC ước tính ≤46,4 µA từ R13 và rò. Với cùng rail tại U3 và WROOM, `V_EN,H ≥ 0,8×VCC − 10 µA×8282 Ω` theo điều kiện VOH, với VCC tiến tới ngưỡng 3,15 V từ phía trên cho 2,437 V, cao hơn VIH 2,363 V khoảng 75 mV. Khi assert, `V_EN,L ≤ 0,30 V + 10 µA×8282 Ω = 0,383 V` ở vùng áp có điều kiện VOL phù hợp; tại VDD=3,0 V biên đến VIL 0,75 V là 0,367 V. Ở gần/mất nguồn, đo thực mức RESET_N và EN với rò, tải và probe. Khi VCC <1 V, ADI mô tả MAX809 ngừng kéo xuống và R13 tạo đường xả.
-- **C6 DNP:** nếu thử 1 nF, `τ=R1×C6≈8,2 µs`. Với bước VOH lý tưởng 3,3 V và EN từ 0 V, mốc 0,75×VDD khoảng 11,4 µs. Với bước bảo thủ `V∞=0,8×3,15−10 µA×8282 Ω`, R1 max và 1 nF danh định, mốc khoảng 29 µs. Các phép tính giả định ngõ ra chuyển bậc và chưa gồm đáp ứng, dung sai C, ký sinh hoặc source impedance của U3. Trong sụt sâu, dòng xả tụ qua R1 có thể vượt điều kiện sink 50 µA ở vùng áp thấp, nên khảo sát tụ, độ sâu/thời lượng sụt và hồi phục bằng model rồi đo.
-- **Nạp:** USB-Serial/JTAG của ESP32-S3 có thể tự vào download mode qua USB gốc. V1 dùng GPIO19/20 và bỏ mạch DTR/RTS UART. BOOT/RESET tay vẫn dùng để khôi phục khi USB mất enumerate hoặc cần vào ROM thủ công, UART0 là dự phòng. Giữ BOOT, nhấn/thả RESET, giữ BOOT tới sau khi EN đã lên và strap được lấy mẫu, sau đó thả BOOT. [ADI Rev.11 tr.2–6](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX803-MAX810Z.pdf) · [Espressif USB Serial/JTAG](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/usb-serial-jtag-console.html) · [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/esptool/advanced-options.html)
-
-SIM02 RC-only và SIM02 Rev.B TLV803 thuộc lịch sử đối chứng. SIM02 Rev.B TLV đạt tiêu chí timing nhả 75/75 case và FAIL `settled_vil_margin` ở 3/3 case với tụ EN 1 µF. MAX809T chờ Codex-C mô phỏng push-pull và T01. [Run và giới hạn](../../reports/handoff/wave3_hw-handoff.md#đồng-bộ-với-power-reset)
-
-MAX803TEXR+T là phương án dự phòng SC70-3 với footprint riêng. MCP130T-315I/TT là SOT-23-3 với pull-up nội 5 kΩ, cần tính lại tổng dòng kéo khi giữ RESET. Dùng đúng datasheet theo mã hàng và review lại pinout, ngưỡng và timing khi thay. [ADI Rev.11](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX803-MAX810Z.pdf) · [Microchip DS11184D](https://ww1.microchip.com/downloads/en/DeviceDoc/11184d.pdf)
+- D30 dùng TL431ACDR (U3) và LM393DR (U4). C5 100 nF sát U4 giữa chân 8 và 4. GOOD có pull-up, EN được kéo thấp bằng open-collector của U4B hoặc SW2. R13 và C6 DNP. Khi giữ RESET, dòng qua R14 khoảng 0,33 mA tại 3,3 V. [Sheet reset](../schematic/stethoscope_v1/02_Reset_Supervisor.kicad_sch) · [Tham số D30](reset_alt_model_params.md)
+- Chỉnh ngưỡng rơi ban đầu 3,045 V ở 25 °C cho prototype rồi đo ngưỡng lên, hysteresis và thời gian nhả. Thử ramp chậm, sụt ngắn, VCC thấp và nhiệt độ. Mức VOL của GOOD và Vf diode ảnh hưởng xả TD. Giá trị lắp **PROVISIONAL**. [Điều kiện kiểm](reset_alt_selection.md) · [Handoff schematic](../../reports/handoff/wave3_sch-supervisor.md)
+- USB-Serial/JTAG gốc dùng nạp. Khi vào ROM thủ công, giữ BOOT, nhấn/thả RESET, giữ BOOT đến sau khi EN lên và strap được lấy mẫu. UART0 làm dự phòng. [Espressif USB Serial/JTAG](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/usb-serial-jtag-console.html)
+- Đối chứng lịch sử gồm SIM02 RC-only FAIL ramp 50 ms, SIM02 Rev.B TLV803 đạt tiêu chí nhả 75/75 case và FAIL tiêu chí EN thấp ở 3/3 case tụ EN 1 µF, và phương án MAX809T push-pull. [Bằng chứng SIM02 Rev.B](../../reports/handoff/wave3_hw-handoff.md#đồng-bộ-với-power-reset) · [Mô hình MAX809T](max809t_model_params.md)
 
 ## Phân phối 3V3 và I²S · PWR-04, MCU-02, MIC-01–04
 
@@ -66,17 +58,17 @@ S4 so sánh 0/22/33 Ω trong đường truyền ideal 50 Ω, cạnh 2 ns, tải 
 ## Sense VIN/VBAT · ADC-01–02
 
 ```text
-BAT+ ─── TP_VBAT                           VIN (chân AP2112) ── 36 kΩ ─┬── GPIO1 / ADC1_CH0
-                                                                       ├── 10 kΩ ── GND
-                                                                       └── 100 nF ─ GND
+AA_PLUS (đầu pack) ── điểm đo pack riêng nếu bố trí
+VBAT (VIN sau SW1) ──┬── TP_VBAT (TP1)
+                     └── R11 160 kΩ ±1% ─┬── GPIO1 / ADC1_CH0 (pad 39)
+                                          ├── R12 51 kΩ ±1% ── GND
+                                          └── C10 100 nF ────── GND
 ```
 
-- `VADC = VIN × 10/(36+10)`. 3,8/3,9 V tại VIN cho 0,8261/0,8478 V tại ADC, cách nhau 21,7 mV. Ở VIN 6,0 V, với R ±0,1% độc lập, ngõ vào max khoảng 1,3064 V. Điều này thấp hơn 1,4 V trong điều kiện startup nêu ở yêu cầu ADC-01. 6,0 V là biên kiểm phép tính theo max recommended VIN của AP2112, ngoài mốc bench USB 5 V danh định.
-- `Rth=36 kΩ∥10 kΩ≈7,83 kΩ`. Với 100 nF, `τ≈0,783 ms`, `fc≈203 Hz`, `5τ≈3,91 ms`. Đây là settling của RC ngoài. Kiểm ADC acquisition/load của tụ lấy mẫu theo tốc độ sử dụng, bỏ mẫu đầu sau khi bật/mux nếu cần. Cầu chia lấy khoảng 109 µA ở 5 V khi VIN cấp, tách khỏi pack qua selector ở OFF. Kiểm ADC pin injection khi VIN còn mà 3V3 chưa có hoặc vừa mất.
-- Trong chế độ AA, ADC VIN đọc điện áp pin thực cấp tới LDO. Nếu cần đo cả VBAT ở đầu pack bằng firmware, đề xuất nhánh chia tương tự trên ADC1_CH1/GPIO2, có ngắt khi OFF để hạn dòng chờ và tránh cấp qua ADC. Khi có hai kênh, hiệu chuẩn từng kênh và lấy `VBAT−VIN` dưới cùng tải. Phép dừng 3,8 V vẫn dựa vào VIN tại LDO.
-- Khởi đầu khảo sát 6 dB để phủ đủ vùng lên đến 6,0 V tại VIN. Mức sai số ±10 mV ở chân ADC theo ESP-HW tương đương khoảng ±46 mV tại VIN, trước sai số divider và nhiễu. Hiệu chuẩn hai điểm bằng DMM quanh cửa sổ, xác nhận sai số còn lại đủ tách mốc cảnh báo/dừng, kiểm bộ lọc có bỏ sót sụt xung. Dùng scope để đo VINmin; giá trị ADC lọc phục vụ chính sách firmware.
-- Worker power-reset khảo sát 120 kΩ/47 kΩ ±1%. Với biên trên theo dung sai, phương án đó cho khoảng 1,413 V tại VIN 4,95 V và 1,499 V tại VIN 5,25 V, nằm trong vùng 1,4–2,0 V hãng yêu cầu tránh khi ADC đã nối trong 5 ms đầu sau EN. Giữ 36 kΩ/10 kΩ làm đề xuất cho đầu ADC nối liên tục. Nếu chọn cầu chia dòng thấp hơn, review trình tự cấp, acquisition và hiệu chuẩn. [Nguồn và snapshot](../../reports/handoff/wave3_hw-handoff.md#đồng-bộ-với-power-reset)
-- Đề xuất chốt debounce theo thời gian ghi/flush và hysteresis qua thực nghiệm. Khi dừng, ghi nguyên nhân, flush và giữ trạng thái dừng qua rebound trong phiên; kiểm cả mất nguồn và reboot khi pin hồi áp trước khi chốt cách resume. Nêu rõ bất kỳ lưu trữ/latch bổ sung như một đề xuất nếu chính sách firmware chưa đủ. **Chờ SIM05 Rev.B** cho ngưỡng và cách xử lý rebound. [Espressif mục ADC](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#adc)
+- D32 cho `VADC = VBAT × 51/211`. Tại 5,5 V, với R11 thấp 1% và R12 cao 1%, `VADC,max = 5,5 × 51,51/(158,4+51,51) ≈ 1,34965 V`, còn khoảng 50,35 mV đến trần 1,4 V. Giữ trần này trong 5 ms đầu sau khi EN đạt 0,75×VDD ở mỗi lần khởi động. Phép tính DC giả định tải ADC và rò bằng 0, giới hạn VIN khảo sát là 5,5 V. Kiểm bằng trace VIN/ADC/EN, kể cả power-cycle và dòng chích khi MCU tắt. [Espressif mục ADC](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#adc)
+- Danh định `Rth = R11∥R12 ≈ 38,67 kΩ`, `τ ≈ 3,87 ms`, `fc ≈ 41,15 Hz`, `5τ ≈ 19,34 ms`. Dòng cầu chia tại 5 V khoảng 23,70 µA. C10 đặt sát chân ADC. Chờ ≥20 ms là mốc thử. Bước 5,5 V với C10 ban đầu 0 V còn khoảng 31 mV sai số quy về VIN sau 20 ms với R/C danh định. Đo settling, lấy mẫu động và sụt ngắn với scope.
+- D31 dùng VIN có tải ở LDO khi chọn AA. Dừng thu <4,0 V, cảnh báo 4,0–4,1 V (gồm hai đầu), bình thường >4,1 V. Hai mốc danh định tương ứng 0,96682 V và 0,99100 V tại ADC. D26 yêu cầu kiểm khi khởi động và giữ dừng qua rebound. Xác minh debounce, hysteresis, log, flush và cách nhận biết AA trên firmware.
+- Khảo sát 6 dB (ATTEN2), curve fitting và hiệu chuẩn hai điểm quanh cửa sổ với DMM. Riêng ±10 mV tại ADC theo điều kiện hãng tương đương ±41,37 mV tại VIN. C07 cần cập nhật ngân sách tổng theo D32, gồm dung sai, tải ADC, nhiễu và settling. Ngân sách và phép đo trên mẫu vẫn **PENDING_HARDWARE**. Mốc 3,8 V thuộc kiểm nguồn có tải. [ADC-01–02](requirements.md) · [Handoff D32](../../reports/handoff/wave3_sch-divider.md)
 
 ## USB-C bench · USB-01–02
 

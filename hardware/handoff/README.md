@@ -9,7 +9,8 @@ ALPK2 FT-801 → adapter → một breakout INMP441 → I²S → ESP32-S3-WROOM 
 | [reference_circuits.md](reference_circuits.md) | Kết nối tham khảo, tính R/C và điều kiện áp dụng kết quả SIM |
 | [bom_candidates.csv](bom_candidates.csv) | Mã đặt hàng đã đối chiếu, nguồn mua và mục cần xác nhận |
 | [sourcing_vn.md](sourcing_vn.md) | Bảng tra nhà bán, mức khớp MPN/suffix và điều kiện kiểm khi nhận |
-| [max809t_model_params.md](max809t_model_params.md) | Tham số và corner MAX809T cho Codex-C |
+| [reset_alt_model_params.md](reset_alt_model_params.md) | Tham số supervisor rời D30 |
+| [max809t_model_params.md](max809t_model_params.md) | Lịch sử phương án MAX809T |
 | [test_points_bringup.md](test_points_bringup.md) | Test point, trình tự T01–T03 và hồ sơ bàn giao bench |
 | [open_questions.md](open_questions.md) | Các điểm cần đóng khi review thiết kế và bring-up |
 
@@ -18,10 +19,11 @@ ALPK2 FT-801 → adapter → một breakout INMP441 → I²S → ESP32-S3-WROOM 
 | ID | Phạm vi áp dụng |
 |---|---|
 | D15 | Giữ FT-801, INMP441, ESP32-S3-WROOM, 16 kHz và PCB tự thiết kế. Đề bài dùng ESP32-S3-WROOM-1-N8R8 anten PCB làm biến thể dự kiến. |
-| D16 → D22 đề xuất | SIM02 Rev.B đã khảo sát TLV803EA30DBZR open-drain. Theo chốt người dùng 2026-11-28, schematic chọn MAX809TEUR+T push-pull active-low qua R1 đến EN. Điều kiện lắp chờ sweep push-pull và đo T01. |
-| D17 | Giữ 3×AA alkaline và AP2112K-3.3. VIN có tải ≥3,8 V, cảnh báo khoảng 3,9 V và dừng thu 3,8 V là envelope sơ bộ, chờ SIM05 Rev.B và đo. |
+| D30 | TL431ACDR + LM393DR giám sát 3V3_SYS và kéo EN thấp. Ngưỡng, hysteresis, nhiệt và ramp chậm chờ xác minh. TLV803 và MAX809T là phương án lịch sử. |
+| D17 | Giữ 3×AA alkaline và AP2112K-3.3. VIN ≥3,8 V có tải là mốc khảo sát nguồn. |
 | D18 | SIM/DSP với mẫu a0001 chỉ cho biết mức suy giảm năng lượng trong dải 20–60 Hz của mẫu đó. Quyết định electret + AFE qua G2 sau T04–T06 trên phantom. |
 | D19 | Profile default bàn giao yêu cầu. Kỹ sư phần cứng chịu trách nhiệm schematic, layout và hồ sơ chế tạo. |
+| D31/D32 | Dừng <4,0 V, cảnh báo 4,0–4,1 V, bình thường >4,1 V. ADC đọc VIN sau SW1 qua 160/51 kΩ ±1% và 100 nF. Xác minh ngân sách C07 và T01. |
 | D20 | R03 ra khỏi danh mục cần tải. R02 và bản IEEE R04 do người dùng cung cấp, không là đầu vào chặn gói điện V1. |
 
 Kỹ sư phần cứng chọn footprint, connector, stackup, kích thước test pad, vị trí linh kiện, giá trị damping và tụ tùy theo nguồn hàng, bố trí mạch và phép đo. Đổi biến thể module cần review flash/PSRAM, anten và pin map với firmware. Mọi thay đổi cảm biến chính, MCU, topology nguồn hoặc phạm vi đi qua coordinator để xin quyết định.

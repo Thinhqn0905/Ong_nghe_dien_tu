@@ -7,11 +7,11 @@ Mở `stethoscope_v1.kicad_pro` bằng KiCad 10 hoặc đọc [PDF A3, 8 trang](
 Chạy từ gốc worktree trên Windows với Python 3.10, KiCad 10 và `pdftoppm` trên PATH.
 
 ```powershell
-py -3.10 hardware/schematic/stethoscope_v1/verify.py
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --repeat-of <duong-dan-run-truoc>
+py -3.10 hardware/schematic/stethoscope_v1/verify.py --case divider
+py -3.10 hardware/schematic/stethoscope_v1/verify.py --case divider --repeat-of <duong-dan-run-truoc>
 ```
 
-`verify.py` tạo run `HW_SCH_supervisor` trong repo chính, sinh source vào thư mục sạch, chạy ERC, xuất netlist/PDF và render 150 dpi. Manifest ghi đầu vào, lệnh, phiên bản và SHA-256 đầu ra. `check_netlist.py` đối chiếu đầy đủ đầu chân, cờ NC, DNP, các giá trị điện và footprint của U3, U4, D1. Dùng `generate.py --output-dir <thu-muc>` nếu chỉ cần tạo source. Generator đọc các symbol chuẩn từ bộ cài KiCad 10 hoặc thư mục `KICAD10_SYMBOL_DIR` và nhúng vào từng sheet.
+`verify.py --case divider` tạo run `HW_SCH_divider` trong repo chính, sinh source vào thư mục sạch, chạy ERC, xuất netlist/PDF và render 150 dpi. Manifest ghi đầu vào, lệnh, phiên bản và SHA-256 đầu ra. `check_netlist.py` đối chiếu đầu chân, cờ NC, DNP, các giá trị điện (gồm R11, R12, C10) và footprint của U3, U4, D1. Dùng `generate.py --output-dir <thu-muc>` để tạo source. Generator đọc các symbol chuẩn từ bộ cài KiCad 10 hoặc thư mục `KICAD10_SYMBOL_DIR` và nhúng vào từng sheet.
 
 ## Các mục cần duyệt trước PCB
 
@@ -20,5 +20,6 @@ py -3.10 hardware/schematic/stethoscope_v1/verify.py --repeat-of <duong-dan-run-
 - J2 là header cho Hshop HS1271V. Xác minh thứ tự chân, tụ onboard và pull-down SD trên mẫu thật.
 - R6/R7 kéo CC1/CC2 xuống GND độc lập. ESD, shield và bảo vệ VBUS ở trạng thái PROVISIONAL.
 - Kết quả ERC và netlist ở mức TOOL_CHECK. Xem [handoff và checklist supervisor](../../../reports/handoff/wave3_sch-supervisor.md) để kiểm lại nguồn, số liệu và các mục bench còn mở.
+- Sheet 06 dùng D32 và ghi ngưỡng D31. Xem [handoff cầu chia](../../../reports/handoff/wave3_sch-divider.md) để đối chiếu biên startup và các mục C07/T01.
 
 Các symbol chuẩn dùng thư viện KiCad 10.0.8 theo [giấy phép thư viện KiCad](https://www.kicad.org/libraries/license/).
