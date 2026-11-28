@@ -24,3 +24,7 @@ Các đường dẫn CAD trong bảng tính từ `E:/PROJECTS/ong_nghe_dien_tu/r
 F3D của M01 qua kiểm tra CRC ZIP và chứa BREP, dữ liệu thiết kế cùng preview. Preview thân cho thấy ổ ren cái và đầu ống, preview insert cho thấy ren đực và lỗ xuyên. Lịch sử chỉnh sửa Fusion chưa được mở, trạng thái PROVISIONAL. STEP thân chỉ có khai báo hình dạng gắn với placement, FreeCAD đọc ra shape rỗng. STEP insert mở được.
 
 Ảnh trong `img/` gồm [biểu đồ số đo M01](img/M01-diameters.png), [mặt cắt vỏ M02](img/M02-case.png), [mặt cắt nắp M02](img/M02-lid.png) và [mặt cắt M03](img/M03-tpu.png). Mặt cắt và preview chính xác của M01 do [script](../tools/inspect_cad.py) ghi cục bộ vào `mechanical/derived_local/<tên-run>/`. [Phân tích lựa chọn và cách đo](../cad_reuse_analysis.md)
+
+## M04 — Thingiverse thing:6069614 (người dùng tải tay, 2026-11-28)
+
+INMP441 Digital Microphone Mic I2S MEMS Holder Mount Bracket Cap — tác giả Thingiverse **INVESTEGATE**, https://www.thingiverse.com/thing:6069614. Giấy phép **CC BY-NC-SA** (ghi nguồn, phi thương mại, chia sẻ tương tự). File local: `references/upstream/mech/thingiverse_6069614/files/mic-holder-inmp441.stl` (không commit). Đo bằng FreeCAD 1.1.4: hộp bao 17,4 × 17,4 × 5,4 mm, mesh kín, thể tích 592 mm³ — vòng ôm breakout INMP441 tròn, có khe dây; tác giả gợi ý cố định bằng keo nóng. Dùng làm tham chiếu kích thước breakout (PROVISIONAL, chưa đo mẫu thật); bản chỉnh sửa phải giữ CC BY-NC-SA.
