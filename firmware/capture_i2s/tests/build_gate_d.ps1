@@ -49,3 +49,7 @@ foreach ($backend in @('inmp441', 'pcm1808')) {
         "$fw/tests/capture_fixture.c", '-o', "$case/capture_fixture.exe")
     Invoke-Logged "$case/capture_fixture.exe" "$case/capture-fixture.log" @("$case/capture_fixture.bin")
 }
+
+Invoke-Logged python "$runPath/pcm1808-pin-map.json" @("$fw/../../experiments/tools/check_pcm1808_pins.py",
+    "$fw/../../hardware/handoff/08_pin_map_icd.md", "$fw/sdkconfig.defaults.pcm1808",
+    "$runPath/pcm1808/sdkconfig")

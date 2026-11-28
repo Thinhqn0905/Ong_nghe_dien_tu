@@ -9,7 +9,7 @@
 
 ## Build và kiểm thử
 
-Chạy từ gốc worktree trong PowerShell. Dùng ESP-IDF v6.1.1 và Python 3.10 cho các script host. Script đặt build và `sdkconfig` riêng cho hai backend, chạy test ngưỡng pin và sinh fixture từ header C của từng cấu hình. [Lệnh Gate D](../reports/handoff/v2_w1-fw.md)
+Chạy từ gốc worktree trong PowerShell. Dùng ESP-IDF v6.1.1 và Python 3.10 cho các script host. Script đặt build và `sdkconfig` riêng cho hai backend, chạy test ngưỡng pin và sinh fixture từ header C của từng cấu hình. Gate D đối chiếu GPIO trong `sdkconfig.defaults.pcm1808` và `sdkconfig` đã build với bảng J_CART. Kết quả nằm trong `pcm1808-pin-map.json` của run. [Lệnh Gate D](../reports/handoff/v2_w1-fw.md) · [ICD 08](../hardware/handoff/08_pin_map_icd.md)
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'

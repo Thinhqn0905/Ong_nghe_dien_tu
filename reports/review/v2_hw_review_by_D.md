@@ -71,3 +71,15 @@ Net thực đọc từ XML KiCad mới sinh. Số chân lấy từ bảng hãng 
 | Regression V1, D28/D31–D36 | ERC 0 lỗi/0 cảnh báo. Hai run cùng 25 net/116 đầu chân, 29 NC, 0 DNP. J2.1–6 là 3V3_MIC/GND/SCK/WS/SD/GND, WROOM GPIO4/5/6 qua R2/R3 0 Ω và SD về R4 100 kΩ. C9 100 nF, C11 4,7 µF. INMP441 DS-INMP441-00 Rev. 1.1 tr. 8 Bảng 6, 10–12 xác nhận L/R thấp lấy trái, kéo SD xuống và 64 SCK/frame. J2 là header fixture HS1271V, thứ tự trên mẫu và CHIPEN của breakout chờ continuity. GPIO8 V1 vẫn NC. R14/C6 giữ 10 kΩ/1 µF, brownout preset 2,98 V, supervisor rời HISTORY. R11/R12 160 kΩ/51 kΩ và C10 100 nF vào GPIO1. Kconfig giữ 30 ms và dừng dưới 4,0 V. Q1, U5, shield GND và J4 ba chân hiện diện. So với `42378ba`, diff KiCad V1 chỉ cập nhật chú thích D36 ở sheet VBAT và PDF. |
 
 Lần chạy và SHA-256 đầu vào xem [handoff w4-review-sch](../handoff/v2_w4-review-sch.md). Case nguồn ramp chậm của V1, nguồn pin analog và các kết quả clipping trước đây giữ nguyên mức bằng chứng đã ghi trong repo.
+
+## Trạng thái sau sửa
+
+| Finding | Trạng thái và bằng chứng |
+|---|---|
+| F03 | **PASS đối chiếu tài liệu.** Trên `v2/dual-path`, commit `e31995a` đồng bộ ICD 08 và bàn giao 12 với D-V2-11. Tìm `1,12 s`, `1.12 s` và `1120 ms` ngoài `reports/` không có kết quả. Firmware đặt mặc định 3500 ms sau khi bắt đầu RX, làm tròn lên 219 block × 256 = 56.064 mẫu tại 16 kHz. Settling tính từ rail và clock ổn định vẫn là `DESIGN_ASSUMPTION`, chờ trace A-B01/A-B02/A-B03. |
+| F02 | **PASS kết nối KiCad và tài liệu.** Tại `6f008fa`, U3.10/11/12 có ba net riêng, lần lượt qua R7/R8/R9 10 kΩ 1% xuống cùng GND/DGND. Mức 000 chọn slave Philips I²S theo SLES177B tr. 16 Bảng 2/3, cách mắc phù hợp tr. 20 §8.2.2.1. ICD draft 5 và BOM 07 tại `392632d` đã đồng bộ theo D-V2-12. Mức strap trên mẫu còn `PENDING_HARDWARE`. |
+| F04 | **PASS pin/net và tài liệu J_CART.** Tám circuit main ↔ J1 ↔ ICD khớp tại `6f008fa` và ICD draft 5 tại `392632d`. J_CART.3/.4/.6/.7 đến GPIO4/5/6/8, SCK/WS đi qua R2/R3 0 Ω, MCLK đi từ WROOM pad 12 đến J_CART.7 và TP8. J_CART.8 lấy 5 V lab từ J6 qua F1 và Q2, đến PCM1808 VCC và MCP6022 VDD qua J1.8. Hai hồi GND chung và J_CART.1 lấy 3V3 qua R5. J2 chia sẻ DIN nên chỉ lắp một cartridge khi tắt nguồn. Fixture 3,30 V cách ly AP2112, backfeed, trình tự rail và trace còn `PENDING_HARDWARE`. |
+| F01 | **PASS đối chiếu tài liệu.** `75fa206` và `5f189b0` ghi J_CART ↔ J1 theo số circuit 1:1, 5 V chỉ chân 8 và BCLK ở chân 3. ICD quy định kiểm continuity, cách ly và đo từng hốc khi cartridge rời. Dây mẫu vẫn `PENDING_HARDWARE`. |
+| F05–F07 | **PASS cập nhật tài liệu.** `75fa206` bổ sung công nghệ, điện áp, cực và footprint tụ vào BOM, tách số lượng dây một/hai đầu và trỏ về KiCad A1 đã merge. Xác nhận MPN, C hiệu dụng và lắp mẫu còn mở. |
+
+Đã xem A1 tr. 1–4 và main V2 tr. 1–9 từ commit C. Cổng và nhãn `ADC_L` ở A1 tr. 3 cắt khung bản vẽ bên phải. KiCad cảnh báo annotation khi xuất netlist main V2. Trên bản sao trong run kiểm, đổi reference thực thể từ `J_CART` thành `J7` làm cảnh báo biến mất. Hai điểm cần C xử lý trước khi chốt bản vẽ. [Bằng chứng và lệnh tái lập](../handoff/v2_w4-review-fix-d.md)
