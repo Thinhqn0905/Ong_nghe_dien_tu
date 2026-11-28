@@ -17,6 +17,24 @@ py -3.10 docs/v2/sourcing/audit_citations.py --revision fdecd13 --provenance E:/
 
 Hai lượt `20261128T180017Z_V2-W5A_citations` và `20261128T180231Z_V2-W5A_citations` cùng đọc 83 file, thu 1.127 dòng/bản ghi citation và 49 dòng cần rà số cũ. Cả hai kiểm 201 đích HTTP, gồm 153 `HTTP_OK`, 40 `UNVERIFIED`, 8 phản hồi 404. Một URL tiền tố CloudFront thay đổi từ timeout sang 403 và giữ `UNVERIFIED`. Có 29 file nguồn theo manifest trùng SHA256. Theo từng lượt dẫn đường dẫn, có 67 `MATCH`, 634 `UNPINNED`, 279 `MISSING` và 35 thư mục. Đọc danh sách chi tiết cùng ngữ cảnh, đặc biệt với tên đầu ra bench còn pending. Run `20261128T180505Z_V2-W5A_spotcheck` dưới cùng thư mục `runs/` lưu text các trang, bản render FT-801 và SHA256 của PDF dùng đối chiếu.
 
+## Kết quả chạy lại sau audit-fix
+
+Cả hai lượt dùng cùng lệnh ở trên với `--revision 4c8c32c`. Snapshot này gồm các sửa sourcing và bảng đề xuất. Mỗi lượt đọc 93 file, ghi 1.490 citation, 62 hit giá trị cũ và kiểm 206 đích HTTP. `pinned_refs.json` ghi 30 `MATCH`, trong đó có AN-000012. Bốn file `citations.json`, `local.json`, `old_values.json`, `pinned_refs.json` trùng SHA256 giữa hai lượt.
+
+| Run trong repo chính | `HTTP_OK` | `UNVERIFIED` | HTTP 404 |
+|---|---:|---:|---:|
+| `20261128T181419Z_V2-W5A_citations` | 163 | 39 | 4 |
+| `20261128T181442Z_V2-W5A_citations` | 162 | 40 | 4 |
+
+Hai lượt cùng nhận 206 có `%PDF` từ mirror AN-000012 và 200 từ trang Shopee của MCP6002 cùng URL combo cân được đề xuất. Link điện trở 160 kΩ trong `g0_shopping_list.csv` đổi từ `HTTP_OK` sang `UNVERIFIED` do TLS. Chi tiết toàn bộ URL chưa xác minh nằm trong `http.json` của từng lượt.
+
+| Đích 404 trong cả hai lượt | Vị trí tại `4c8c32c` |
+|---|---|
+| Kit cân TR-LC1, Hshop | `mechanical/phantom_bom_vn.md:13` (F11) |
+| Seed MCP6002, domain cũ Linh Kiện Đây Rồi | `docs/v2/MASTER_PROMPT_V2.md:95` (F11) |
+| AN-1165 legacy | `docs/v2/afe/sources.json:22`, `docs/v2/sourcing/audit_sources.py:30`. PDF Rev. 1.0 trích hiện hành trả 206, có `%PDF` (F08/F10). |
+| Tiền tố URL TI `/lit/ds/symlink/` | `docs/v2/sourcing/audit_sources.py:22`. Đây là hằng dùng để nối tên PDF. Các URL PDF đã ghép có bản ghi riêng. |
+
 ## Finding và mức độ
 
 Vị trí dòng theo baseline `fdecd13`. Mức **cao** dành cho thông tin có thể làm lắp sai hoặc áp sai ngưỡng. Mức **vừa** dành cho thiếu nguồn, phạm vi thông số hoặc truy xuất không rõ. Mức **thấp** dành cho link và chỉ mục có đường dẫn đối chiếu. Coordinator xử lý F01–F03 ở `474e445`. Trạng thái các mục thuộc sourcing được cập nhật bên dưới.
@@ -45,6 +63,7 @@ Vị trí dưới đây theo `474e445`. Đề xuất chuyển owner của từng
 | F05 | `reports/handoff/v2_w2-procurement.md:14,60,75` | Gắn mốc cập nhật bản AN-000012 đã pin, dẫn tr. 1 Hình 1/5 và Bảng 1–2. Giữ lỗi tải của phiên cũ trong lịch sử run. [Hồ sơ nguồn mới](source_audit.md#nguồn-flex-ev_ics-40730-fx) |
 | F06 | `hardware/HANDOFF_V1.md:31` | Dùng `references/datasheets/USBLC6-2_ST.pdf`, ghi revision và SHA256 sau khi xác minh, đối chiếu pinout USBLC6-2SC6 với symbol. Giữ artifact tải lỗi để truy nguyên. |
 | F09 | `reports/handoff/v2_w2-procurement.md:51,68` | Ghi rõ finding 28 chân thuộc revision cũ và đã sửa ở `40abf84`. Dẫn TI SLAS831D, PDF tr. 136 cho TSSOP-30. |
+| F10 | `docs/v2/afe/sources.json:22` | Đánh dấu URL AN-1165 cũ là lịch sử nếu schema cho phép. Dẫn bản Rev. 1.0 đã pin tại `source_audit.md:8`. |
 | F11 | `mechanical/phantom_bom_vn.md:13` | URL đề xuất cho combo load cell 1 kg, HX711 và gá mica. [Linh Kiện Điện Tử Đức Huy](https://dientuduchuy.com/products/combo-loadcell-1kg-hx711-loadcell-khung-mica) |
 | F11 | `docs/v2/MASTER_PROMPT_V2.md:95` | Cập nhật seed MCP6002 từ CSV hiện hành, cùng trạng thái `PENDING_PROCUREMENT`. [CSV nguồn mua](sourcing_v2.csv) |
 | #34 | `hardware/handoff/08_pin_map_icd.md:44` | Dẫn Kconfig ESP-IDF 6.1.1 và mức cấu hình firmware cho 2,98 V danh định theo D35. Giữ `PENDING_HARDWARE` cho ngưỡng silicon ở T01. |
