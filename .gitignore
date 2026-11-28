@@ -1,0 +1,13 @@
+# Cache and local environments
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+# Provenance manifests and docs are tracked separately from local assets
+/references/upstream/
+/references/datasheets/
+/references/papers/
+/references/samples/
+/references/vendor_models/
+/runs/
+/experiments/raw/
+/experiments/processed/

@@ -1,0 +1,220 @@
+{
+  "retrieved_utc": "2026-11-28T11:55:35.973813+00:00",
+  "files": [
+    {
+      "id": "R01",
+      "path": "papers/OMES_2025.pdf",
+      "attempts": [
+        {
+          "url": "https://www.mdpi.com/2076-3417/15/21/11569/pdf",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "status": "DOWNLOADED",
+      "url": "https://mdpi-res.com/d_attachment/applsci/applsci-15-11569/article_deploy/applsci-15-11569-v2.pdf",
+      "final_url": "https://mdpi-res.com/d_attachment/applsci/applsci-15-11569/article_deploy/applsci-15-11569-v2.pdf",
+      "bytes": 10983299,
+      "sha256": "0d2d3f9081563ef058fc9028e66d14869ef6bd0e4faab7984da428423e44de25",
+      "text_extractable_page_1": true
+    },
+    {
+      "id": "R02",
+      "path": "papers/ONMF_stethoscope_accepted.pdf",
+      "attempts": [
+        {
+          "url": "https://ruja.ujaen.es/server/api/core/bitstreams/ea88d1da-1015-4077-b2aa-7b1f16e82ef8/content",
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://ruja.ujaen.es/server/api/core/bitstreams/ea88d1da-1015-4077-b2aa-7b1f16e82ef8/content",
+          "error": "curl: (28) Failed to connect to ruja.ujaen.es:443 after 21064 ms: Could not connect to server"
+        }
+      ],
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "R03",
+      "path": "papers/Jain_2021.pdf",
+      "attempts": [
+        {
+          "url": "https://innovations.bmj.com/content/7/4/609.full.pdf",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://innovations.bmj.com/content/bmjinnov/7/4/609.full.pdf",
+          "error": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "R04",
+      "path": "papers/Gaudio_2025.pdf",
+      "attempts": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12363398/pdf/nihms-2097777.pdf",
+          "error": "Response is not a PDF"
+        },
+        {
+          "url": "https://europepmc.org/articles/PMC12363398?pdf=render",
+          "error": "curl: (22) The requested URL returned error: 403"
+        }
+      ],
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "R05",
+      "path": "datasheets/INMP441.pdf",
+      "attempts": [
+        {
+          "url": "https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://invensense.tdk.com/wp-content/uploads/2015/02/INMP441.pdf",
+          "error": "Response is not a PDF"
+        },
+        {
+          "url": "https://www.digikey.com.au/htmldatasheets/production/1431884/0/0/1/inmp441-datasheet.pdf",
+          "error": "curl: (22) The requested URL returned error: 403"
+        },
+        {
+          "url": "https://www.phippselectronics.com/wp-content/uploads/2025/04/INMP441.pdf",
+          "error": "curl: (22) The requested URL returned error: 403"
+        },
+        {
+          "url": "https://www.mouser.com/datasheet/2/400/INMP441-1112508.pdf",
+          "error": "Response is not a PDF"
+        }
+      ],
+      "status": "DOWNLOADED",
+      "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260302/0362EE0C534AF925A98E012804182F4D.pdf",
+      "bytes": 477735,
+      "sha256": "ddcc8ac55f9ff15e93760b5d01814bccbef0cebbb3857e0fb3954b2b4973d150",
+      "text_extractable_page_1": true
+    },
+    {
+      "id": "R06",
+      "path": "datasheets/ESP32-S3-WROOM-1.pdf",
+      "attempts": [],
+      "status": "DOWNLOADED",
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+      "final_url": "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+      "bytes": 1280501,
+      "sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435",
+      "text_extractable_page_1": true
+    },
+    {
+      "id": "R08",
+      "path": "datasheets/AP2112.pdf",
+      "attempts": [
+        {
+          "url": "https://www.diodes.com/datasheet/download/AP2112.pdf",
+          "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1007)>"
+        },
+        {
+          "url": "https://www.mouser.com/datasheet/2/115/AP2112-271550.pdf",
+          "error": "Response is not a PDF"
+        }
+      ],
+      "status": "DOWNLOADED",
+      "url": "https://docs.sparkfun.com/SparkFun_IoT_Brushless_Motor_Driver/assets/component_documentation/AP2112.pdf",
+      "bytes": 755270,
+      "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+      "text_extractable_page_1": true
+    },
+    {
+      "id": "R11",
+      "path": "datasheets/INMP441_UG303_eval.pdf",
+      "attempts": [
+        {
+          "url": "https://invensense.tdk.com/wp-content/uploads/2015/02/Bottom-Port-I2S-Output-MEMS-Microphone.pdf",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ],
+      "status": "DOWNLOADED",
+      "url": "https://www.micro-semiconductor.dk/datasheet/33-EV-INMP441-FX.pdf",
+      "bytes": 184974,
+      "sha256": "a388f4c7a1e6fdd611ab8763335df56c64ceeda225276fcee12f1cddb852cef6",
+      "text_extractable_page_1": true,
+      "note": "UG-303 rev 1.0, labeled ADMP441Z-FLEX; publisher rev 1.1 INMP441 guide readable online."
+    },
+    {
+      "id": "R12",
+      "path": "datasheets/INMP441_UG362_I2S.pdf",
+      "attempts": [
+        {
+          "url": "https://invensense.tdk.com/wp-content/uploads/2015/02/I2S-Daughter-Board-User-Guide.pdf",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ],
+      "status": "UNAVAILABLE"
+    },
+    {
+      "id": "R13",
+      "path": "datasheets/MAX4465-MAX4469.pdf",
+      "attempts": [
+        {
+          "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX4465-MAX4469.pdf",
+          "error": "The read operation timed out"
+        },
+        {
+          "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/max4465-max4469.pdf",
+          "error": "curl: (56) Recv failure: Connection was reset"
+        },
+        {
+          "url": "https://www.analog.com/media/cn/technical-documentation/data-sheets/2469.pdf",
+          "error": "curl: (28) Operation timed out after 12015 milliseconds with 0 bytes received"
+        }
+      ],
+      "status": "DOWNLOADED",
+      "url": "https://cdn-shop.adafruit.com/datasheets/MAX4465-MAX4469.pdf",
+      "bytes": 517169,
+      "sha256": "5db063ec4f5d305580eda1ae6a9d64629a2c6b31c38c2285c59a00d6f19e012f",
+      "text_extractable_page_1": true
+    },
+    {
+      "id": "R14",
+      "path": "datasheets/MCP6002.pdf",
+      "attempts": [],
+      "status": "DOWNLOADED",
+      "url": "https://ww1.microchip.com/downloads/en/devicedoc/mcp6001-1r-1u-2-4-1-mhz-low-power-op-amp-ds20001733l.pdf",
+      "final_url": "https://ww1.microchip.com/downloads/en/devicedoc/mcp6001-1r-1u-2-4-1-mhz-low-power-op-amp-ds20001733l.pdf",
+      "bytes": 931340,
+      "sha256": "4f879ab31115ecfa149dfea62073c9efdbc4beccbdfc3a8d7e10281f3877f8fb",
+      "text_extractable_page_1": true
+    },
+    {
+      "id": "D01",
+      "path": "samples/physionet_2016/a0001.wav",
+      "attempts": [
+        {
+          "url": "https://physionet.org/files/challenge-2016/1.0.0/training-a/a0001.wav",
+          "error": "The read operation timed out"
+        }
+      ],
+      "status": "DOWNLOADED",
+      "fs_hz": 2000,
+      "channels": 1,
+      "frames": 71332,
+      "url": "https://physionet.org/files/challenge-2016/1.0.0/training-a/a0001.wav",
+      "bytes": 142708,
+      "sha256": "54af4b3bf9646860bf1c6fd6fd2ccc4241012bce730b116fd732375e6d7e8aa0",
+      "license": "Open Data Commons Attribution License v1.0",
+      "publisher_checksum_url": "https://physionet.org/files/challenge-2016/1.0.0/training-a/SHA256SUMS",
+      "publisher_sha256": "54af4b3bf9646860bf1c6fd6fd2ccc4241012bce730b116fd732375e6d7e8aa0"
+    },
+    {
+      "id": "M01",
+      "path": "vendor_models/MCP6001_MM_E.zip",
+      "attempts": [],
+      "status": "DOWNLOADED",
+      "entries": [
+        "MCP6001.txt"
+      ],
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001_MM_E.zip",
+      "bytes": 2703,
+      "sha256": "6c5d70277af0274fa26340b9c9004b646cf7a0173d3eaf697d46b91cb2ded89c"
+    }
+  ]
+}

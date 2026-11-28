@@ -1,0 +1,59 @@
+{
+  "spec": "ong_nghe_dien_tu.md",
+  "sensor": {
+    "primary": "INMP441",
+    "fallback": "two-pin electret (exact MPN pending)",
+    "optional_afe": "MAX4466 or MCP6002"
+  },
+  "acquisition": {
+    "sample_rate_hz": 16000,
+    "slot_bits": 32,
+    "slots_per_frame": 2,
+    "active_slot": "left",
+    "payload_bits": 24,
+    "format": "Philips I2S",
+    "bclk_hz": 1024000
+  },
+  "dsp": {
+    "heart_band_hz": [
+      20,
+      500
+    ],
+    "lung_band_hz": [
+      50,
+      2000
+    ],
+    "mic_nominal_cutoff_hz": 60,
+    "model_cutoffs_hz": [
+      40,
+      60,
+      80
+    ],
+    "sweep_min_hz": 10,
+    "sweep_max_hz": 5000,
+    "checkpoint_hz": [
+      20,
+      30,
+      40,
+      60,
+      100,
+      200,
+      500,
+      1000,
+      1600,
+      2000
+    ],
+    "relative_reference_hz": 100,
+    "cross_tool_tolerance_db": 0.01
+  },
+  "power": {
+    "baseline_ldo": "AP2112K-3.3",
+    "bench_input": "USB or current-limited bench supply",
+    "standalone": "3xAA alkaline",
+    "rail_nominal_v": 3.3
+  },
+  "upstream": {
+    "url": "https://gitlab.com/etrovub/embedded-systems/publications/omes.git",
+    "commit": "3818b5be59b533b6e0da007fec261e6146b47676"
+  }
+}
