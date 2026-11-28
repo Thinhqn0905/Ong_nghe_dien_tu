@@ -78,7 +78,7 @@ def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path
         manifest["baseline_commit"] = command("baseline.log", "git", "-C", WORKTREE, "rev-parse", "HEAD")
         input_dir = run_dir / "inputs"
         input_dir.mkdir()
-        for name in ("generate.py", "check_netlist.py", "verify.py", "fp-lib-table", "stethoscope_v1.kicad_pro"):
+        for name in ("generate.py", "check_netlist.py", "check_root_wires.py", "verify.py", "fp-lib-table", "stethoscope_v1.kicad_pro"):
             shutil.copy2(HERE / name, input_dir / name)
         other = [
             WORKTREE / "docs/v2/MASTER_PROMPT_V2.md", WORKTREE / "decisions/DECISIONS.md",
@@ -94,6 +94,7 @@ def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path
 
         command("generate.log", sys.executable, input_dir / "generate.py", "--output-dir", source,
                 "--case", generation_case)
+        command("root-wires-check.log", sys.executable, input_dir / "check_root_wires.py", schematic)
         flags = ("sch", "erc", "--exit-code-violations", schematic, "-o", run_dir / "erc.rpt")
         command("erc.log", kicad, *flags)
         summary = (run_dir / "erc.rpt").read_text(encoding="utf-8")

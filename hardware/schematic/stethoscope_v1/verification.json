@@ -1,12 +1,13 @@
 {
-  "task_id": "V2-W2-MAIN",
+  "task_id": "V2-W2-ROOT-WIRES",
   "status": "HANDOFF_READY",
   "evidence_level": "DESIGN_ASSUMPTION",
   "outcome": "PASS",
-  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T183750Z_HW_SCH_v2_main",
-  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T183652Z_HW_SCH_v2_main",
-  "run_manifest_sha256": "335d009d99659501da0fa47f38f82014aaecacf0258669b34cc77d915417b2fa",
-  "review_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T184006Z_V2-W2-MAIN_review",
+  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T185042Z_HW_SCH_v2_main",
+  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T184903Z_HW_SCH_v2_main",
+  "run_manifest_sha256": "1a7ae623d98047bc55848ba514e7c81cfd470944256e0d649f3b6361be93e438",
+  "review_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T185123Z_V2-W2-ROOT-WIRES_review",
+  "review_manifest_sha256": "1d69e4354def5a8e6b518be24f47655e6a36bf239738cc5f43ec2eca630291b3",
   "metrics": [
     {
       "metric": "erc_errors",
@@ -99,30 +100,32 @@
       "source_file": "page-*.png"
     }
   ],
+  "physical_root_wires": {
+    "sheets": 8,
+    "hierarchical_pins": 43,
+    "nets": 13,
+    "ignores_labels": true,
+    "negative_controls": 2
+  },
   "visual_review": {
-    "status": "PASS",
-    "method": "Codex xem tung trang; trang khong doi doi chieu SHA256 pixel",
     "dpi": 150,
-    "files": {
-      "page-1.png": "f9956f0329c924f0bc3e5fa86320b1183a44987fb7038eb061ac6f7318c5fc59",
-      "page-2.png": "fa351939b9a2e3a7e469fb01da11e78f62c6b50890d6b97b0cf6b9b7b1ffb02f",
-      "page-3.png": "405d2ae3fd965c5d5e3b6043ffff199e6894b68219bc23e6a73417c7e9e0e062",
-      "page-4.png": "bc5c85c1a8be2e8550f04e20a445854002219f31ae18bb261436181fd27fd496",
-      "page-5.png": "1f30a3b1ce335113a07e43ac82b1ad5a04a89bbdc16b58bba82aea35dc49be85",
-      "page-6.png": "0d152fae9c2aeeb30320d4aecfb5d1319cb78fd5f3d4e78087b6818eecfde3ae",
-      "page-7.png": "305f1edca83862eab59ff7987985848959f8e592b327fa47d5c3e5312fe5b625",
-      "page-8.png": "ab19b5103437eb280c8ae0eb9473757d01ed76e02dfdffccb1f354f25337dcb0",
-      "page-9.png": "2f6b4c6173e3ccead553261d0210181cae7f459dabb3b911225e4cc453c98bee"
-    }
+    "pages": 9,
+    "root": "page-1.png",
+    "result": "PASS",
+    "notes": "Đã xem từng trang 1–9; trang 2–9 trùng PNG đã xem ở run 184642Z. Trang 1 đã dời ghi chú khỏi GND/khung tên; không dây đè chữ."
   },
   "artifacts": {
-    "stethoscope_v1.net": "a25495ae6463b62a83c589b5e35cdf77b719419af8d05bf58e686400da18dee8",
-    "stethoscope_v1.pdf": "87697aa21afa9f3373e24b2d4493bb45fe35cbe0b542b0b3d154f559d24ce22e",
-    "erc.rpt": "994eef8668f679a06cf7384d028cbd8cb4b8d1acb6cd7e7666bf8fc4d8bb9aa0"
+    "generate.py": "e424e7601afb7d4d00d01f75b665b97306cfa675bba110f2bf1fea6d318efed6",
+    "check_root_wires.py": "30ff29b7d547101527fa0ad9a7ad611ca23dc39057802483b32d97471420d9b2",
+    "verify.py": "e3fde626f5da0bbc6d9357feb9cb57dfb9317e01473b52074f1ece3d00727583",
+    "README.md": "ef7cda0710cbdb56de77006e447830234efb97ccffaa59eb2530bbbf2146b86f",
+    "stethoscope_v1.kicad_sch": "52b8f96676cb45519c168925362f61b4c3a8657ed870b3b589f8a2dc3490ed20",
+    "stethoscope_v1.pdf": "e9ae04762d8d2f9f3fa0caf2bccc1c081f12b8264333a48ed4a14e5c50ce7ad8",
+    "stethoscope_v1.net": "6098db576da0cb94de8ce044a2ce1c7379fa9c5f548c002b83eab48f1f576b76",
+    "erc.rpt": "365dabc5cba1f02cd9ce409450dc563bad0a88a0e475a787c768f6dbc4a52931"
   },
   "limitations": [
-    "PENDING_HARDWARE: rail, sequence, timing, noise, fit",
-    "CONDITIONAL: AP2112, pin analog, sourcing",
-    "BOM/ICD chung do Codex-E dong bo; khong sua hardware/handoff"
+    "Kiểm source CAD, không phải phép đo phần cứng.",
+    "Nguồn analog CONDITIONAL; bench PENDING_HARDWARE."
   ]
 }

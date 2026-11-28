@@ -713,30 +713,8 @@ def cartridge(s):
             "D-V2-10: bench riêng; boost/pin analog chưa duyệt. Rail, trình tự nguồn, ripple và cáp: PENDING_HARDWARE.")
 
 
-def v2_root(children):
-    s = Sheet("Main V2 – giao diện cartridge", 1)
-    s.note("MAIN V2 | Kế thừa V1 D23–D36; J2 hoặc J_CART, một cartridge, lắp nguội", 24, 16)
-    for i, child in enumerate(children):
-        x, y, w, h = 30 + i % 4 * 78, 38 + i // 4 * 91, 55, 68
-        pins = []
-        for n, (net, kind) in enumerate(child.ports.items()):
-            point = (x, y+10+n*6)
-            s.pin_ends.add(point)
-            pins.append(f'(pin {q(net)} {kind} (at {xy(*point)} 180) '
-                        f'(effects (font (size 1.0 1.0)) (justify left)) (uuid {q(uid(child.name+net))}))')
-            s.wire(point, (x-6, point[1]))
-            s.label(net, (x-6, point[1]), left=True)
-        s.items.append(f'''(sheet (at {xy(x,y)}) (size {xy(w,h)})
-          (stroke (width 0.254) (type default)) (fill (color 0 0 0 0)) (uuid {q(child.uuid)})
-          (property "Sheetname" {q(child.name)} (at {xy(x,y-6)} 0) (effects (font (size 1.1 1.1)) (justify left)))
-          (property "Sheetfile" {q(child.name+'.kicad_sch')} (at {xy(x,y-3)} 0) (effects (font (size 0.9 0.9)) (justify left)))
-          {' '.join(pins)}
-          (instances (project {q(PROJECT)} (path {q('/'+ROOT)} (page {q(child.page)})))))''')
-    s.note("Các nhãn cùng tên nối điện giữa các sheet. 3V3_MIC = rail J_CART.1; 5V_ANA chỉ từ J6 qua F1/Q2.", 24, 216, size=1.35)
-    return s
-
-
 def root_sheet(children):
+    v2 = len(children) == 8
     top = Sheet("Hệ thống và đấu nối giữa các khối", 1)
     endpoints = {}
     maps = [
@@ -750,6 +728,16 @@ def root_sheet(children):
         (241,144,65,51, {151:"VBAT",157:"3V3_SYS",163:"EN",169:"GND",
                           175:"I2S_SCK",181:"I2S_WS",187:"I2S_SD"}, {})
     ]
+    if v2:
+        maps[2] = (127,75,62,97, {82:"3V3_SYS",88:"GND",118:"EN",156:"VBAT_ADC"},
+                   {90:"I2S_SCK",96:"I2S_WS",102:"I2S_SD",136:"MCLK",159:"USB_DP",165:"USB_DM"})
+        maps[3] = (241,35,65,41, {41:"3V3_SYS",47:"GND",53:"I2S_SCK",59:"I2S_WS",65:"I2S_SD"},
+                   {71:"3V3_MIC"})
+        maps[4] = (241,146,65,32, {153:"USB_VBUS",159:"USB_DP",165:"USB_DM",171:"GND"}, {})
+        maps[6] = (24,184,58,36, {}, {188:"VBAT",192:"3V3_SYS",196:"EN",200:"GND",
+                                      204:"I2S_SCK",208:"I2S_WS",212:"I2S_SD"})
+        maps.append((241,92,65,43, {106:"GND",112:"I2S_SCK",118:"I2S_WS",124:"I2S_SD",130:"MCLK"},
+                     {100:"3V3_MIC"}))
     for i, (s, (x,y,w,h,left,right)) in enumerate(zip(children, maps)):
         pins = []
         for px, angle, justify, edge in [(x,180,"left",left), (x+w,0,"right",right)]:
@@ -770,7 +758,7 @@ def root_sheet(children):
           {" ".join(pins)}
           (instances (project {q(PROJECT)} (path {q("/" + ROOT)} (page {q(s.page)})))))''')
 
-    for x, y, content in [
+    notes = [
         (29,53,"Chọn AA / USB\nLDO AP2112"),
         (29,103,"RC EN 10k/1µF\nNút RESET"),
         (143,100,"ESP32-S3-WROOM\nI²S, USB, UART\nBOOT tay"),
@@ -778,7 +766,14 @@ def root_sheet(children):
         (262,113,"USB Type-C\nNạp / bench"),
         (29,149,"Chia áp VIN\nADC1_CH0"),
         (264,159,"TP1–TP7\nVBAT, 3V3, EN, GND, I²S"),
-    ]:
+    ]
+    if v2:
+        notes[2] = (143,108,"ESP32-S3\nI²S, USB, UART\nBOOT / GPIO8 MCLK")
+        notes[3] = (264,47,"J2 fixture\nINMP441")
+        notes[4] = (264,155,"USB Type-C\nNạp / bench")
+        notes[6] = (29,194,"TP1–TP7\nNguồn / EN\nI²S")
+        notes.append((264,108,"J_CART / ICD08\nJ6 → F1 → Q2\n5V_ANA riêng"))
+    for x, y, content in notes:
         top.note(content, x, y)
 
     def track(net, x, indexes, bridge=None):
@@ -796,13 +791,22 @@ def root_sheet(children):
             if 0 < i < len(rows)-1 or taps[y] > 1:
                 top.junction((x,y))
 
-    for name, xl, il, xr, ir, y in [
+    rails = [
         ("USB_VBUS",89,[0],237,[4],15),
         ("3V3_SYS",95,[0,1,2],231,[3,6],28),
         ("GND",102,[0,1,2,5],234,[3,4,6],35),
         ("VBAT",109,[0,5],226,[6],198),
         ("EN",116,[1,2],222,[6],207),
-    ]:
+    ]
+    if v2:
+        rails = [
+            ("USB_VBUS",89,[0],237,[4],15),
+            ("3V3_SYS",95,[0,1,2,6],231,[3],28),
+            ("GND",102,[0,1,2,5,6],234,[3,4,7],35),
+        ]
+        track("VBAT",109,[0,5,6])
+        track("EN",116,[1,2,6])
+    for name, xl, il, xr, ir, y in rails:
         track(name,xl,il,y)
         track(name,xr,ir,y)
         if name in {"3V3_SYS","VBAT","GND"}:
@@ -815,16 +819,27 @@ def root_sheet(children):
             top.wire((xl,y), (xr,y))
             top.label(name, (136,y))
     for net, x in [("I2S_SCK",203), ("I2S_WS",209), ("I2S_SD",215)]:
-        track(net,x,[2,3,6])
+        track(net,x,[2,3,6,7] if v2 else [2,3,6])
         top.label(net, (192, endpoints[2,net][1]))
     for net in ("USB_DP", "USB_DM"):
         top.wire(endpoints[2,net], endpoints[4,net])
         top.label(net, (220, endpoints[2,net][1]))
+    if v2:
+        a, b = endpoints[3,"3V3_MIC"], endpoints[7,"3V3_MIC"]
+        top.wire(a, (314,a[1]), (314,b[1]), b)
+        a, b = endpoints[2,"MCLK"], endpoints[7,"MCLK"]
+        top.wire(a, (223,a[1]), (223,b[1]), b)
+        top.label("MCLK", (192,a[1]))
     a, b = endpoints[5,"VBAT_ADC"], endpoints[2,"VBAT_ADC"]
     top.wire(a, (122,a[1]), (122,b[1]), b)
     top.label("VBAT_ADC", (94,a[1]))
-    top.panel(130, 47, 56, 20, "ỐNG NGHE ĐIỆN TỬ V1\nNguồn → ESP32-S3 ↔ mic I²S\nUSB bench | Pin 3 × AA")
-    top.panel(24, 178, 57, 20, "PROVISIONAL\nVBAT = VIN sau SW1.\nCác chấm biểu thị nút nối.")
+    if v2:
+        top.panel(127, 47, 65, 20, "ỐNG NGHE ĐIỆN TỬ V2\nNguồn → ESP32-S3 ↔ cartridge\nUSB bench | Pin 3 × AA")
+        top.panel(127, 183, 70, 19, "DESIGN_ASSUMPTION\nChỉ gắn J2 HOẶC J_CART; lắp nguội.\n5V_ANA: chỉ J6, xem trang 9.\n3V3_MIC: sau R5 ở trang 5.\nVBAT = VIN sau SW1.\nChấm = nối; giao không chấm = rời.")
+        top.panel(241, 184, 65, 12, "INMP441 hoặc ICS-40730 + AFE/ADC\nNguồn analog: CONDITIONAL\nPhép đo: PENDING_HARDWARE")
+    else:
+        top.panel(130, 47, 56, 20, "ỐNG NGHE ĐIỆN TỬ V1\nNguồn → ESP32-S3 ↔ mic I²S\nUSB bench | Pin 3 × AA")
+        top.panel(24, 178, 57, 20, "PROVISIONAL\nVBAT = VIN sau SW1.\nCác chấm biểu thị nút nối.")
     return top
 
 
@@ -864,7 +879,7 @@ def main():
     battery_monitor(sheets[5])
     testpoints(sheets[6])
 
-    for s in [*sheets, v2_root(sheets) if v2 else root_sheet(sheets)]:
+    for s in [*sheets, root_sheet(sheets)]:
         filename = PROJECT if s.page == 1 else s.name
         text = s.render().replace("Ống nghe điện tử V1", "Ống nghe điện tử V2") if v2 else s.render()
         (output / f"{filename}.kicad_sch").write_text(text, encoding="utf-8")
