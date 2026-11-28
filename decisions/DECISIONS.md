@@ -10,3 +10,14 @@
 | D14 | Dạng đầu ra mặc định là CSV, PNG, PDF vector và run manifest. Dùng đầu ra số hóa từ Fig.5 kèm provenance khi task DSP01 triển khai | Quy ước Phase 1 để so sánh mô hình và đo đạc |
 
 Các quyết định D01–D08 nằm trong mục 13 của đề bài. Mốc 16 kHz, một kênh trái, INMP441 ưu tiên và ESP32-S3-WROOM-1-N8R8 dự kiến theo đề bài. Xác nhận mẫu và G0 trước khi đóng pin map/footprint.
+
+## Wave 3 (2026-11-28, người dùng chốt)
+
+| ID | Quyết định | Nguồn/trạng thái |
+|---|---|---|
+| D15 | Giữ kiến trúc INMP441 + ESP32-S3-WROOM, Fs 16 kHz, FT-801, PCB tự thiết kế; BLE/APP ở phase cuối | Người dùng, sau kết quả wave 1–2 |
+| D16 | SIM02 FAIL → thêm IC voltage supervisor (ứng viên TLV803EA30DBZR, MAX803T, MCP130-315), RESET open-drain → EN | Chờ C01 xác minh suffix/pinout/nguồn mua |
+| D17 | SIM05 FAIL → giữ 3×AA alkaline + AP2112K-3.3 cho V1, giới hạn VIN ≥ 3.8 V khi có tải; cảnh báo ~3.9 V, dừng thu 3.8 V (sơ bộ) | Ngưỡng PROVISIONAL, chờ SIM05 Rev.B và đo |
+| D18 | Mất ~77% năng lượng 20–60 Hz (a0001, MODEL_SIM) chưa đủ để đổi cảm biến; electret chỉ là dự phòng theo G2 phantom | Chờ T04–T06 |
+| D19 | Không dùng profile `.codex-E`; phần Hardware System Design giao profile default | Chỉ đạo người dùng |
+| D20 | Bỏ R03 khỏi danh mục cần tải; R02 và bản IEEE R04 do người dùng cung cấp tại `references/papers/` | Người dùng |
