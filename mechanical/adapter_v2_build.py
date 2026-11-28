@@ -17,7 +17,8 @@ REFERENCE_ROOT = Path("E:/PROJECTS/ong_nghe_dien_tu/references")
 REFERENCES = (
     "datasheets/FT-801_Matsuyoshi_att_00115788.pdf",
     "datasheets/INMP441.pdf",
-    "datasheets/ICS-40730_DS-000139.pdf",
+    "datasheets/ICS-40730_DS-000139_Rev1.1.pdf",
+    "datasheets/JST_XH_eXH.pdf",
     "datasheets/PCM1808_SLES177B.pdf",
     "datasheets/AP2112.pdf",
     "upstream/mech/thingiverse_6069614/files/mic-holder-inmp441.stl",
@@ -51,16 +52,36 @@ PARAMETERS = (
     ("BoltX", "14 mm", "PROVISIONAL", "V2 · tâm vít M3, khoảng cách hai hàng theo X là 28 mm"),
     ("BoltKeyY", "2 mm", "PROVISIONAL", "V2 · vít +X lệch Y, khác vít -X ở Y=0"),
     ("BoltHole", "3.3 mm", "PROVISIONAL", "V2 · lỗ suốt M3, dùng đệm và ê-cu"),
-    ("TieX", "4 mm", "PROVISIONAL", "V2 · tâm hai lỗ dây rút ±X"),
+    ("TieX", "5 mm", "PROVISIONAL", "V2 · tâm hai lỗ dây rút ±X, chừa chỗ bó 8 sợi"),
     ("TieY", "16 mm", "PROVISIONAL", "V2 · đường dây ra phía +Y"),
     ("TieHole", "3 mm", "PROVISIONAL", "V2 · đo dây rút thật"),
-    ("TabW", "13 mm", "PROVISIONAL", "V2 · tai giữ dây chung"),
+    ("TabW", "15 mm", "PROVISIONAL", "V2 · tai giữ dây chung, chừa mép quanh lỗ"),
     ("TabReach", "9 mm", "PROVISIONAL", "V2 · chiều dài tai ngoài thân"),
     ("ClampT", "3.2 mm", "PROVISIONAL", "V2 · cao kẹp ngoài vùng khoét"),
     ("WindowW", "10.6 mm", "PROVISIONAL", "V2 · cửa mở phía trên giữa hai mép kẹp"),
     ("WindowL", "16.8 mm", "PROVISIONAL", "V2 · cửa mở theo Y"),
-    ("ConnectorW", "7 mm", "PROVISIONAL", "V2 · khe dây giữa, đo cả phích cắm và bán kính uốn"),
+    ("ConnectorW", "7 mm", "PROVISIONAL", "ICD 11 · bề rộng khe cho bó dây"),
     ("ConnectorSill", "1.2 mm", "PROVISIONAL", "V2 · cầu vật liệu dưới khe dây hai đầu"),
+    ("XHPWidth", "22.3 mm", "PROVISIONAL", "JST XH tr. 4 · XHP-8, B danh nghĩa"),
+    ("XHPDepth", "5.7 mm", "PROVISIONAL", "JST XH tr. 4 · kích thước ngang thân"),
+    ("XHPLength", "=7.5 mm + 0.25 mm", "PROVISIONAL", "JST XH tr. 4 · bao dọc ghép gồm phần nhô 0,25"),
+    ("XHPKeyDepth", "0.55 mm", "PROVISIONAL", "Gờ ma sát minh họa theo JST XH tr. 4, chờ đo"),
+    ("XHPKeyReach", "0.8 mm", "PROVISIONAL", "Bề dày gờ minh họa, chờ đo"),
+    ("XHHeaderWidth", "22.4 mm", "PROVISIONAL", "JST XH tr. 5 · B8B-XH-A, B danh nghĩa"),
+    ("XHHeaderDepth", "5.75 mm", "PROVISIONAL", "JST XH tr. 5 · chiều ngang header"),
+    ("XHHeaderHeight", "7 mm", "PROVISIONAL", "JST XH tr. 5 · chiều cao thân header top entry"),
+    ("XHMatedHeight", "9.8 mm", "PROVISIONAL", "JST XH tr. 1–2 · chiều cao lắp danh nghĩa trên main"),
+    ("XHPitch", "2.5 mm", "PROVISIONAL", "JST XH tr. 4–5 · bước danh nghĩa, A = 7 × bước"),
+    ("MainY", "41 mm", "PROVISIONAL", "Mặt lắp main tham chiếu; pháp tuyến cắm/rút dọc Y"),
+    ("UnplugTravel", "8 mm", "PROVISIONAL", "Hành trình khảo sát, chờ đo phích thật và vùng thao tác"),
+    ("DigitalCableStart", "5.5 mm", "PROVISIONAL", "Mốc đầu bao dây trên HS1271V, chờ đo pad/chân"),
+    ("AnalogCableStart", "6.5 mm", "PROVISIONAL", "Mốc đầu bao dây trên carrier, chờ kỹ sư xác nhận"),
+    ("WireOD", "1.5 mm", "PROVISIONAL", "Giả định đường kính dây đơn; kiểm tr. 3 JST và mẫu"),
+    ("DigitalBundleW", "=3*WireOD", "PROVISIONAL", "Bao gom 6 sợi, bố trí 3 × 2"),
+    ("AnalogBundleW", "=4*WireOD", "PROVISIONAL", "Bao gom 8 sợi, bố trí 4 × 2"),
+    ("BundleH", "=2*WireOD", "PROVISIONAL", "Cao 2 lớp, đo lại nếu có bọc/co nhiệt"),
+    ("CableLift", "0.4 mm", "PROVISIONAL", "Khe hở đáy bao dây trên PCB danh nghĩa"),
+    ("TieFlatHalf", "1 mm", "PROVISIONAL", "Nửa chiều dài đoạn dây tỳ tai ở vị trí dây rút"),
     ("SideClear", "0.2 mm", "PROVISIONAL", "V2 · khe hở mỗi phía giữa PCB và kẹp"),
     ("BoardT", "1.6 mm", "PROVISIONAL", "V2 · proxy cả hai PCB, sửa từng nhánh nếu khác"),
     ("DigitalDia", "14 mm", "PROVISIONAL", "V1 · proxy ảnh HS1271V, đo thật"),
@@ -123,6 +144,13 @@ def create_model(app, doc, overrides):
     def box(name, w, l, h, x, y, z):
         return primitive("Box", name, dict(Length=w, Width=l, Height=h), (x, y, z))
 
+    def cable_profile(name, width, y, z):
+        obj = primitive("Plane", name, dict(Length=width, Width="BundleH"), (f"-({width})/2", y, z))
+        placement = obj.Placement
+        placement.Rotation = app.Rotation(app.Vector(1, 0, 0), 90)
+        obj.Placement = placement
+        return obj
+
     def cyl(name, d, h, x, y, z):
         return primitive("Cylinder", name, dict(Radius=f"({d})/2", Height=h), (x, y, z))
 
@@ -171,7 +199,25 @@ def create_model(app, doc, overrides):
               cone("PVCRampEnvelope", "BarbTip", "BarbPeak", "BarbRamp", barb_z),
               cyl("PVCInletBore", "TubeNominalID", "BarbRamp", 0, 0, barb_z))
 
-    visible = [floor, gasket, pvc]
+    # Main tham chiếu dựng đứng; chiều rút phích hướng -Y.
+    housing_rear = "MainY-XHMatedHeight"
+    housing_bottom = "(BundleH-XHPDepth)/2"
+    housing = box("XHPEnvelope", "XHPWidth", "XHPLength", "XHPDepth",
+                  "-XHPWidth/2", housing_rear, housing_bottom)
+    header = box("XHHeader", "XHHeaderWidth", "XHHeaderHeight", "XHHeaderDepth",
+                 "-XHHeaderWidth/2", "MainY-XHHeaderHeight", "(BundleH-XHHeaderDepth)/2")
+    exposed = cut("XHPVisible", housing, header,
+                  box("XHPKeyRelief", "XHPWidth", "XHPLength-XHPKeyReach", "XHPKeyDepth",
+                      "-XHPWidth/2", housing_rear+"+XHPKeyReach",
+                      "(BundleH+XHPDepth)/2-XHPKeyDepth"))
+    connector = doc.addObject("App::DocumentObjectGroup", "JCart")
+    connector.Label = "J_CART ngoài gá · bao tham chiếu PROVISIONAL"
+    connector.Group = [header, exposed, housing]
+    housing.Label = "XHP-8 · bao đầy đủ dùng để kiểm va chạm"
+    exposed.Label = "XHP-8 · phần lộ và gờ minh họa"
+    header.Label = "B8B-XH-A · bao thân trên main"
+
+    visible = [floor, gasket, pvc, header, exposed, connector]
     for key, (mount_name, name) in BRANCHES.items():
         analog = key == "ics40730"
         prefix = "Analog" if analog else "Digital"
@@ -196,10 +242,24 @@ def create_model(app, doc, overrides):
                     box(prefix+"CableSlot", "ConnectorW", "DeckL", "ClampT-ConnectorSill",
                         "-ConnectorW/2", "-DeckL/2", "ConnectorSill"),
                     *bolt_holes(prefix+"Bolt", "ClampT", 0))
+        width = prefix+"BundleW"
+        fan_width = "7*XHPitch+WireOD"
+        stations = (
+            (width, prefix+"CableStart", top+"+CableLift"),
+            (width, "DeckL/2", top+"+CableLift"),
+            (width, "TieY-TieFlatHalf", 0),
+            (width, "TieY+TieFlatHalf", 0),
+            (fan_width, housing_rear, 0),
+        )
+        cable = doc.addObject("Part::Loft", prefix+"Cable")
+        cable.Sections = [cable_profile(prefix+f"CableSection{i}", *station)
+                          for i, station in enumerate(stations, 1)]
+        cable.Solid, cable.Ruled = True, True
+        cable.Label = "Bao bó dây +Y · PROVISIONAL"
         group = doc.addObject("App::DocumentObjectGroup", prefix+"Cartridge")
         group.Label = name + " · lắp luân phiên"
-        group.Group = [mount, pcb, chip]
-        visible.extend((mount, pcb, chip))
+        group.Group = [mount, pcb, chip, cable]
+        visible.extend((mount, pcb, chip, cable))
         mount.Label = f"{mount_name} · PROVISIONAL"
         pcb.Label = f"Bao PCB {prefix} · PROVISIONAL"
         chip.Label = f"Bao package {prefix} · tham chiếu"
@@ -210,7 +270,7 @@ def create_model(app, doc, overrides):
     for obj in doc.Objects:
         obj.Visibility = obj in visible and not obj.Name.startswith(("Analog", PARTS[2]))
         if obj.TypeId == "App::DocumentObjectGroup":
-            obj.Visibility = obj.Name == "DigitalCartridge"
+            obj.Visibility = obj.Name in ("DigitalCartridge", "JCart")
     return sheet
 
 
@@ -229,7 +289,9 @@ def verify_and_extract(app, part, doc, p):
         require(value.isValid() and len(value.Solids) == 1, f"Hình học không hợp lệ: {name}")
         return value
 
-    base, gasket, pvc = (shape(name) for name in (PARTS[0], "Gasket", "PVC"))
+    base, gasket, pvc, housing, header, exposed = (
+        shape(name) for name in (PARTS[0], "Gasket", "PVC", "XHPEnvelope", "XHHeader", "XHPVisible")
+    )
     barb_bottom = -p["DeckT"]-p["BarbRamp"]-p["BarbHeel"]
     seal_stack = p["BoardGap"]+p["SeatDepth"]
     clearance = p["PortOffsetBudget"]
@@ -240,20 +302,50 @@ def verify_and_extract(app, part, doc, p):
             "Đường âm chung che lỗ PCB khi lệch tâm")
     require(p["AnalogHole"] >= p["AnalogPort"]+2*clearance, "Lỗ PCB analog che cổng package khi lệch tâm")
     require(p["DigitalHole"] >= p["DigitalPort"]+2*clearance, "Lỗ PCB digital che cổng package khi lệch tâm")
+    require(0 < p["PortEntry"] < min(p["DigitalChipZ"], p["AnalogChipZ"]),
+            "Đầu dò cổng phải kết thúc bên trong bao mic")
     require(base.common(pvc).Volume < 1e-6 and base.common(gasket).Volume < 1e-6, "Vật thể tham chiếu xuyên base")
-    points = [app.Vector(x, 0, z) for x, z in ((-100, -100), (100, -100), (100, 100), (-100, 100), (-100, -100))]
-    plane = part.Face(part.makePolygon(points))
+    tolerance = 1e-6
+    tab_end = p["DeckL"]/2+p["TabReach"]
+    require(p["DeckL"]/2 < p["TieY"]-p["TieFlatHalf"] < p["TieY"]+p["TieFlatHalf"] < tab_end,
+            "Đoạn giữ dây phải nằm trên tai")
+    require(p["TieX"]+p["TieHole"]/2 < p["TabW"]/2 and
+            p["DeckL"]/2+p["TieHole"]/2 < p["TieY"] < tab_end-p["TieHole"]/2,
+            "Lỗ dây rút thủng mép tai")
+    require(0 < p["ConnectorSill"] < p["ClampT"], "Khe dây mất tiết diện mở")
+    require(p["UnplugTravel"] > 0, "Hành trình rút phải dương")
+    require(housing.BoundBox.YMin > tab_end and header.BoundBox.YMin > tab_end,
+            "Đầu nối phải nằm ngoài tai và gá âm")
+    require(math.isclose(header.BoundBox.YMax-housing.BoundBox.YMin, p["XHMatedHeight"], abs_tol=tolerance),
+            "Bao ghép sai chiều cao theo JST")
+    require(housing.BoundBox.YMin < header.BoundBox.YMin < housing.BoundBox.YMax < header.BoundBox.YMax,
+            "Hai bao đầu nối sai vị trí ghép")
+    require(7*p["XHPitch"]+p["WireOD"] <= p["XHPWidth"], "Tán dây rộng hơn housing")
+    withdrawal = part.makeBox(p["XHPWidth"], p["XHPLength"]+p["UnplugTravel"], p["XHPDepth"],
+                              app.Vector(housing.BoundBox.XMin, housing.BoundBox.YMin-p["UnplugTravel"],
+                                         housing.BoundBox.ZMin))
+    require(housing.BoundBox.YMax-p["UnplugTravel"] <= header.BoundBox.YMin,
+            "Hành trình rút chưa tách hết hai bao JST")
+
+    corners = ((-100, -100), (100, -100), (100, 100), (-100, 100), (-100, -100))
+    planes = {
+        "section": part.Face(part.makePolygon([app.Vector(x, 0, z) for x, z in corners])),
+        "route": part.Face(part.makePolygon([app.Vector(0, y, z) for y, z in corners])),
+    }
     figures = {}
     results = {}
     for key, (mount_name, _) in BRANCHES.items():
         prefix = "Analog" if key == "ics40730" else "Digital"
-        names = (PARTS[0], "Gasket", "PVC", mount_name, prefix+"PCB", prefix+"Chip")
-        model = dict(zip(("base", "gasket", "pvc", "clamp", "pcb", "chip"), map(shape, names)))
-        solids = list(model.values())
-        collisions = [a.common(b).Volume for i, a in enumerate(solids) for b in solids[i+1:]]
-        require(max(collisions) < 1e-6, f"Chi tiết xuyên nhau: {key}")
-        support_area = base.common(model["pcb"]).Area
-        clamp_area = model["clamp"].common(model["pcb"]).Area
+        names = (PARTS[0], "Gasket", "PVC", mount_name, prefix+"PCB", prefix+"Chip", prefix+"Cable")
+        model = dict(zip(("base", "gasket", "pvc", "clamp", "pcb", "chip", "cable"), map(shape, names)))
+        overlaps = {}
+        for index, (first_name, first) in enumerate(model.items()):
+            others = list(model.items())[index+1:]+[("housing", housing), ("header", header)]
+            for second_name, second in others:
+                overlap = first.common(second).Volume
+                overlaps[f"{first_name}/{second_name}"] = round(overlap, 8)
+                require(overlap < tolerance, f"Chi tiết xuyên nhau: {key}, {first_name}/{second_name} = {overlap:.6f} mm³")
+        solids = [*model.values(), housing, header]
         # Kiểm tiếp xúc qua dịch chuyển nhỏ hai phía mặt danh nghĩa.
         contact_areas = []
         for stationary, sign in ((base, -1), (model["clamp"], 1)):
@@ -262,37 +354,67 @@ def verify_and_extract(app, part, doc, p):
             contact_areas.append(stationary.common(moved).Volume / 0.001)
         require(min(contact_areas) > 1, f"Mép PCB thiếu mặt đỡ hoặc mặt kẹp: {key}")
         top = p["BoardGap"] + p["AnalogBoardT" if key == "ics40730" else "BoardT"]
-        # Đầu dò là thể tích rỗng nối từ PVC tới sâu trong cổng mic.
-        port = p[prefix+"Port"]
-        bore_probe = part.makeCylinder(p["Bore"]/2-0.01, p["BarbRamp"]+p["BarbHeel"]+p["DeckT"]-p["SeatDepth"],
-                                       app.Vector(0, 0, barb_bottom))
-        require(base.common(bore_probe).Volume < 1e-6, f"Lỗ base bị nghẽn: {key}")
-        probe = part.makeCylinder(port/2-0.01, top+p["PortEntry"]/2-barb_bottom,
-                                  app.Vector(0, 0, barb_bottom))
-        require(all(s.common(probe).Volume < 1e-6 for s in solids), f"Chuỗi cổng âm bị nghẽn: {key}")
+        spans = (
+            (min(p["TubeNominalID"], p["Bore"]), barb_bottom-p["PVCExtension"], barb_bottom),
+            (p["Bore"], barb_bottom, -p["SeatDepth"]),
+            (p["GasketID"], -p["SeatDepth"], p["BoardGap"]),
+            (p[prefix+"Hole"], p["BoardGap"], top),
+            (p[prefix+"Port"], top, top+p["PortEntry"]/2),
+        )
+        pieces = [part.makeCylinder(d/2-0.01, high-low, app.Vector(0, 0, low)) for d, low, high in spans]
+        probe = pieces[0].multiFuse(pieces[1:]).removeSplitter()
+        require(probe.isValid() and len(probe.Solids) == 1, f"Đầu dò âm bị đứt: {key}")
+        acoustic_overlap = max(s.common(probe).Volume for s in solids)
+        require(acoustic_overlap < tolerance, f"Chuỗi cổng âm bị nghẽn: {key}")
+        for solid, low, high in ((base, -p["SeatDepth"]-0.05, -p["SeatDepth"]),
+                                 (model["pcb"], p["BoardGap"], p["BoardGap"]+0.05)):
+            ring = part.makeCylinder(p["GasketOD"]/2, high-low, app.Vector(0, 0, low))
+            hole = part.makeCylinder(p["GasketID"]/2, high-low, app.Vector(0, 0, low))
+            require(ring.cut(hole).cut(solid).Volume < tolerance, f"Mất mặt tỳ gioăng 360°: {key}")
         for x, y in ((-p["BoltX"], 0), (p["BoltX"], p["BoltKeyY"])):
             fastener = part.makeCylinder(1.5, p["DeckT"]+p["ClampT"], app.Vector(x, y, -p["DeckT"]))
-            require(all(s.common(fastener).Volume < 1e-6 for s in solids), f"Lỗ vít cản vít M3: {key}")
-        for start_y in (p["WindowL"]/2-1, -p["DeckL"]/2):
-            cable_zone = part.makeBox(p["ConnectorW"]-0.1, (p["DeckL"]-p["WindowL"])/2+1,
-                                      max(1.0, p["ClampT"]-top+0.1),
-                                      app.Vector(-(p["ConnectorW"]-0.1)/2, start_y, top))
-            require(all(s.common(cable_zone).Volume < 1e-6 for s in solids), f"Khe dây bị chặn: {key}")
+            require(all(s.common(fastener).Volume < tolerance for s in solids), f"Lỗ vít cản vít M3: {key}")
+        cable = model["cable"]
+        side_gap = (p["ConnectorW"]-p[prefix+"BundleW"])/2
+        require(side_gap > 0, f"Bó dây rộng hơn hoặc bằng khe: {key}")
+        require(p["ConnectorSill"] < top+p["CableLift"] < p["ClampT"],
+                f"Bó dây nằm ngoài chiều cao làm việc của khe: {key}")
+        tie_gap = p["TieX"]-p["TieHole"]/2-p[prefix+"BundleW"]/2
+        require(tie_gap > 0, f"Bó dây lấn vùng luồn dây rút: {key}")
+        for x in (-p["TieX"], p["TieX"]):
+            tie_probe = part.makeCylinder(p["TieHole"]/2-0.01, p["DeckT"]+p["BundleH"],
+                                          app.Vector(x, p["TieY"], -p["DeckT"]))
+            require(all(s.common(tie_probe).Volume < tolerance for s in solids), f"Lỗ dây rút bị chặn: {key}")
+        bearing = cable.copy()
+        bearing.translate(app.Vector(0, 0, -0.001))
+        tie_contact = bearing.common(base).Volume/0.001
+        require(tie_contact+0.01 >= 2*p["TieFlatHalf"]*p[prefix+"BundleW"], f"Bó dây thiếu mặt tỳ trên tai: {key}")
+        withdrawal_clearance = min(withdrawal.distToShape(s)[0] for name, s in model.items() if name != "cable")
+        require(withdrawal_clearance > 0, f"Hành trình rút phích chạm gá: {key}")
         results[key] = {
-            "max_overlap_mm3": round(max(collisions), 8),
-            "board_support_mm2": round(max(support_area, contact_areas[0]), 4),
-            "board_clamp_mm2": round(max(clamp_area, contact_areas[1]), 4),
+            "max_overlap_mm3": max(overlaps.values()),
+            "pair_overlap_mm3": overlaps,
+            "board_support_mm2": round(contact_areas[0], 4),
+            "board_clamp_mm2": round(contact_areas[1], 4),
             "mount_volume_mm3": round(model["clamp"].Volume, 6),
+            "acoustic_probe_solids": len(probe.Solids),
+            "acoustic_probe_overlap_mm3": round(acoustic_overlap, 8),
+            "slot_side_gap_mm": round(side_gap, 4),
+            "cable_sill_gap_mm": round(top+p["CableLift"]-p["ConnectorSill"], 4),
+            "tie_hole_gap_mm": round(tie_gap, 4),
+            "tie_contact_mm2": round(tie_contact, 4),
+            "housing_distance_to_deck_edge_y_mm": round(housing.BoundBox.YMin-p["DeckL"]/2, 4),
+            "unplug_clearance_to_adapter_mm": round(withdrawal_clearance, 4),
         }
         figures[key] = {}
+        model.update(housing=exposed, header=header)
         for feature, solid in model.items():
             vertices, faces = solid.tessellate(0.045)
-            section = solid.common(plane)
-            section_vertices, section_faces = section.tessellate(0.035)
-            figures[key][feature] = {
-                "mesh": [[list(v) for v in vertices], faces],
-                "section": [[[v.x, v.z] for v in section_vertices], section_faces],
-            }
+            data = {"mesh": [[list(v) for v in vertices], faces]}
+            for view, plane in planes.items():
+                section_vertices, section_faces = solid.common(plane).tessellate(0.035)
+                data[view] = [[[v.x if view == "section" else v.y, v.z] for v in section_vertices], section_faces]
+            figures[key][feature] = data
     results["seal_compression_pct"] = round(100*(1-seal_stack/p["GasketFree"]), 4)
     results["min_barb_wall_mm"] = round((min(p["BarbTip"], p["BarbRoot"])-p["Bore"])/2, 4)
     return results, figures
@@ -313,15 +435,16 @@ def build(run, overrides):
 
     run.mkdir(parents=True, exist_ok=False)
     inputs = [SOURCE, ROOT/"mechanical/adapter_v1_build.py", ROOT/"docs/v2/MASTER_PROMPT_V2.md",
-              ROOT/"decisions/DECISIONS.md", *(REFERENCE_ROOT/path for path in REFERENCES)]
+              ROOT/"decisions/DECISIONS.md", ROOT/"hardware/handoff/08_pin_map_icd.md",
+              ROOT/"hardware/handoff/11_connector_mechanical.md", *(REFERENCE_ROOT/path for path in REFERENCES)]
     manifest = {
-        "run_id": run.name, "test_id": "W1E-CAD", "evidence_level": "DESIGN_ASSUMPTION",
+        "run_id": run.name, "test_id": "W2-CAD", "evidence_level": "DESIGN_ASSUMPTION",
         "started_utc": datetime.now(timezone.utc).isoformat(),
         "command": [sys.executable, *sys.argv], "tool": {"FreeCAD": ".".join(app.Version()[:3]), "Python": sys.version},
         "baseline": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "inputs": [record(path) for path in inputs], "overrides": overrides,
         "parameters_unit": "mm, trừ tỷ lệ nén %", "assumptions": "Kích thước giao diện là PROVISIONAL.",
-        "limitations": "Kiểm CAD danh nghĩa. G0, dung sai và đo bench/phantom chờ mẫu.",
+        "limitations": "Kiểm CAD danh nghĩa. G0, dung sai, độ uốn, lực giữ và đo bench/phantom chờ mẫu.",
         "outcome": "BLOCKED",
     }
     try:
@@ -373,10 +496,13 @@ def render(run):
     import numpy as np
 
     colors = {"base": "#418899", "gasket": "#eb9634", "pvc": "#a3aebd",
-              "clamp": "#3d516a", "pcb": "#6aab59", "chip": "#233d32"}
-    labels = {"base": "Thân chung và tai giữ dây", "gasket": "Gioăng", "pvc": "PVC",
-              "clamp": "Kẹp tháo lắp", "pcb": "Bao PCB có lỗ âm", "chip": "Bao mic bottom-port"}
-    offsets = {"base": 0, "gasket": 9, "pvc": -15, "clamp": 37, "pcb": 19, "chip": 19}
+              "clamp": "#3d516a", "pcb": "#6aab59", "chip": "#233d32",
+              "cable": "#9057be", "housing": "#d37f36", "header": "#bfab87"}
+    labels = {"base": "Thân và tai giữ dây", "gasket": "Gioăng", "pvc": "PVC",
+              "clamp": "Kẹp tháo lắp", "pcb": "Bao PCB có lỗ âm", "chip": "Bao mic bottom-port",
+              "cable": "Bao bó dây", "housing": "XHP-8 (phần lộ)", "header": "Bao B8B-XH-A"}
+    offsets = {"base": 0, "gasket": 9, "pvc": -15, "clamp": 35, "pcb": 18, "chip": 18,
+               "cable": 18, "housing": 18, "header": 18}
     figures = json.loads((run/"cad_render_data.json").read_text(encoding="utf-8"))
     parameters = json.loads((run/"results.json").read_text(encoding="utf-8"))["parameters_mm"]
     handles = [Patch(color=colors[key], label=value) for key, value in labels.items()]
@@ -408,23 +534,27 @@ def render(run):
         ax.autoscale()
         ax.set_aspect("equal")
         ax.axis("off")
-        fig.text(0.5, 0.108, "Tai giữ dây hướng +Y; dựng một cartridge tại một thời điểm.", ha="center", fontsize=10)
+        fig.text(0.5, 0.125, "Dây ra +Y qua tai giữ dây. J_CART nằm trên main ngoài gá.", ha="center", fontsize=10)
         fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.023), ncols=3, frameon=False)
-        fig.subplots_adjust(top=0.90, bottom=0.13)
+        fig.subplots_adjust(top=0.89, bottom=0.15)
         fig.savefig(run/f"adapter_v2_{key}_exploded.png", dpi=170)
         plt.close(fig)
 
-        fig, (ax, detail) = plt.subplots(1, 2, figsize=(12, 6.3), facecolor="#f5f8fa")
+        fig = plt.figure(figsize=(12, 9.6), facecolor="#f5f8fa")
+        grid = fig.add_gridspec(2, 2, height_ratios=(1.25, 1))
+        ax = fig.add_subplot(grid[0, 0])
+        detail = fig.add_subplot(grid[0, 1])
+        route = fig.add_subplot(grid[1, :])
         fig.suptitle(title, weight="bold", fontsize=20)
-        for panel in (ax, detail):
+        for panel, view in ((ax, "section"), (detail, "section"), (route, "route")):
             for name, data in figures[key].items():
-                vertices, faces = data["section"]
+                vertices, faces = data[view]
                 if faces:
                     panel.add_collection(PolyCollection(np.asarray(vertices)[np.asarray(faces)],
                                                         facecolor=colors[name], edgecolor="face", linewidths=0.25))
             panel.axvline(0, color="#758694", ls="--", lw=0.8)
             panel.set_aspect("equal")
-            panel.set(xlabel="X (mm)", ylabel="Z (mm)")
+            panel.set(xlabel="X (mm)" if view == "section" else "Y (mm)", ylabel="Z (mm)")
         ax.autoscale()
         ax.set_title("Mặt cắt X–Z qua Y = 0 · PROVISIONAL")
         prefix = "Analog" if key == "ics40730" else "Digital"
@@ -439,8 +569,23 @@ def render(run):
                         arrowprops={"arrowstyle": "->", "color": "#172b36"}, fontsize=9)
         detail.annotate("Gioăng nén", xy=(-(parameters["GasketID"]+parameters["GasketOD"])/4, gap/2), xytext=(-4, -0.85),
                         arrowprops={"arrowstyle": "->", "color": "#172b36"}, fontsize=9)
+        route.set_title("Mặt cắt Y–Z qua X = 0 · Tuyến dây và J_CART")
+        rear = parameters["MainY"]-parameters["XHMatedHeight"]
+        edge = parameters["DeckL"]/2
+        slot = parameters["ConnectorW"]
+        route.set(xlim=(-edge-1, parameters["MainY"]+2), ylim=(-parameters["DeckT"]-1, top+11))
+        route.annotate(f"Khe mở {slot:g} mm theo X", xy=(edge-0.5, top+parameters["CableLift"]),
+                       xytext=(edge-10, top+7), arrowprops={"arrowstyle": "->"}, fontsize=9)
+        route.annotate("Dây rút tại tai", xy=(parameters["TieY"], parameters["BundleH"]),
+                       xytext=(parameters["TieY"]-2, top+9.5), arrowprops={"arrowstyle": "->"}, fontsize=9)
+        route.annotate("Gờ XHP-8 minh họa", xy=(rear+parameters["XHPKeyReach"]/2,
+                       (parameters["BundleH"]+parameters["XHPDepth"])/2),
+                       xytext=(rear-5, top+6), arrowprops={"arrowstyle": "->"}, fontsize=9)
+        route.axvline(parameters["MainY"], color="#758694", ls="--", lw=0.8)
+        route.annotate("Mặt lắp main", xy=(parameters["MainY"], 4), xytext=(parameters["MainY"]-4.5, top+9.5),
+                       arrowprops={"arrowstyle": "->"}, fontsize=9)
         fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.02), ncols=3, frameon=False)
-        fig.subplots_adjust(left=0.07, right=0.98, top=0.83, bottom=0.20, wspace=0.30)
+        fig.subplots_adjust(left=0.075, right=0.97, top=0.89, bottom=0.15, wspace=0.24, hspace=0.45)
         fig.savefig(run/f"adapter_v2_{key}_section.png", dpi=170)
         plt.close(fig)
 
