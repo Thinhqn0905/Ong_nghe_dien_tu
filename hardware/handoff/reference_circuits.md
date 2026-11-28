@@ -5,10 +5,11 @@ Tên net theo [requirements](requirements.md) và [pin map](pinmap.md). Giá tr�
 ## Nguồn, tách USB và pin · PWR-01–06
 
 ```text
-AA+  ── J_BAT / bảo vệ ── SW_PWR.AA
-VBUS ── bảo vệ/inrush ─── SW_PWR.USB
+AA+  ── J1 JST-XH 2P ── Q1 AO3401A ── SW1.AA (1)
+VBUS ── J3, nhánh ESD U5 ─────────────── SW1.USB (3)
+Q1 gate ── R25 10 kΩ ── GND
 
-SW_PWR.COM ── VIN ─── AP2112K-3.3 ─── 3V3_SYS
+SW1.COM (2) ── VIN ─── AP2112K-3.3 ─── 3V3_SYS
                │      EN=VIN, NC hở      │
         10 µF + 100 nF            10 µF + 100 nF
                │                         │
@@ -19,26 +20,21 @@ AA−, USB GND, WROOM GND ──────────────────
 - `VIN_load ≈ OCV_pack − IIN×(R_pack+R_contact+R_switch+R_wire) − V_drop_protection`. Lấy OCV và nội trở theo mẫu AA mới/yếu, nhiệt và tải. Nội trở điển hình 150–300 mΩ/cell mới của E91 thuộc điều kiện hãng. Đo sụt trong xung trên pack ba viên thật.
 - Tại 600 mA, dùng 0,400 V dropout max trong bảng để rà sơ bộ. `3,3×1,015 + 0,400 = 3,7495 V`, cách mốc VIN 3,8 V khoảng 50,5 mV. Bảng ±1,5% ở 1–30 mA, nên phép cộng này chỉ là screening. Cần thêm sai lệch line/load/nhiệt, ripple và dynamic sag. Không ngoại suy đặc tính dropout 500 mA từ đường điển hình để bảo đảm.
 - `P≈(VIN−VOUT)×IOUT`. Với VIN 5,0 V và VOUT 3,3 V, 100/500 mA liên tục tương ứng 0,17/0,85 W. Theo θJA tham chiếu 184 °C/W, tăng nhiệt ước lượng lần lượt 31/156 °C ở steady-state. Con số này minh họa rủi ro 500 mA liên tục và chưa dự đoán junction của board. Kỹ sư chốt copper area, nhiệt độ vỏ/môi trường, duty của xung và derating đo được. S1 case025 ghi xung 500 mA dài 1 ms.
-- Ở OFF cả hai đường hở. Chuyển nguồn sau khi kết thúc thu, ghi lại power cycle. Chỉ dùng USB để nạp/đo ở vị trí USB. Khi có cả pin và USB tại fixture, đo đường dương chưa chọn với tải/SMU phù hợp để phân biệt điện áp do rò và năng lượng cấp ngược. Kiểm backfeed khi board OFF qua ADC, USB D±, UART và I²S. Chốt việc khóa/che cổng USB khi chạy pin hoặc cách ngăn kết nối dữ liệu ngoài chế độ USB trong review.
-- S5 Wave 1 mô phỏng gián đoạn selector 100 µs, rail xuống 1,52227 V. Nếu khảo sát tụ giữ áp, giới hạn lý tưởng `C ≥ I×Δt/ΔV`; ví dụ 500 mA, 100 µs, 0,165 V cho khoảng 303 µF trước khi tính ESR, DC bias, sai số và inrush. 100 µs là stimulus mô phỏng, thời gian ngắt cơ khí thực có thể dài hơn. V1 dự kiến cho phép reset khi chuyển nguồn. **Chờ SIM05 Rev.B** và T01 để xác minh envelope.
+- SW1 MTS-103 ON-OFF-ON nối dây ba pad. Xác nhận chân chung, break-before-make và khả năng đóng cắt DC trên mẫu. Ở OFF cả hai đường hở. Chuyển nguồn sau khi kết thúc thu, ghi lại power cycle. Chỉ dùng USB để nạp/đo ở vị trí USB. Khi có cả pin và USB tại fixture, đo đường dương chưa chọn với tải/SMU phù hợp để phân biệt điện áp do rò và năng lượng cấp ngược. Kiểm backfeed khi board OFF qua ADC, USB D±, UART và I²S. Chốt việc khóa/che cổng USB khi chạy pin hoặc cách ngăn kết nối dữ liệu ngoài chế độ USB trong review.
+- S5 Wave 1 mô phỏng gián đoạn selector 100 µs, rail xuống 1,52227 V. Nếu khảo sát tụ giữ áp, giới hạn lý tưởng `C ≥ I×Δt/ΔV`; ví dụ 500 mA, 100 µs, 0,165 V cho khoảng 303 µF trước khi tính ESR, DC bias, sai số và inrush. 100 µs là stimulus mô phỏng, thời gian ngắt cơ khí thực có thể dài hơn. V1 dự kiến cho phép reset khi chuyển nguồn. SIM05 Rev.B ghi 117 PASS_IN_ENVELOPE, 7 FAIL_IN_ENVELOPE do nhiệt và 168 OUT_OF_ENVELOPE. AP2112 behavioral áp dụng cho DC/dropout/nhiệt theo D31. Đo quá độ tải, ổn định vòng, nhiệt và backfeed tại T01. [SIM05 Rev.B](../../reports/handoff/wave3_power-reset.md)
 
 ## Reset và nạp · RST-01–03, MCU-01
 
 ```text
-3V3_SYS ── TL431ACDR + bộ chia chuẩn ── VREF
-3V3_SYS ── bộ chia có chỉnh ngưỡng ──── S
-LM393 A: S (+), VREF (−) → GOOD, hồi tiếp GOOD → S tạo hysteresis
-GOOD ── R23 47 kΩ ── TD ── C12 1 µF ── GND
-TD ── R24 1,2 kΩ ── BAT54S (anode → cathode) ── GOOD
-LM393 B: TD (+), VREF (−) → EN (WROOM pad 3, TP_EN)
-3V3_SYS ── R14 10 kΩ ±1% ── EN ── nút RESET ── GND
-3V3_SYS ── 10 kΩ ── GPIO0 ── nút BOOT ── GND
+3V3_SYS ── R14 10 kΩ ±1% ── EN (WROOM pad 3, TP3)
+                             ├── C6 1 µF ── GND
+                             └── SW2 RESET ── GND
+3V3_SYS ── R10 10 kΩ ───── GPIO0 ── SW3 BOOT ── GND
 ```
 
-- D30 dùng TL431ACDR (U3) và LM393DR (U4). C5 100 nF sát U4 giữa chân 8 và 4. GOOD có pull-up, EN được kéo thấp bằng open-collector của U4B hoặc SW2. C6 DNP; R13 (tàn dư MAX809T) đã bỏ. Khi giữ RESET, dòng qua R14 khoảng 0,33 mA tại 3,3 V. [Sheet reset](../schematic/stethoscope_v1/02_Reset_Supervisor.kicad_sch) · [Tham số D30](reset_alt_model_params.md)
-- Chỉnh ngưỡng rơi ban đầu 3,045 V ở 25 °C cho prototype rồi đo ngưỡng lên, hysteresis và thời gian nhả. Thử ramp chậm, sụt ngắn, VCC thấp và nhiệt độ. Mức VOL của GOOD và Vf diode ảnh hưởng xả TD. Giá trị lắp **PROVISIONAL**. [Điều kiện kiểm](reset_alt_selection.md) · [Handoff schematic](../../reports/handoff/wave3_sch-supervisor.md)
-- USB-Serial/JTAG gốc dùng nạp. Khi vào ROM thủ công, giữ BOOT, nhấn/thả RESET, giữ BOOT đến sau khi EN lên và strap được lấy mẫu. UART0 làm dự phòng. [Espressif USB Serial/JTAG](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/usb-serial-jtag-console.html)
-- Đối chứng lịch sử gồm SIM02 RC-only FAIL ramp 50 ms, SIM02 Rev.B TLV803 đạt tiêu chí nhả 75/75 case và FAIL tiêu chí EN thấp ở 3/3 case tụ EN 1 µF, và phương án MAX809T push-pull. [Bằng chứng SIM02 Rev.B](../../reports/handoff/wave3_hw-handoff.md#đồng-bộ-với-power-reset) · [Mô hình MAX809T](max809t_model_params.md)
+- D35 áp dụng RC theo Espressif. Hằng số thời gian danh định 10 ms, dòng qua R14 khi giữ nút khoảng 0,33 mA tại 3,3 V. Timing thực phụ thuộc ramp, ngưỡng EN, sai số R và điện dung hiệu dụng. Đo VIN/3V3/EN ở T01 theo RST-02. SIM02 RC-only FAIL ở ramp 50 ms. [sheet reset](../schematic/stethoscope_v1/02_Reset_EN.kicad_sch) · [Espressif · power-up/reset](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#chip-power-up-and-reset-timing)
+- Firmware bật brownout nội mức danh định 2,98 V. Đo rail và log reset ở T01 khi boot, sụt tải và hồi nguồn. [D35](../../decisions/DECISIONS.md#L38)
+- USB-Serial/JTAG gốc dùng nạp. Khi vào ROM thủ công, giữ BOOT, nhấn/thả RESET, giữ BOOT đến sau khi EN lên và strap được lấy mẫu. J4 có GND/TX/RX, dùng UART0 TTL 3,3 V dự phòng. [Espressif USB Serial/JTAG](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/usb-serial-jtag-console.html)
 
 ## Phân phối 3V3 và I²S · PWR-04, MCU-02, MIC-01–04
 
@@ -58,7 +54,7 @@ S4 so sánh 0/22/33 Ω trong đường truyền ideal 50 Ω, cạnh 2 ns, tải 
 ## Sense VIN/VBAT · ADC-01–02
 
 ```text
-AA_PLUS (đầu pack) ── điểm đo pack riêng nếu bố trí
+BAT_RAW (đầu pack tại J1) ── điểm đo pack riêng nếu bố trí
 VBAT (VIN sau SW1) ──┬── TP_VBAT (TP1)
                      └── R11 160 kΩ ±1% ─┬── GPIO1 / ADC1_CH0 (pad 39)
                                           ├── R12 51 kΩ ±1% ── GND
@@ -73,14 +69,15 @@ VBAT (VIN sau SW1) ──┬── TP_VBAT (TP1)
 ## USB-C bench · USB-01–02
 
 ```text
-CC1 (A5) ──5,1 kΩ──GND          CC2 (B5) ──5,1 kΩ──GND
-DP (A6+B6) ──┬────── R_DP ───────── GPIO20
-             └────── ESD kênh 1 ─── GND
-DM (A7+B7) ──┬────── R_DM ───────── GPIO19
-             └────── ESD kênh 2 ─── GND
-VBUS (A4+A9+B4+B9) ── bảo vệ dòng/ESD theo review ── nhánh USB của SW_PWR
+CC1 (A5) ── R6 5,1 kΩ ── GND      CC2 (B5) ── R7 5,1 kΩ ── GND
+DP (A6+B6) ──┬── R8 0 Ω ── GPIO20
+             └── U5 pin 1/6
+DM (A7+B7) ──┬── R9 0 Ω ── GPIO19
+             └── U5 pin 3/4
+VBUS (A4+A9+B4+B9) ── SW1.USB (3), U5 pin 5
+GND ── J3 shield S1, U5 pin 2
 ```
 
-SBU1/SBU2 để hở theo ứng dụng USB 2.0. Chốt nối shield và dòng về ESD với kỹ sư. TI TPD2EUSB30DRTR là ứng viên hai kênh, 0,7 pF typ theo datasheet, dùng trên D±, xem net và pinout package trước khi đặt. Dành footprint R series gần WROOM theo hướng dẫn Espressif và C shunt DNP, dùng 90 Ω vi sai theo stackup. VBUS/CC cần đánh giá bảo vệ riêng. Với USB bench, kiểm 5 V và nguồn cấp cho cổng trước khi dùng tải. Chế độ USB self-powered cần review nhận biết VBUS, attach/disconnect và đường cấp ngược tại PHY nếu nhóm muốn vận hành khi vẫn dùng pin. [GCT bản vẽ](https://gct.co/files/drawings/usb4105.pdf) · [TI ESD](https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf) · [Espressif USB](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#usb) · [USB self-powered](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/usb_device.html#self-powered-device)
+U5 USBLC6-2SC6 đặt sát J3 GCT USB4105-GF-A. Dùng đường hồi GND ngắn. SBU1/SBU2 để hở, đi 90 Ω vi sai theo stackup. Kiểm inrush và backfeed ở T01, nhất là khi nối USB lúc chạy bằng pin hoặc ở OFF. Review CC và đường cấp ngược qua PHY theo điều kiện sử dụng. [GCT bản vẽ](https://gct.co/files/drawings/usb4105.pdf) · [ST USBLC6-2](https://www.st.com/resource/en/datasheet/usblc6-2.pdf) · [Espressif USB](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#usb)
 
-[Bảng kết quả, đường dẫn S1–S5 và trạng thái Rev.B](../../reports/handoff/wave3_hw-handoff.md)
+[Bảng kết quả SIM01–05 Wave 1](../../reports/handoff/wave3_hw-handoff.md)

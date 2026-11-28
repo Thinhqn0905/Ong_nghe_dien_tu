@@ -1,4 +1,6 @@
-# Tham số reset thay MAX809T cho Codex-C
+# HISTORY — không dùng
+
+D35 áp dụng RC R14/C6 + SW2 và brownout nội. Hồ sơ dưới đây ghi phương án cũ theo revision đã thử. [Phương án hiện hành](reference_circuits.md)
 
 Dùng tham số này cho nhánh thử **TL431ACDR + LM393DR** và nhánh dự phòng **LM385B-1.2 + LM393DR**. Nguồn cấp và nguồn được giám sát là **3V3 tại WROOM**. Tính toán dùng mô hình tĩnh `DERIVED` và ước lượng RC. Đánh dấu mô hình LTspice tự xây là behavioral khi dùng các giả định dưới đây. Chưa có bao đặc tính bảo đảm cho cả mạch, đặc biệt lúc nguồn thấp và khi sụt ngắn. [Lựa chọn và nguồn mua](reset_alt_selection.md)
 
