@@ -9,7 +9,7 @@
 > | Rò pad 50 nA × Rtop,max | ±8,08 mV | ±8,08 mV |
 > | Startup, τmax 4,69 ms, chờ 30 ms (underread) | −6,6 mV | −6,8 mV |
 > | **Overread tĩnh đã định lượng** | **110,4 mV** | 112,0 mV |
-> | Bound tuyệt đối bảo thủ (chờ 30 ms) | 117,1 mV | 119,4 mV |
+> | Bound tuyệt đối bảo thủ (chờ 30 ms) | 117,1 mV | 118,8 mV |
 >
 > Biên D31 = 4,0 − 3,8 = **200 mV** → còn ~83 mV cho nhiệt, TCR, sag tải và chênh sense–VIN (chưa định lượng, đo T01). Với chờ 20 ms bound là 166,5 mV (startup −56,1 mV) nên D36 tăng lên 30 ms. Mức bằng chứng: DERIVED; chưa phải phép đo ADC.
 >
