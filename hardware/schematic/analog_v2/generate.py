@@ -36,7 +36,10 @@ CAP_DATASHEET = {
 }
 CAP_SOURCING = {
     TDK_COUPLING: ("https://www.lcsc.com/zh-TW/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_tdk-c2012x7r1e225k125ab_C2170308.html",
-                   "Pad 0805 và stencil chờ kỹ sư duyệt."),
+                   "Pad 0805 và stencil chờ kỹ sư duyệt. "
+                   "Alternate CONDITIONAL cho A1.C2/C7: Samsung CL21B225KAFNNNE (LCSC C19110, NRND) "
+                   "hoặc Yageo CC0805KKX7R8BB225 (LCSC C277470). "
+                   "Ceff sàng lọc 1,515 µF hoặc 1,599 µF tương ứng. Nguồn mua và land chờ duyệt."),
     UWT_BYPASS: ("https://www.lcsc.com/fr/product-detail/C445074.html",
                  "Pad 1 (+) về nút dương, pad 2 (−) về GND."),
 }
