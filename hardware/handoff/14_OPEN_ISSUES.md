@@ -29,6 +29,6 @@
 | Q08 | Pin map N8R8, bản PCB, stackup USB, ground return, vùng anten và cơ khí FT-801 có vừa vỏ/bộ gá? | Review pad/pitch, sample fit, danh tính module, cáp, hướng lỗ mic và keep-out theo vỏ/pin. | Điện + cơ khí |
 | Q09 | Firmware BUILD_PASS. Flash, proof B1 và đường xuất PCM16 trên fixture vẫn PENDING_HARDWARE. | Handoff bench-fw, hash binary/config, proof trace gắn đúng raw từng run, log T02/T03. | Firmware + coordinator |
 | Q10 | U5 USBLC6-2SC6: sơ đồ chức năng ST tr.1 khớp I/O1 1/6, I/O2 3/4, GND 2 và VBUS 5 trong netlist. Fit/orientation trên mẫu còn PENDING_HARDWARE. | Đối chiếu marking, package, pin 1 và flow-through trên mẫu, rồi kỹ sư review ESD/return. | Kỹ sư + sourcing |
-| Q11 | Chú thích settling trên sheet 06 V1 và mặc định của script tính C07 được lưu theo revision cũ. D36 hiện hành chờ 30 ms. | Coordinator cập nhật chú thích và mặc định trong revision sau; kỹ sư đối chiếu config 30 ms khi review, owner áp dụng 30 ms tại T01. | Coordinator + C |
+| Q11 | **Đã đóng 2026-11-29:** chú thích sheet 06 và mặc định `c07_budget_d32.py` đã đổi sang chờ 30 ms (D36); ERC 0, netlist PASS. | — | Coordinator |
 
 Q03/Q04 bao quát dropout, PSRR, ổn định vòng và điều kiện nhiệt, Q05 bao quát sai số D36 và vòng reset C07. T01–T07 và G0–G4 cần mẫu, fixture và bằng chứng gốc. [Bàn giao V1](../HANDOFF_V1.md) · [Bằng chứng Wave 1](../../reports/handoff/wave1_ltspice.md) · [Handoff BOM và D35](../../reports/handoff/wave3_bom-fix.md)

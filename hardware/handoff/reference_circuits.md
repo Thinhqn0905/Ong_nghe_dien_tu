@@ -6,7 +6,7 @@
 
 Snapshot digital V1 ghi ERC 0, 25 net đối chiếu và 62/62 footprint. Các kiểm tra thuộc phạm vi tool và review schematic. Analog `PENDING_C1` cho source phân cấp mic/AFE/ADC, nguồn và connector, pinout/netlist + ERC và review độc lập. [ICD](pinmap.md) · [Mạch bench có điều kiện](../breadboard/wiring.md)
 
-Ghi chú settling trên sheet 06 của PDF/source V1 thuộc revision cũ. Dùng **30 ms theo D36** cho firmware và bench. Kỹ sư/coordinator cập nhật chú thích khi làm revision schematic kế tiếp. [Điểm mở Q11](14_OPEN_ISSUES.md)
+Sheet 06 ghi chờ **30 ms theo D36** (đã đồng bộ firmware và script C07). [Điểm mở Q11](14_OPEN_ISSUES.md)
 
 Tên net theo [requirements](requirements.md) và [pin map](pinmap.md). Giá trị dưới đây phục vụ schematic review và thử mẫu. Kỹ sư phần cứng chọn linh kiện, footprint, giá trị lắp và bố trí theo mẫu thực tế.
 
