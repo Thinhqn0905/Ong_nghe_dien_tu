@@ -102,6 +102,30 @@ USBLC6 = "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
 SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 
 
+DEFAULT_FP = {
+    "Device:R": "Resistor_SMD:R_0603_1608Metric",
+    "Connector:TestPoint": "TestPoint:TestPoint_Pad_D1.5mm",
+    "Switch:SW_Push": "Button_Switch_THT:SW_PUSH_6mm",
+    "Device:R_Potentiometer_Trim": "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
+    "Stetho:Battery": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+    "Stetho:Selector_BBM": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+    "Stetho:Breakout_6": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+    "Stetho:UART0_3": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+    "Stetho:UART1_2": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    "Stetho:USB_C_USB2": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+}
+# shortcut: SW1 is a panel toggle (MTS-103) wired to 3 pads; replace pads with the real switch footprint if PCB-mounted
+DEFAULT_MPN = {"J1": "B2B-XH-A", "SW1": "MTS-103 (ON-OFF-ON)", "J3": "USB4105-GF-A",
+               "SW2": "TS-6x6", "SW3": "TS-6x6", "RV1": "3296W-1-502"}
+
+
+def default_footprint(lib, ref, value):
+    if lib == "Device:C":
+        big = any(v in value for v in ("10µF", "22µF", "4.7µF"))
+        return "Capacitor_SMD:C_0805_2012Metric" if big else "Capacitor_SMD:C_0603_1608Metric"
+    return DEFAULT_FP.get(lib, "")
+
+
 def xy(x: int, y: int) -> str:
     return f"{x * GRID:.4f} {y * GRID:.4f}"
 
@@ -170,7 +194,7 @@ def load_libraries():
            width=6, height=13)
     connector("Breakout_6", [(1, "VDD", -14), (3, "SCK", -4), (4, "WS", 2), (5, "SD", 8)],
               [(2, "GND", 2), (6, "L/R", 8)], width=12, height=18)
-    connector("UART0_4", [(1, "GND", -6), (2, "TX", -2), (3, "RX", 2), (4, "3V3", 6)],
+    connector("UART0_3", [(1, "GND", -4), (2, "TX", 0), (3, "RX", 4)],
               width=9, height=10)
     connector("UART1_2", [(1, "TX", -3), (2, "GND", 3)], width=9, height=7)
     connector("USB_C_USB2",
@@ -200,6 +224,9 @@ class Sheet:
 
     def symbol(self, lib, ref, value, x, y, *, angle=0, fields=None, dnp=False,
                mpn="", datasheet="", footprint="", note=""):
+        if not ref.startswith("#"):
+            footprint = footprint or default_footprint(lib, ref, value)
+            mpn = mpn or DEFAULT_MPN.get(ref, "")
         self.libs[lib] = LIBS[lib]
         if fields is None:
             fields = ((0, -5), (0, -3))
@@ -582,18 +609,18 @@ def mcu(s):
         s.wire(p, (x,p[1]), (x,y), (x+5,y))
         s.label(name, (x+5,y))
 
-    debug = s.symbol("Stetho:UART0_4", "J4", "UART0 TTL 3,3 V", 270,74,
-                     fields=((0,-15),(0,-12)), note="Chân 3V3 chỉ làm tham chiếu")
+    debug = s.symbol("Stetho:UART0_3", "J4", "UART0 TTL 3,3 V", 270,74,
+                     fields=((0,-15),(0,-12)), note="Không có chân 3V3: tránh cấp ngược từ USB-TTL")
     stream = s.symbol("Stetho:UART1_2", "J5", "UART1 raw", 270,135,
                       fields=((0,-12),(0,-9)))
     for header, pin, name in [(debug,2,"UART0_TX"), (debug,3,"UART0_RX"), (stream,1,"UART1_TX")]:
         x, y = header[pin]
         s.wire(header[pin], (x-21,y))
         s.label(name, (x-21,y))
-    for header, pin, rail in [(debug,1,"GND"), (debug,4,"3V3_SYS"), (stream,2,"GND")]:
+    for header, pin, rail in [(debug,1,"GND"), (stream,2,"GND")]:
         x, y = header[pin]
         # Dời power port ra ngoài vùng nhãn UART.
-        tip = (x-23 if rail == "GND" else x-33,y)
+        tip = (x-33,y)
         s.wire(header[pin], tip)
         s.supply(rail, tip)
 
@@ -604,7 +631,7 @@ def mcu(s):
 
     s.panel(35, 165, 247, 21, "ESP32-S3-WROOM-1-N8R8 | Datasheet v1.8 tr. 11–13, sơ đồ module và hướng dẫn layout\n"
             "I²S GPIO4/5/6; USB D−/D+ GPIO19/20; UART0 TX/RX GPIO43/44; UART1 TX GPIO17.\n"
-            "BOOT GPIO0: giữ BOOT, nhấn rồi thả RESET, sau đó thả BOOT. J4 dùng mức logic 3,3 V.\n"
+            "BOOT GPIO0: giữ BOOT, nhấn rồi thả RESET, sau đó thả BOOT. J4 chỉ GND/TX/RX mức 3,3 V, không nối VCC của USB-TTL.\n"
             "PROVISIONAL: R nối tiếp, tụ bias hiệu dụng, keep-out anten và footprint. GPIO35–37 dành cho PSRAM.")
 
 
@@ -648,10 +675,12 @@ def usb_programming(s):
         _, y = j[pad]
         s.wire(j[pad], (61,y))
         s.junction((61,y))
+    s.wire(j["S1"], (61, j["S1"][1]))
+    s.junction((61, j["S1"][1]))
     s.port("GND", (61,110), (46,110), left=True)
     ground(s, (61,110), (61,119))
     s.junction((61,110))
-    for pad in ("A8", "B8", "S1"):
+    for pad in ("A8", "B8"):
         s.nc(j[pad])
 
     for i, pad in enumerate(("A4","A9","B4","B9")):
@@ -693,7 +722,7 @@ def usb_programming(s):
             "CC1 và CC2 mỗi chân có Rd 5,1 kΩ riêng. Nối các pad D+ với nhau, và các pad D− với nhau.\n"
             "D33: U5 USBLC6-2SC6 bảo vệ ESD D+/D−/VBUS; đặt sát J3, đi dây ngắn tới GND. Có ở icdayroi/thegioiic.\n"
             "Shield chờ review layout. Backfeed USB↔pin do SW1 break-before-make chặn.\n"
-            "Nạp native USB hoặc BOOT/RESET tay. Dùng USB trên bench; header UART ở trang 03.")
+            "Nạp native USB hoặc BOOT/RESET tay. Dùng USB trên bench; header UART ở sheet 03_ESP32_S3 (trang PDF 4).")
 
 
 def battery_monitor(s):
