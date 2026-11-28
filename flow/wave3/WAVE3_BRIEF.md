@@ -40,9 +40,18 @@ Không mở rộng thuật toán. Review độc lập DSP06/07: công thức SNR
 
 Xác minh ESP-IDF thực sự: `idf.py --version`, toolchain, Python env, target esp32s3, clean build. Làm `flow/wave1/bench-fw-fix.md` (sửa B1). Giữ: Fs 16000 Hz, Philips, 24-bit valid trong slot 32-bit, 64 BCLK/frame, BCLK 1.024 MHz, DMA, raw signed int32, export WAV PCM16. Kiểm sign extension, bit alignment. Test: số mẫu, block mất, gián đoạn sequence, clipping, sample rate, WAV integrity. Build xong chỉ là BUILD_PASS; thu âm thật chờ HARDWARE_TEST. Không làm APP/BLE ở wave này.
 
-## 5. Profile default (thay E) — Hardware System Design
+## 5. Profile default (thay E) — Hardware Handoff Package
 
-Schematic sheets: (1) Power input & AP2112, (2) Reset & supervisor, (3) ESP32-S3-WROOM, (4) INMP441 interface, (5) USB/programming, (6) Battery monitoring, (7) Test points & connectors. Yêu cầu: KiCad schematic; datasheet reference từng khối; công thức chọn R/C; pin map thống nhất firmware; kiểm strapping pins; USB, EN, BOOT; antenna keep-out; decoupling và ground return; footprint theo datasheet; BOM có link mua tại Việt Nam; tránh backfeed USB ↔ pin. Test point: TP_VBAT, TP_3V3, TP_EN, TP_GND, TP_BCLK, TP_WS, TP_SD. Giá trị chưa xác minh ghi PROVISIONAL. Được hoàn thiện schematic draft; chưa release Gerber/đặt PCB trước hardware design review và kiểm chứng ghép cảm biến.
+Cập nhật người dùng 2026-11-28: schematic/PCB do kỹ sư phần cứng có kinh nghiệm thực hiện. Nhóm này dừng ở **gói bàn giao**, KHÔNG vẽ schematic KiCad, KHÔNG layout PCB.
+Gói `hardware/handoff/` gồm:
+1. `README.md` — tóm tắt hệ thống, phạm vi V1, mức bằng chứng hiện có, những gì phần cứng được tự quyết và những gì đã chốt (D15–D20).
+2. `requirements.md` — yêu cầu điện theo khối: nguồn 3×AA + AP2112 (envelope VIN, tải, nhiệt), reset/supervisor, ESP32-S3-WROOM (strapping, EN, BOOT, USB, antenna keep-out), INMP441 (I²S, L/R, VDD, decoupling), đo VBAT (ADC), USB/nạp, chống backfeed USB ↔ pin; mỗi yêu cầu có ID, giá trị, nguồn (datasheet trang/bảng hoặc run), mức bằng chứng, PROVISIONAL nếu chưa xác minh.
+3. `pinmap.md` — pin map đề xuất thống nhất với firmware (`firmware/capture_i2s/` Kconfig trên branch `wave1/bench-fw`, đọc ở `E:/PROJECTS/ong_nghe_wt/bench-fw/`), ghi rõ chân strapping cần tránh; nêu mâu thuẫn nếu có.
+4. `reference_circuits.md` — mạch tham khảo dạng mô tả/ASCII cho từng khối với công thức chọn R/C (không phải schematic cuối); dẫn kết quả SIM01–05 và SIM02/SIM05 Rev.B.
+5. `bom_candidates.csv` — linh kiện ứng viên: MPN đúng suffix, package, chức năng, datasheet URL, nơi mua tại Việt Nam nếu tìm được, trạng thái (VERIFIED/PROVISIONAL).
+6. `test_points_bringup.md` — test point TP_VBAT, TP_3V3, TP_EN, TP_GND, TP_BCLK, TP_WS, TP_SD và trình tự bring-up/đo T01–T03 mà phía phần cứng cần hỗ trợ.
+7. `open_questions.md` — câu hỏi cho kỹ sư phần cứng, rủi ro đã biết (SIM02/SIM05 FAIL cũ, giới hạn model AP2112 behavioral, nhiệt).
+Không release Gerber; không đặt PCB.
 
 ## 6. Profile A — Mechanical & Acoustic Prototype
 
@@ -50,12 +59,12 @@ Schematic sheets: (1) Power input & AP2112, (2) Reset & supervisor, (3) ESP32-S3
 
 ## 7. Deliverables & integration
 
-Cập nhật: `flow/wave3/`, `reports/handoff/`, `hardware/schematic/`, `hardware/bom/`, `mechanical/`, `runs/`. STATUS/SESSION_STATE/DECISIONS do coordinator (Claude) cập nhật. Mỗi run: source, input, output, tool version, tham số, reference, giới hạn mô hình. LTspice: .cir/.asc, .raw, .log, CSV, đồ thị. Worker tự kiểm trước handoff; coordinator kiểm độc lập các chỉ số ảnh hưởng quyết định phần cứng.
+Cập nhật: `flow/wave3/`, `reports/handoff/`, `hardware/handoff/`, `mechanical/`, `runs/`. STATUS/SESSION_STATE/DECISIONS do coordinator (Claude) cập nhật. Mỗi run: source, input, output, tool version, tham số, reference, giới hạn mô hình. LTspice: .cir/.asc, .raw, .log, CSV, đồ thị. Worker tự kiểm trước handoff; coordinator kiểm độc lập các chỉ số ảnh hưởng quyết định phần cứng.
 Mức bằng chứng: MODEL_SIM, CIRCUIT_SIM, BUILD_PASS, HARDWARE_TEST, SYSTEM_VALIDATED. Không tự nâng mức.
 
 ## 8. Ưu tiên và điều kiện dừng
 
-P0: firmware build, mua linh kiện, adapter, chuẩn bị phantom. P1: SIM02 Rev.B, SIM05 Rev.B, reference schematic. P2: DSP review, bổ sung dữ liệu. P3: PCB layout sau hardware review và acoustic feasibility. P4: BLE/APP.
+P0: firmware build, mua linh kiện, adapter, chuẩn bị phantom. P1: SIM02 Rev.B, SIM05 Rev.B, gói bàn giao phần cứng (schematic/PCB do kỹ sư phần cứng). P2: DSP review, bổ sung dữ liệu. P3: PCB layout sau hardware review và acoustic feasibility. P4: BLE/APP.
 Thiếu model SPICE hãng hoặc linh kiện chưa mua được → BLOCKED/PROVISIONAL; không tự tạo model rồi mô tả như model hãng. Thay đổi cảm biến chính, MCU, topology nguồn hoặc phạm vi nghiên cứu phải báo cáo trước. Không thử trên người khi thiết bị nối nguồn lưới, USB hoặc dụng cụ đo chưa có cách ly an toàn được kiểm chứng.
 
 ## References
