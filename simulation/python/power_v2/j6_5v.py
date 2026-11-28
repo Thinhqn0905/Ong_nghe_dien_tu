@@ -85,7 +85,7 @@ def inputs():
               tree.findall("./nets/net[@name='/GND']/node")}
     assert set("C4:2 C5:2 C9:2 C10:2 C3:2 R5:2 U2:4 U3:2".split()) <= ground
     for ref, value in {"C4": "100nF", "C5": "1uF 10V", "C9": "100nF",
-                       "C10": "10uF 10V", "C3": "47uF 10V", "R4": "10k 1%",
+                       "C10": "10uF 16V", "C3": "47uF 10V", "R4": "10k 1%",
                        "R5": "10k 1%"}.items():
         assert values[ref] == value, (ref, values[ref])
     for name, pins in {"VMID": "R4:2 R5:1 C3:1 U2:5 TP13:1"}.items():
