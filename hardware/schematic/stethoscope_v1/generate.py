@@ -109,7 +109,7 @@ DEFAULT_FP = {
     "Stetho:USB_C_USB2": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
 }
 # shortcut: SW1 is a panel toggle (MTS-103) wired to 3 pads; replace pads with the real switch footprint if PCB-mounted
-DEFAULT_MPN = {"J1": "B2B-XH-A", "SW1": "MTS-103 (ON-OFF-ON)", "J3": "USB4105-GF-A",
+DEFAULT_MPN = {"J1": "B2B-XH-A(LF)(SN)", "SW1": "MTS-103 (ON-OFF-ON)", "J3": "USB4105-GF-A",
                "SW2": "TS-6x6", "SW3": "TS-6x6"}
 
 
@@ -741,7 +741,7 @@ def cartridge(s):
         else:
             s.port(net, j[pin], (285,y))
     lab = s.symbol("Stetho:Battery", "J6", "5V LAB", 36,125,
-                   fields=((0,-16),(0,-13)), mpn="B2B-XH-A",
+                   fields=((0,-16),(0,-13)), mpn="B2B-XH-A(LF)(SN)",
                    note="Nguồn lab 5,00 V giới hạn dòng; không nối USB/VBAT/3V3")
     fuse = s.symbol("Device:Fuse", "F1", "MF-NSMF020X-2", 74,121, angle=90,
                     mpn="MF-NSMF020X-2", datasheet="https://www.bourns.com/docs/product-datasheets/mf-nsmf.pdf",

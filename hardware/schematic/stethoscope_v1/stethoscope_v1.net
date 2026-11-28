@@ -716,7 +716,7 @@
 			(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
 			(fields
 				(field
-					(name "MPN") "B2B-XH-A")
+					(name "MPN") "B2B-XH-A(LF)(SN)")
 				(field
 					(name "Note") "PROVISIONAL: đầu cắm và phân cực")
 				(field
@@ -735,7 +735,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "B2B-XH-A")
+				(value "B2B-XH-A(LF)(SN)")
 			)
 			(property
 				(name "Note")
@@ -3436,7 +3436,7 @@
 			(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
 			(fields
 				(field
-					(name "MPN") "B2B-XH-A")
+					(name "MPN") "B2B-XH-A(LF)(SN)")
 				(field
 					(name "Note") "Nguồn lab 5,00 V giới hạn dòng; không nối USB/VBAT/3V3")
 				(field
@@ -3455,7 +3455,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "B2B-XH-A")
+				(value "B2B-XH-A(LF)(SN)")
 			)
 			(property
 				(name "Note")
