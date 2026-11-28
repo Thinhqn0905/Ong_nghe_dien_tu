@@ -8,3 +8,9 @@
 Bắt đầu bằng test ID trong đặc tả, rồi dùng entry point tại [mô phỏng](../simulation/README.md) hoặc [bench](../experiments/README.md). Đầu vào gồm cấu hình, nguồn hoặc mẫu theo test. Đầu ra đi kèm log, đơn vị, cách tính, raw và hash.
 
 Kết quả hiện có gồm `MODEL_SIM`, `CIRCUIT_SIM` và các kiểm tra công cụ. Bench trên phantom và SIM06 vẫn phụ thuộc phần cứng/G2. Trạng thái (`STATUS.md`, local) · Bằng chứng (`Instruction/Evidence_Integrity.md`, local)
+
+## V2 dual-path
+
+Bắt đầu từ chỉ mục V2 để tra đặc tả, quyết định owner và thay đổi từ V1. [docs/v2/](v2/README.md) · [MASTER_PROMPT_V2](v2/MASTER_PROMPT_V2.md) · [OWNER_DECISIONS](v2/OWNER_DECISIONS.md) · [CHANGELOG_V2](v2/CHANGELOG_V2.md)
+
+Tài liệu theo khối gồm AFE, nguồn, DSP, nguồn cung và các phép đối chứng độc lập. [afe](v2/afe/README.md) · [power](v2/power/README.md) · [dsp](v2/dsp/README.md) · [sourcing](v2/sourcing/README.md) · [xcheck](v2/xcheck/)
