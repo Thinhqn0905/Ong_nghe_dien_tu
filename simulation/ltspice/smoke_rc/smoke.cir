@@ -1,0 +1,9 @@
+* Smoke RC: tool check only
+V1 in 0 PWL(0 0 1u 1)
+R1 in out 10k
+C1 out 0 1u
+.tran 0 80m 0 20u
+.options plotwinsize=0
+.save V(in) V(out)
+.meas tran t63 WHEN V(out)=0.6321205588 RISE=1
+.end

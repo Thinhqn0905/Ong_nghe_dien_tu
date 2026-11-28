@@ -1,0 +1,7 @@
+* AP2112 DS39724 Rev.2-2 p8; mapping and limits: ../README.md
+* shortcut: static feedback only, replace with vendor/bench model for stability or transient sign-off.
+.subckt AP2112_APPROX vin out params: RDROP=0.416666667 ILIM=0.65
+Bpass vin out I=limit(min((3.3-V(out))/0.0066,(V(vin)-V(out))/RDROP),0,ILIM)
+Iq vin 0 55u
+Rbleed out 0 100Meg
+.ends AP2112_APPROX

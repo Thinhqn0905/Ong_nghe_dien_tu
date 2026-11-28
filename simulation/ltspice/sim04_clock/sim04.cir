@@ -1,0 +1,15 @@
+* SIM04: assumed driver and lossless 50-ohm line; no IBIS or clamps
+.param RD=0 TDLINE=0.2n
+Vclk clk 0 PULSE(0 3.3 10n 2n 2n 486.28125n 976.5625n)
+Rdriver clk drv 12
+Rdamp drv tx {max(RD,1u)}
+Twire tx 0 rx 0 Z0=50 TD={TDLINE}
+Cload rx 0 15p
+Rleak rx 0 1Meg
+.tran 0 3u 0 0.2n
+.options plotwinsize=0
+.save V(clk) V(rx)
+.meas tran rx_max MAX V(rx)
+.meas tran rx_min MIN V(rx)
+.meas tran high_pp PP V(rx) FROM 30n TO 450n
+.end
