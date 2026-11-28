@@ -1,4 +1,12 @@
-# Yêu cầu điện V1
+# Yêu cầu phần cứng V2
+
+**Phiên bản** V2 draft 1 · **Owner** E / C / owner · **Đầu vào** master §1/3/13, D15–D36 · **Điểm mở** analog và quy định học phần · **Ngày** 2026-11-29
+
+- Thử độc lập INMP441 và ICS-40730 với FT-801 và ESP32-S3-WROOM-1-N8R8. Đổi cartridge khi tắt nguồn. Giữ raw và PCM mono 16 kHz, DSP tim 20–500 Hz, phổi 50–2000 Hz. Chất lượng so theo SNR/transfer/độ lặp phantom. [Kiến trúc](02_architecture.md) · [Tiêu chí bench](13_bench_phantom_test.md)
+- Nhánh analog `PENDING_C1` cho gain, noise, headroom, clock, rail và performance có ngưỡng đo. Carrier/lifecycle `PENDING_SOURCING`; cấu hình theo C1 `PENDING_FW`. [Điểm mở](14_OPEN_ISSUES.md)
+- Chỉ thử phantom khi có nguồn lab hoặc thiết bị nối lưới. DevKit/module/số cảm biến và cách sử dụng cần xác nhận theo học phần. Trọng tâm là schematic tham khảo, mô phỏng, CAD và thử nghiệm. PCB placement/routing, Gerber, sản xuất và APP/BLE integration ngoài phạm vi gói.
+
+## Yêu cầu kế thừa cho digital và nguồn V1
 
 Giá trị đề xuất có trạng thái `PROVISIONAL`. Giới hạn hãng áp dụng tại điều kiện của bảng được dẫn. S1–S5 là năm run Wave 1 được định danh và băm trong [handoff](../../reports/handoff/wave3_hw-handoff.md). Xem [bảng bring-up](test_points_bringup.md) để kiểm từng yêu cầu trên phần cứng.
 
@@ -20,7 +28,7 @@ Giá trị đề xuất có trạng thái `PROVISIONAL`. Giới hạn hãng áp 
 | MIC-03 | Philips I²S, 24 bit có dấu trong mỗi slot 32 bit, 2 slot/frame. WS=16 kHz; BCLK=1,024 MHz (64 chu kỳ BCLK mỗi frame); MSB trễ 1 BCLK kể từ chuyển WS; lấy slot WS thấp. Kconfig BCLK/WS/SD lần lượt GPIO4/5/6. | INMP tr.5 Bảng 2/3, tr.11–12 Fig.9; firmware Kconfig và `capture.c` | SOURCE_REPORTED + đối chiếu source · T02 NOT_RUN |
 | MIC-04 | ESP phát BCLK/WS sau khi mic có nguồn. Clock nối GND tham chiếu liên tục, footprint damping tại đầu phát, khai báo dây và tình trạng đo. So mức/timing ở chân nhận với Bảng 2/3 và WROOM Bảng 6-3. | INMP tr.5, 10–12, WROOM tr.28, S4 | SOURCE_REPORTED + CIRCUIT_SIM · PROVISIONAL R và chiều dài dây |
 | ADC-01 | VBAT trong KiCad là VIN có tải sau SW1 tại chân 1 AP2112, cũng là TP_VBAT (TP1). Đo đầu pack riêng khi cần. R11 160 kΩ và R12 51 kΩ đều ±1%, C10 100 nF sát GPIO1/ADC1_CH0 (pad 39). Tại VIN 5,5 V, biên R cho VADC tối đa 1,34965 V. Giữ ADC ≤1,4 V trong 5 ms đầu kể từ EN đạt 0,75×VDD ở mỗi lần khởi động. Kiểm dòng chích khi MCU tắt. | D28/D32, WROOM tr.12, [ESP-HW ADC](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#adc) | SOURCE_REPORTED + DERIVED · giá trị theo D32, kiểm startup trên mẫu chờ T01 |
-| ADC-02 | Khi chọn AA, dừng thu với VIN <4,0 V, cảnh báo 4,0–4,1 V gồm hai đầu, bình thường >4,1 V khi khởi động. Hồi WARN → NORMAL khi đang thu tại ≥4,15 V với ba mẫu liên tiếp. Giữ dừng trong phiên khi áp hồi. Kiểm config hiệu lực, hiệu chuẩn, lưu dữ liệu, re-arm sau reset và tính lại ngân sách C07 theo D32. | D26/D31/D32, [handoff firmware](../../reports/handoff/wave3_fw-thresh.md) | TOOL_CHECK + BUILD_PASS cho firmware, DERIVED cho quy đổi áp · C07 PENDING_HARDWARE |
+| ADC-02 | Chờ 30 ms trước lần đọc đầu theo D36. Khi chọn AA, dừng thu với VIN <4,0 V, cảnh báo 4,0–4,1 V gồm hai đầu, bình thường >4,1 V khi khởi động. Hồi WARN → NORMAL khi đang thu tại ≥4,15 V với ba mẫu liên tiếp. Giữ dừng trong phiên khi áp hồi. Kiểm config, hiệu chuẩn, lưu dữ liệu và re-arm sau reset. | D26/D31/D32/D36, [C07](../schematic/reset_power_notes/C07_adc_error_budget.md), [handoff firmware](../../reports/handoff/wave3_fw-thresh.md) | TOOL_CHECK + BUILD_PASS cho firmware, DERIVED cho quy đổi áp · C07 PENDING_HARDWARE |
 | USB-01 | USB-C sink 5 V dùng nạp/debug bench. CC1/CC2 mỗi chân Rd 5,1 kΩ riêng; ghép hai tiếp điểm D+ về GPIO20 và hai D− về GPIO19. Không yêu cầu PD. Xác nhận ngân sách dòng/inrush theo host; dùng nguồn lab giới hạn dòng cho stress. | USB-IF Type-C §4.5.3.2.1/Bảng 4-25 của R2.0, GCT bản vẽ tr.1, WROOM Fig.9-1 | SOURCE_REPORTED · PROVISIONAL triển khai |
 | USB-02 | D33/D34: U5 USBLC6-2SC6 sát J3 GCT USB4105-GF-A, bảo vệ D+/D− và VBUS, shield J3 S1 nối GND. R8/R9 0 Ω lúc đầu, đi 90 Ω vi sai theo stackup. USB-Serial/JTAG dùng nạp chính, SW2/SW3 và J4 GND/TX/RX dùng dự phòng. J5 xuất raw riêng. | ST USBLC6-2 tr.1–2, GCT tr.1, ESP-HW USB, ESP-IDF USB Serial/JTAG | SOURCE_REPORTED + TOOL_CHECK kết nối · footprint PROVISIONAL và T01 NOT_RUN |
 
