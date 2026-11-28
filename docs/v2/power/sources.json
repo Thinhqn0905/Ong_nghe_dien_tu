@@ -1,0 +1,69 @@
+[
+  {
+    "file": "ESP32-S3-WROOM-1.pdf",
+    "revision": "v1.8",
+    "url": "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+    "sha256": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435",
+    "locations": "§4.5, tr. 27–29 Bảng 6-2, 6-5, 6-6"
+  },
+  {
+    "file": "INMP441.pdf",
+    "revision": "DS-INMP441-00 Rev. 1.1",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260302/0362EE0C534AF925A98E012804182F4D.pdf",
+    "sha256": "ddcc8ac55f9ff15e93760b5d01814bccbef0cebbb3857e0fb3954b2b4973d150",
+    "locations": "tr. 4 Bảng 1"
+  },
+  {
+    "file": "ICS-40730_DS-000139.pdf",
+    "revision": "DS-000139 Rev. 1.1, 2020-05-19",
+    "url": "https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf",
+    "verified_bytes_url": "https://assets.sourcengine.com/datasheets/355ffe10-ca6d-4fc7-b390-b6b4c8afe707.pdf",
+    "sha256": "143849018450b060f9802537fad51d7d1f385ae3d4d08aeb8a39be5b6dfeaf84",
+    "locations": "tr. 3 Bảng 1, tr. 7 Hình 5"
+  },
+  {
+    "file": "MCP6022_DS20001685F.pdf",
+    "revision": "DS20001685F",
+    "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf",
+    "sha256": "628caaef3fbc5d8a00edb0cccbd612ca2a24b15a27b2446b78fc7906cd061738",
+    "locations": "tr. 3 §1 DC electrical characteristics"
+  },
+  {
+    "file": "PCM1808_SLES177B.pdf",
+    "revision": "SLES177B, 2015-08",
+    "url": "https://www.ti.com/lit/ds/symlink/pcm1808.pdf",
+    "sha256": "4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547",
+    "locations": "tr. 4 §6.3, tr. 6 §6.5, tr. 8 Hình 2, tr. 13 Hình 22, tr. 16 §7.3.4, tr. 19 Hình 26, tr. 21 §§9–10.1"
+  },
+  {
+    "file": "AP2112.pdf",
+    "revision": "DS39724 Rev. 2-2, 2017-06",
+    "url": "https://www.diodes.com/datasheet/download/AP2112.pdf",
+    "verified_bytes_url": "https://docs.sparkfun.com/SparkFun_IoT_Brushless_Motor_Driver/assets/component_documentation/AP2112.pdf",
+    "sha256": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+    "locations": "tr. 3 θJA, tr. 8 bảng bản 3.3 V, tr. 12 marking"
+  },
+  {
+    "file": "E91NA0426.pdf",
+    "revision": "Energizer E91, Form EBC 0426NA",
+    "url": "https://data.energizer.com/pdfs/E91NA0426.pdf",
+    "sha256": "9168114bbb994df6e05f22ea4499dab7c78748199969ca002d53736616f1535c",
+    "locations": "tr. 1, nominal voltage và IR pin mới"
+  },
+  {
+    "file": "MT3608_Aerosemi.v2-w2-power.pdf",
+    "revision": "Aerosemi MT3608 Rev. 1.0",
+    "url": "https://ullisroboterseite.de/undsonst-boards/MT3608-AEROSEMI.pdf",
+    "accessed_utc": "2026-11-28T17:40:26.1269432Z",
+    "sha256": "61f8f217eb892d240d39cd3234e1f1abfaaff75fe989d6e6efd67b2f1a93659e",
+    "locations": "tr. 1, 3, 5–6, tần số, PFM, D/FB và ứng dụng"
+  },
+  {
+    "file": "TPS7A20_TI.v2-w2-power.pdf",
+    "revision": "SBVS338H, 2024-07",
+    "url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+    "accessed_utc": "2026-11-28T17:40:30.3206797Z",
+    "sha256": "3b7c1495906b88f48223f21a9bba1aad2f1d90a673fc3394aa6b5b5ece52ff53",
+    "locations": "tr. 5–7 §§5.3, 5.5, VIN, dropout và PSRR"
+  }
+]
