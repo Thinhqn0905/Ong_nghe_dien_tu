@@ -11,12 +11,12 @@ Số lượng cho một setup mỗi lần. Xác nhận nhãn, lô, rating và co
 | D-B01/02 | Tụ 100 nF, R 100 kΩ | 1 mỗi loại | Chỉ thêm nếu breakout thiếu |
 | D-B01/02, A-B01–03, P-B02 | R 160 kΩ, 51 kΩ 1% và C 100 nF | 1 bộ | Sense VIN → GPIO1 theo D32, lấy ở đầu nguồn trước LDO của MCU đã xác minh |
 | A-B01–03 | PCM1808PWR TSSOP-14 trên carrier đã hàn hoặc module được phép | 1 | Trace nhãn → chân IC. Kiểm rail tách biệt, clock ngoài, strap thấp và linh kiện có sẵn |
-| A-B01–03 | C7/C8 2,2 µF ≥10 V, C9/C11/C13 100 nF, C10/C12/C14 10 µF 10 V | 2 / 3 / 3 | C7/C8 ghép VINL/R, C hiệu dụng ≥1,1 µF cho đường tín hiệu A1. Ba cặp decouple VCC, VDD, VREF. Đếm linh kiện sẵn trên module |
-| A-B01–03 | B8B-XH-A(LF)(SN), XHP-8, SXH-001T-P0.6 và dây theo ICD | 1 header / 1 housing / 8 cos | Nếu dùng J_CART, bước 2,50 mm. Kiểm pin 1, đủ hai dây hồi GND, liên tục từng sợi |
+| A-B01–03 | C7/C8 2,2 µF MLCC không phân cực ≥10 V, C9/C11/C13 100 nF, C10/C12/C14 10 µF điện phân hoặc tantalum ≥10 V | 2 / 3 / 3 | C7 hiệu dụng ≥1,1 µF ở DC bias. C10/C12/C14 cực dương lần lượt ở VCC/VDD/VREF, cực âm về GND. Đếm linh kiện sẵn trên module |
+| A-B01–03 | B8B-XH-A(LF)(SN), XHP-8, SXH-001T-P0.6 và dây theo ICD | 1 header / 1 housing / 8 cos | Khi dùng J_CART và hàn trực tiếp phía A1. Nếu tháo được cả hai đầu, thêm J1 cùng mã header, 1 XHP-8 và 8 cos phía A1. Kiểm pin 1, hai dây hồi GND và continuity từng sợi |
 | A-B01/02 | Generator sine, kết cuối, attenuator, dây shielded và dây hồi ngắn | 1 bộ | Đo Vrms dưới tải, ratio từng tần số, trở ra gồm generator và nhiễu ở băng đo |
 | A-B02/03 | MCP6022-I/SN SOIC-8 đã hàn carrier | 1 | VDD 5 V, hai nửa dùng cho gain và đệm VBIAS |
 | A-B02/03 | R1 100 kΩ 1%, R2 9 kΩ 0,1%, R3 1 kΩ 0,1%, R4/R5 10 kΩ 1%, R6 100 Ω 1% | 1 / 1 / 1 / 2 / 1 | Bias đầu vào, hồi tiếp gain 10×, chia VMID và cách ly tải |
-| A-B02/03 | C2 2,2 µF ≥10 V, C3 47 µF 10 V, C4 100 nF, C5 1 µF 10 V, C6 10 nF C0G | 1 mỗi loại | C2 hiệu dụng ≥1,1 µF. C3 cực dương tại VMID. C7/C8 dùng lại từ A-B01 |
+| A-B02/03 | C2 2,2 µF MLCC X7R/C0G không phân cực ≥10 V, C3 47 µF 10 V, C4 100 nF, C5 1 µF 10 V, C6 10 nF C0G | 1 mỗi loại | C2 hiệu dụng ≥1,1 µF ở DC bias. C3 cực dương tại VMID. C7/C8 dùng lại từ A-B01 |
 | A-B02 | Trở nguồn giả và kết cuối MIC_P khoảng 180 Ω | 1 bộ | Trở ra tổng của pad khi kích, trở kết cuối tương đương khi đo nền |
 | A-B03 | ICS-40730, carrier bottom-port đã lắp, C1 100 nF | 1 bộ | `BLOCKING_ANALOG_BENCH`, `PENDING_PROCUREMENT`. Kiểm lỗ âm thông, pin 1, lô và nhãn carrier. [Procurement](../../docs/v2/sourcing/procurement_decision.md) · [Carrier](../../mechanical/assembly_guide.md) |
 | P-B01 | AP2112K-3.3TRG1 SOT-25 và fixture, tụ 1 µF X7R/X5R | 1 + 2 | Tụ thử theo datasheet, đo C hiệu dụng, kiểm revision cụm nguồn sau đó |

@@ -33,7 +33,11 @@ Generator LO ──────────────────── AGND g
 
 ### J_CART · JST XH 8 chân, bước 2,50 mm
 
-Xác định chân 1 trên header B8B-XH-A(LF)(SN) và housing XHP-8 bằng dấu và continuity qua bó dây đã lắp. Bảng áp dụng cho connector dự án. Với module, đi từ **nhãn in thực tế → sơ đồ/continuity → chân IC**. Ví dụ `SCK` có thể chỉ BCK hoặc SCKI. Ghi ảnh và bản đồ nhãn thực vào phiếu trước khi nối.
+J_CART và J1 của A1 nối 1:1 theo số circuit. Xác định chân 1 trên header B8B-XH-A(LF)(SN) và housing XHP-8 bằng dấu và continuity qua bó dây đã lắp. Với module, đi từ **nhãn in thực tế → sơ đồ/continuity → chân IC**. Ví dụ `SCK` có thể chỉ BCK hoặc SCKI. Ghi ảnh và bản đồ nhãn thực vào phiếu trước khi nối.
+
+> **CẢNH BÁO CẤP ĐIỆN — 5 V chỉ ở chân 8. Chân 3 là BCLK logic 3,3 V.**
+>
+> Khi tắt mọi nguồn, kiểm continuity cả 8 đường và cách ly rail với nhau, với GND và tín hiệu. Giữ cartridge rời, cấp nguồn giới hạn dòng cho fixture và đo từng hốc so với GND theo bảng dưới. Xác nhận chân 1 có 3,3 V và chỉ chân 8 có 5 V. Tắt nguồn và chờ rail về 0 V trước khi gắn cartridge. Dừng nếu sai pin, sai rail hoặc có chập.
 
 | Chân | Net / đầu main | Đích ở fixture analog |
 |---:|---|---|
@@ -47,9 +51,9 @@ Xác định chân 1 trên header B8B-XH-A(LF)(SN) và housing XHP-8 bằng dấ
 | 8 | 5V_ANA, lab 5,00 V | PCM1808 VCC (3), thêm MCP6022 VDD (8) ở A-B02/A-B03 |
 
 1. **5V_ANA chỉ cấp VCC PCM1808 và VDD MCP6022.** Dải làm việc của PCM1808 tại chân IC là VCC 4,5–5,5 V và VDD 2,7–3,6 V. Giữ GPIO, VDD số và ICS-40730 ở miền 3,3 V. Nối cả hai dây GND của JST. Nối AGND–DGND ngay dưới/gần ADC, bố trí đường hồi clock xa bias/mic. Trên bare PCM1808PWR đã hàn carrier, đặt 100 nF // 10 µF sát từng nút VCC→AGND, VDD→DGND, VREF (1)→AGND. VREF chỉ decouple.
-2. Bare theo netlist A1 nối cứng MD0 (10), MD1 (11), FMT (12) về DGND. ICD ghi kéo xuống qua 10 kΩ từng chân. Với module, xác minh strap thực cho cả ba mức thấp và ngoại vi đã lắp, gồm LDO, tụ AC, oscillator và chân nối GND. Chỉ nối SCKI/BCK/LRCK khi đã xác minh các chân này là input và clock onboard đã cô lập. Module thiếu đường vào rail tách biệt hoặc không chứng minh được mode/clock thì dùng bare fixture. Dùng một bộ tụ AC cho mỗi đường, tính cả tụ sẵn trên module.
+2. Bare theo netlist A1 nối cứng MD0 (10), MD1 (11), FMT (12) về DGND. Phương án pull-down 10 kΩ chờ quyết định F02. Với module, xác minh strap thực cho cả ba mức thấp và ngoại vi đã lắp, gồm LDO, tụ AC, oscillator và chân nối GND. Chỉ nối SCKI/BCK/LRCK khi đã xác minh các chân này là input và clock onboard đã cô lập. Module thiếu đường vào rail tách biệt hoặc không chứng minh được mode/clock thì dùng bare fixture. Dùng một bộ tụ AC cho mỗi đường, tính cả tụ sẵn trên module.
 3. Tắt lab, USB và adapter đang cấp điện, kiểm rail về 0 V rồi mới thay dây. Kiểm continuity từng net, gồm hai GND, pin 1 và strap. Kiểm short 5V–3V3, mỗi rail–GND và các chân kề nhau. Đo 3,30/5,00 V trước khi cắm và tại chân IC dưới tải, dùng giới hạn dòng theo fixture. Giữ MCU reset (EN thấp) trong lúc cấp rail và kiểm bias, rồi thả reset cho MCLK chạy trước RX. Khi tắt, dừng clock trước khi tắt rail ADC. Cấm hot-swap.
-4. Bật generator sine zero offset sau khi bias ổn định. Kiểm Hi-Z/50 Ω của generator và đo biên độ thực tại VINL sau tụ bằng probe trở kháng cao. Nếu tụ phân cực, xác nhận cực dương hướng nút DC cao hơn theo số đo. VREF và bias VINL/R xấp xỉ 2,5 V. VINR luôn có tụ về AGND khi đo VINL. Với bài xác minh slot, đổi tone sang VINR trong một ca chẩn đoán riêng, giữ VINL ghép AC về AGND và chuyển lại VINL trước sweep. Kiểm scope và PCM cùng lúc. [Tiêu chí mức kích và kế hoạch thu](README.md#thu-analog)
+4. Bật generator sine zero offset sau khi bias ổn định. Kiểm Hi-Z/50 Ω của generator và đo biên độ thực tại VINL sau tụ bằng probe trở kháng cao. Dùng tụ ghép AC không phân cực theo BOM thử. VREF và bias VINL/R xấp xỉ 2,5 V. VINR luôn có tụ về AGND khi đo VINL. Với bài xác minh slot, đổi tone sang VINR trong một ca chẩn đoán riêng, giữ VINL ghép AC về AGND và chuyển lại VINL trước sweep. Kiểm scope và PCM cùng lúc. [Tiêu chí mức kích và kế hoạch thu](README.md#thu-analog)
 5. Với `SHORT`, tháo generator và nối đầu phía nguồn của tụ VINL về AGND. Với `TERMINATED`, thay bằng trở kết cuối đã ghi, ví dụ 50 Ω về AGND để mô phỏng trở ra generator. Giữ nguyên tụ AC và bias DC nội ở cả hai ca.
 
 Nguồn cho sơ đồ dây và rail là [ICD 08](../handoff/08_pin_map_icd.md), [netlist A1](../schematic/analog_v2/analog_v2.net) và [TI SLES177B tr. 3–4, 14–17, 19 Hình 26, 21 §10](https://www.ti.com/lit/ds/symlink/pcm1808.pdf).
