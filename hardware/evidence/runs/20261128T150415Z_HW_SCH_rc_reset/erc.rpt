@@ -1,11 +1,11 @@
-ERC report (2026-11-28T21:38:07, Encoding UTF8)
+ERC report (2026-11-28T22:04:22, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
 
 ***** Sheet /01_Power_Input/
 
-***** Sheet /02_Reset_Supervisor/
+***** Sheet /02_Reset_EN/
 
 ***** Sheet /03_ESP32_S3/
 

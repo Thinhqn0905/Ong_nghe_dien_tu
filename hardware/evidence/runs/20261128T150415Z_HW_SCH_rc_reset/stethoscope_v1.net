@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T143801Z_HW_SCH_divider\\source\\stethoscope_v1.kicad_sch")
-		(date "2026-11-28T21:38:10")
+		(source "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\source\\stethoscope_v1.kicad_sch")
+		(date "2026-11-28T22:04:24")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -102,14 +102,14 @@
 		)
 		(sheet
 			(number "3")
-			(name "/02_Reset_Supervisor/")
-			(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
+			(name "/02_Reset_EN/")
+			(tstamps "/01c990f7-6e1b-5ee7-8101-6762a99f32d5/")
 			(title_block
-				(title "Ống nghe điện tử V1 – 02_Reset_Supervisor")
+				(title "Ống nghe điện tử V1 – 02_Reset_EN")
 				(company)
 				(rev "PROVISIONAL")
 				(date)
-				(source "02_Reset_Supervisor.kicad_sch")
+				(source "02_Reset_EN.kicad_sch")
 				(comment
 					(number "1")
 					(value "Schematic tham chiếu | Chuẩn bị review phần cứng")
@@ -393,6 +393,7 @@
 		(comp
 			(ref "C1")
 			(value "10µF")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -401,8 +402,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -461,6 +461,7 @@
 		(comp
 			(ref "C2")
 			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -469,8 +470,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -529,6 +529,7 @@
 		(comp
 			(ref "C3")
 			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -537,8 +538,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -597,6 +597,7 @@
 		(comp
 			(ref "C4")
 			(value "10µF")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -605,8 +606,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -665,15 +665,14 @@
 		(comp
 			(ref "J1")
 			(value "3 × AA alkaline")
+			(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
 			(fields
 				(field
-					(name "MPN")
-				)
+					(name "MPN") "B2B-XH-A")
 				(field
 					(name "Note") "PROVISIONAL: đầu cắm và phân cực")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -688,7 +687,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "")
+				(value "B2B-XH-A")
 			)
 			(property
 				(name "Note")
@@ -722,17 +721,144 @@
 			)
 		)
 		(comp
-			(ref "SW1")
-			(value "AA–OFF–USB")
+			(ref "Q1")
+			(value "AO3401A")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(datasheet "https://www.aosmd.com/res/datasheets/AO3401A.pdf")
+			(fields
+				(field
+					(name "MPN") "AO3401A")
+				(field
+					(name "Note") "Chống lắp ngược pin; VGS max ±12 V > 4,95 V pack")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet") "https://www.aosmd.com/res/datasheets/AO3401A.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Stetho")
+				(part "AO3401A")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "AO3401A")
+			)
+			(property
+				(name "Note")
+				(value "Chống lắp ngược pin; VGS max ±12 V > 4,95 V pack")
+			)
+			(property
+				(name "Sheetname")
+				(value "01_Power_Input")
+			)
+			(property
+				(name "Sheetfile")
+				(value "01_Power_Input.kicad_sch")
+			)
+			(sheetpath
+				(names "/01_Power_Input/")
+				(tstamps "/975b5e35-c6a9-50c3-9e55-093f23f57b96/")
+			)
+			(tstamps "133babc8-ba02-5656-a400-ee609ccaf43c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R25")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
 				)
 				(field
+					(name "Note") "Giữ cổng Q1 ở GND")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "")
+			)
+			(property
+				(name "Note")
+				(value "Giữ cổng Q1 ở GND")
+			)
+			(property
+				(name "Sheetname")
+				(value "01_Power_Input")
+			)
+			(property
+				(name "Sheetfile")
+				(value "01_Power_Input.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/01_Power_Input/")
+				(tstamps "/975b5e35-c6a9-50c3-9e55-093f23f57b96/")
+			)
+			(tstamps "56f2f940-3abf-57a8-94cb-dee9e50db82a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW1")
+			(value "AA–OFF–USB")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "MPN") "MTS-103 (ON-OFF-ON)")
+				(field
 					(name "Note") "PROVISIONAL: SPDT center-off, break-before-make")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -747,7 +873,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "")
+				(value "MTS-103 (ON-OFF-ON)")
 			)
 			(property
 				(name "Note")
@@ -852,149 +978,9 @@
 			)
 		)
 		(comp
-			(ref "C5")
-			(value "100nF")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note")
-				)
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "fa6c2bc4-4fae-5216-a2d5-3ee52ab50308")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "C6")
-			(value "1nF DNP")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "C_EN, khảo sát timing T01")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "C_EN, khảo sát timing T01")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "dnp")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "95b81b05-6889-53ed-9244-a1fc16664005")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C12")
 			(value "1µF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -1003,8 +989,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -1027,11 +1012,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "02_Reset_Supervisor")
+				(value "02_Reset_EN")
 			)
 			(property
 				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
+				(value "02_Reset_EN.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -1042,86 +1027,16 @@
 				(value "C_*")
 			)
 			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
+				(names "/02_Reset_EN/")
+				(tstamps "/01c990f7-6e1b-5ee7-8101-6762a99f32d5/")
 			)
-			(tstamps "20b82577-1b47-532f-b43a-89113c7aa692")
+			(tstamps "1feaf4ab-fbf2-5514-a090-2c5b8208e148")
 			(units
 				(unit
 					(name "A")
 					(pins
 						(pin
 							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D1")
-			(value "BAT54S")
-			(footprint "Package_TO_SOT_SMD:SOT-23")
-			(datasheet "https://www.diodes.com/datasheet/download/BAT54S.pdf")
-			(fields
-				(field
-					(name "MPN") "BAT54S-7-F")
-				(field
-					(name "Note")
-				)
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet") "https://www.diodes.com/datasheet/download/BAT54S.pdf")
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Diode")
-				(part "BAT54S")
-				(description "Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323")
-			)
-			(property
-				(name "MPN")
-				(value "BAT54S-7-F")
-			)
-			(property
-				(name "Note")
-				(value "")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "schottky diode")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "SOT?23*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "67e5ecf1-c28f-546d-9f89-f1629213ed10")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "3")
 						)
 						(pin
 							(num "2")
@@ -1133,6 +1048,7 @@
 		(comp
 			(ref "R14")
 			(value "10k 1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -1141,8 +1057,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -1165,11 +1080,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "02_Reset_Supervisor")
+				(value "02_Reset_EN")
 			)
 			(property
 				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
+				(value "02_Reset_EN.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
@@ -1180,757 +1095,16 @@
 				(value "R_*")
 			)
 			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
+				(names "/02_Reset_EN/")
+				(tstamps "/01c990f7-6e1b-5ee7-8101-6762a99f32d5/")
 			)
-			(tstamps "8d0401a6-1793-51a8-96af-10b742d27cc4")
+			(tstamps "62731c91-43d7-527f-8b8c-869977383c3c")
 			(units
 				(unit
 					(name "A")
 					(pins
 						(pin
 							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R15")
-			(value "220R 1%")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "Rbias")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "Rbias")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "e0a69810-00df-59c2-984d-6e0c2ac60a21")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R16")
-			(value "1k 1%")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "RA, phần 1")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "RA, phần 1")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "018b0dac-509b-5544-9ba8-ab26f69a6571")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R17")
-			(value "1k 1%")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "RA, phần 2")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "RA, phần 2")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "42c8f4dd-0f90-5cd3-a9d5-d2d097b60da3")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R18")
-			(value "1k 1%")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "RB")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "RB")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "6ae69fb5-b28d-5b50-ad82-b9cacfebfe30")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R19")
-			(value "7.5k 1%")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "RT cố định")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "RT cố định")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "8ba3d57a-d1fc-5200-abd2-035032eba703")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R20")
-			(value "3.30k 1%")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "Rbot")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "Rbot")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "9631aa0b-ce24-5b58-b113-c1e93228a845")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R21")
-			(value "4.70k 1%")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "Rg")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "Rg")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "326326c3-439d-550b-8ae8-117cee33e089")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R22")
-			(value "1.00M 1%")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "Rh")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "Rh")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "1edc2fea-fe35-54c9-899f-417f03877ba6")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R23")
-			(value "47k 1%")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note")
-				)
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "c0cf7d48-5789-5b3a-87cc-bdd57ab6cd1c")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R24")
-			(value "1.2k 1%")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "Xả TD")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "Xả TD")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "4be04608-9e49-582c-899c-e3b2059fce76")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "RV1")
-			(value "5k")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "RT: wiper 2 nối đầu 3")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R_Potentiometer_Trim")
-				(description "Trim-potentiometer")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "RT: wiper 2 nối đầu 3")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "resistor variable trimpot trimmer")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Potentiometer*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "b09ab7d6-4110-5f94-9ca5-dbe8f779621d")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "3")
 						)
 						(pin
 							(num "2")
@@ -1942,16 +1116,15 @@
 		(comp
 			(ref "SW2")
 			(value "RESET")
+			(footprint "Button_Switch_THT:SW_PUSH_6mm")
 			(fields
 				(field
-					(name "MPN")
-				)
+					(name "MPN") "TS-6x6")
 				(field
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
 				(field
 					(name "Datasheet")
 				)
@@ -1966,7 +1139,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "")
+				(value "TS-6x6")
 			)
 			(property
 				(name "Note")
@@ -1974,21 +1147,21 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "02_Reset_Supervisor")
+				(value "02_Reset_EN")
 			)
 			(property
 				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
+				(value "02_Reset_EN.kicad_sch")
 			)
 			(property
 				(name "ki_keywords")
 				(value "switch normally-open pushbutton push-button")
 			)
 			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
+				(names "/02_Reset_EN/")
+				(tstamps "/01c990f7-6e1b-5ee7-8101-6762a99f32d5/")
 			)
-			(tstamps "fcb0633a-8998-52f5-bccc-21deaf487f0e")
+			(tstamps "b1f84e84-e6a3-5f6f-8497-7553d4bf6fd0")
 			(units
 				(unit
 					(name "A")
@@ -1998,480 +1171,6 @@
 						)
 						(pin
 							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "TP8")
-			(value "TP_K")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "PROVISIONAL: chọn footprint và vị trí probe")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Connector")
-				(part "TestPoint")
-				(description "test point")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "PROVISIONAL: chọn footprint và vị trí probe")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "cd299c82-d502-5674-8fa1-19a1f4876106")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "TP9")
-			(value "TP_VREF")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "PROVISIONAL: chọn footprint và vị trí probe")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Connector")
-				(part "TestPoint")
-				(description "test point")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "PROVISIONAL: chọn footprint và vị trí probe")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "c2594d83-20fe-5958-bdcc-a34abb2d1bdf")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "TP10")
-			(value "TP_S")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "PROVISIONAL: chọn footprint và vị trí probe")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Connector")
-				(part "TestPoint")
-				(description "test point")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "PROVISIONAL: chọn footprint và vị trí probe")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "63839216-885b-5574-82dc-c3269aad2ce4")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "TP11")
-			(value "TP_GOOD")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "PROVISIONAL: chọn footprint và vị trí probe")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Connector")
-				(part "TestPoint")
-				(description "test point")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "PROVISIONAL: chọn footprint và vị trí probe")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "cc6a8546-3d7e-553e-adb6-bc1c73213a33")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "TP12")
-			(value "TP_TD")
-			(fields
-				(field
-					(name "MPN")
-				)
-				(field
-					(name "Note") "PROVISIONAL: chọn footprint và vị trí probe")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Connector")
-				(part "TestPoint")
-				(description "test point")
-			)
-			(property
-				(name "MPN")
-				(value "")
-			)
-			(property
-				(name "Note")
-				(value "PROVISIONAL: chọn footprint và vị trí probe")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "38a9f7e6-88fe-5b0e-8df1-6ab8f7127618")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U3")
-			(value "TL431ACDR")
-			(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/tl431.pdf")
-			(fields
-				(field
-					(name "MPN") "TL431ACDR")
-				(field
-					(name "Note")
-				)
-				(field
-					(name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tl431.pdf")
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Stetho")
-				(part "TL431ACDR")
-				(description "")
-			)
-			(property
-				(name "MPN")
-				(value "TL431ACDR")
-			)
-			(property
-				(name "Note")
-				(value "")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "159bfee7-e48f-5461-b488-14e9df3e808f")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U4")
-			(value "LM393DR")
-			(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
-			(datasheet "https://www.ti.com/lit/ds/symlink/lm393.pdf")
-			(fields
-				(field
-					(name "MPN") "LM393DR")
-				(field
-					(name "Note")
-				)
-				(field
-					(name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
-				(field
-					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/lm393.pdf")
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Stetho")
-				(part "LM393DR")
-				(description "")
-			)
-			(property
-				(name "MPN")
-				(value "LM393DR")
-			)
-			(property
-				(name "Note")
-				(value "")
-			)
-			(property
-				(name "Sheetname")
-				(value "02_Reset_Supervisor")
-			)
-			(property
-				(name "Sheetfile")
-				(value "02_Reset_Supervisor.kicad_sch")
-			)
-			(sheetpath
-				(names "/02_Reset_Supervisor/")
-				(tstamps "/c05e01d9-5420-5cd8-b53b-da14f874388e/")
-			)
-			(tstamps "19d73841-063c-5263-92da-c82c847bb615")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "4")
 						)
 					)
 				)
@@ -2480,6 +1179,7 @@
 		(comp
 			(ref "C7")
 			(value "22µF")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -2488,8 +1188,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -2548,6 +1247,7 @@
 		(comp
 			(ref "C8")
 			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -2556,8 +1256,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -2616,15 +1315,15 @@
 		(comp
 			(ref "J4")
 			(value "UART0 TTL 3,3 V")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
 			(fields
 				(field
 					(name "MPN")
 				)
 				(field
-					(name "Note") "Chân 3V3 chỉ làm tham chiếu")
+					(name "Note") "Không có chân 3V3: tránh cấp ngược từ USB-TTL")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -2634,7 +1333,7 @@
 			)
 			(libsource
 				(lib "Stetho")
-				(part "UART0_4")
+				(part "UART0_3")
 				(description "")
 			)
 			(property
@@ -2643,7 +1342,7 @@
 			)
 			(property
 				(name "Note")
-				(value "Chân 3V3 chỉ làm tham chiếu")
+				(value "Không có chân 3V3: tránh cấp ngược từ USB-TTL")
 			)
 			(property
 				(name "Sheetname")
@@ -2671,9 +1370,6 @@
 						(pin
 							(num "3")
 						)
-						(pin
-							(num "4")
-						)
 					)
 				)
 			)
@@ -2681,6 +1377,7 @@
 		(comp
 			(ref "J5")
 			(value "UART1 raw")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 			(fields
 				(field
 					(name "MPN")
@@ -2689,8 +1386,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -2741,6 +1437,7 @@
 		(comp
 			(ref "R2")
 			(value "0Ω")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -2748,8 +1445,7 @@
 				(field
 					(name "Note") "PROVISIONAL: thử 22–33 Ω nếu ringing")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -2808,6 +1504,7 @@
 		(comp
 			(ref "R3")
 			(value "0Ω")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -2815,8 +1512,7 @@
 				(field
 					(name "Note") "PROVISIONAL: thử 22–33 Ω nếu ringing")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -2875,6 +1571,7 @@
 		(comp
 			(ref "R8")
 			(value "0Ω")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -2882,8 +1579,7 @@
 				(field
 					(name "Note") "PROVISIONAL: 0/22/33 Ω")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -2942,6 +1638,7 @@
 		(comp
 			(ref "R9")
 			(value "0Ω")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -2949,8 +1646,7 @@
 				(field
 					(name "Note") "PROVISIONAL: 0/22/33 Ω")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -3009,6 +1705,7 @@
 		(comp
 			(ref "R10")
 			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -3017,8 +1714,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -3077,16 +1773,15 @@
 		(comp
 			(ref "SW3")
 			(value "BOOT")
+			(footprint "Button_Switch_THT:SW_PUSH_6mm")
 			(fields
 				(field
-					(name "MPN")
-				)
+					(name "MPN") "TS-6x6")
 				(field
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
 				(field
 					(name "Datasheet")
 				)
@@ -3101,7 +1796,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "")
+				(value "TS-6x6")
 			)
 			(property
 				(name "Note")
@@ -3325,6 +2020,7 @@
 		(comp
 			(ref "C9")
 			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -3333,8 +2029,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -3393,6 +2088,7 @@
 		(comp
 			(ref "C11")
 			(value "4.7µF")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -3401,8 +2097,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -3461,6 +2156,7 @@
 		(comp
 			(ref "J2")
 			(value "INMP441 HS1271V")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
 			(datasheet "https://hshop.vn/cam-bien-am-thanh-inmp441-i2s-omnidirectional-microphone")
 			(fields
 				(field
@@ -3469,8 +2165,7 @@
 				(field
 					(name "Note") "PROVISIONAL: thứ tự chân chờ đo mẫu thật")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
 				(field
 					(name "Datasheet") "https://hshop.vn/cam-bien-am-thanh-inmp441-i2s-omnidirectional-microphone")
 				(field
@@ -3532,6 +2227,7 @@
 		(comp
 			(ref "R4")
 			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -3539,8 +2235,7 @@
 				(field
 					(name "Note") "Kiểm tra breakout đã có pulldown SD")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -3599,6 +2294,7 @@
 		(comp
 			(ref "R5")
 			(value "0Ω")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -3607,8 +2303,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -3667,16 +2362,15 @@
 		(comp
 			(ref "J3")
 			(value "USB-C USB 2.0")
+			(footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")
 			(datasheet "https://gct.co/connector/usb4105")
 			(fields
 				(field
-					(name "MPN")
-				)
+					(name "MPN") "USB4105-GF-A")
 				(field
 					(name "Note") "PROVISIONAL: pinout USB4105, chốt receptacle/footprint và shield")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")
 				(field
 					(name "Datasheet") "https://gct.co/connector/usb4105")
 				(field
@@ -3690,7 +2384,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "")
+				(value "USB4105-GF-A")
 			)
 			(property
 				(name "Note")
@@ -3771,6 +2465,7 @@
 		(comp
 			(ref "R6")
 			(value "5.1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -3778,8 +2473,7 @@
 				(field
 					(name "Note") "1%, Rd USB-C sink")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -3838,6 +2532,7 @@
 		(comp
 			(ref "R7")
 			(value "5.1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -3845,8 +2540,7 @@
 				(field
 					(name "Note") "1%, Rd USB-C sink")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -3903,8 +2597,79 @@
 			)
 		)
 		(comp
+			(ref "U5")
+			(value "USBLC6-2SC6")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(datasheet "https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
+			(fields
+				(field
+					(name "MPN") "USBLC6-2SC6")
+				(field
+					(name "Note") "ESD USB; đặt sát J3")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet") "https://www.st.com/resource/en/datasheet/usblc6-2.pdf")
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Stetho")
+				(part "USBLC6-2SC6")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "USBLC6-2SC6")
+			)
+			(property
+				(name "Note")
+				(value "ESD USB; đặt sát J3")
+			)
+			(property
+				(name "Sheetname")
+				(value "05_USB_Programming")
+			)
+			(property
+				(name "Sheetfile")
+				(value "05_USB_Programming.kicad_sch")
+			)
+			(sheetpath
+				(names "/05_USB_Programming/")
+				(tstamps "/371de708-0296-5795-8ca0-46a53ead371b/")
+			)
+			(tstamps "eb4e89c1-7b48-55d5-84ed-d8cb507db80e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "C10")
 			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -3913,8 +2678,7 @@
 					(name "Note")
 				)
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -3973,6 +2737,7 @@
 		(comp
 			(ref "R11")
 			(value "160k 1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -3980,8 +2745,7 @@
 				(field
 					(name "Note") "D32, R trên")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -4040,6 +2804,7 @@
 		(comp
 			(ref "R12")
 			(value "51k 1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
 			(fields
 				(field
 					(name "MPN")
@@ -4047,8 +2812,7 @@
 				(field
 					(name "Note") "D32, R dưới")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -4107,6 +2871,7 @@
 		(comp
 			(ref "TP1")
 			(value "TP_VBAT")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
 			(fields
 				(field
 					(name "MPN")
@@ -4114,8 +2879,7 @@
 				(field
 					(name "Note") "PROVISIONAL: chọn footprint và vị trí probe")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
 				(field
 					(name "Datasheet")
 				)
@@ -4171,6 +2935,7 @@
 		(comp
 			(ref "TP2")
 			(value "TP_3V3")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
 			(fields
 				(field
 					(name "MPN")
@@ -4178,8 +2943,7 @@
 				(field
 					(name "Note") "PROVISIONAL: chọn footprint và vị trí probe")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
 				(field
 					(name "Datasheet")
 				)
@@ -4235,6 +2999,7 @@
 		(comp
 			(ref "TP3")
 			(value "TP_EN")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
 			(fields
 				(field
 					(name "MPN")
@@ -4242,8 +3007,7 @@
 				(field
 					(name "Note") "PROVISIONAL: chọn footprint và vị trí probe")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
 				(field
 					(name "Datasheet")
 				)
@@ -4299,6 +3063,7 @@
 		(comp
 			(ref "TP4")
 			(value "TP_GND")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
 			(fields
 				(field
 					(name "MPN")
@@ -4306,8 +3071,7 @@
 				(field
 					(name "Note") "PROVISIONAL: chọn footprint và vị trí probe")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
 				(field
 					(name "Datasheet")
 				)
@@ -4363,6 +3127,7 @@
 		(comp
 			(ref "TP5")
 			(value "TP_BCLK")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
 			(fields
 				(field
 					(name "MPN")
@@ -4370,8 +3135,7 @@
 				(field
 					(name "Note") "PROVISIONAL: chọn footprint và vị trí probe")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
 				(field
 					(name "Datasheet")
 				)
@@ -4427,6 +3191,7 @@
 		(comp
 			(ref "TP6")
 			(value "TP_WS")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
 			(fields
 				(field
 					(name "MPN")
@@ -4434,8 +3199,7 @@
 				(field
 					(name "Note") "PROVISIONAL: chọn footprint và vị trí probe")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
 				(field
 					(name "Datasheet")
 				)
@@ -4491,6 +3255,7 @@
 		(comp
 			(ref "TP7")
 			(value "TP_SD")
+			(footprint "TestPoint:TestPoint_Pad_D1.5mm")
 			(fields
 				(field
 					(name "MPN")
@@ -4498,8 +3263,7 @@
 				(field
 					(name "Note") "PROVISIONAL: chọn footprint và vị trí probe")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.5mm")
 				(field
 					(name "Datasheet")
 				)
@@ -4650,89 +3414,6 @@
 				(pin
 					(num "2")
 					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Device")
-			(part "R_Potentiometer_Trim")
-			(description "Trim-potentiometer")
-			(footprints
-				(fp "Potentiometer*")
-			)
-			(fields
-				(field
-					(name "Reference") "RV")
-				(field
-					(name "Value") "R_Potentiometer_Trim")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Trim-potentiometer")
-				(field
-					(name "Sim.Device") "R")
-				(field
-					(name "Sim.Type") "POT")
-				(field
-					(name "Sim.Pins") "1=r0 2=wiper 3=r1")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "3")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Diode")
-			(part "BAT54S")
-			(description "Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323")
-			(docs "https://www.diodes.com/assets/Datasheets/ds11005.pdf")
-			(footprints
-				(fp "SOT?23*")
-			)
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "BAT54S")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet") "https://www.diodes.com/assets/Datasheets/ds11005.pdf")
-				(field
-					(name "Description") "Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "A")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "K")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "COM")
 					(type "passive")
 				)
 			)
@@ -4967,6 +3648,42 @@
 		)
 		(libpart
 			(lib "Stetho")
+			(part "AO3401A")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "AO3401A")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Stetho")
 			(part "AP2112K-3.3")
 			(fields
 				(field
@@ -5095,67 +3812,6 @@
 		)
 		(libpart
 			(lib "Stetho")
-			(part "LM393DR")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "LM393DR")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "A_OUT")
-					(type "open_collector")
-				)
-				(pin
-					(num "2")
-					(name "A_IN−")
-					(type "input")
-				)
-				(pin
-					(num "3")
-					(name "A_IN+")
-					(type "input")
-				)
-				(pin
-					(num "4")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "5")
-					(name "B_IN+")
-					(type "input")
-				)
-				(pin
-					(num "6")
-					(name "B_IN−")
-					(type "input")
-				)
-				(pin
-					(num "7")
-					(name "B_OUT")
-					(type "open_collector")
-				)
-				(pin
-					(num "8")
-					(name "VCC")
-					(type "power_in")
-				)
-			)
-		)
-		(libpart
-			(lib "Stetho")
 			(part "Selector_BBM")
 			(fields
 				(field
@@ -5192,73 +3848,12 @@
 		)
 		(libpart
 			(lib "Stetho")
-			(part "TL431ACDR")
+			(part "UART0_3")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "TL431ACDR")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "K")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "A")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "A")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "NC")
-					(type "no_connect")
-				)
-				(pin
-					(num "5")
-					(name "NC")
-					(type "no_connect")
-				)
-				(pin
-					(num "6")
-					(name "A")
-					(type "passive")
-				)
-				(pin
-					(num "7")
-					(name "A")
-					(type "passive")
-				)
-				(pin
-					(num "8")
-					(name "REF")
-					(type "input")
-				)
-			)
-		)
-		(libpart
-			(lib "Stetho")
-			(part "UART0_4")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "UART0_4")
+					(name "Value") "UART0_3")
 				(field
 					(name "Footprint")
 				)
@@ -5283,11 +3878,6 @@
 				(pin
 					(num "3")
 					(name "RX")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "3V3")
 					(type "passive")
 				)
 			)
@@ -5319,6 +3909,57 @@
 				(pin
 					(num "2")
 					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Stetho")
+			(part "USBLC6-2SC6")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "USBLC6-2SC6")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "I/O1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "I/O2")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "I/O2")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "I/O1")
 					(type "passive")
 				)
 			)
@@ -5471,10 +4112,6 @@
 			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
 		)
 		(library
-			(logical "Diode")
-			(uri "${KICAD10_SYMBOL_DIR}/Diode.kicad_sym")
-		)
-		(library
 			(logical "RF_Module")
 			(uri "${KICAD10_SYMBOL_DIR}/RF_Module.kicad_sym")
 		)
@@ -5493,9 +4130,9 @@
 			(name "/01_Power_Input/AA_PLUS")
 			(class "Default")
 			(node
-				(ref "J1")
-				(pin "1")
-				(pinfunction "+_1")
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "S_2")
 				(pintype "passive")
 			)
 			(node
@@ -5507,228 +4144,39 @@
 		)
 		(net
 			(code "2")
-			(name "/02_Reset_Supervisor/GOOD")
+			(name "/01_Power_Input/BAT_RAW")
 			(class "Default")
 			(node
-				(ref "D1")
+				(ref "J1")
+				(pin "1")
+				(pinfunction "+_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
 				(pin "3")
-				(pinfunction "COM_3")
+				(pinfunction "D_3")
 				(pintype "passive")
-			)
-			(node
-				(ref "R21")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R22")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R23")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "TP11")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U4")
-				(pin "1")
-				(pinfunction "A_OUT_1")
-				(pintype "open_collector")
 			)
 		)
 		(net
 			(code "3")
-			(name "/02_Reset_Supervisor/K")
+			(name "/01_Power_Input/Q1_GATE")
 			(class "Default")
 			(node
-				(ref "R15")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R16")
+				(ref "Q1")
 				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "TP8")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U3")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U3")
-				(pin "8")
-				(pinfunction "REF_8")
+				(pinfunction "G_1")
 				(pintype "input")
+			)
+			(node
+				(ref "R25")
+				(pin "1")
+				(pintype "passive")
 			)
 		)
 		(net
 			(code "4")
-			(name "/02_Reset_Supervisor/RA_MID")
-			(class "Default")
-			(node
-				(ref "R16")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R17")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "5")
-			(name "/02_Reset_Supervisor/RT_TRIM")
-			(class "Default")
-			(node
-				(ref "R19")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "RV1")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "6")
-			(name "/02_Reset_Supervisor/S")
-			(class "Default")
-			(node
-				(ref "R20")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R22")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "RV1")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "RV1")
-				(pin "3")
-				(pinfunction "3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "TP10")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U4")
-				(pin "3")
-				(pinfunction "A_IN+_3")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "7")
-			(name "/02_Reset_Supervisor/TD")
-			(class "Default")
-			(node
-				(ref "C12")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R23")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R24")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "TP12")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U4")
-				(pin "5")
-				(pinfunction "B_IN+_5")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "8")
-			(name "/02_Reset_Supervisor/TD_DISCH")
-			(class "Default")
-			(node
-				(ref "D1")
-				(pin "1")
-				(pinfunction "A_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R24")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "9")
-			(name "/02_Reset_Supervisor/VREF")
-			(class "Default")
-			(node
-				(ref "R17")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R18")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "TP9")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U4")
-				(pin "2")
-				(pinfunction "A_IN−_2")
-				(pintype "input")
-			)
-			(node
-				(ref "U4")
-				(pin "6")
-				(pinfunction "B_IN−_6")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "10")
 			(name "/3V3_SYS")
 			(class "Default")
 			(node
@@ -5738,11 +4186,6 @@
 			)
 			(node
 				(ref "C4")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C5")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -5757,33 +4200,12 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J4")
-				(pin "4")
-				(pinfunction "3V3_4")
-				(pintype "passive")
-			)
-			(node
 				(ref "R10")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
 				(ref "R14")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R15")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R19")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R21")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -5810,15 +4232,9 @@
 				(pinfunction "VOUT_5")
 				(pintype "power_out")
 			)
-			(node
-				(ref "U4")
-				(pin "8")
-				(pinfunction "VCC_8")
-				(pintype "power_in")
-			)
 		)
 		(net
-			(code "11")
+			(code "5")
 			(name "/03_ESP32_S3/BOOT_N")
 			(class "Default")
 			(node
@@ -5840,7 +4256,7 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "6")
 			(name "/03_ESP32_S3/I2S_SCK_MCU")
 			(class "Default")
 			(node
@@ -5856,7 +4272,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "7")
 			(name "/03_ESP32_S3/I2S_WS_MCU")
 			(class "Default")
 			(node
@@ -5872,7 +4288,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "8")
 			(name "/03_ESP32_S3/UART0_RX")
 			(class "Default")
 			(node
@@ -5889,7 +4305,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "9")
 			(name "/03_ESP32_S3/UART0_TX")
 			(class "Default")
 			(node
@@ -5906,7 +4322,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "10")
 			(name "/03_ESP32_S3/UART1_TX")
 			(class "Default")
 			(node
@@ -5923,7 +4339,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "11")
 			(name "/03_ESP32_S3/USB_DM_MCU")
 			(class "Default")
 			(node
@@ -5939,7 +4355,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "12")
 			(name "/03_ESP32_S3/USB_DP_MCU")
 			(class "Default")
 			(node
@@ -5955,7 +4371,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "13")
 			(name "/04_INMP441/3V3_MIC")
 			(class "Default")
 			(node
@@ -5981,7 +4397,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "14")
 			(name "/05_USB_Programming/CC1")
 			(class "Default")
 			(node
@@ -5997,7 +4413,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "15")
 			(name "/05_USB_Programming/CC2")
 			(class "Default")
 			(node
@@ -6013,7 +4429,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "16")
 			(name "/EN")
 			(class "Default")
 			(node
@@ -6044,15 +4460,9 @@
 				(pinfunction "EN_3")
 				(pintype "input")
 			)
-			(node
-				(ref "U4")
-				(pin "7")
-				(pinfunction "B_OUT_7")
-				(pintype "open_collector")
-			)
 		)
 		(net
-			(code "23")
+			(code "17")
 			(name "/GND")
 			(class "Default")
 			(node
@@ -6071,11 +4481,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C12")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "C2")
 				(pin "2")
 				(pintype "passive")
@@ -6087,11 +4492,6 @@
 			)
 			(node
 				(ref "C4")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C5")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -6158,6 +4558,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "J3")
+				(pin "S1")
+				(pinfunction "SHIELD_S1")
+				(pintype "passive")
+			)
+			(node
 				(ref "J4")
 				(pin "1")
 				(pinfunction "GND_1")
@@ -6175,12 +4581,7 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R18")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R20")
+				(ref "R25")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -6242,38 +4643,14 @@
 				(pintype "power_in")
 			)
 			(node
-				(ref "U3")
+				(ref "U5")
 				(pin "2")
-				(pinfunction "A_2")
+				(pinfunction "GND_2")
 				(pintype "passive")
-			)
-			(node
-				(ref "U3")
-				(pin "3")
-				(pinfunction "A_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "U3")
-				(pin "6")
-				(pinfunction "A_6")
-				(pintype "passive")
-			)
-			(node
-				(ref "U3")
-				(pin "7")
-				(pinfunction "A_7")
-				(pintype "passive")
-			)
-			(node
-				(ref "U4")
-				(pin "4")
-				(pinfunction "GND_4")
-				(pintype "power_in")
 			)
 		)
 		(net
-			(code "24")
+			(code "18")
 			(name "/I2S_SCK")
 			(class "Default")
 			(node
@@ -6295,7 +4672,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "19")
 			(name "/I2S_SD")
 			(class "Default")
 			(node
@@ -6323,7 +4700,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "20")
 			(name "/I2S_WS")
 			(class "Default")
 			(node
@@ -6345,7 +4722,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "21")
 			(name "/USB_DM")
 			(class "Default")
 			(node
@@ -6365,9 +4742,21 @@
 				(pin "1")
 				(pintype "passive")
 			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "I/O2_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "4")
+				(pinfunction "I/O2_4")
+				(pintype "passive")
+			)
 		)
 		(net
-			(code "28")
+			(code "22")
 			(name "/USB_DP")
 			(class "Default")
 			(node
@@ -6387,9 +4776,21 @@
 				(pin "1")
 				(pintype "passive")
 			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pinfunction "I/O1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "6")
+				(pinfunction "I/O1_6")
+				(pintype "passive")
+			)
 		)
 		(net
-			(code "29")
+			(code "23")
 			(name "/USB_VBUS")
 			(class "Default")
 			(node
@@ -6422,9 +4823,15 @@
 				(pinfunction "USB_3")
 				(pintype "passive")
 			)
+			(node
+				(ref "U5")
+				(pin "5")
+				(pinfunction "VBUS_5")
+				(pintype "passive")
+			)
 		)
 		(net
-			(code "30")
+			(code "24")
 			(name "/VBAT")
 			(class "Default")
 			(node
@@ -6468,7 +4875,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "25")
 			(name "/VBAT_ADC")
 			(class "Default")
 			(node
@@ -6494,18 +4901,7 @@
 			)
 		)
 		(net
-			(code "32")
-			(name "unconnected-(D1-K-Pad2)")
-			(class "Default")
-			(node
-				(ref "D1")
-				(pin "2")
-				(pinfunction "K_2")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "33")
+			(code "26")
 			(name "unconnected-(J3-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -6516,7 +4912,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "27")
 			(name "unconnected-(J3-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -6527,18 +4923,7 @@
 			)
 		)
 		(net
-			(code "35")
-			(name "unconnected-(J3-SHIELD-PadS1)")
-			(class "Default")
-			(node
-				(ref "J3")
-				(pin "S1")
-				(pinfunction "SHIELD_S1")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "36")
+			(code "28")
 			(name "unconnected-(U1-IO2-Pad38)")
 			(class "Default")
 			(node
@@ -6549,7 +4934,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "29")
 			(name "unconnected-(U1-IO3-Pad15)")
 			(class "Default")
 			(node
@@ -6560,7 +4945,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "30")
 			(name "unconnected-(U1-IO7-Pad7)")
 			(class "Default")
 			(node
@@ -6571,7 +4956,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "31")
 			(name "unconnected-(U1-IO8-Pad12)")
 			(class "Default")
 			(node
@@ -6582,7 +4967,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "32")
 			(name "unconnected-(U1-IO9-Pad17)")
 			(class "Default")
 			(node
@@ -6593,7 +4978,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "33")
 			(name "unconnected-(U1-IO10-Pad18)")
 			(class "Default")
 			(node
@@ -6604,7 +4989,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "34")
 			(name "unconnected-(U1-IO11-Pad19)")
 			(class "Default")
 			(node
@@ -6615,7 +5000,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "35")
 			(name "unconnected-(U1-IO12-Pad20)")
 			(class "Default")
 			(node
@@ -6626,7 +5011,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "36")
 			(name "unconnected-(U1-IO13-Pad21)")
 			(class "Default")
 			(node
@@ -6637,7 +5022,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "37")
 			(name "unconnected-(U1-IO14-Pad22)")
 			(class "Default")
 			(node
@@ -6648,7 +5033,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "38")
 			(name "unconnected-(U1-IO15-Pad8)")
 			(class "Default")
 			(node
@@ -6659,7 +5044,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "39")
 			(name "unconnected-(U1-IO16-Pad9)")
 			(class "Default")
 			(node
@@ -6670,7 +5055,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "40")
 			(name "unconnected-(U1-IO18-Pad11)")
 			(class "Default")
 			(node
@@ -6681,7 +5066,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "41")
 			(name "unconnected-(U1-IO21-Pad23)")
 			(class "Default")
 			(node
@@ -6692,7 +5077,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "42")
 			(name "unconnected-(U1-IO35-Pad28)")
 			(class "Default")
 			(node
@@ -6703,7 +5088,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "43")
 			(name "unconnected-(U1-IO36-Pad29)")
 			(class "Default")
 			(node
@@ -6714,7 +5099,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "44")
 			(name "unconnected-(U1-IO37-Pad30)")
 			(class "Default")
 			(node
@@ -6725,7 +5110,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "45")
 			(name "unconnected-(U1-IO38-Pad31)")
 			(class "Default")
 			(node
@@ -6736,7 +5121,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "46")
 			(name "unconnected-(U1-IO39-Pad32)")
 			(class "Default")
 			(node
@@ -6747,7 +5132,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "47")
 			(name "unconnected-(U1-IO40-Pad33)")
 			(class "Default")
 			(node
@@ -6758,7 +5143,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "48")
 			(name "unconnected-(U1-IO41-Pad34)")
 			(class "Default")
 			(node
@@ -6769,7 +5154,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "49")
 			(name "unconnected-(U1-IO42-Pad35)")
 			(class "Default")
 			(node
@@ -6780,7 +5165,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "50")
 			(name "unconnected-(U1-IO45-Pad26)")
 			(class "Default")
 			(node
@@ -6791,7 +5176,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "51")
 			(name "unconnected-(U1-IO46-Pad16)")
 			(class "Default")
 			(node
@@ -6802,7 +5187,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "52")
 			(name "unconnected-(U1-IO47-Pad24)")
 			(class "Default")
 			(node
@@ -6813,7 +5198,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "53")
 			(name "unconnected-(U1-IO48-Pad25)")
 			(class "Default")
 			(node
@@ -6824,35 +5209,13 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "54")
 			(name "unconnected-(U2-NC-Pad4)")
 			(class "Default")
 			(node
 				(ref "U2")
 				(pin "4")
 				(pinfunction "NC_4")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "63")
-			(name "unconnected-(U3-NC-Pad4)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "4")
-				(pinfunction "NC_4")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "64")
-			(name "unconnected-(U3-NC-Pad5)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "5")
-				(pinfunction "NC_5")
 				(pintype "no_connect")
 			)
 		)

@@ -1,0 +1,151 @@
+{
+  "run_id": "20261128T150415Z_HW_SCH_rc_reset",
+  "test_id": "HW_SCH",
+  "case": "rc_reset",
+  "evidence_level": "TOOL_CHECK",
+  "started_utc": "2026-11-28T15:04:15.445702+00:00",
+  "command": [
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe",
+      "version"
+    ],
+    [
+      "pdftoppm",
+      "-v"
+    ],
+    [
+      "git",
+      "-C",
+      "E:\\PROJECTS\\ong_nghe_dien_tu",
+      "rev-parse",
+      "HEAD"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\inputs\\generate.py",
+      "--output-dir",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\source"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe",
+      "sch",
+      "erc",
+      "--exit-code-violations",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\source\\stethoscope_v1.kicad_sch",
+      "-o",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\erc.rpt"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe",
+      "sch",
+      "export",
+      "netlist",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\source\\stethoscope_v1.kicad_sch",
+      "-o",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\stethoscope_v1.net"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\inputs\\check_netlist.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\stethoscope_v1.net"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe",
+      "sch",
+      "export",
+      "pdf",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\source\\stethoscope_v1.kicad_sch",
+      "-o",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\stethoscope_v1.pdf"
+    ],
+    [
+      "pdftoppm",
+      "-r",
+      "150",
+      "-png",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\stethoscope_v1.pdf",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T150415Z_HW_SCH_rc_reset\\page"
+    ]
+  ],
+  "tools": {
+    "Python": "3.10.11",
+    "KiCad": "10.0.8",
+    "pdftoppm": "pdftoppm version 24.04.0"
+  },
+  "inputs": {
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\flow\\wave3\\sch-rc_reset.md": "4269cee6afe7168bfd312e5074a9a4a35437f8f7acac3ca65346a141e31e435c",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\decisions\\DECISIONS.md": "a814005581e58fc3495aaf2a8c5156d23f6f231235b7f3602f4e8e0dd01388fc",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\hardware\\handoff\\reset_alt_model_params.md": "b60fec5fab02cab3893e4db3fb6814fd135cc1daa275f2b45252d3aab1232dbc",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\firmware\\capture_i2s\\main\\Kconfig.projbuild": "78371e4ab1235f1b527a144fc4d018c1e28031fd9e18c6b0e10133677f9e93c1",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\AP2112.pdf": "ef8d376f2ec356e29172eb9e053819a0ebdcc576dba7fc9ab0505c568427920f",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ESP32-S3-WROOM-1.pdf": "27d71971da07c280c6068d08c74720d1a25b8f20cf8494dc1765bdd28d40d435",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\INMP441.pdf": "ddcc8ac55f9ff15e93760b5d01814bccbef0cebbb3857e0fb3954b2b4973d150",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\GCT_USB4105.pdf": "fb331fbabee8392ed2937ed757c1610cb0f174b84625147c0b580a18eea8c0e5",
+    "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\AO3401A.pdf": "0d8e3261ae280e007b5837fff60c55142f2d92af71edc4d02aee6f7a760a785c",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe": "852a4dea194f72a2293a7f8ea000c386074939efe61d8dcd2c25bfb32bf228d9",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\symbols\\Device.kicad_sym": "beff265799f83e87b41fde2d56a384e48c191e66bfbb3b06e404501cfd3fc149",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\symbols\\Switch.kicad_sym": "e29b9ef9a0a1ae63e3a87e6dcec46ca30325eb6335fa9b8a2257c02bd891cc5e",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\symbols\\Connector.kicad_sym": "1596718c70ff14cc217a9297dcb48bad23bdffcca0881600e9e66be16953bf59",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\symbols\\RF_Module.kicad_sym": "4729266f50d22561a41c6e868e66457f3c8eaf05106c8f3c75d1be375adc8d00",
+    "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\KiCad\\10.0\\share\\kicad\\symbols\\power.kicad_sym": "a3466be5374ddfdd8fb47dee2e484c1a2ef1ae4f27cd0bdae97e261a7a6c413a",
+    "inputs\\check_netlist.py": "52e4e43651ac5b90c2867d98c06915dfaacab24f3dc3934015308373b9683be6",
+    "inputs\\fp-lib-table": "20cc58920608927d043efa6e68b222f421a3ec5c0ac0670761c813f3d98761d1",
+    "inputs\\generate.py": "bf1c3de53b5b83c87558af99a4d938f14c8ee6204bd26b97280d1da98553ed41",
+    "inputs\\stethoscope_v1.kicad_pro": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+    "inputs\\verify.py": "5b4aaf94a85be568d2eb2006f6627757315b419d2832132fbf298294f2eaa9d9"
+  },
+  "parameters": {
+    "grid_mil": 50,
+    "pdf_paper": "A3",
+    "render_dpi": 150
+  },
+  "assumptions": [
+    "Giá trị reset rời PROVISIONAL",
+    "J2 pin order tạm",
+    "Đo VBAT tại VIN sau bộ chọn nguồn"
+  ],
+  "limitations": [
+    "ERC và netlist chỉ kiểm source CAD",
+    "Chưa thử trên mẫu thật",
+    "ESD và backfeed PROVISIONAL",
+    "Kiểm mắt PNG ghi trong handoff"
+  ],
+  "outcome": "PASS",
+  "baseline_commit": "02176467fb67cdb28d5b7e669b1522855f574a8b",
+  "outputs": {
+    "baseline.log": "c6e7272e03671b86311c9f6e55a086bbfc459b13eef9d3f124f8c9ae004dcd59",
+    "erc.log": "b81ba980a4c36d7ce800cc209f4a2d3d0832afd9e6c4687437ad9ccce7f98263",
+    "erc.rpt": "ff71cac15d588943149a847162e2dfe7e9d1cbc46b0e78763faa4323ace208ec",
+    "generate.log": "a905019e215feb303c1cf9472c92563af789718157b63f7c9e3804656dead00b",
+    "kicad-version.log": "5c9f1c0f5d5b85424a008126eb7c04334a17472fb9547924c9e82056f28896e6",
+    "metrics.csv": "0b5b95cae3e6e444729da9d481eff326b2c7f0c2cd75b8dc1331dd9e6e5a3690",
+    "netlist-check.log": "2b2668a4a6f525421fb7f973a5cd7dc12ff49f8b7abbc7ffc33a26e0a811a81d",
+    "netlist-export.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "page-1.png": "305abbb232ae509b0bf7fc66abb466b477dd2437a760507c7c314d720c7e18e4",
+    "page-2.png": "9f6408ea2c6a25eba2e2cd049b47a5b284dbf5e517b46d2f64d00b942a41d506",
+    "page-3.png": "f12ec97b3c137fda94389daf1cbd08f458fcf95f09cb6690e878aae4983ad0b0",
+    "page-4.png": "5bd1783fb67c635051577763d553e02aba7f2422bba8e7cb4c7828c4c58b1a7c",
+    "page-5.png": "398ef0a47796e9da7c2dc0ec4003a92b5ae4059cd1c4339d54f98262bb2d5081",
+    "page-6.png": "4fda152252d9b2936a1a4460225f41e5e87a6679ed96d6a41d3d0fd417b7d84a",
+    "page-7.png": "f4209922337ba8fb1daa9c438ff1747674bb97db8bfef8b07e9bbdaf3d6a9805",
+    "page-8.png": "b2961ffd718a0618fcccf44e4033166b723043b5b8e781cb331dec3d8c5ad975",
+    "pdf-export.log": "501a1ad9ed929c5f40d2e496f9c5b849ea2e22e5f05fcb04839554a5722e80eb",
+    "poppler-version.log": "c0936b9e1c67ff8f67aea6dc54f10d76fc6a6c3050a723e895a0cdbcbf8f7fbe",
+    "render.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source/01_Power_Input.kicad_sch": "98cdd38ebec611798578abc2cc99b26097bac7006cd5f8de01e2cd53061d9acd",
+    "source/02_Reset_EN.kicad_sch": "fa894d1f4114d3f4b47f5279dd77db6192756f2d7357279bba752c4bb87e38ad",
+    "source/03_ESP32_S3.kicad_sch": "0f7d80cb7976d77edf074b72b871936023febedd400f64aa9bfbc835787b5df1",
+    "source/04_INMP441.kicad_sch": "d48db1017a56cc73749d0b402333859080e2bbfcfe4ea79dec9f3b582a1f1f58",
+    "source/05_USB_Programming.kicad_sch": "cf6050e7fc84e309b6701696fb9ec5e8208d8ca3aacf045739ed0d7de5f6538c",
+    "source/06_Battery_Monitor.kicad_sch": "7f515b289b450b28a774e8b531c5745c551575dc10a67e71a194f4d241bb37e6",
+    "source/07_Testpoints_Connectors.kicad_sch": "da41688dd2e76b2d2eb1254d3ad1a145c8b0d85524e6384643c852ba885c18cf",
+    "source/fp-lib-table": "20cc58920608927d043efa6e68b222f421a3ec5c0ac0670761c813f3d98761d1",
+    "source/lib/Stetho.kicad_sym": "9385e852c54ade0f66177bc626622ac87d8d177ed966931076a1636aedbe8075",
+    "source/stethoscope_v1.kicad_prl": "127a2fed5da80dce884bb8a70e99d9a2e1f533471bb06170b8bd5bced0e9c06c",
+    "source/stethoscope_v1.kicad_pro": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f",
+    "source/stethoscope_v1.kicad_sch": "360bd983f1b509cff01acdc9005b59215a99655795d993aed048a01b3555330e",
+    "source/sym-lib-table": "ee5130e8b408f14162fcffe6587a61a0849e7192ca0ffacc7929fbc5e380f8f5",
+    "stethoscope_v1.net": "994bdce9d535f06fe9d302f18b5c1c114320f4f959abcdc681988dde5d338ed1",
+    "stethoscope_v1.pdf": "0a1cfd261943c4849d2b47d11802d4814e9f48e88728079c6007fe7fa45d9dec"
+  }
+}
