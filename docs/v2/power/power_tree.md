@@ -7,10 +7,12 @@
 | Chế độ | Đường cấp nguồn | Điểm kiểm |
 |---|---|---|
 | Digital từ pin hoặc USB | 3×AA alkaline → Q1 AO3401A → ngả AA SW1. USB VBUS đi vào ngả USB riêng. SW1 AA/OFF/USB kiểu break-before-make → TP_VBAT → AP2112K-3.3 → 3V3_SYS cho WROOM và 3V3_MIC cho INMP441. | TP_VBAT sau SW1, VIN/VOUT tại AP2112, EN, 3V3 ngay tại WROOM và đầu mic. |
-| Analog bench ưu tiên | Nguồn lab CH1 3,30 V → WROOM + ICS-40730 + PCM1808 VDD. CH2 5,00 V → MCP6022 + PCM1808 VCC. Common GND. Dùng fixture cô lập AP2112 khi cấp trực tiếp 3V3. | Đo 3V3 tại WROOM, mic và VDD số. Đo 5V_ANA tại PCM1808 VCC và MCP6022 VDD, cùng VREF, VBIAS, EN, SCKI và ground return. |
+| Analog bench ưu tiên | Nguồn lab CH1 3,30 V → WROOM + ICS-40730 + PCM1808 VDD. CH2 5,00 V / 30 mA → J6 → F1 → Q2 → 5V_ANA cho MCP6022 + PCM1808 VCC. Common GND. Dùng fixture cô lập AP2112 khi cấp trực tiếp 3V3. | Đo 3V3 tại WROOM, mic và VDD số. Đo 5V_ANA tại PCM1808 VCC và MCP6022 VDD, cùng VREF, VBIAS, EN, SCKI và ground return. |
 | Analog từ pin, thử có điều kiện | 3×AA → Q1 → SW1 ngả AA → TP_VBAT → hai nhánh. AP2112 → 3V3_SYS, 3V3_MIC và PCM1808 VDD. Boost từ TP_VBAT → lọc → 5V_ANA cho PCM1808 VCC và MCP6022 VDD. | Thêm đo IN và OUT boost, trước/sau lọc, dòng pack, dòng vào boost, dòng 5V_ANA và trình tự rise/fall. |
 
 Trong cấu hình pin analog, khóa cấu hình cấp boost ở phép thử AA, tháo USB VBUS và tháo thiết bị USB có thể cấp ngược. Nếu dùng UART ngoài, J4 có GND/TX/RX, giữ driver phía ngoài ở high-Z khi MCU tắt. Không nối song song USB/pin/nguồn lab, không đấu rail CH1 vào ngõ ra AP2112 khi LDO còn nối, không đưa 5 V vào mic, PCM1808 VDD hoặc GPIO. Riêng fixture 3V3 trực tiếp, logic kiểm VBAT phải dùng profile/fixture bench chính thức được worker firmware xác nhận, vì TP_VBAT ở cấu hình này có thể không được cấp. Tránh cấp nguồn qua cầu chia ADC hoặc tín hiệu. [Schematic V1 và TP](../../../hardware/HANDOFF_V1.md) · [Kiến trúc](../01_architecture.md)
+
+Theo D-V2-16, F1 main là Bourns MF-NSMF020X-2 (PTC 1206, giữ 200 mA tại 23 °C). CH2 giới hạn dòng khi chập. Đo ≥4,75 V tại cọc CH2 dưới tải trước dây, R vòng ngoài F1/Q2 ≤1 Ω và R F1 ≤3,5 Ω tại 25 °C / ≤5 Ω tại 60 °C. RXEF050 THT là dự phòng cho fixture rời sau xác minh hãng/lô. [Chọn F1 và tiêu chí](f1_selection.md)
 
 J_CART main và J1 A1 nối 1:1 theo số circuit của ICD `hardware/handoff/08_pin_map_icd.md`. Chân 1 là 3V3_CART, 2/5 là GND, 3 là BCLK, 4 là WS, 6 là DIN từ ADC_DOUT, 7 là MCLK (GPIO8, D-V2-09), 8 là 5V_ANA cấp PCM1808 VCC chân 3 và MCP6022 VDD chân 8. Digital bỏ cos tại 7/8. **Kiểm continuity và cách ly khi tắt nguồn, đo điện áp từng hốc khi cartridge rời; 5 V chỉ ở chân 8.** Bảng J1 và netlist KiCad `hardware/schematic/analog_v2/` là nguồn sự thật (review D F01).
 

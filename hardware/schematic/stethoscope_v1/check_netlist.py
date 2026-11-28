@@ -75,7 +75,7 @@ FOOTPRINTS = {
 }
 DNP = set()
 V2_VALUES = {"J7": "J_CART", "J6": "5V LAB", "Q2": "AO3401A",
-             "R26": "10k", "F1": "100mA", "TP8": "TP_MCLK", "TP9": "TP_5V_ANA"}
+             "R26": "10k", "F1": "MF-NSMF020X-2", "TP8": "TP_MCLK", "TP9": "TP_5V_ANA"}
 V2_FOOTPRINTS = {
     "J7": "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical",
     "J6": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
@@ -124,11 +124,14 @@ def check(path: Path, case: str = "v2_main") -> None:
         failures.append(f"NC: thiếu {sorted(wanted_nc - nc)}, thừa {sorted(nc - wanted_nc)}")
     parts = components(path)
     for ref, wanted in values.items():
-        if f'(value "{wanted}")' not in parts.get(ref, ""):
+        value = re.match(r'\(comp\s+\(ref "[^"]+"\)\s+\(value "([^"]*)"\)', parts.get(ref, ""))
+        if value is None or value[1] != wanted:
             failures.append(f"{ref}: kỳ vọng giá trị {wanted!r}")
     for ref, wanted in footprints.items():
         if f'(footprint "{wanted}")' not in parts.get(ref, ""):
             failures.append(f"{ref}: kỳ vọng footprint {wanted!r}")
+    if case == "v2_main" and not re.search(r'\(field\s+\(name "MPN"\)\s+"MF-NSMF020X-2"\)', parts.get("F1", "")):
+        failures.append("F1: kỳ vọng MPN 'MF-NSMF020X-2'")
     dnp = {ref for ref, part in parts.items() if '(name "dnp")' in part}
     if dnp != DNP:
         failures.append(f"DNP: thiếu {sorted(DNP - dnp)}, thừa {sorted(dnp - DNP)}")

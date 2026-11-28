@@ -56,11 +56,13 @@ def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path
         "command": commands, "tools": tools, "inputs": inputs,
         "parameters": {"grid_mil": 50, "pdf_paper": "A3", "render_dpi": DPI},
         "assumptions": ["D35: RC 10k/1µF, brownout 2,98 V", "J2 pin order tạm",
-                        "Đo VBAT tại VIN sau bộ chọn nguồn", "J6 5 V lab, F1 100 mA PROVISIONAL"],
+                        "Đo VBAT tại VIN sau bộ chọn nguồn"],
         "limitations": ["ERC và netlist chỉ kiểm source CAD", "Chưa thử trên mẫu thật",
                         "ESD và backfeed PROVISIONAL", "Kiểm mắt PNG ghi trong handoff"],
         "outcome": "FAIL",
     }
+    if v2:
+        manifest["assumptions"].append("D-V2-16: CH2 5,00 V / 30 mA, F1 MF-NSMF020X-2")
 
     def command(log: str, *args: object) -> str:
         argv = list(map(str, args))
@@ -89,6 +91,10 @@ def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path
             *(main_repo / "references/datasheets" / name for name in DATASHEETS),
             kicad, *(standard_library_path(name).resolve() for name in STANDARD),
         ]
+        if v2:
+            other += [WORKTREE / "hardware/handoff/07_bom.csv",
+                      WORKTREE / "docs/v2/power/f1_selection.md",
+                      main_repo / "references/datasheets/Bourns_MF-NSMF_v2-w2-f1-select.pdf"]
         inputs.update({str(p): sha256(p) for p in other})
         inputs.update({str(p.relative_to(run_dir)): sha256(p) for p in sorted(input_dir.iterdir())})
 

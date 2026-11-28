@@ -14,6 +14,7 @@ Số lượng cho một setup mỗi lần. Xác nhận nhãn, lô, rating và co
 | A-B01–03, A1 bare | R7/R8/R9 10 kΩ 1% | 3 | MD0/MD1/FMT, mỗi chân kéo riêng xuống DGND theo D-V2-12 |
 | A-B01–03 | C7/C8 2,2 µF MLCC không phân cực ≥10 V, C9/C11/C13 100 nF, C10/C12/C14 10 µF điện phân hoặc tantalum ≥10 V | 2 / 3 / 3 | C7 hiệu dụng ≥1,1 µF ở DC bias. C10/C12/C14 cực dương lần lượt ở VCC/VDD/VREF, cực âm về GND. Đếm linh kiện sẵn trên module |
 | A-B01–03 | B8B-XH-A(LF)(SN), XHP-8, SXH-001T-P0.6 và dây theo ICD | 1 header / 1 housing / 8 cos | Khi dùng J_CART và hàn trực tiếp phía A1. Nếu tháo được cả hai đầu, thêm J1 cùng mã header, 1 XHP-8 và 8 cos phía A1. Kiểm pin 1, hai dây hồi GND và continuity từng sợi |
+| A-B01–03, FT-2R | F1 Bourns MF-NSMF020X-2, PTC 1206 giữ 200 mA tại 23 °C | 1 | LCSC C210358 chờ ngoại lệ. RXEF050 THT dự phòng cho fixture rời sau xác minh hãng/lô. Xem [BOM main](../handoff/07_bom.csv) và [điều kiện thử](fixture_two_rail.md). |
 | A-B01/02 | Generator sine, kết cuối, attenuator, dây shielded và dây hồi ngắn | 1 bộ | Đo Vrms dưới tải, ratio từng tần số, trở ra gồm generator và nhiễu ở băng đo |
 | A-B02/03 | MCP6022-I/SN SOIC-8 đã hàn carrier | 1 | VDD 5 V, hai nửa dùng cho gain và đệm VBIAS |
 | A-B02/03 | R1 100 kΩ 1%, R2 9 kΩ 0,1%, R3 1 kΩ 0,1%, R4/R5 10 kΩ 1%, R6 100 Ω 1% | 1 / 1 / 1 / 2 / 1 | Bias đầu vào, hồi tiếp gain 10×, chia VMID và cách ly tải |

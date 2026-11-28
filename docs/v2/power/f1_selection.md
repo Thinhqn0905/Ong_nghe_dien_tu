@@ -1,6 +1,6 @@
 # Chọn F1 cho đường 5V_ANA của FT-2R
 
-**CONDITIONAL · MODEL_SIM.** Đề xuất **Bourns MF-NSMF020X-2**, PTC 1206, cho main V2. Với đường hồi và cấp cộng lại 1 Ω, F1 đạt tiêu chí nóng 5 Ω và nguồn thực tại cọc CH2 là 4,75 V dưới tải, VCC PCM1808 tối thiểu **4,66310 V ở 14,2 mA** và **4,62760 V ở tải đỉnh 20 mA xác lập**. Giữ FT-2R đặt **5,00 V / 30 mA**. Mô hình đạt biên thiết kế tại 4,75 V nên chưa cần thêm yêu cầu tối thiểu 4,90 V. Nguồn lab thực hiện bảo vệ ngắn mạch trên fixture. MPN cho main còn **PENDING_PROCUREMENT**, phép đo trên mẫu còn **PENDING_HARDWARE**. [FT-2R r1](../../../hardware/breadboard/fixture_two_rail.md) · [Quyết định D-V2-10/12/15](../../../decisions/DECISIONS.md)
+**CONDITIONAL · MODEL_SIM.** D-V2-16 chọn **Bourns MF-NSMF020X-2**, PTC 1206, cho main V2. Với đường hồi và cấp cộng lại 1 Ω, F1 đạt tiêu chí nóng 5 Ω và nguồn thực tại cọc CH2 là 4,75 V dưới tải, VCC PCM1808 tối thiểu **4,66310 V ở 14,2 mA** và **4,62760 V ở tải đỉnh 20 mA xác lập**. Giữ FT-2R đặt **5,00 V / 30 mA**. Mô hình đạt biên thiết kế tại 4,75 V nên chưa cần thêm yêu cầu tối thiểu 4,90 V. Nguồn lab thực hiện bảo vệ ngắn mạch trên fixture. Mua linh kiện cho main còn **PENDING_PROCUREMENT**, phép đo trên mẫu còn **PENDING_HARDWARE**. [FT-2R r2](../../../hardware/breadboard/fixture_two_rail.md) · [Quyết định D-V2-10/12/15/16](../../../decisions/DECISIONS.md)
 
 ## Yêu cầu điện
 
@@ -23,7 +23,7 @@ Tại 20 mA xác lập, `V_CC = V_lab − I × (R_F1 + R_Q2 + R_vòng)`. Mốc c
 
 | Ứng viên | Điện trở hãng | I_hold | I_trip và điều kiện thử hãng | Sử dụng |
 |---|---|---|---|---|
-| **Bourns MF-NSMF020X-2**, 1206 | Rmin 0,60 Ω, R1max **3,3 Ω tại 23 °C**, đo 1 h sau reflow | 200 mA ở 23 °C, 140 mA ở 60 °C, 100 mA ở 85 °C | **400 mA ở 23 °C**. Thời gian trip tối đa 0,6 s tại điểm thử **1 A**, 23 °C, Vmax 30 V theo điều kiện bảng. | Đề xuất cho main. Đối chiếu land pattern hãng với footprint F1 1206 trước khi áp dụng. [Bourns, tr. 1–3, 6–8, 10](https://www.bourns.com/docs/product-datasheets/mf-nsmf.pdf) |
+| **Bourns MF-NSMF020X-2**, 1206 | Rmin 0,60 Ω, R1max **3,3 Ω tại 23 °C**, đo 1 h sau reflow | 200 mA ở 23 °C, 140 mA ở 60 °C, 100 mA ở 85 °C | **400 mA ở 23 °C**. Thời gian trip tối đa 0,6 s tại điểm thử **1 A**, 23 °C, Vmax 30 V theo điều kiện bảng. | Đã gán cho main. Pad KiCad 1,25 × 1,75 mm, cách mép trong 1,55 mm. Bourns Style 2 khuyến nghị 1,0 × 1,6 mm, cách mép trong 2,0 mm (tr. 8). CAD dùng footprint tham chiếu và kỹ sư duyệt land pattern trước layout. [Bourns, tr. 1–3, 6–8, 10](https://www.bourns.com/docs/product-datasheets/mf-nsmf.pdf) |
 | **Littelfuse RXEF050** (RF2567-000), THT radial | Rmax ban đầu 0,77 Ω, R1max **1,17 Ω tại 20 °C**, đo 1 h sau trip | 500 mA ở 20 °C, 480 mA ở 25 °C, 320 mA ở 60 °C, 200 mA ở 85 °C | **1 A ở 20 °C**. Thời gian trip tối đa 4,0 s tại điểm thử **2,5 A**. Vmax 72 V. | Dự phòng cho fixture rời với đúng hãng/marking X50 và F1 duy nhất trong đường cấp mô hình. Đo lại R vòng của dây gá. [Littelfuse, tr. 2–3, 5, 7](https://media.digikey.com/pdf/Data%20Sheets/Littelfuse%20PDFs/RXEF_Series_DS.pdf) |
 | **Jumper 0 Ω / ferrite** | Ca đối chứng dùng R DC tổng của phần tử **≤0,10 Ω** kể cả góc nóng | Chọn định mức dòng làm việc trên 30 mA và kiểm quá độ bật nguồn thực tế | Dòng chập dựa vào CC của CH2. | Jumper đơn giản, sụt DC thấp. Ferrite có thể giảm nhiễu cao tần nếu chọn đúng Z(f), DCR và dòng định mức. Ferrite với tụ 5V_ANA có thể tạo ringing, cần kiểm đáp ứng trước khi chọn. |
 
@@ -66,8 +66,10 @@ Mô hình RC ở tải bước dùng `I_cấp(t) = I_DC + (I_đỉnh − I_DC) �
 
 Với C thấp nhất 5,6 µF, ca Bourns nóng có các đáy 4,65411 / 4,62952 / 4,62760 / 4,62760 V cho bốn độ rộng. Cảm độ nhiệt Q2 và điện trở F1 được đưa vào bằng các giá trị DC cố định. Giới hạn 20 mA kéo dài bao hết xung RC đã quét. Sau khi trừ thêm 25 mV dự trù, ca nóng còn **4,60260 V**, cao hơn mục tiêu 4,60 V **2,6 mV**. [Đồ thị một trang](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192309Z_V2_W2_F1_SELECT_a/f1_selection.pdf>)
 
-## Đề xuất D-V2-16
+<a id="đề-xuất-d-v2-16"></a>
 
-Chọn **MF-NSMF020X-2 1206** làm ứng viên F1 main cho FT-2R theo D-V2-10/12/15. Giữ CH2 5,00 V / 30 mA. Điều kiện đề xuất gồm điện áp thực trước dây **≥4,75 V dưới tải**, R vòng ≤1 Ω và F1 đạt 3,5 Ω ở 25 °C / 5 Ω ở 60 °C. Giữ RXEF050 làm ứng viên THT trên fixture khi xác minh được hãng/lô. Nếu xác minh CC và điện áp dưới tải đạt, có thể dùng jumper 0 Ω trên fixture chuyên dùng lab khi thiếu PTC, theo quyết định coordinator về đường cấp. Ứng dụng ngoài FT-2R cần đánh giá lại nguồn sự cố.
+## Áp dụng D-V2-16
+
+Dùng **MF-NSMF020X-2 1206** làm F1 main cho FT-2R theo D-V2-10/12/15/16. Giữ CH2 5,00 V / 30 mA. Tiêu chí kiểm gồm điện áp thực trước dây **≥4,75 V dưới tải**, R vòng ≤1 Ω và F1 đạt 3,5 Ω ở 25 °C / 5 Ω ở 60 °C. Giữ RXEF050 làm ứng viên THT trên fixture khi xác minh được hãng/lô. Nếu xác minh CC và điện áp dưới tải đạt, có thể dùng jumper 0 Ω trên fixture chuyên dùng lab khi thiếu PTC, theo quyết định coordinator về đường cấp. Ứng dụng ngoài FT-2R cần đánh giá lại nguồn sự cố.
 
 Trước A-B01, kiểm lô/mã và đo Kelvin điện trở F1 sau hàn ở 25 °C và sau ổn nhiệt 60 °C. Đo ở 14,2 mA và 20 mA, ghi chênh áp tại F1, điện trở vòng và lặp lại sau chu kỳ nguồn. Với tải giả đã biết, ghi CH2/J6/TP9/VCC, I_CH2, trạng thái CV/CC và dạng xung bật nguồn. Kiểm CC trên tải giả khi cartridge rời, ghi đỉnh và thời gian giới hạn bằng scope. Với cartridge, đối chiếu đáy thiết kế 4,60 V khi vận hành, dải 4,50–5,50 V sau khi ổn áp và trước khi nhả EN, cùng ripple/backfeed theo FT-2R. Schematic/BOM do coordinator giao C/E cập nhật sau review.

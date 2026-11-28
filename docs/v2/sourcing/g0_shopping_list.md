@@ -61,3 +61,5 @@ Dự trù chung gồm 30.000–80.000 đ dây và fixture SOT-25, 20.000–70.00
 | Fixture WROOM, cộng carrier và nạp | **982.232–1.322.232 đ** | Dư 1.677.768 đ tới trần 3 triệu tại đầu cao |
 
 Giảm 235.000 đ nếu đã có FT-801. Các tổng giả định dụng cụ đo và nguồn kích được mượn hoặc đã có. Cước thực tế, thiết bị thiếu và giá mua kit quốc tế cần báo giá riêng. **Analog `PENDING_PROCUREMENT`**, ICS-40730/AFE/ADC/carrier chờ quyết định và không thuộc tổng digital. [Dự toán analog riêng theo sourcing V2](bom_budget.md)
+
+Đường 5V_ANA của main dùng F1 Bourns MF-NSMF020X-2 (1206) theo D-V2-16. LCSC C210358 chờ ngoại lệ và báo giá giao VN. RXEF050 THT từ IC Đây Rồi là dự phòng cho fixture rời sau xác minh hãng/lô. Hai nguồn này thuộc phần analog `PENDING_PROCUREMENT`, ngoài tổng digital của CSV G0. [BOM](../../../hardware/handoff/07_bom.csv) · [Hồ sơ F1](../power/f1_selection.md)

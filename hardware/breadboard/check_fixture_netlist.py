@@ -74,7 +74,7 @@ def run(kicad, main_repo):
         "entry_point": [sys.executable, *sys.argv], "command": commands,
         "tools": {"Python": sys.version.split()[0]},
         "parameters": {"connector_circuits": 8, "harness": "1:1", "strap_ohm": 10000},
-        "assumptions": ["D-V2-12/15, ICD 08 V2 draft 5"],
+        "assumptions": ["D-V2-12/15/16, ICD 08 V2 draft 6"],
         "limitations": ["Chỉ kiểm tài liệu và netlist KiCad; số đo bench PENDING_HARDWARE"],
         "inputs": {},
     }
@@ -127,7 +127,7 @@ def run(kicad, main_repo):
             result.check_returncode()
         main, analog = [json.loads((output / f"{folder.name}-nets.json").read_text(encoding="utf-8"))
                         for folder in (MAIN, A1)]
-        compare("J_CART", header(main, "J_CART"), {p: row[1] for p, row in EXPECTED.items()})
+        compare("J7 (J_CART)", header(main, "J7"), {p: row[1] for p, row in EXPECTED.items()})
         compare("J1", header(analog, "J1"), {p: row[2] for p, row in EXPECTED.items()})
         compare("ICD", document_rows(ICD, r"^\| ([1-8]) \| ([A-Z0-9_]+)"),
                 {p: (row[0],) for p, row in EXPECTED.items()})
