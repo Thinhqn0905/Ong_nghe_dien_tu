@@ -23,6 +23,9 @@ from bench_wire import COUNTER_NAMES, FS, LEGACY_METADATA, PACKET_SAMPLES, STREA
 
 MAIN_REPO = Path("E:/PROJECTS/ong_nghe_dien_tu")
 WORKTREE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(WORKTREE))
+from dsp.stetho_dsp.pipeline import pcm16 as dsp_pcm16
+
 BASELINE = WORKTREE / "configs/phase1.json"
 DEFAULT_SAMPLES = 30 * FS
 V2_BENCH_IDS = ("A-B01", "A-B02", "A-B03", "G2", "G3")
@@ -312,14 +315,41 @@ def clipping(samples):
 
 
 def pcm16(samples):
+    """Phép cắt bit cũ để đối chiếu regression scaling."""
     return np.clip(samples >> 8, -32768, 32767).astype("<i2")
 
 
-def write_wav(path, samples):
-    pcm = pcm16(samples)
+def write_wav(path, samples, *, dither_seed=None):
+    return write_listening_wav(path, np.asarray(samples, dtype=np.float64) / FULL_SCALE,
+                               dither_seed=dither_seed)
+
+
+def write_listening_wav(path, samples, *, dither_seed=None):
+    metadata = {"file": path.name, "encoding": "mono_pcm_s16le", "purpose": "listening",
+                "quantization": "nearest_ties_to_even_saturate", "dither": "none",
+                "counts_per_full_scale_negative": 32768, "counts_per_full_scale_positive": 32767}
+    if dither_seed is not None:
+        rng = np.random.default_rng(dither_seed)
+        samples = samples + (rng.random(samples.shape) - rng.random(samples.shape)) / 32768
+        metadata.update(dither="TPDF", dither_seed=dither_seed, dither_peak_fs=2**-15)
+    pcm = dsp_pcm16(samples)
     with wave.open(str(path), "wb") as output:
         output.setparams((1, 2, FS, 0, "NONE", "not compressed"))
         output.writeframes(pcm.tobytes())
+    return metadata
+
+
+def write_raw_wav(path, samples, shift):
+    words = np.asarray(samples, dtype="<i4")
+    if np.any((words < -FULL_SCALE) | (words >= FULL_SCALE)):
+        raise ValueError("Mẫu raw ngoài miền signed 24 bit.")
+    pcm = words.view(np.uint8).reshape(-1, 4)[:, :3]
+    with wave.open(str(path), "wb") as output:
+        output.setparams((1, 3, FS, 0, "NONE", "not compressed"))
+        output.writeframes(pcm.tobytes())
+    return {"file": path.name, "encoding": "mono_pcm_s24le", "purpose": "measurement",
+            "quantization": "none", "dither": "none", "full_scale_counts": FULL_SCALE,
+            "packing_shift": shift}
 
 
 def inspect(args, run, _config):
@@ -332,17 +362,20 @@ def inspect(args, run, _config):
         raise ValueError("Cần trace và đối chiếu raw để xác nhận shift bench.")
     if proof is not None:
         verify_packing(run, proof, args.packing_shift, info, raw, words)
-    run.assumptions.append("WAV PCM16 chia mẫu signed 24 bit cho 256, làm tròn xuống và bão hòa.")
+    run.input(WORKTREE / "dsp/stetho_dsp/pipeline.py")
+    run.assumptions.append("WAV PCM24 giữ mẫu đã unpack; WAV PCM16 nghe dùng lượng tử hóa DSP.")
     clip_count = clipping(samples)
     stable = info["transport_status"] == "PASS"
     stem = Path(args.metadata).stem
     wav = run.path / f"{stem}.wav"
-    write_wav(wav, samples)
+    listening = write_wav(wav, samples, dither_seed=getattr(args, "pcm16_dither_seed", None))
+    decoded = write_raw_wav(run.path / f"{stem}_raw.wav", samples, args.packing_shift)
     info.update({
         "analysis_run_id": run.path.name, "raw_file": str(raw), "packing_shift": args.packing_shift,
         "packing_verified": proof is not None, "packing_proof": str(proof) if proof else None,
         "packing_proof_sha256": run.inputs.get(proof), "clipped_samples": clip_count,
         "wav_file": wav.name, "wav_encoding": "mono_pcm_s16le", "wav_lsb_full_scale": 2**-15,
+        "wav_fs_hz": FS, "wav_exports": {"raw": decoded, "listening": listening},
         "first_raw_words_hex": [f"{word:08x}" for word in words[:8]],
         "first_decoded_samples": samples[:8].tolist(),
     })
@@ -545,10 +578,14 @@ def parse_args():
     sub["inspect"].add_argument("--metadata", type=Path, required=True)
     sub["inspect"].add_argument("--packing-shift", type=int, choices=range(9), required=True)
     sub["inspect"].add_argument("--packing-proof", type=Path)
+    sub["inspect"].add_argument("--pcm16-dither-seed", type=int,
+                                help="Seed không âm cho dither TPDF của WAV nghe.")
     sub["sweep"].add_argument("--table", type=Path, required=True)
     sub["snr"].add_argument("--on", type=Path, required=True)
     sub["snr"].add_argument("--off", type=Path, required=True)
     args = parser.parse_args()
+    if getattr(args, "pcm16_dither_seed", None) is not None and args.pcm16_dither_seed < 0:
+        sub["inspect"].error("--pcm16-dither-seed phải không âm.")
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}", args.case):
         parser.error("--case phải có 1–64 ký tự chữ/số/gạch.")
     if args.action == "capture" and not re.fullmatch(

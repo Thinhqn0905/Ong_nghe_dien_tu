@@ -29,6 +29,7 @@ config CAPTURE_PCM1808_GAIN_MDB
     range -100001 100000
     default -100001
     help
+        Enter the measured AFE gain for absolute bench comparisons.
         -100001 means unknown. This value is metadata only.
 
 endif
@@ -37,6 +38,9 @@ config CAPTURE_CALIBRATION_ID
     int "Capture calibration profile ID (0 = uncalibrated)"
     range 0 2147483647
     default 0
+    help
+        For absolute analog bench comparisons, use the nonzero ID
+        of the measured calibration profile for the selected gain.
 
 config CAPTURE_BCLK_GPIO
     int "I2S BCLK GPIO"

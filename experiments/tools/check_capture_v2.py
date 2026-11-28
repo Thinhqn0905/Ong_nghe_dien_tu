@@ -52,7 +52,7 @@ def check(root, config, backend, adc, gain):
     wav_path = case / "synthetic-boundaries.wav"
     write_wav(wav_path, left)
     with wave.open(str(wav_path), "rb") as wav:
-        assert wav.readframes(5) == bytes.fromhex("0080 ff7f 0000 ffff 3412")
+        assert wav.readframes(5) == bytes.fromhex("0080 ff7f 0000 0000 3412")
 
     first = frame(template, 0xffffffff)
     bad_crc = bytearray(frame(template, 0))
@@ -106,7 +106,8 @@ def check(root, config, backend, adc, gain):
     write_wav(wav_path, unpack24(np.frombuffer(raw, dtype="<u4"), 8))
     with wave.open(str(wav_path), "rb") as wav:
         assert (wav.getnchannels(), wav.getsampwidth(), wav.getframerate(), wav.getnframes()) == (1, 2, 16000, 480000)
-        np.testing.assert_array_equal(np.frombuffer(wav.readframes(16), dtype="<i2"), tone // 256)
+        expected = np.rint(tone / 8388608 * np.where(tone < 0, 32768, 32767))
+        np.testing.assert_array_equal(np.frombuffer(wav.readframes(16), dtype="<i2"), expected)
     assert elapsed < 30
     return {"sample_count": stats["sample_count"], "metadata": stats["stream_metadata"],
             "fault_sequence_gaps": 2, "fault_source_drops": 1,

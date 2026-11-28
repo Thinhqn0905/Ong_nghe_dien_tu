@@ -12,7 +12,7 @@ from scipy.stats import t
 
 from bench import (
     DEFAULT_SAMPLES, FULL_SCALE, LIMITATIONS, MAIN_REPO, WORKTREE, Run, V2_BENCH_IDS, baseline, clipping,
-    read_capture, verify_packing, write_json, write_wav,
+    read_capture, verify_packing, write_json, write_listening_wav, write_raw_wav, write_wav,
 )
 from bench_wire import BACKENDS, COUNTER_NAMES, FS, PACKET_SAMPLES, U32_MASK
 
@@ -24,7 +24,8 @@ ANALOG = BACKENDS[2][0]
 DIGITAL = BACKENDS[1][0]
 CONDITION = ("fixture_id", "geometry_id", "tube_length_mm", "mode", "contact_force_n",
              "contact_point", "source_distance_mm", "source_id", "environment")
-CHAIN = ("backend_id", "adc_mpn", "channel", "gain_mdb", "calibration_id", "gain",
+CALIBRATION_FIELDS = ("gain_mdb", "calibration_id")
+CHAIN = ("backend_id", "adc_mpn", "channel", *CALIBRATION_FIELDS, "gain",
          "firmware_commit", "pcb_rev", "mic_lot", "power_source", "sensor_id", "adapter_id")
 INTEGRITY = ("dropped_frames", "missing_frames_at_end", "crc_errors", "invalid_headers",
              "discarded_bytes_after_sync", *COUNTER_NAMES)
@@ -68,9 +69,13 @@ def fixed_points(rows, points):
         raise ValueError(f"Cần đúng một capture cho từng tần số {points}.")
 
 
-def same_settings(infos, fields):
-    if any(any(info[key] != infos[0][key] for key in fields) for info in infos[1:]):
-        raise Failed("Điều kiện thu hoặc cấu hình chuỗi tín hiệu thay đổi.")
+def same_settings(infos, fields, allow_missing_calibration=False):
+    for key in fields:
+        values = [info[key] for info in infos]
+        if allow_missing_calibration and key in CALIBRATION_FIELDS:
+            values = [value for value in values if value is not None]
+        if any(value != values[0] for value in values[1:]):
+            raise Failed("Điều kiện thu hoặc cấu hình chuỗi tín hiệu thay đổi.")
 
 
 class Analysis:
@@ -171,7 +176,8 @@ class Analysis:
         if not good:
             raise Failed(f"Không thấy tone {f:g} Hz chiếm ưu thế tại {raw}.")
         self.metric("tone_rms", amplitude, "FS rms", raw, case)
-        self.metric("tone_level", db(amplitude), "dBFS rms", raw, case)
+        self.metric("tone_rms_dbfs", db(amplitude), "dBFS rms", raw, case)
+        self.metric("tone_peak_dbfs", db(math.sqrt(2) * amplitude), "dBFS peak (sine)", raw, case)
         enough = len(samples) * fit_hz / fs >= 10 and residual > 0
         self.metric("thd_plus_n", db(residual / amplitude) if enough else None, "dB", raw, case,
                     "MEASURED" if enough else "BLOCKED", ">= 10 chu kỳ và phần dư > 0")
@@ -284,9 +290,24 @@ class Analysis:
                 raise Failed("A-B03 cần 480.000 mẫu tại 1 kHz cho WAV 30 s.")
             self.tone(data, row, case)
             if f == 1000:
-                write_wav(self.run.path / "mic_1000hz_30s.wav",
-                          np.rint(data[2] * FULL_SCALE).astype(np.int32))
+                counts = np.rint(data[2] * FULL_SCALE).astype(np.int32)
+                wavs = {
+                    "raw": write_raw_wav(self.run.path / "mic_1000hz_30s_raw.wav", counts,
+                                         data[0]["packing_shift"]),
+                    "listening": write_wav(self.run.path / "mic_1000hz_30s.wav", counts,
+                                           dither_seed=self.run.args.pcm16_dither_seed),
+                }
+                self.wav_metadata("mic_1000hz_30s", data, wavs)
         same_settings(infos, CHAIN)
+
+    def wav_metadata(self, case, data, wavs, **details):
+        info, raw, _, fs = data
+        write_json(self.run.path / f"{case}_wav.json", {
+            "capture_run_id": info["run_id"], "source_raw": str(raw),
+            "raw_sha256": self.run.inputs[raw], "measured_or_synthetic_fs_hz": fs,
+            "wav_fs_hz": FS, "packing_shift": info["packing_shift"],
+            "full_scale_counts": FULL_SCALE, "files": wavs, **details,
+        })
 
     def compare(self, values, name, case):
         analog, digital = np.asarray(values).T
@@ -312,9 +333,6 @@ class Analysis:
         rows = repeat[label]
         fixed_points(rows, POINTS)
         result, infos = {}, []
-        unit = self.plan["reference_unit"]
-        if unit not in ("relative_drive", "Pa_rms"):
-            raise ValueError("reference_unit phải là relative_drive hoặc Pa_rms.")
         for row in sorted(rows, key=lambda row: row["frequency_hz"]):
             f = row["frequency_hz"]
             case = f'{repeat["id"]}_{label}_{f:g}Hz'
@@ -323,10 +341,28 @@ class Analysis:
             reference = number(row["reference_rms"], "reference_rms", strict=True)
             self.input(row["reference_file"])
             result[f] = db(self.tone(data, row, case) / reference)
-            if unit == "Pa_rms":
-                self.metric("absolute_chain_transfer", result[f], "dB(FS/Pa)", data[1], case)
-        same_settings(infos, CHAIN + CONDITION)
         return result, infos
+
+    def absolute_blocker(self, analog_infos):
+        ranges = {"gain_mdb": (-100000, 100000), "calibration_id": (1, U32_MASK)}
+        missing = [key for key, (low, high) in ranges.items()
+                   if any(type(info[key]) is not int or not low <= info[key] <= high
+                          for info in analog_infos)]
+        if missing:
+            return "Metadata analog thiếu hoặc ngoài miền: " + ", ".join(missing)
+        if not self.plan.get("analog_calibration_file"):
+            return "Thiếu analog_calibration_file."
+        try:
+            profile = self.run.json_input(self.input(self.plan["analog_calibration_file"]))
+            if profile["evidence_level"] != self.run.evidence:
+                raise ValueError("Mức bằng chứng hiệu chuẩn khác capture.")
+            for key in CALIBRATION_FIELDS:
+                if type(profile[key]) is not int or any(info[key] != profile[key] for info in analog_infos):
+                    raise ValueError(f"{key} trong profile khác metadata analog.")
+            number(profile["adc_fs_peak_v"], "adc_fs_peak_v", strict=True)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            return f"Hồ sơ hiệu chuẩn analog không hợp lệ: {error}"
+        return None
 
     def playback(self, repeat, label, backend):
         entry = repeat[label]
@@ -335,13 +371,15 @@ class Analysis:
         captures = {state: self.signal(entry[state], f"{case}_{state}", backend, state.upper())
                     for state in states}
         infos = [data[0] for data in captures.values()]
-        same_settings(infos, CHAIN + CONDITION + ("reference_level", "expected_samples"))
+        same_settings(infos, CHAIN + CONDITION + ("reference_level", "expected_samples"),
+                      allow_missing_calibration=backend == ANALOG)
         on = captures["on"]
         result = {}
         spectra = {state: periodogram(data[2], data[3], window="hann", detrend="constant")
                    for state, data in captures.items()}
-        wavs = {"raw": f"{case}_on_raw.wav"}
-        write_wav(self.run.path / wavs["raw"], np.rint(on[2] * FULL_SCALE).astype(np.int32))
+        wavs = {"raw": write_raw_wav(self.run.path / f"{case}_on_raw.wav",
+                                      np.rint(on[2] * FULL_SCALE).astype(np.int32),
+                                      on[0]["packing_shift"])}
         for name, (low, high) in self.bands.items():
             powers = {}
             for state, (f, psd) in spectra.items():
@@ -366,23 +404,21 @@ class Analysis:
                             "FS²·s", on[1], case)
             sos = bandpass_sos(name, on[3], self.bands)
             filtered, _ = filter_block(sos, on[2], initial_state(sos))
-            counts = np.rint(filtered * FULL_SCALE).astype(np.int32)
-            overrange = int(np.count_nonzero((counts < -FULL_SCALE) | (counts >= FULL_SCALE)))
+            overrange = int(np.count_nonzero(np.abs(filtered) > 1))
             self.metric(f"{name}_dsp_saturated_samples", overrange, "samples", on[1], case,
                         "FAIL" if overrange else "PASS", "= 0")
-            wavs[name] = f"{case}_on_{name}.wav"
-            write_wav(self.run.path / wavs[name], counts)
+            wavs[name] = write_listening_wav(self.run.path / f"{case}_on_{name}.wav", filtered,
+                                             dither_seed=self.run.args.pcm16_dither_seed)
             if overrange:
+                self.wav_metadata(case, on, wavs)
                 raise Failed("DSP WAV vượt thang; đã lưu bản PCM16 bão hòa.")
-        write_json(self.run.path / f"{case}_wav.json", {
-            "capture_run_id": on[0]["run_id"], "source_raw": str(on[1]),
-            "raw_sha256": self.run.inputs[on[1]], "measured_or_synthetic_fs_hz": on[3],
-            "wav_fs_hz": FS, "wav_lsb_full_scale": 2**-15, "files": wavs,
-            "dsp": {"order_parameter": 2, "bands_hz": self.bands, "initial_state": "zero"},
-        })
+        self.wav_metadata(case, on, wavs,
+                          dsp={"order_parameter": 2, "bands_hz": self.bands, "initial_state": "zero"})
         return result, infos
 
     def ab(self, sweep):
+        if sweep and self.plan["reference_unit"] not in ("relative_drive", "Pa_rms"):
+            raise ValueError("reference_unit phải là relative_drive hoặc Pa_rms.")
         repeats = self.plan["repeats"]
         labels = [repeat["id"] for repeat in repeats]
         if (len(set(labels)) != len(labels) or len(labels) < 3
@@ -410,9 +446,20 @@ class Analysis:
             paired.append((analog, digital))
         if len(windows) != 1:
             raise Failed("Số mẫu của cửa sổ thay đổi giữa các lần lặp.")
-        for infos in chain_info.values():
-            same_settings(infos, CHAIN + CONDITION + (() if sweep else ("reference_level",)))
-        decisions = {}
+        for label, infos in chain_info.items():
+            same_settings(infos, CHAIN + CONDITION + (() if sweep else ("reference_level",)),
+                          allow_missing_calibration=label == "analog")
+        if not sweep:
+            reason = "G3 so SNR theo từng chuỗi."
+        elif self.plan["reference_unit"] == "relative_drive":
+            reason = "G2 dùng mức drive tương đối."
+        else:
+            reason = self.absolute_blocker(chain_info["analog"])
+        decisions = {"comparison_scope": "relative_only" if reason else "absolute_and_relative"}
+        if reason:
+            decisions["scope_reason"] = reason
+        else:
+            number(self.plan["systematic_delta_u95_db"]["absolute"], "absolute")
         if sweep:
             for f in POINTS:
                 pairs = [(a[f] - a[100], d[f] - d[100]) for a, d in paired]
@@ -425,7 +472,12 @@ class Analysis:
                     digital = float(np.mean([value for _, value in pairs]))
                     self.metric("digital_v1_lf_checkpoint", digital, "dB", self.path, f"{f:g}Hz",
                                 "CONDITIONAL" if digital < -12 else "MEASURED", ">= -12 (provisional)")
-                if self.plan["reference_unit"] == "Pa_rms":
+                if not reason:
+                    for repeat, (analog, digital) in zip(repeats, paired):
+                        for label, transfer in (("analog", analog), ("digital", digital)):
+                            row = next(row for row in repeat[label] if row["frequency_hz"] == f)
+                            self.metric("absolute_chain_transfer", transfer[f], "dB(FS rms/Pa rms)",
+                                        self.input(row["metadata"]), f'{repeat["id"]}_{label}_{f:g}Hz')
                     decisions[f"absolute_{f:g}Hz"] = self.compare(
                         [(a[f], d[f]) for a, d in paired], "absolute", f"{f:g}Hz",
                     )
@@ -442,7 +494,7 @@ class Analysis:
         write_json(self.run.path / "comparison.json", decisions)
         if self.invalid_snr:
             raise ValueError("Thiếu SNR hợp lệ cho ít nhất một cặp/dải.")
-        return "CONDITIONAL" if "inconclusive" in decisions.values() else "PASS"
+        return "CONDITIONAL" if reason or "inconclusive" in decisions.values() else "PASS"
 
 
 def main():
@@ -451,7 +503,10 @@ def main():
     parser.add_argument("--test-id", choices=V2_BENCH_IDS, required=True)
     parser.add_argument("--case", required=True)
     parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--pcm16-dither-seed", type=int, help="Seed không âm cho dither TPDF của WAV nghe.")
     args = parser.parse_args()
+    if args.pcm16_dither_seed is not None and args.pcm16_dither_seed < 0:
+        parser.error("--pcm16-dither-seed phải không âm.")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", args.case):
         parser.error("--case phải có 1–64 ký tự chữ/số/gạch.")
     args.action = "wave3_analysis"
@@ -465,18 +520,20 @@ def main():
     run.parameters.update(tone_min_cycles=5, thd_n_min_cycles=10, dc_default_max_abs_fs=1,
                           measured_fs_default_tolerance_ppm=1000)
     run.assumptions.extend([
-        "dBFS rms quy chiếu 1 FS peak, do đó sine toàn thang xấp xỉ −3,01 dBFS rms.",
-        "Dùng Fs đo từ trace cho tone và PSD bench; WAV PCM16 khai báo 16 kHz danh định.",
+        "Sine toàn thang là 0 dBFS peak và xấp xỉ −3,01 dBFS rms.",
+        "Dùng Fs đo từ trace cho tone và PSD bench; WAV khai báo 16 kHz danh định.",
     ])
     print(run.path, flush=True)
     try:
         analysis = Analysis(run, args.plan, baseline(run))
+        if args.test_id in ("A-B03", "G3"):
+            run.input(WORKTREE / "dsp/stetho_dsp/pipeline.py")
         if args.test_id == "G3":
             run.input(WORKTREE / "dsp/stetho_dsp/filters.py")
         action = {"A-B01": analysis.adc, "A-B02": analysis.afe, "A-B03": analysis.mic,
                   "G2": lambda: analysis.ab(True), "G3": lambda: analysis.ab(False)}
         outcome = action[args.test_id]() or "PASS"
-        detail = ("Có delta inconclusive trong comparison.json." if outcome == "CONDITIONAL"
+        detail = ("Xem phạm vi so sánh và delta trong comparison.json." if outcome == "CONDITIONAL"
                   else "Đã tính các chỉ số từ capture và tham chiếu đã khai báo.")
     except Failed as error:
         outcome, detail = "FAIL", str(error)
