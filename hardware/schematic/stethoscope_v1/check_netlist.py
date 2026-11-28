@@ -46,7 +46,7 @@ NC = {"U2:4", "J3:A8", "J3:B8"} | {
     - {1, 2, 3, 4, 5, 6, 10, 13, 14, 27, 36, 37, 39, 40, 41}
 }
 
-# ICD08/D-V2-09/10: chỉ thêm đầu chân, giữ nguyên 25 net V1.
+# ICD08/D-V2-09/10/20: giữ nguyên 25 net V1.
 V2_EXPECTED = dict(EXPECTED)
 for net, pins in {
     "3V3_MIC": "J7:1", "GND": "J7:2 J7:5 J6:2 R26:2",
@@ -54,7 +54,8 @@ for net, pins in {
 }.items():
     V2_EXPECTED[net] += " " + pins
 V2_EXPECTED.update({
-    "MCLK": "U1:12 J7:7 TP8:1",
+    "MCLK_MCU": "U1:12 R27:1",
+    "MCLK": "R27:2 J7:7 TP8:1",
     "5V_LAB_RAW": "J6:1 F1:1",
     "5V_LAB_FUSED": "F1:2 Q2:3",
     "Q2_GATE": "Q2:1 R26:1",
@@ -75,12 +76,14 @@ FOOTPRINTS = {
 }
 DNP = set()
 V2_VALUES = {"J7": "J_CART", "J6": "5V LAB", "Q2": "AO3401A",
-             "R26": "10k", "F1": "MF-NSMF020X-2", "TP8": "TP_MCLK", "TP9": "TP_5V_ANA"}
+             "R26": "10k", "R27": "0Ω", "F1": "MF-NSMF020X-2", "TP8": "TP_MCLK", "TP9": "TP_5V_ANA"}
 V2_FOOTPRINTS = {
     "J7": "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical",
     "J6": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
     "Q2": "Package_TO_SOT_SMD:SOT-23", "F1": "Fuse:Fuse_1206_3216Metric",
+    "R27": "Resistor_SMD:R_0603_1608Metric",
 }
+V2_MPNS = {"F1": "MF-NSMF020X-2", "R27": "0603WAF0000T5E"}
 
 
 def components(path: Path) -> dict[str, str]:
@@ -130,8 +133,10 @@ def check(path: Path, case: str = "v2_main") -> None:
     for ref, wanted in footprints.items():
         if f'(footprint "{wanted}")' not in parts.get(ref, ""):
             failures.append(f"{ref}: kỳ vọng footprint {wanted!r}")
-    if case == "v2_main" and not re.search(r'\(field\s+\(name "MPN"\)\s+"MF-NSMF020X-2"\)', parts.get("F1", "")):
-        failures.append("F1: kỳ vọng MPN 'MF-NSMF020X-2'")
+    if case == "v2_main":
+        for ref, wanted in V2_MPNS.items():
+            if not re.search(rf'\(field\s+\(name "MPN"\)\s+"{re.escape(wanted)}"\)', parts.get(ref, "")):
+                failures.append(f"{ref}: kỳ vọng MPN {wanted!r}")
     dnp = {ref for ref, part in parts.items() if '(name "dnp")' in part}
     if dnp != DNP:
         failures.append(f"DNP: thiếu {sorted(DNP - dnp)}, thừa {sorted(dnp - DNP)}")

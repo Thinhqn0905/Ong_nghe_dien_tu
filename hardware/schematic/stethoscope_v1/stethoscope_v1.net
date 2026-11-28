@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T193015Z_HW_SCH_v2_main\\source\\stethoscope_v1.kicad_sch")
-		(date "2026-11-29T02:31:16")
+		(source "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T202002Z_HW_SCH_v2_main\\source\\stethoscope_v1.kicad_sch")
+		(date "2026-11-29T03:20:13")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -1804,6 +1804,72 @@
 				(tstamps "/7bec816d-2ccc-52c7-a7e9-396a18617d02/")
 			)
 			(tstamps "e205b97a-9d78-5969-8510-73c7b4203d02")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R27")
+			(value "0Ω")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "0603WAF0000T5E")
+				(field
+					(name "Note") "D-V2-20: lắp 0 Ω mặc định; cho phép DNP khi cần cách ly; thử 22–33 Ω (DESIGN_ASSUMPTION)")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF0000T5E")
+			)
+			(property
+				(name "Note")
+				(value "D-V2-20: lắp 0 Ω mặc định; cho phép DNP khi cần cách ly; thử 22–33 Ω (DESIGN_ASSUMPTION)")
+			)
+			(property
+				(name "Sheetname")
+				(value "03_ESP32_S3")
+			)
+			(property
+				(name "Sheetfile")
+				(value "03_ESP32_S3.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/03_ESP32_S3/")
+				(tstamps "/7bec816d-2ccc-52c7-a7e9-396a18617d02/")
+			)
+			(tstamps "bff0fada-cf27-537b-a22b-4c44550a802a")
 			(units
 				(unit
 					(name "A")
@@ -4919,6 +4985,22 @@
 		)
 		(net
 			(code "9")
+			(name "/03_ESP32_S3/MCLK_MCU")
+			(class "Default")
+			(node
+				(ref "R27")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "12")
+				(pinfunction "IO8_12")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "10")
 			(name "/03_ESP32_S3/UART0_RX")
 			(class "Default")
 			(node
@@ -4935,7 +5017,7 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "11")
 			(name "/03_ESP32_S3/UART0_TX")
 			(class "Default")
 			(node
@@ -4952,7 +5034,7 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "12")
 			(name "/03_ESP32_S3/UART1_TX")
 			(class "Default")
 			(node
@@ -4969,7 +5051,7 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "13")
 			(name "/03_ESP32_S3/USB_DM_MCU")
 			(class "Default")
 			(node
@@ -4985,7 +5067,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "14")
 			(name "/03_ESP32_S3/USB_DP_MCU")
 			(class "Default")
 			(node
@@ -5001,7 +5083,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "15")
 			(name "/04_INMP441/3V3_MIC")
 			(class "Default")
 			(node
@@ -5033,7 +5115,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "16")
 			(name "/05_USB_Programming/CC1")
 			(class "Default")
 			(node
@@ -5049,7 +5131,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "17")
 			(name "/05_USB_Programming/CC2")
 			(class "Default")
 			(node
@@ -5065,7 +5147,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "18")
 			(name "/06_Battery_Monitor/VBAT")
 			(class "Default")
 			(node
@@ -5109,7 +5191,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "19")
 			(name "/08_Cartridge_V2/5V_ANA")
 			(class "Default")
 			(node
@@ -5132,7 +5214,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "/08_Cartridge_V2/5V_LAB_FUSED")
 			(class "Default")
 			(node
@@ -5148,7 +5230,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "/08_Cartridge_V2/5V_LAB_RAW")
 			(class "Default")
 			(node
@@ -5164,7 +5246,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
 			(name "/08_Cartridge_V2/Q2_GATE")
 			(class "Default")
 			(node
@@ -5180,7 +5262,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "23")
 			(name "/GND")
 			(class "Default")
 			(node
@@ -5391,7 +5473,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "24")
 			(name "/I2S_SCK")
 			(class "Default")
 			(node
@@ -5419,7 +5501,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "25")
 			(name "/I2S_SD")
 			(class "Default")
 			(node
@@ -5453,7 +5535,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "26")
 			(name "/I2S_WS")
 			(class "Default")
 			(node
@@ -5481,7 +5563,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "27")
 			(name "/MCLK")
 			(class "Default")
 			(node
@@ -5491,20 +5573,19 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R27")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "TP8")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
 			)
-			(node
-				(ref "U1")
-				(pin "12")
-				(pinfunction "IO8_12")
-				(pintype "bidirectional")
-			)
 		)
 		(net
-			(code "27")
+			(code "28")
 			(name "/USB_DM")
 			(class "Default")
 			(node
@@ -5538,7 +5619,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "29")
 			(name "/USB_DP")
 			(class "Default")
 			(node
@@ -5572,7 +5653,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "30")
 			(name "/USB_VBUS")
 			(class "Default")
 			(node
@@ -5613,7 +5694,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "31")
 			(name "/VBAT_ADC")
 			(class "Default")
 			(node
@@ -5639,7 +5720,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "32")
 			(name "unconnected-(J3-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -5650,7 +5731,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "33")
 			(name "unconnected-(J3-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -5661,7 +5742,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "34")
 			(name "unconnected-(U1-IO2-Pad38)")
 			(class "Default")
 			(node
@@ -5672,7 +5753,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "35")
 			(name "unconnected-(U1-IO3-Pad15)")
 			(class "Default")
 			(node
@@ -5683,7 +5764,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "36")
 			(name "unconnected-(U1-IO7-Pad7)")
 			(class "Default")
 			(node
@@ -5694,7 +5775,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "37")
 			(name "unconnected-(U1-IO9-Pad17)")
 			(class "Default")
 			(node
@@ -5705,7 +5786,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "38")
 			(name "unconnected-(U1-IO10-Pad18)")
 			(class "Default")
 			(node
@@ -5716,7 +5797,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "39")
 			(name "unconnected-(U1-IO11-Pad19)")
 			(class "Default")
 			(node
@@ -5727,7 +5808,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "40")
 			(name "unconnected-(U1-IO12-Pad20)")
 			(class "Default")
 			(node
@@ -5738,7 +5819,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "41")
 			(name "unconnected-(U1-IO13-Pad21)")
 			(class "Default")
 			(node
@@ -5749,7 +5830,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "42")
 			(name "unconnected-(U1-IO14-Pad22)")
 			(class "Default")
 			(node
@@ -5760,7 +5841,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "43")
 			(name "unconnected-(U1-IO15-Pad8)")
 			(class "Default")
 			(node
@@ -5771,7 +5852,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "44")
 			(name "unconnected-(U1-IO16-Pad9)")
 			(class "Default")
 			(node
@@ -5782,7 +5863,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "45")
 			(name "unconnected-(U1-IO18-Pad11)")
 			(class "Default")
 			(node
@@ -5793,7 +5874,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "46")
 			(name "unconnected-(U1-IO21-Pad23)")
 			(class "Default")
 			(node
@@ -5804,7 +5885,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "47")
 			(name "unconnected-(U1-IO35-Pad28)")
 			(class "Default")
 			(node
@@ -5815,7 +5896,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "48")
 			(name "unconnected-(U1-IO36-Pad29)")
 			(class "Default")
 			(node
@@ -5826,7 +5907,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "49")
 			(name "unconnected-(U1-IO37-Pad30)")
 			(class "Default")
 			(node
@@ -5837,7 +5918,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "50")
 			(name "unconnected-(U1-IO38-Pad31)")
 			(class "Default")
 			(node
@@ -5848,7 +5929,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "51")
 			(name "unconnected-(U1-IO39-Pad32)")
 			(class "Default")
 			(node
@@ -5859,7 +5940,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "52")
 			(name "unconnected-(U1-IO40-Pad33)")
 			(class "Default")
 			(node
@@ -5870,7 +5951,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "53")
 			(name "unconnected-(U1-IO41-Pad34)")
 			(class "Default")
 			(node
@@ -5881,7 +5962,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "54")
 			(name "unconnected-(U1-IO42-Pad35)")
 			(class "Default")
 			(node
@@ -5892,7 +5973,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "55")
 			(name "unconnected-(U1-IO45-Pad26)")
 			(class "Default")
 			(node
@@ -5903,7 +5984,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "56")
 			(name "unconnected-(U1-IO46-Pad16)")
 			(class "Default")
 			(node
@@ -5914,7 +5995,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "57")
 			(name "unconnected-(U1-IO47-Pad24)")
 			(class "Default")
 			(node
@@ -5925,7 +6006,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "58")
 			(name "unconnected-(U1-IO48-Pad25)")
 			(class "Default")
 			(node
@@ -5936,7 +6017,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "59")
 			(name "unconnected-(U2-NC-Pad4)")
 			(class "Default")
 			(node

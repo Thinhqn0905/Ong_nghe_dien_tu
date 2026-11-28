@@ -104,12 +104,14 @@ def audit():
         "ANA_AFE": "MCP6022-I/SN",
         "ANA_ADC": "PCM1808PWR",
         "ANA_ADC_FALLBACK": "PCM1861DBT",
+        "R27": "0603WAF0000T5E",
+        "ANA_R28": "0603WAF0000T5E",
     }
     for row_id, mpn in expected_parts.items():
         if combined_by_id.get(row_id, {}).get("mpn") != mpn:
             issues.append(f"07_bom: sai MPN {row_id}")
     analog_counts = {"C": 0, "R": 0}
-    expected_refs = {f"A1.C{n}" for n in range(1, 15)} | {f"A1.R{n}" for n in range(1, 10)}
+    expected_refs = {f"A1.C{n}" for n in range(1, 15)} | {f"A1.R{n}" for n in range(1, 10)} | {"A1.R28"}
     actual_refs = []
     for row in combined:
         for source in row["source"].split("; "):
@@ -184,7 +186,8 @@ def audit_doc_fixes(inputs, results):
     netlist, verification = schematic / "analog_v2.net", schematic / "verification.json"
     defaults = ROOT / "firmware/capture_i2s/sdkconfig.defaults"
     handoff = ROOT / "reports/handoff/v2_w5-doc-fixes.md"
-    inputs.extend([reference, netlist, verification, defaults, IDF_POWER, handoff])
+    netlist_checker = schematic / "check_netlist.py"
+    inputs.extend([reference, netlist, verification, netlist_checker, defaults, IDF_POWER, handoff])
 
     def pins(path, heading):
         section = path.read_text(encoding="utf-8").partition(heading)[2].partition("\n## ")[0]
@@ -227,9 +230,13 @@ def audit_doc_fixes(inputs, results):
             ("B8B-XH-A(LF)(SN)", "1"), ("XHP-8", "1"), ("SXH-001T-P0.6", "8"),
         ]
     metrics = {row["metric"]: row["value"] for row in json.loads(verification.read_text(encoding="utf-8"))["metrics"]}
-    checks["a1_erc_va_netlist"] = [metrics[key] for key in ("erc_errors", "erc_warnings", "nets")] == ["0", "0", "17"] and sum(
-        not net.attrib["name"].startswith("unconnected-") for net in nets
-    ) == 17
+    checker = runpy.run_path(str(netlist_checker))
+    actual_nets, unused = checker["read_netlist"](netlist)
+    expected_nets = {name: set(pins.split()) for name, pins in checker["EXPECTED"].items()}
+    checks["a1_erc_va_netlist"] = (
+        [metrics[key] for key in ("erc_errors", "erc_warnings", "nets")] == ["0", "0", str(len(expected_nets))]
+        and actual_nets == expected_nets and unused == checker["NC"]
+    )
 
     for number, href in relative_links(handoff.read_text(encoding="utf-8")):
         target = (handoff.parent / href).resolve()

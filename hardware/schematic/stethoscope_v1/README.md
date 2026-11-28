@@ -17,7 +17,7 @@ py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main --repeat-of 
 py -3.10 hardware/schematic/stethoscope_v1/verify.py --case rc_reset
 ```
 
-`verify.py` tạo run trong repo chính, sinh source sạch, kiểm tính liên tục của dây trang gốc bằng `check_root_wires.py` (bỏ qua nhãn/ký hiệu nguồn), chạy ERC, xuất netlist/PDF và render 150 dpi. Case `v2_main` kiểm 30 net/28 NC, giữ đủ đầu chân 25 net V1, footprint tồn tại và từ chối ba lỗi cố ý (GPIO MCLK, 5 V lên clock, sai chân bảo vệ). Case `rc_reset` kiểm đúng 25 net/29 NC V1. Manifest ghi lệnh, phiên bản và SHA-256; `--repeat-of` so source/net/PNG. Checker độc lập có `--case v1|v2_main`, mặc định V2.
+`verify.py` tạo run trong repo chính, sinh source sạch, kiểm tính liên tục của dây trang gốc bằng `check_root_wires.py` (bỏ qua nhãn/ký hiệu nguồn), chạy ERC, xuất netlist/PDF và render 150 dpi. Case `v2_main` kiểm 31 net/28 NC, gồm `MCLK_MCU` từ GPIO8 tới R27 và `MCLK` từ R27 tới TP8/J7.7 theo D-V2-20. Checker giữ đủ đầu chân 25 net V1, kiểm footprint và từ chối ba lỗi cố ý (GPIO MCLK, 5 V lên clock, sai chân bảo vệ). Case `rc_reset` kiểm đúng 25 net/29 NC V1. Manifest ghi lệnh, phiên bản và SHA-256. `--repeat-of` so source/net/PNG. Checker độc lập có `--case v1|v2_main`, mặc định V2.
 
 ## Các mục cần duyệt trước PCB
 

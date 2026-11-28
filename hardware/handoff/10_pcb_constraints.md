@@ -16,10 +16,10 @@ Mức DESIGN_ASSUMPTION và PROVISIONAL cho footprint. CAD cơ khí và source s
 
 | Tín hiệu | Schematic hiện tại | Đề xuất cho kỹ sư |
 |---|---|---|
-| MCLK | GPIO8 (MAIN.U1 pad 12) → MAIN.J7.7 → A1.J1.7 → SCKI (A1.U3.6), chưa có R nối tiếp. | Chừa footprint nối tiếp sát GPIO8, trước nhánh rẽ TP8 và đường tới J7. Giữ nhánh rẽ MAIN.TP8 ngắn. |
-| DIN | Analog: DOUT (A1.U3.9) → A1.J1.6 → MAIN.J7.6 → GPIO6 (MAIN.U1 pad 6), chưa có R nối tiếp. MAIN.J2.5 dùng chung net DIN. | Chừa footprint nối tiếp sát U3.9, trước nhánh rẽ A1.TP7 và J1.6. Với cartridge digital, vị trí tương ứng ở sát chân SD của INMP441 nếu carrier cho phép. |
+| MCLK | GPIO8 (MAIN.U1 pad 12) → MAIN.R27 → MAIN.J7.7 → A1.J1.7 → SCKI (A1.U3.6). | Đặt MAIN.R27 sát GPIO8, trước nhánh rẽ TP8 và đường tới J7. Giữ nhánh rẽ MAIN.TP8 ngắn. |
+| DIN | Analog: DOUT (A1.U3.9) → A1.R28 → A1.J1.6 → MAIN.J7.6 → GPIO6 (MAIN.U1 pad 6). MAIN.J2.5 dùng chung net DIN. | Đặt A1.R28 sát U3.9, trước nhánh rẽ A1.TP7 và J1.6. Với cartridge digital, vị trí tương ứng ở sát chân SD của INMP441 nếu carrier cho phép. |
 
-Giá trị thử **0 Ω hoặc 22–33 Ω** là `DESIGN_ASSUMPTION`, lấy cùng dải thử ghi cho R2/R3 trên schematic main (BCLK/WS). Coordinator quyết định có thêm các footprint vào schematic. Giữ nhánh tới J2 ngắn trên các net BCLK/WS/DIN khi J2 trống. Giữ mặt hồi GND liên tục dưới các tuyến số và tách MCLK khỏi MIC_P/AFE_IN. Đo cạnh tại chân nhận SCKI và GPIO6 với bó dây 50 mm rồi 100 mm theo ICD. So ringing, mức logic và timing trước khi chọn điện trở. TI lưu ý giảm tải điện dung DOUT, cân nhắc buffer sát ADC khi đường DOUT dài và kiểm timing SCKI so với BCK/LRCK ở slave. [Schematic main tr. 4, 5, 9](../schematic/stethoscope_v1/stethoscope_v1.pdf) · [Schematic A1 tr. 4](../schematic/analog_v2/analog_v2.pdf) · [ICD 08](08_pin_map_icd.md) · [TI SLES177B tr. 7, 21 §10.1.5–6](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
+D-V2-20 quy định lắp **0 Ω** mặc định cho R27/R28, footprint 0603. Có thể để trống (DNP) khi cần cách ly tín hiệu. Dải thử **22–33 Ω** là `DESIGN_ASSUMPTION`, cùng dải với R2/R3 trên main (BCLK/WS). Giữ nhánh tới J2 ngắn trên các net BCLK/WS/DIN khi J2 trống. Giữ mặt hồi GND liên tục dưới các tuyến số và tách MCLK khỏi MIC_P/AFE_IN. Đo cạnh tại chân nhận SCKI và GPIO6 với bó dây 50 mm rồi 100 mm theo ICD. So ringing, mức logic và timing trước khi chọn điện trở. TI lưu ý giảm tải điện dung DOUT, cân nhắc buffer sát ADC khi đường DOUT dài và kiểm timing SCKI so với BCK/LRCK ở slave. [Schematic main tr. 4, 5, 9](../schematic/stethoscope_v1/stethoscope_v1.pdf) · [Schematic A1 tr. 4](../schematic/analog_v2/analog_v2.pdf) · [ICD 08](08_pin_map_icd.md) · [TI SLES177B tr. 7, 21 §10.1.5–6](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
 
 ## Điểm nối mass và tụ bypass trên A1
 

@@ -95,6 +95,8 @@ MIC = "https://hshop.vn/cam-bien-am-thanh-inmp441-i2s-omnidirectional-microphone
 USB = "https://gct.co/connector/usb4105"
 AO3401A = "https://www.aosmd.com/res/datasheets/AO3401A.pdf"
 USBLC6 = "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+SERIES_JUMPER_MPN = "0603WAF0000T5E"
+SERIES_JUMPER_NOTE = "D-V2-20: lắp 0 Ω mặc định; cho phép DNP khi cần cách ly; thử 22–33 Ω (DESIGN_ASSUMPTION)"
 
 
 DEFAULT_FP = {
@@ -526,7 +528,11 @@ def mcu(s, v2=False):
     s.port("I2S_SD", u[6], (bend,100), (bend,row), (105,row), left=True)
     if v2:
         p = u[12]
-        s.port("MCLK", p, (124,p[1]), (124,119), (105,119), left=True)
+        r = s.symbol("Device:R", "R27", "0Ω", 91,119, angle=270,
+                     mpn=SERIES_JUMPER_MPN, note=SERIES_JUMPER_NOTE)
+        s.wire(p, (124,p[1]), (124,119), r[1])
+        s.label("MCLK_MCU", (106,119))
+        s.port("MCLK", r[2], (71,119), left=True)
 
     for pad, ref, y, bend, target, source in [
         (13,"R9",105,180,"USB_DM","USB_DM_MCU"),

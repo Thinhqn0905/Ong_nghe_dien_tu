@@ -63,6 +63,7 @@ def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path
     }
     if v2:
         manifest["assumptions"].append("D-V2-16: CH2 5,00 V / 30 mA, F1 MF-NSMF020X-2")
+        manifest["assumptions"].append("D-V2-20: R27 0 Ω trên MCLK")
 
     def command(log: str, *args: object) -> str:
         argv = list(map(str, args))

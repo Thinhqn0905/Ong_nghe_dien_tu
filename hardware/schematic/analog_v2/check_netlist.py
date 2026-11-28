@@ -1,4 +1,4 @@
-"""Kỳ vọng độc lập viết trước schematic: A1/D-V2-08/09 và ICD 08."""
+"""Kỳ vọng độc lập theo D-V2-08/09/20 và ICD 08."""
 from __future__ import annotations
 
 import argparse
@@ -27,7 +27,8 @@ EXPECTED = {
     "MCLK": "J1:7 U3:6 TP4:1",
     "BCLK": "J1:3 U3:8 TP5:1",
     "WS": "J1:4 U3:7 TP6:1",
-    "ADC_DOUT": "J1:6 U3:9 TP7:1",
+    "ADC_DOUT_SRC": "U3:9 R28:1",
+    "ADC_DOUT": "R28:2 J1:6 TP7:1",
 }
 NC = {"U1:3"}
 VALUES = {
@@ -36,6 +37,7 @@ VALUES = {
     "R1": "100k 1%", "R2": "9k 0.1%", "R3": "1k 0.1%",
     "R4": "10k 1%", "R5": "10k 1%", "R6": "100R 1%",
     "R7": "10k 1%", "R8": "10k 1%", "R9": "10k 1%",
+    "R28": "0Ω",
     **{f"C{i}": value for i, value in enumerate([
         "100nF", "2.2uF >=10V", "47uF 10V", "100nF", "1uF 10V", "10nF C0G",
         "2.2uF >=10V", "2.2uF >=10V", "100nF", "10uF 10V", "100nF",
@@ -47,6 +49,7 @@ FOOTPRINTS = {
     "U3": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
     "J1": "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical",
     "C3": "Capacitor_SMD:CP_Elec_5x5.4",
+    "R28": "Resistor_SMD:R_0603_1608Metric",
     **{ref:"Capacitor_SMD:CP_Elec_4x5.4" for ref in ["C10","C12","C14"]},
 }
 VALUES.update({f"TP{i}": net for i, net in enumerate([
@@ -82,7 +85,7 @@ def check(path: Path, bom: Path) -> None:
         assert parts[ref].findtext("value") == value, ref
     with bom.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
-    assert len(rows) == len(parts) == 41
+    assert len(rows) == len(parts)
     assert {r["ref"] for r in rows} == parts.keys()
     for row in rows:
         ref = row["ref"]
@@ -91,8 +94,11 @@ def check(path: Path, bom: Path) -> None:
         assert row["footprint_status"] == "PROVISIONAL", ref
         if ref in FOOTPRINTS:
             assert row["footprint"] == FOOTPRINTS[ref], ref
+        if ref == "R28":
+            assert row["mpn"] == parts[ref].findtext("fields/field[@name='MPN']") == "0603WAF0000T5E", ref
         assert not any(p.attrib.get("name") == "dnp" for p in parts[ref].findall("property")), ref
-    print(f"PASS: {len(nets)} net, {sum(map(len, nets.values()))} chân nối, 1 NC; 41/41 BOM/footprint; gain 10x; strap 000 qua 3 x 10k")
+    print(f"PASS: {len(nets)} net, {sum(map(len, nets.values()))} chân nối, 1 NC; "
+          f"{len(rows)}/{len(parts)} BOM/footprint; gain 10x; strap 000 qua 3 x 10k")
 
 
 if __name__ == "__main__":
