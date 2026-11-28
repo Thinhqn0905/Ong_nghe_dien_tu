@@ -1,8 +1,8 @@
 # Bàn giao phần cứng V2
 
-**Phiên bản** V2 draft 1 · **Owner** Codex-E / w5-handoff · **Đầu vào** master §13/16, D15–D36, V1 và w1-mech · **Điểm mở** analog, review chéo, G0–G4 · **Ngày** 2026-11-29
+**Phiên bản** V2 draft 2 · **Owner** Codex-E / w5-handoff-fill · **Đầu vào** master §13/16, D15–D36, D-V2-08/09/10 · **Điểm mở** schematic analog, procurement, review và G0–G4 · **Ngày** 2026-11-29
 
-**HANDOFF_DRAFT.** Baseline V1 `42378ba969256e5a70ddf48c8a8b28420fd80c0c`, đặc tả V2 `4d4ab228670fd5f9d9f0939013f9f76e0811011b`, đầu vào worktree `c93f479e10afb9eaa66988c9e9bdda90e88a005a`. Khung gồm INMP441 digital và ICS-40730 analog, từng nhánh qua ESP32-S3-WROOM-1-N8R8. [Bàn giao V1](../HANDOFF_V1.md) · [Quyết định](../../decisions/DECISIONS.md) · [Master V2](../../docs/v2/MASTER_PROMPT_V2.md)
+**HANDOFF_DRAFT.** Baseline V1 `42378ba969256e5a70ddf48c8a8b28420fd80c0c`, đặc tả V2 `4d4ab228670fd5f9d9f0939013f9f76e0811011b`, đầu vào V2 `2992aae69c6fc94c1531a0a14c49ae4c42b02446`. Khung gồm INMP441 digital và ICS-40730 analog, từng nhánh qua ESP32-S3-WROOM-1-N8R8. [Bàn giao V1](../HANDOFF_V1.md) · [Quyết định](../../decisions/DECISIONS.md) · [Master V2](../../docs/v2/MASTER_PROMPT_V2.md)
 
 Đọc theo thứ tự 01–04 để nắm scope và sơ đồ, 05–10 để thiết kế/review điện, 11–13 để chuẩn bị fixture và đo, 14–15 để biết điều kiện phát hành. Bảng có 15 mục đánh số và README.
 
@@ -11,11 +11,11 @@
 | README.md | Trang này và [chỉ mục V1](../HANDOFF_V1.md) | E / coordinator |
 | 01_requirements.md | [requirements.md](requirements.md) | E / owner |
 | 02_architecture.md | [02_architecture.md](02_architecture.md) | E / C / D |
-| 03_component_selection.md | [sourcing_vn.md](sourcing_vn.md), [bom_candidates.csv](bom_candidates.csv) | A / C |
+| 03_component_selection.md | [Lựa chọn và sourcing](sourcing_vn.md) | A / C |
 | 04_reference_schematic/ | [reference_circuits.md](reference_circuits.md), [source KiCad digital](../schematic/stethoscope_v1/README.md), [review độc lập V1](../../reports/handoff/wave3_sch-review.md) | C / kỹ sư |
 | 05_calculations.md | [05_calculations.md](05_calculations.md) | C / kỹ sư |
 | 06_simulation_summary.md | [06_simulation_summary.md](06_simulation_summary.md) | C / reviewer |
-| 07_bom.csv | [bom_candidates.csv](bom_candidates.csv), [số lượng/chi phí](bom_v1_summary.csv), [nguồn mua và MOQ](bom_sourcing_vn.csv) | A / E |
+| 07_bom.csv | [BOM hai nhánh](07_bom.csv), [nguồn giá V1](bom_v1_summary.csv), [giỏ G0](../../docs/v2/sourcing/g0_shopping_list.md) | A / E |
 | 08_pin_map_icd.md | [ICD và pin map](08_pin_map_icd.md), [test point](test_points_bringup.md) | C / D / E |
 | 09_power_budget.md | [09_power_budget.md](09_power_budget.md) | C / kỹ sư |
 | 10_pcb_constraints.md | [10_pcb_constraints.md](10_pcb_constraints.md), [checklist kỹ sư](../REVIEW_CHECKLIST.md) | C / kỹ sư |
@@ -25,7 +25,7 @@
 | 14_OPEN_ISSUES.md | [14_OPEN_ISSUES.md](14_OPEN_ISSUES.md), [dẫn đường tên V1](open_questions.md), [vấn đề V1](../HANDOFF_V1.md) | Owner theo từng mục |
 | 15_release_checklist.md | [15_release_checklist.md](15_release_checklist.md), [checklist review](../REVIEW_CHECKLIST.md) | Coordinator / kỹ sư |
 
-`PENDING_C1` chờ review thiết kế analog và schematic/ERC. `PENDING_SOURCING` chờ xác nhận nguồn mua và carrier. `PENDING_FW` chờ Codex-D và coordinator review pin/rail và đối chiếu preset với phần cứng. Điểm mở và người nhận có trong mục 14. Kỹ sư phụ trách review điện, layout, DFM và chế tạo khi đủ đầu vào.
+Analog A1 **CONDITIONAL** theo D-V2-08/09/10. Schematic KiCad ở **PENDING_SCH**. Mic và carrier ở **PENDING_PROCUREMENT / BLOCKING_ANALOG_BENCH**. Nguồn pin analog, xác nhận capture trên mẫu và G0–G4 còn mở. [Hồ sơ điền analog](../../reports/handoff/v2_w5-handoff-fill.md) · [Điểm mở và người phụ trách](14_OPEN_ISSUES.md)
 
 ## HISTORY
 

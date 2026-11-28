@@ -1,6 +1,6 @@
 # Test point và bring-up · T01–T03
 
-**Phiên bản** V2 draft 1 · **Owner** Owner lab / E / C · **Đầu vào** KiCad V1, D28/D31–D36, w1-mech · **Điểm mở** T01–T03, test point analog `PENDING_C1` · **Ngày** 2026-11-29
+**Phiên bản** V2 draft 2 · **Owner** Owner lab / E / C · **Đầu vào** KiCad V1, D28/D31–D36, w1-mech · **Điểm mở** T01–T03, test point analog chờ schematic và mẫu · **Ngày** 2026-11-29
 
 Bảng dưới áp dụng digital/V1. [Ma trận V2 và phantom](13_bench_phantom_test.md). Với đo VBAT chờ 30 ms trước lần đọc đầu theo D36.
 
@@ -40,3 +40,7 @@ Dùng board/fixture đã xác nhận G0, trên bàn hoặc phantom. USB, nguồn
 1. Thu 30 s cửa sổ hợp lệ với tone 500 Hz hoặc 1 kHz. Mốc danh định là `16000×30 = 480000` mẫu trái. Ghi Fs thực từ WS, thời gian cửa sổ, tần số chuẩn, firmware revision, rail và fixture. Kiểm packet sequence liên tục, CRC đúng, không tăng bộ đếm DMA overflow, không clipping và số mẫu đủ. Đối chiếu FFT trong độ phân giải của cửa sổ thực và sai số nguồn kích.
 2. Giữ raw word little-endian signed int32 nguyên vẹn, kèm wire capture, proof T02 gắn đúng nguồn, biểu diễn và thang PCM. Xuất WAV PCM16 theo brief Wave 3 cùng metadata; WAV PCM24 trong công cụ Wave 1 là bản xuất chẩn đoán, nếu có. Kiểm WAV mono, sample rate, số frame, scaling/clipping. So WAV tái dựng với raw.
 3. Dùng lệnh của revision firmware được duyệt trong `experiments/README.md` ở worktree bench-fw. Lưu trace scope/LA native và CSV, raw, WAV, log nguồn/boot/capture, bảng actual–expected, metadata và hash trong run mới theo [output contract](../../docs/02_output_contract.md). Mẫu thật giữ bản raw bất biến theo quy định `experiments/raw/`. Mức T01–T03 hiện là `NOT_RUN`.
+
+## Nhánh analog A1
+
+Theo [ICD](08_pin_map_icd.md) và [nguồn bench](09_power_budget.md), kiểm 3V3, 5V_ANA, EN, mass hồi, ADC_VREF, VMID/VBIAS, MIC_P, AFE_IN, AMP_OUT và ADC_L. Đo SCKI tại ADC và đối chiếu LRCK/BCK/DOUT với DMA của cùng capture. Tên test point là DESIGN_ASSUMPTION theo netlist tham chiếu, vị trí và kết quả đo PENDING_HARDWARE. [Trình tự A-B01–03](13_bench_phantom_test.md)
