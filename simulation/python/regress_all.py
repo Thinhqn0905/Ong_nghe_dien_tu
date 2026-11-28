@@ -114,7 +114,9 @@ def afe_hook(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--afe-json", type=Path, help="JSON tham số AFE đã được C review")
+    default_afe = ROOT / "simulation/python/ana_dsp/afe_profile.json"
+    parser.add_argument("--afe-json", type=Path, default=default_afe if default_afe.is_file() else None,
+                        help="JSON tham số AFE đã được C review (mặc định: ana_dsp/afe_profile.json nếu có)")
     args = parser.parse_args()
     stamp = datetime.now(timezone.utc)
     base = MAIN / "runs"
