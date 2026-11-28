@@ -8,6 +8,27 @@ Adapter nối qua đầu cắt PVC Y‑05, giữ đầu nghe và mối ghép g�
 - [Thông số chế thử](print_specification.md) và [protocol T04–T07 cho FreeCAD V1](acoustic_test_protocol.md).
 - [Lệnh tái lập, run kiểm và bàn giao](../reports/handoff/wave3_adapter-v1.md).
 
+## FreeCAD V2 · adapter hai cartridge
+
+[`adapter_v2.FCStd`](adapter_v2.FCStd) dùng chung đế nối FT-801 và hai cartridge lắp từng chiếc khi tắt nguồn. J_CART JST XH 8 chân nằm ngoài gá, bó dây đi ra phía +Y qua khe rộng 7 mm. Gate E `CONDITIONAL` theo hình học danh nghĩa. Kích thước ống, breakout, carrier và độ kín còn `PENDING_HARDWARE` ở G0. [Checklist đo mẫu](measurement_checklist.md) · [ICD cơ khí](../hardware/handoff/11_connector_mechanical.md)
+
+| Chi tiết | STEP/STL xem trước | Hình |
+|---|---|---|
+| Đế chung | [STEP](adapter_v2_base_PROVISIONAL_PREVIEW.step) · [STL](adapter_v2_base_PROVISIONAL_PREVIEW.stl) | |
+| Cartridge INMP441 | [STEP](mount_inmp441_PROVISIONAL_PREVIEW.step) · [STL](mount_inmp441_PROVISIONAL_PREVIEW.stl) | [Tách lớp](adapter_v2_inmp441_exploded.png) · [Mặt cắt](adapter_v2_inmp441_section.png) |
+| Cartridge ICS-40730 | [STEP](mount_ics40730_PROVISIONAL_PREVIEW.step) · [STL](mount_ics40730_PROVISIONAL_PREVIEW.stl) | [Tách lớp](adapter_v2_ics40730_exploded.png) · [Mặt cắt](adapter_v2_ics40730_section.png) |
+
+Từ gốc worktree, dùng Python đi kèm FreeCAD 1.1 để dựng vào run mới và Python 3.10 để render. [Handoff CAD và cách đối chiếu](../reports/handoff/v2_w2-cad-connector.md)
+
+```powershell
+$env:PYTHONIOENCODING = 'utf-8'
+$fc = Join-Path $env:LOCALAPPDATA 'Programs/FreeCAD 1.1/bin/python.exe'
+$runs = 'E:/PROJECTS/ong_nghe_dien_tu/runs'
+$run = Join-Path $runs ((Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')+'_W2-CAD_nominal')
+& $fc mechanical/adapter_v2_build.py --run $run
+py -3.10 mechanical/adapter_v2_build.py --render $run
+```
+
 ## OpenSCAD và tài liệu phantom r1
 
 | Tệp | Vai trò |
