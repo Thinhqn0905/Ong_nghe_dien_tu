@@ -1,0 +1,21 @@
+{
+  "evidence": "DESIGN_ASSUMPTION",
+  "sample_rate_hz": 16000,
+  "source_unit": "Pa_surrogate; 1.0 WAV FS source được giả định là 1 Pa tức thời; không phải calibration âm học",
+  "adc_full_scale_vrms": 1.0,
+  "analog_gain_v_per_v": 10.0,
+  "analog_coupling_poles_hz": [2.0],
+  "analog_adc_hpf_hz": null,
+  "analog_mic_fc_hz": 20.0,
+  "digital_mic_fc_hz": 60.0,
+  "noise_one_sided_density_fs_per_sqrt_hz": {
+    "digital_output": 4e-7,
+    "analog_mic_output": 2e-7,
+    "analog_afe_adc_output": 1e-7
+  },
+  "noise_seed": 20261129,
+  "noise_density_sweep_factors": [0.5, 1.0, 2.0],
+  "adc_clip_fs": 1.0,
+  "tone_peak_pa_surrogate": 0.16,
+  "note": "PSD trắng minh họa, không suy ra từ SNR A-weighted; sweep 0.5x/1x/2x. Tham số C chưa chốt."
+}
