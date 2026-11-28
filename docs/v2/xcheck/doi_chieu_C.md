@@ -1,5 +1,7 @@
 # Đối chiếu với kết quả worker C
 
+Kết quả cập nhật sau khi Gate C1 merge nằm ở [đối chiếu Wave 2](compare_c1.md). Bảng dưới lưu trạng thái lúc kết thúc Wave 1.
+
 `PENDING`. Tại thời điểm chốt gói, chưa có bản kết quả cuối `reports/handoff/v2_w1-afe.md` trong worktree của C hoặc commit ở `v2w/w1-afe`. Các giá trị dưới đây lấy từ phép tính độc lập. Cột `—` biểu thị dữ liệu đang chờ. Phép đối chiếu Python–MATLAB đã hoàn thành trong `checkpoints.csv`.
 
 | Đại lượng | Default | C | Sai lệch | Kết luận |
