@@ -1,4 +1,4 @@
-"""Đọc wire I2S1 và giữ nguyên từ DMA của các frame hợp lệ."""
+"""Đọc I2S1/I2S2 và giữ nguyên từ DMA của các frame hợp lệ."""
 
 import struct
 import time
@@ -7,12 +7,41 @@ import zlib
 FS = 16000
 PACKET_SAMPLES = 256
 MAGIC = b"I2S1"
+MAGIC_V2 = b"I2S2"
 POWER_MAGIC = b"PWR1"
 POWER_BOOT = 1 << 8
 POWER_STATES = ("NORMAL", "WARN", "STOP")
 HEADER = struct.Struct("<4sIIII")
+HEADER_V2 = struct.Struct("<4sHHIIIBBBB8si6I")
 PACKET_BYTES = HEADER.size + 4 * PACKET_SAMPLES
+PACKET_BYTES_V2 = HEADER_V2.size + 4 * PACKET_SAMPLES
+STREAM_BAUD = 921600
 U32_MASK = (1 << 32) - 1
+COUNTER_NAMES = (
+    "dma_overflow_events_since_boot", "dma_timeouts_since_boot",
+    "source_dropped_packets_since_boot", "short_reads_since_boot",
+)
+BACKENDS = {1: ("INMP441_I2S", b"INMP441\0"), 2: ("ICS40730_ADC_I2S", b"PCM1808\0")}
+LEGACY_METADATA = {
+    "wire_version": 1, "backend_id": "INMP441_I2S", "adc_mpn": "INMP441",
+    "fs_hz": FS, "frame_format": "philips_s24_slot32_stereo", "channel": "left",
+    "representation": "dma_i32le", "gain_mdb": None, "calibration_id": None,
+}
+
+
+def metadata_v2(version, header_size, fs, backend, fmt, slot, representation, adc, gain, calibration):
+    if (version, header_size, fs, fmt, representation) != (2, HEADER_V2.size, FS, 1, 1):
+        return None
+    if backend not in BACKENDS or adc != BACKENDS[backend][1] or slot not in (0, 1):
+        return None
+    if (backend == 1 and (slot != 0 or gain != 0)) or not -100001 <= gain <= 100000:
+        return None
+    return {
+        **LEGACY_METADATA, "wire_version": version, "backend_id": BACKENDS[backend][0],
+        "adc_mpn": adc[:-1].decode("ascii"), "channel": ("left", "right")[slot],
+        "gain_mdb": None if gain == -100001 else gain,
+        "calibration_id": None if calibration == 0 else calibration,
+    }
 
 
 def receive(source, wire, raw, packet_target, timeout, live):
@@ -27,7 +56,8 @@ def receive(source, wire, raw, packet_target, timeout, live):
         "invalid_headers": 0,
         "discarded_bytes": 0,
         "discarded_bytes_after_sync": 0,
-        "dma_overflow_events_since_boot": None,
+        **dict.fromkeys(COUNTER_NAMES),
+        "stream_metadata": None,
         "sample_count": 0,
         "sequence_gaps": [],
         "power_events": [],
@@ -47,7 +77,7 @@ def receive(source, wire, raw, packet_target, timeout, live):
             wire.write(chunk)
             buffer.extend(chunk)
             while not end_seen:
-                markers = [offset for magic in (MAGIC, POWER_MAGIC)
+                markers = [offset for magic in (MAGIC, MAGIC_V2, POWER_MAGIC)
                            if (offset := buffer.find(magic)) >= 0]
                 if not markers:
                     discard = max(0, len(buffer) - len(MAGIC) + 1)
@@ -63,8 +93,9 @@ def receive(source, wire, raw, packet_target, timeout, live):
                 del buffer[:marker]
                 if len(buffer) < HEADER.size:
                     break
-                magic, sequence, count, overflows, crc = HEADER.unpack_from(buffer)
+                magic = buffer[:4]
                 if magic == POWER_MAGIC:
+                    _, sequence, count, overflows, crc = HEADER.unpack_from(buffer)
                     if zlib.crc32(buffer[:16]) != crc:
                         stats["crc_errors"] += 1
                         del buffer[0]
@@ -90,25 +121,43 @@ def receive(source, wire, raw, packet_target, timeout, live):
                         stats["stream_error"] = "Firmware khởi động lại trong cửa sổ thu."
                         end_seen = True
                     continue
-                if count != PACKET_SAMPLES:
+                if magic == MAGIC_V2:
+                    if len(buffer) < HEADER_V2.size:
+                        break
+                    (_, version, size, sequence, count, fs, backend, fmt, slot, representation,
+                     adc, gain, calibration, *counters, crc) = HEADER_V2.unpack_from(buffer)
+                    metadata = metadata_v2(version, size, fs, backend, fmt, slot, representation,
+                                           adc, gain, calibration)
+                    header_bytes, packet_bytes = HEADER_V2.size, PACKET_BYTES_V2
+                else:
+                    _, sequence, count, overflows, crc = HEADER.unpack_from(buffer)
+                    counters = (overflows,)
+                    metadata = LEGACY_METADATA
+                    header_bytes, packet_bytes = HEADER.size, PACKET_BYTES
+                if count != PACKET_SAMPLES or metadata is None:
                     stats["invalid_headers"] += 1
                     del buffer[0]
                     continue
-                if len(buffer) < PACKET_BYTES:
+                if len(buffer) < packet_bytes:
                     break
-                payload = buffer[HEADER.size:PACKET_BYTES]
-                if zlib.crc32(payload, zlib.crc32(buffer[:16])) != crc:
+                payload = buffer[header_bytes:packet_bytes]
+                if zlib.crc32(payload, zlib.crc32(buffer[:header_bytes - 4])) != crc:
                     stats["crc_errors"] += 1
                     del buffer[0]
                     continue
-                del buffer[:PACKET_BYTES]
+                del buffer[:packet_bytes]
                 if stats["first_sequence"] is None:
                     stats["first_sequence"] = sequence
+                    stats["stream_metadata"] = metadata
+                elif metadata != stats["stream_metadata"]:
+                    stats["stream_error"] = "Metadata audio thay đổi trong cửa sổ thu."
+                    end_seen = True
+                    break
                 offset = (sequence - stats["first_sequence"]) & U32_MASK
-                previous_overflows = stats["dma_overflow_events_since_boot"]
-                if offset < next_offset or offset > U32_MASK // 2 or (
-                    previous_overflows is not None and overflows < previous_overflows
-                ):
+                counter_values = dict(zip(COUNTER_NAMES, counters))
+                counter_decreased = any(stats[key] is not None and value < stats[key]
+                                        for key, value in counter_values.items())
+                if offset < next_offset or offset > U32_MASK // 2 or counter_decreased:
                     stats["stream_error"] = "Sequence hoặc bộ đếm DMA lùi, có thể firmware đã reset."
                     end_seen = True
                     break
@@ -121,7 +170,7 @@ def receive(source, wire, raw, packet_target, timeout, live):
                 if offset < packet_target:
                     raw.write(payload)
                     stats["last_sequence"] = sequence
-                    stats["dma_overflow_events_since_boot"] = overflows
+                    stats.update(counter_values)
                     stats["received_frames"] += 1
                     stats["sample_count"] += count
                 end_seen = next_offset == packet_target
