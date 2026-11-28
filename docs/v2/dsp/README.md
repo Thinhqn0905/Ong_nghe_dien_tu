@@ -1,5 +1,7 @@
 # V2 DSP: mô hình hai nhánh
 
+[Hợp đồng DSP và regression một lệnh](regression_contract.md) bổ sung kiểm tra nhanh bằng tín hiệu tổng hợp, độc lập với replay đầy đủ bên dưới.
+
 **Trạng thái:** `MODEL_SIM`; `PENDING_HARDWARE` cho so sánh âm học thực. Chỉ có `INMP441` và `ICS-40730`.
 
 ## Nguồn và cách đọc
