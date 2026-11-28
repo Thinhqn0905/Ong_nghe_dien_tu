@@ -7,7 +7,7 @@
 | ID | Trạng thái / vấn đề | Owner | Việc tiếp theo và điều kiện đóng |
 |---|---|---|---|
 | V2-01 | ICS-40730 và flex EOL theo PCN-000772. PENDING_PROCUREMENT / BLOCKING_ANALOG_BENCH cho mic và carrier | Codex-A / owner | Duyệt ngoại lệ nguồn, xác nhận lô/marking, giao/DOA và carrier bottom-port; làm G0 khi có mẫu. [Sourcing](sourcing_vn.md) |
-| V2-02 | A1 D-V2-08/09 CONDITIONAL. PENDING_SCH cho KiCad, footprint/ERC và review độc lập; noise/PSRR/gain/headroom thật còn mở | Codex-C / reviewer | Merge source, kiểm netlist và dây theo ICD. Đo A-B01/02 rồi A-B03. [Schematic](reference_circuits.md) · [Mô hình và FAIL](06_simulation_summary.md) |
+| V2-02 | Cartridge A1 CONDITIONAL. KiCad đã merge, ERC 0, 17 net đối chiếu và đã có review D. Schematic main V2 đang làm (F04). Fit, noise, PSRR, gain và headroom `PENDING_HARDWARE` | Codex-C / reviewer | Hoàn tất review main V2. Kiểm dây theo ICD, đo A-B01/02 rồi A-B03. [Schematic](reference_circuits.md) · [Mô hình và FAIL](06_simulation_summary.md) |
 | V2-03 | BLOCKING_MANUFACTURING cho 5 V standalone. D-V2-10 dùng lab; MT3608 CONDITIONAL, ripple mô hình FAIL; ngưỡng pin analog chưa chốt | Codex-C / kỹ sư / D | Đo ripple/PCM PSD, load step, startup, backfeed, thermal và sweep ngưỡng 4,05/4,25 V theo ca thử (MODEL_SIM). [Nguồn](09_power_budget.md) |
 | V2-04 | AP2112 CONDITIONAL; SIM02 RC ramp 50 ms FAIL; C07 reset loop PENDING_HARDWARE | Kỹ sư / Codex-D | T01 ghi VIN/3V3/EN, dòng/nhiệt, rebound, BOR và log; quyết định UVLO/latch nếu cần. |
 | V2-05 | PROVISIONAL / PENDING_HARDWARE: G0, seal, port alignment, chiều dài ống thực | Owner / Codex-E | Đo mẫu, chụp lắp, kiểm rò, lực giữ và độ lặp, cập nhật CAD/ICD theo mismatch. |

@@ -1,6 +1,6 @@
 # 08 · ICD pin map và cartridge V2
 
-**Phiên bản** V2 draft 3 · **Owner** w2-icd / Codex-E · **Đầu vào** D28–D36, schematic V1, datasheet hãng, w1-fw, w1-mech, reference netlist w1-afe · **Điểm mở** `PENDING_SCH`, nguồn pin 5 V, mẫu connector/carrier và trace I²S · **Ngày** 2026-11-29
+**Phiên bản** V2 draft 4 · **Owner** w2-icd / Codex-E · **Đầu vào** D28–D36, schematic V1, netlist KiCad A1, review D, datasheet hãng và ESP-IDF 6.1.1 · **Điểm mở** main V2 (F04), nguồn pin 5 V, mẫu connector/carrier và trace I²S · **Ngày** 2026-11-29
 
 Giao diện tham chiếu `CONDITIONAL` cho ESP32-S3-WROOM-1-N8R8. Cùng một cổng trên main cho hai cartridge, mỗi lần lắp một cartridge khi đã tắt mọi nguồn. Digital GPIO4/5/6 và preset analog GPIO4/5/6/8 có bằng chứng `FIRMWARE_BUILD`. Đầu nối và dây là `DESIGN_ASSUMPTION`, fit và tín hiệu điện `PENDING_HARDWARE`. [Firmware w1-fw](../../reports/handoff/v2_w1-fw.md)
 
@@ -9,6 +9,10 @@ Giao diện tham chiếu `CONDITIONAL` cho ESP32-S3-WROOM-1-N8R8. Cùng một c�
 Main dùng header có vỏ định hướng JST XH **B8B-XH-A(LF)(SN)**, top entry, 8 chân bước 2,50 mm. Bó dây cartridge dùng housing **XHP-8** và terminal **SXH-001T-P0.6**, dự kiến dây AWG26 có OD cách điện 0,9–1,9 mm phù hợp dải terminal. XH giữ bằng gờ ma sát, cần giữ dây riêng tại gá. J_CART là tên đề xuất cho V2. J2 sáu chân thuộc schematic V1. [JST XH, tr. 1, 3–5](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf) · [Kiểu khóa JST](https://www.jst-mfg.com/product/index.php?lang=en&series=277)
 
 Số chân là **No. 1 circuit** theo bản vẽ JST ở cả header và housing. Đánh dấu pin 1 trên main và dây, theo đúng số hốc khi bấm cos. Hai mặt ghép nhìn trực diện có thứ tự phản chiếu. Xác nhận 1→1, …, 8→8 trên jig đối chiếu, hoặc kiểm từng hốc tới pad cartridge nếu đầu kia hàn trực tiếp. Chiều bên dưới nhìn từ main.
+
+> **CẢNH BÁO CẤP ĐIỆN — 5 V chỉ ở chân 8. Chân 3 là BCLK logic 3,3 V.**
+>
+> Khi đã tắt mọi nguồn, kiểm continuity cả 8 đường của dây analog theo số circuit và kiểm cách ly rail với nhau, với GND và với các chân tín hiệu. Giữ cartridge rời, cấp nguồn giới hạn dòng cho fixture và đo từng hốc so với GND, đối chiếu bảng dưới. Xác nhận chân 1 có 3,3 V và chỉ chân 8 có 5 V ở fixture analog. Tắt nguồn, chờ rail về 0 V rồi mới gắn cartridge và cấp điện lại. Dừng nếu sai pin, sai rail hoặc có chập. Bảng Gate C1 cũ đưa 5 V vào chân 3 nên không dùng để lắp.
 
 | Chân | Net / WROOM | Chiều / mức danh định | Cartridge INMP441 | Cartridge ICS-40730 + AFE + PCM1808 |
 |---|---|---|---|---|
@@ -26,9 +30,9 @@ GND_PWR và GND_IO là hai dây hồi của cùng một GND main. Nối cả hai
 ## Chế độ và chân cục bộ
 
 - **INMP441.** ESP cấp clock, mic ở slave. Philips I²S, 24 bit MSB trước, trễ một BCLK, hai slot 32 bit. L/R (chân 4) nối GND trên cartridge để lấy slot trái lúc WS thấp. Nối các chân GND 5/6/9 và decouple VDD sát IC. Đặt pull-down SD 100 kΩ trên bus tại main theo phương án V1 R4, kiểm breakout trước khi cộng thêm điện trở. Các số chân IC tra theo datasheet, thứ tự header HS1271V cần đo continuity trên mẫu D27. [INMP441 Rev. 1.1, tr. 4–5, 8, 10–12](https://product.tdk.cn/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf)
-- **PCM1808 tham chiếu.** Strap **MD0 chân 10, MD1 chân 11 và FMT chân 12 xuống DGND tại cartridge**, mỗi chân qua 10 kΩ theo A1, cố định trước cấp nguồn. PCM1808 slave, Philips I²S 24 bit, 64 BCK/frame, ESP master 16 kHz, SCKI = 256 × Fs. AFE vào VINL chân 13 qua tụ A1 C7 2,2 µF, preset đọc slot 0. VINR chân 14 bỏ kênh, ghép AC về AGND qua A1 C8 2,2 µF để giữ bias DC nội, cần xác nhận A-B01. VREF chân 1 chỉ decouple về AGND theo TI. VDD số 2,7–3,6 V, VCC analog 4,5–5,5 V tại chân chip, danh định 3,3 V và 5 V. [PCM1808 tr. 3–4, 7, 14–17, 19, 21](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
-- **ICS-40730 A1.** VDD chân 1 dùng 3V3_CART trong dải 1,5–3,63 V, chân 4 về GND. OUT+ chân 2 tới MCP6022 qua tụ ghép A1 C2, OUT− chân 3 để NC. MCP6022 gain 10× tham chiếu dùng 5V_ANA và tạo VBIAS cục bộ. CONDITIONAL theo D-V2-08. [Netlist tham chiếu trong repo](../../docs/v2/afe/reference_netlist.md) · [KiCad PENDING_SCH](reference_circuits.md). [ICS-40730 DS-000139 Rev. 1.1, tr. 3, 6, 8](https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-03/DS-000139-ICS-40730-v1.1.pdf?VersionId=IVQKr8vz7woyQPI5EBsWrZWWRALQNIAC)
-- **Đối chiếu header.** D-V2-09 chốt GPIO8; J_CART chung và header A1 có thứ tự chân riêng. Với fixture A1, dùng dây chuyển theo tên net, đánh dấu hai đầu `J_CART` và `A1`, kiểm continuity và mức rail từng chân trước cấp điện. [Thứ tự header A1](../../docs/v2/afe/reference_netlist.md)
+- **PCM1808 tham chiếu.** Cố định **MD0 chân 10, MD1 chân 11 và FMT chân 12 ở mức thấp** trước cấp nguồn. Netlist bare A1 nối cứng về GND. Phương án pull-down 10 kΩ từng chân chờ quyết định F02. PCM1808 slave, Philips I²S 24 bit, 64 BCK/frame, ESP master 16 kHz, SCKI = 256 × Fs. AFE vào VINL chân 13 qua tụ A1 C7 2,2 µF, preset đọc slot 0. VINR chân 14 bỏ kênh, ghép AC về AGND qua A1 C8 2,2 µF để giữ bias DC nội, cần xác nhận A-B01. VREF chân 1 chỉ decouple về AGND theo TI. VDD số 2,7–3,6 V, VCC analog 4,5–5,5 V tại chân chip, danh định 3,3 V và 5 V. [PCM1808 tr. 3–4, 7, 14–17, 19–21](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [Review F02](../../reports/review/v2_hw_review_by_D.md)
+- **ICS-40730 A1.** VDD chân 1 dùng 3V3_CART trong dải 1,5–3,63 V, chân 4 về GND. OUT+ chân 2 tới MCP6022 qua tụ ghép A1 C2, OUT− chân 3 để NC. MCP6022 gain 10× tham chiếu dùng 5V_ANA và tạo VBIAS cục bộ. CONDITIONAL theo D-V2-08. [Schematic KiCad A1](../schematic/analog_v2/) · [ICS-40730 DS-000139 Rev. 1.1, tr. 3, 6, 8](https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-03/DS-000139-ICS-40730-v1.1.pdf?VersionId=IVQKr8vz7woyQPI5EBsWrZWWRALQNIAC)
+- **Đối chiếu header.** D-V2-09 chốt GPIO8. J_CART main và J1 của A1 dùng cùng thứ tự theo bảng trên. Dây có header hai đầu nối 1:1 theo số circuit. Khi hàn trực tiếp phía A1, đấu mỗi hốc J_CART đến đúng net tương ứng trên cartridge. Ghi revision ICD và đánh dấu chân 1 trên bó dây. [Bảng J1 và điểm đến từng chân](../../docs/v2/afe/reference_netlist.md#giao-diện-j1-theo-icd-08-và-d-v2-09) · [Netlist KiCad A1](../schematic/analog_v2/analog_v2.net)
 
 ## Kiểm xung đột WROOM-1-N8R8
 
@@ -41,7 +45,7 @@ Tập GPIO cartridge **4, 5, 6, 8** có bốn pad riêng **4, 5, 6, 12**. So v�
 | Native USB | GPIO19–20 / 13–14 | D−/D+ hai chiều qua R9/R8, U5 tại J3. Shield J3 về GND. |
 | UART | GPIO43 / 37, GPIO44 / 36, GPIO17 / 10 | UART0 TX/RX J4 chân 2/3, chân 1 GND. UART1 TX J5 chân 1, chân 2 GND, 921600 baud 8N1. Logic 3,3 V với mass chung, để hở VCC USB–UART. |
 | Đo VBAT | GPIO1 / 39 | Analog vào ADC1_CH0, 160 kΩ/51 kΩ + 100 nF, chờ 30 ms. Dừng dưới 4,0 V. |
-| LED, EN và nguồn MCU | GPIO7 / 7, EN / 3, VDD / 2, GND / 1, 40, EPAD 41 | LED tùy chọn. EN RC 10 kΩ/1 µF + nút reset, brownout 2,98 V theo D35. VDD/GND theo hướng dẫn module. |
+| LED, EN và nguồn MCU | GPIO7 / 7, EN / 3, VDD / 2, GND / 1, 40, EPAD 41 | LED tùy chọn. D35 dùng EN RC 10 kΩ/1 µF + nút reset và brownout nội. ESP-IDF 6.1.1, `components/esp_hw_support/power_supply/port/esp32s3/Kconfig.power` dòng 33–34, ghi `ESP_BROWNOUT_DET_LVL_SEL_3` là 2,98 V. Firmware bật `CONFIG_ESP_BROWNOUT_DET=y` và chọn mức 3. Ngưỡng silicon trên mẫu `PENDING_HARDWARE` (T01). VDD/GND theo hướng dẫn module. [sdkconfig.defaults](../../firmware/capture_i2s/sdkconfig.defaults#L6-L8) |
 
 ## Dây, trình tự lắp và điểm đo
 

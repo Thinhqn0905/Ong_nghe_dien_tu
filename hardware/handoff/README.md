@@ -25,7 +25,7 @@
 | 14_OPEN_ISSUES.md | [14_OPEN_ISSUES.md](14_OPEN_ISSUES.md), [dẫn đường tên V1](open_questions.md), [vấn đề V1](../HANDOFF_V1.md) | Owner theo từng mục |
 | 15_release_checklist.md | [15_release_checklist.md](15_release_checklist.md), [checklist review](../REVIEW_CHECKLIST.md) | Coordinator / kỹ sư |
 
-Analog A1 **CONDITIONAL** theo D-V2-08/09/10. Schematic KiCad ở **PENDING_SCH**. Mic và carrier ở **PENDING_PROCUREMENT / BLOCKING_ANALOG_BENCH**. Nguồn pin analog, xác nhận capture trên mẫu và G0–G4 còn mở. [Hồ sơ điền analog](../../reports/handoff/v2_w5-handoff-fill.md) · [Điểm mở và người phụ trách](14_OPEN_ISSUES.md)
+Analog A1 **CONDITIONAL** theo D-V2-08/09/10. Schematic cartridge A1 đã merge với ERC 0 và 17 net đối chiếu. Schematic main V2 đang làm (F04). Mic và carrier ở **PENDING_PROCUREMENT / BLOCKING_ANALOG_BENCH**. Nguồn pin analog, xác nhận capture trên mẫu và G0–G4 còn mở. [Schematic A1](../schematic/analog_v2/) · [Điểm mở và người phụ trách](14_OPEN_ISSUES.md)
 
 ## HISTORY
 

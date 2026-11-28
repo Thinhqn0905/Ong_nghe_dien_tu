@@ -11,6 +11,7 @@ import runpy
 import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 from check_wave3_docs_links import FENCE, LINK
 
@@ -21,6 +22,9 @@ REPORTS = [
     ROOT / "reports/handoff/v2_w5-handoff.md",
     ROOT / "reports/handoff/v2_w5-handoff-fill.md",
 ]
+BREADBOARD = ROOT / "hardware/breadboard"
+IDF_POWER = Path("E:/Espressif/esp-idf-v6.1.1/components/esp_hw_support/power_supply/port/esp32s3/Kconfig.power")
+OBSOLETE_CONNECTOR = re.compile(r"dây chuyển|khác J_CART|PENDING_SCH|ong_nghe_wt", re.IGNORECASE)
 RUNS = Path("E:/PROJECTS/ong_nghe_dien_tu/runs")
 HISTORY = {"max809t_model_params.md", "reset_alt_model_params.md", "reset_alt_selection.md"}
 STALE = re.compile(
@@ -51,7 +55,7 @@ def audit():
     inputs = documents + sorted(PACKAGE.glob("*.csv"))
     issues = []
     links = 0
-    for path in documents:
+    for path in documents + sorted(BREADBOARD.glob("*.md")):
         source = path.read_text(encoding="utf-8-sig")
         for number, href in relative_links(source):
             target = (path.parent / href).resolve()
@@ -61,7 +65,7 @@ def audit():
         if path.name in HISTORY:
             if not source.startswith("# HISTORY"):
                 issues.append(f"{path.name}: thiếu nhãn HISTORY")
-        elif path not in REPORTS:
+        elif path.parent == PACKAGE:
             header = source.splitlines()[2]
             if not all(field in header for field in ("Phiên bản", "Owner", "Đầu vào", "Điểm mở", "Ngày")):
                 issues.append(f"{path.name}: thiếu metadata")
@@ -134,7 +138,7 @@ def audit():
         ("09_power_budget.md", "18,786 mVpp"),
         ("09_power_budget.md", "4,05 V"),
         ("09_power_budget.md", "4,25 V"),
-        ("reference_circuits.md", "**Analog · PENDING_SCH.**"),
+        ("reference_circuits.md", "**Cartridge A1 · CONDITIONAL.**"),
         ("15_release_checklist.md", "**Trạng thái hiện tại HANDOFF_DRAFT.**"),
     ):
         if phrase not in (PACKAGE / name).read_text(encoding="utf-8"):
@@ -156,8 +160,14 @@ def audit():
     if round(c07_result["static_over"], 1) != 110.4 or round(c07_result["bound"], 1) != 117.1:
         issues.append("C07: ngân sách tại VIN 4,0 V / 30 ms lệch D36")
 
+    breadboard_docs = sorted(BREADBOARD.glob("*.md"))
+    inputs.extend(breadboard_docs)
+    for path in inputs:
+        if path.parent in {PACKAGE, BREADBOARD} and OBSOLETE_CONNECTOR.search(path.read_text(encoding="utf-8-sig")):
+            issues.append(f"{path.name}: hướng dẫn dây hoặc trạng thái schematic cũ")
+
     return inputs, {
-        "documents": len(documents),
+        "documents": len(documents) + len(breadboard_docs),
         "relative_links": links,
         "bom_rows": len(combined),
         "analog_passives": analog_counts,
@@ -166,15 +176,82 @@ def audit():
     }
 
 
+def audit_doc_fixes(inputs, results):
+    icd = PACKAGE / "08_pin_map_icd.md"
+    wiring = BREADBOARD / "wiring.md"
+    reference = ROOT / "docs/v2/afe/reference_netlist.md"
+    schematic = ROOT / "hardware/schematic/analog_v2"
+    netlist, verification = schematic / "analog_v2.net", schematic / "verification.json"
+    defaults = ROOT / "firmware/capture_i2s/sdkconfig.defaults"
+    handoff = ROOT / "reports/handoff/v2_w5-doc-fixes.md"
+    inputs.extend([reference, netlist, verification, defaults, IDF_POWER, handoff])
+
+    def pins(path, heading):
+        section = path.read_text(encoding="utf-8").partition(heading)[2].partition("\n## ")[0]
+        return re.findall(r"^\|\s*[1-8]\s*\|\s*`?(\w+)", section, re.M)
+
+    expected = "3V3_CART GND_PWR BCLK WS GND_IO DIN MCLK 5V_ANA".split()
+    nets = ElementTree.parse(netlist).findall("./nets/net")
+    connections = {(node.attrib["ref"], node.attrib["pin"]): net.attrib["name"].lstrip("/")
+                   for net in nets for node in net.findall("node")}
+    pins_j1 = [connections.get(("J1", str(n))) for n in range(1, 9)]
+    checks = {
+        "pinout": pins(icd, "## J_CART") == pins(wiring, "### J_CART")
+        == pins(reference, "## Giao diện J1") == expected
+        and pins_j1 == "3V3_CART GND BCLK WS GND ADC_DOUT MCLK 5V_ANA".split(),
+        "canh_bao": all(
+            all(token in path.read_text(encoding="utf-8") for token in
+                ("> **CẢNH BÁO CẤP ĐIỆN", "5 V chỉ ở chân 8", "Chân 3 là BCLK", "continuity cả 8", "đo từng hốc"))
+            for path in (icd, wiring)
+        ),
+        "cuc_tu_bypass": all(
+            connections.get((ref, "1")) == rail and connections.get((ref, "2")) == "GND"
+            for ref, rail in (("C10", "5V_ANA"), ("C12", "3V3_CART"), ("C14", "ADC_VREF"))
+        ),
+        "brownout": bool(re.search(r'config ESP_BROWNOUT_DET_LVL_SEL_3\s+bool "2\.98V"',
+                                   IDF_POWER.read_text(encoding="utf-8")))
+        and {"CONFIG_ESP_BROWNOUT_DET=y", "CONFIG_ESP_BROWNOUT_DET_LVL_SEL_3=y"}
+        <= set(defaults.read_text(encoding="utf-8").splitlines()),
+    }
+    with (PACKAGE / "07_bom.csv").open(encoding="utf-8", newline="") as handle:
+        bom = {row["id"]: row for row in csv.DictReader(handle)}
+    checks["bom_tu"] = all(token in bom["ANA_C2"]["notes"] for token in
+                           ("2,2 µF", "X7R/C0G", "không phân cực", "≥10 V", "≥1,1 µF", "DC bias")) and all(
+        token in bom["ANA_C10"]["notes"] for token in ("10 µF", "điện phân hoặc tantalum", "≥10 V", "cực âm về GND")
+    ) and bom["ANA_C6"]["package"] == "0603" and "10 nF C0G" in bom["ANA_C6"]["notes"]
+    for suffix, ids in {
+        "han_truc_tiep": ("J_CART", "J_CART_HOUSING", "J_CART_TERM_A"),
+        "them_dau_a1": ("J_CART_A1", "J_CART_A1_HOUSING", "J_CART_A1_TERM"),
+    }.items():
+        checks[suffix] = [(bom[key]["mpn"], bom[key]["qty_per_set"]) for key in ids] == [
+            ("B8B-XH-A(LF)(SN)", "1"), ("XHP-8", "1"), ("SXH-001T-P0.6", "8"),
+        ]
+    metrics = {row["metric"]: row["value"] for row in json.loads(verification.read_text(encoding="utf-8"))["metrics"]}
+    checks["a1_erc_va_netlist"] = [metrics[key] for key in ("erc_errors", "erc_warnings", "nets")] == ["0", "0", "17"] and sum(
+        not net.attrib["name"].startswith("unconnected-") for net in nets
+    ) == 17
+
+    for number, href in relative_links(handoff.read_text(encoding="utf-8")):
+        target = (handoff.parent / href).resolve()
+        results["relative_links"] += 1
+        if not target.is_relative_to(ROOT) or not target.exists():
+            results["issues"].append(f"{handoff.name}:{number}: đích thiếu hoặc ngoài repo: {href}")
+    results["documents"] += 1
+    results["doc_fixes"] = checks
+    results["issues"].extend(key for key, ok in checks.items() if not ok)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=("initial", "replay", "fill", "fill_replay"))
+    parser.add_argument("case", choices=("initial", "replay", "fill", "fill_replay", "doc_fixes", "doc_fixes_replay"))
     args = parser.parse_args()
     started = datetime.now(timezone.utc)
     run = RUNS / f"{started:%Y%m%dT%H%M%SZ}_W5_HANDOFF_{args.case}"
     run.mkdir()
 
     inputs, results = audit()
+    if args.case.startswith("doc_fixes"):
+        audit_doc_fixes(inputs, results)
     checks = run / "checks.json"
     checks.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     manifest = {
