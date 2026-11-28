@@ -1,0 +1,20 @@
+* SIM02 Rev.B: same stimulus drives RC-only and open-drain supervisor.
+.param RVAL=10k CVAL=1n CRC=1u VT=3.08 HYS=0.012 TD=0.2 TP=50u STOP=0.5 STEP=20u
+.include tlv803e_behavioral.lib
+Vdd vdd 0 @SUPPLY@
+Rrc vdd rc {RVAL}
+Crc rc 0 {CRC}
+Rpu vdd en {RVAL}
+Cen en 0 {CVAL}
+Cbypass vdd 0 100n
+Xsup vdd en ready TLV803E_APPROX VT={VT} HYS={HYS} TD={TD} TP={TP}
+Vbutton button 0 @BUTTON@
+Smanual en 0 button 0 BUTTON
+Srcmanual rc 0 button 0 BUTTON
+.model BUTTON SW(Ron=10 Roff=1e12 Vt=0.5 Vh=0)
+.tran 0 {STOP} 0 {STEP}
+.options plotwinsize=0
+.save V(vdd) V(en) V(rc) V(button) V(ready) I(Rpu)
+.meas tran en_max MAX V(en)
+.meas tran en_min MIN V(en)
+.end

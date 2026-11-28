@@ -1,0 +1,19 @@
+* SIM02: nominal standalone; runner replaces parameters for each corner
+.param RVAL=10k CVAL=1u TRAMP=1u
+Vdd vdd 0 PWL(0 0 {TRAMP} 3.3)
+R1 vdd en {RVAL}
+C1 en 0 {CVAL}
+Vreset ctl 0 PWL(0 0 120m 0 120.001m 1 125m 1 125.001m 0)
+Sreset en 0 ctl 0 RESET
+.model RESET SW(Ron=10 Roff=1e12 Vt=0.5 Vh=0)
+.tran 0 200m 0 10u
+.options plotwinsize=0
+.save V(vdd) V(en) V(ctl)
+.meas tran t_low WHEN V(en)=0.825 RISE=1
+.meas tran t_high WHEN V(en)=2.475 RISE=1
+.meas tran rail_2v8 WHEN V(vdd)=2.8 RISE=1
+.meas tran reset_fall WHEN V(en)=0.825 FALL=1
+.meas tran reset_rise WHEN V(en)=0.825 RISE=2
+.meas tran reset_release WHEN V(en)=2.475 RISE=2
+.meas tran reset_min MIN V(en) FROM 121m TO 124m
+.end

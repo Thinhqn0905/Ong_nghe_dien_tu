@@ -1,0 +1,73 @@
+{
+  "run_id": "20261128T121758Z_DSP01_fig5digitize",
+  "document": "DS-INMP441-00 Rev.1.1",
+  "source": {
+    "pdf": "references/datasheets/INMP441.pdf",
+    "sha256": "ddcc8ac55f9ff15e93760b5d01814bccbef0cebbb3857e0fb3954b2b4973d150",
+    "registry_id": "R05",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260302/0362EE0C534AF925A98E012804182F4D.pdf",
+    "pdf_page": 9,
+    "printed_page": 9,
+    "figure": 5,
+    "evidence_level": "SOURCE_REPORTED"
+  },
+  "evidence_level": "DERIVED",
+  "method": "Tách hai path vector PDF khỏi lưới, lấy tâm nét line/Bézier, lấy mẫu theo log10(Hz) và các mốc DSP01 trong nét.",
+  "axes": {
+    "coordinates": "PDF point, gốc trên trái",
+    "x_scale": "log10(Hz)",
+    "x_ticks_hz_pdf_pt": {
+      "100": 404.9186701491,
+      "1000": 459.2214194491,
+      "10000": 513.52419355859
+    },
+    "x_pdf_pt_per_decade": 54.30276170474511,
+    "x_pdf_pt_offset": 296.31314260469446,
+    "held_out_minor_tick_count": 24,
+    "max_minor_tick_error_percent": 0.8150877759825814,
+    "left_border_label_hz": 10,
+    "left_border_hz_if_calibration_extended": 10.767345972302959,
+    "y_scale": "dB tuyến tính",
+    "y_ticks_db_pdf_pt": {
+      "10": 117.31114188280003,
+      "-20": 260.55604218280007
+    },
+    "y_pdf_pt_per_db": -4.774830010000005,
+    "y_pdf_pt_offset": 165.0594419828,
+    "max_held_out_db_tick_error_db": 1.0471204204795521e-05
+  },
+  "normalization": "Giữ nguyên mốc dB trang 9. Hãng không ghi tần số chuẩn hóa; plateau gần 0 dB.",
+  "measurement_conditions": "Trang 9 không nêu Fs, SPL, gá đo, số mẫu hoặc dung sai của Fig. 5.",
+  "read_uncertainty": {
+    "gain_db": 0.2,
+    "frequency_percent": 4.2,
+    "basis": "Ước lượng bảo thủ từ nửa nét biểu diễn (~0,62 pt), nửa pixel render (0,125 pt) và độ lệch tick kiểm tra. Sai số Hz và dB chủ yếu theo từng trục."
+  },
+  "vector_frequency_range_hz": [
+    20.079649313958978,
+    17688.96132165775
+  ],
+  "coverage_hz": [
+    20.08,
+    17688.961
+  ],
+  "point_count": 253,
+  "csv_sha256": "cb3ee08e4c62cd600d1b0ddcb7bee41a504ee280fbb312522be2cb41db3f42b6",
+  "checks": {
+    "min_raster_centerline_hit_fraction": 0.99,
+    "raster_centerline_hit_fraction": 1.0,
+    "visual_landmark_expected_db": {
+      "30": -7.5,
+      "100": -1.2,
+      "1000": 0.0,
+      "10000": -1.4
+    },
+    "visual_landmark_tolerance_db": 0.5,
+    "visual_landmark_actual_db": {
+      "30": -7.1149853503064575,
+      "100": -1.1527780646748491,
+      "1000": -0.09613623718841403,
+      "10000": -1.4049047569776592
+    }
+  }
+}

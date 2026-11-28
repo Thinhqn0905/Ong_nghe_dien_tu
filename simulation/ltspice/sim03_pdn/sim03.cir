@@ -1,0 +1,23 @@
+* SIM03: assumed R/L/ESR/ESL, not a PCB extraction
+.param HAS=1
+Vsource src 0 0
+Rpath src n1 0.1
+Lpath n1 pdn 100n Rser=0
+Iac 0 pdn AC 1
+L100 pdn n100 0.5n Rser=0
+R100 n100 c100 0.02
+C100 c100 0 {100n*HAS+1e-30}
+L47 pdn n47 1n Rser=0
+R47 n47 c47 0.03
+C47 c47 0 {4.7u*HAS+1e-30}
+L10 pdn n10 1n Rser=0
+R10 n10 c10 0.03
+C10 c10 0 {10u*HAS+1e-30}
+L22 pdn n22 2n Rser=0
+R22 n22 c22 0.04
+C22 c22 0 {22u*HAS+1e-30}
+.ac dec 100 10 100Meg
+.save V(pdn)
+.meas ac z_peak MAX mag(V(pdn))
+.meas ac z_1k FIND mag(V(pdn)) AT=1k
+.end

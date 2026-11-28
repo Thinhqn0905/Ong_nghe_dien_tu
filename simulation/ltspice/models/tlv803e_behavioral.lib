@@ -1,0 +1,17 @@
+* TLV803EA30DBZR, SLVSES2J pp8-9,17-19; engineering model, NOT a TI model.
+* shortcut: rectangular qualification replaces overdrive-dependent curves; verify glitches on PCB.
+.subckt TLV803E_APPROX vdd reset ready params: VT=3.08 HYS=0.012 TD=0.2 TP=50u
+Vone one 0 1
+Sgood good one vdd 0 SCHMITT
+Rgood good 0 1k
+.model SCHMITT SW(Ron=1m Roff=1e12 Vt={VT*(1+HYS/2)} Vh={VT*HYS/2})
+Bgoodtime goodtime 0 V=idt(1,0,V(good)<0.5)
+Bbadtime badtime 0 V=idt(1,0,V(good)>0.5)
+Blatch ctl 0 V=if(V(vdd)<1.7,0,if(V(badtime)>TP,0,if(V(goodtime)>TD,1,0.5)))
+Sready ready one ctl 0 LATCH
+Rready ready 0 1k
+.model LATCH SW(Ron=1m Roff=1e12 Vt=0.5 Vh=0.25)
+* Below 0.7 V output is undefined: choose high impedance, never claim a valid EN.
+Breset reset 0 I=if(V(vdd)<0.7,0,if(V(ready)>0.5,350n,limit(V(reset)/600,0,if(V(vdd)>=3,2m,500u))))
+Iq vdd 0 1u
+.ends TLV803E_APPROX
