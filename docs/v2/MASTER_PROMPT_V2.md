@@ -4,6 +4,7 @@
 > - Bảo vệ đầu vào Q1 AO3401A, ESD U5 USBLC6-2SC6 (D33); J4 không 3V3, footprint toàn bộ (D34).
 > - Adapter cơ khí V1 FreeCAD đã có; V2 mở rộng thành base + hai cartridge. Barb Ø5 mm là **DESIGN_ASSUMPTION**: PDF FT-801 tr. 1 ghi 5 mm cho ống đồng gọng tai (耳金具) và ID 4 mm cho ống PVC Y; OD ống PVC và kích thước shaft không có trong tài liệu, phải đo ở G0.
 > - Mục §10.2 bên dưới (VBAT 120/47 kΩ, chờ 20 ms, dừng 3,9 V) là văn bản gốc đã **superseded** bởi D31/D32/D36; MCLK PCM1808 chốt **GPIO8** (D-V2-09).
+> - Seed MCP6002 ở bảng §5.1 đã lỗi (404); trạng thái hiện hành là `PENDING_PROCUREMENT` theo `docs/v2/sourcing/sourcing_v2.csv`.
 
 # MASTER PROMPT — ỐNG NGHE ĐIỆN TỬ V2
 ## Dual-path: INMP441 (digital) + ICS-40730 (analog)

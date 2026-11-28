@@ -18,8 +18,7 @@
     "path": "datasheets/AN-1165_Rev1.0.pdf",
     "revision": "AN-1165 / 1.0",
     "urls": [
-      "https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-03/AN-1165%20%E2%80%93%20Op%20Amps%20for%20MEMS%20Microphone%20Preamp%20Circuits.pdf?VersionId=kIrX2XKkBnGl5CFvqF5u5npSKUgx.U_x",
-      "https://invensense.tdk.com/wp-content/uploads/2015/02/Op-Amps-for-MEMS-Microphone-Preamp-Circuits.pdf"
+      "https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-03/AN-1165%20%E2%80%93%20Op%20Amps%20for%20MEMS%20Microphone%20Preamp%20Circuits.pdf?VersionId=kIrX2XKkBnGl5CFvqF5u5npSKUgx.U_x"
     ],
     "attempts": [],
     "status": "SOURCE_REPORTED",
@@ -27,7 +26,11 @@
     "pages": 9,
     "absolute_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\AN-1165_Rev1.0.pdf",
     "accessed_utc": "2026-11-28",
-    "reuse_audit": "20261128T171532Z_V2-W1A_source_audit"
+    "reuse_audit": "20261128T171532Z_V2-W1A_source_audit",
+    "legacy_urls": [
+      "https://invensense.tdk.com/wp-content/uploads/2015/02/Op-Amps-for-MEMS-Microphone-Preamp-Circuits.pdf"
+    ],
+    "note": "URL invensense legacy giữ làm lịch sử (audit F10); bản đã pin là Rev. 1.0 với SHA256 trên."
   },
   {
     "path": "datasheets/PCM1808_SLES177B.pdf",
