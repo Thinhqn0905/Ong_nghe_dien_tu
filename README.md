@@ -19,13 +19,13 @@ flowchart LR
     ldo --> rail["Rail 3V3"]
     rail --> mic
     rail --> mcu
-    rail --> supervisor["Supervisor TL431 + LM393"]
-    supervisor -->|"EN · active-low reset"| mcu
+    rail --> rc["RC EN 10k/1µF + nút RESET"]
+    rc -->|"EN · brownout nội 2,98 V"| mcu
     mcu -.-> ble["BLE GATT · phase cuối"]
     ble -.-> app["Ứng dụng di động · phase cuối"]
 ```
 
-Sơ đồ thể hiện kiến trúc mục tiêu D15/D25/D28/D30/D32. AP2112 còn `CONDITIONAL` theo nhiệt và tải. Schematic đã có supervisor TL431 + LM393 và cầu chia 160k/51k, giá trị còn `PROVISIONAL` chờ SIM02 Rev.D và đo T01. Bàn giao phần cứng ở branch `hardware`. [Phần cứng V1](hardware/README.md)
+Sơ đồ thể hiện kiến trúc mục tiêu D15/D25/D28/D32–D35. AP2112 còn `CONDITIONAL` theo nhiệt và tải. Reset dùng RC 10k/1 µF theo Espressif + brownout nội ESP32-S3 2,98 V (D35); Q1 chống lắp ngược pin, U5 ESD USB (D33). Giá trị còn `PROVISIONAL` chờ đo T01. Bàn giao phần cứng ở branch `hardware`. [Phần cứng V1](hardware/README.md)
 
 ## Trạng thái Phase 1
 

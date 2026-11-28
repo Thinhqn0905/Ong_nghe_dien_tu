@@ -20,7 +20,7 @@ WORKTREE = HERE.parents[2]
 KICAD = Path("C:/Users/ADMIN/AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe")
 MAIN_REPO = Path("E:/PROJECTS/ong_nghe_dien_tu")
 DATASHEETS = ("AP2112.pdf", "ESP32-S3-WROOM-1.pdf", "INMP441.pdf", "GCT_USB4105.pdf",
-              "TL431_TI.pdf", "LM393_TI.pdf", "BAT54S_Diodes.pdf")
+              "AO3401A.pdf")
 DPI = 150
 
 
@@ -137,6 +137,6 @@ if __name__ == "__main__":
     parser.add_argument("--kicad", type=Path, default=KICAD)
     parser.add_argument("--main-repo", type=Path, default=MAIN_REPO)
     parser.add_argument("--repeat-of", type=Path)
-    parser.add_argument("--case", choices=("supervisor", "divider"), default="supervisor")
+    parser.add_argument("--case", choices=("supervisor", "divider", "rc_reset"), default="rc_reset")
     options = parser.parse_args()
     run(options.kicad.resolve(), options.main_repo.resolve(), options.repeat_of, options.case)

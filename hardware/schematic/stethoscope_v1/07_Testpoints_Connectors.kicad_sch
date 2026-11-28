@@ -154,6 +154,6 @@
 (wire (pts (xy 238.7600 173.9900) (xy 222.2500 173.9900)) (stroke (width 0) (type default)) (uuid "8169e12f-976c-5fb5-b1e8-fcc9201b81ea"))
 (hierarchical_label "I2S_SD" (shape input) (at 222.2500 173.9900 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e566b26d-c82b-513a-87f9-f0abc7d3293b"))
 (polyline (pts (xy 44.4500 200.6600) (xy 360.6800 200.6600) (xy 360.6800 228.6000) (xy 44.4500 228.6000) (xy 44.4500 200.6600)) (stroke (width 0.254) (type default)) (fill (type none)) (uuid "24da109a-298a-5d96-aa19-2abab1fec7f9"))
-(text "Test points T01–T03 | Nguồn theo AP2112 DS tr. 2, I²S theo INMP441 hình 7\nTP_VBAT tại VIN sau SW1. TP_BCLK/WS/SD tại phía breakout. Dùng TP_GND làm tham chiếu.\nSheet 02_Reset_Supervisor: TP8 K, TP9 VREF, TP10 S, TP11 GOOD, TP12 TD. Dùng probe trở kháng cao.\nPROVISIONAL: footprint, khoảng trống cho đầu probe và vị trí gần tải trên PCB." (at 49.5300 205.7400 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "0fa50a5f-7cea-5f7d-b64c-ce9bd72716f5"))
+(text "Test points T01–T03 | Nguồn theo AP2112 DS tr. 2, I²S theo INMP441 hình 7\nTP_VBAT tại VIN sau SW1. TP_BCLK/WS/SD tại phía breakout. Dùng TP_GND làm tham chiếu.\nTP_EN đo thời điểm EN nhả so với 3V3 khi cấp nguồn (T01).\nPROVISIONAL: footprint, khoảng trống cho đầu probe và vị trí gần tải trên PCB." (at 49.5300 205.7400 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "0fa50a5f-7cea-5f7d-b64c-ce9bd72716f5"))
   (embedded_fonts no)
 )

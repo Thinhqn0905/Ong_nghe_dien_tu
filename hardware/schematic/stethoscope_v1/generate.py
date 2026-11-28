@@ -83,8 +83,7 @@ GRID = 1.27
 PINS = STANDARD_PINS
 LIBS: dict[str, str] = {}
 STANDARD = {
-    "Device": ("R", "C", "R_Potentiometer_Trim"),
-    "Diode": ("BAT54S",),
+    "Device": ("R", "C"),
     "Switch": ("SW_Push",),
     "Connector": ("TestPoint",),
     "RF_Module": ("ESP32-S3-WROOM-1",),
@@ -94,19 +93,14 @@ AP = "https://www.diodes.com/datasheet/download/AP2112.pdf"
 ESP = "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf"
 MIC = "https://hshop.vn/cam-bien-am-thanh-inmp441-i2s-omnidirectional-microphone"
 USB = "https://gct.co/connector/usb4105"
-TL431 = "https://www.ti.com/lit/ds/symlink/tl431.pdf"
-LM393 = "https://www.ti.com/lit/ds/symlink/lm393.pdf"
-BAT54S = "https://www.diodes.com/datasheet/download/BAT54S.pdf"
 AO3401A = "https://www.aosmd.com/res/datasheets/AO3401A.pdf"
 USBLC6 = "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
-SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 
 
 DEFAULT_FP = {
     "Device:R": "Resistor_SMD:R_0603_1608Metric",
     "Connector:TestPoint": "TestPoint:TestPoint_Pad_D1.5mm",
     "Switch:SW_Push": "Button_Switch_THT:SW_PUSH_6mm",
-    "Device:R_Potentiometer_Trim": "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical",
     "Stetho:Battery": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
     "Stetho:Selector_BBM": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
     "Stetho:Breakout_6": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
@@ -116,7 +110,7 @@ DEFAULT_FP = {
 }
 # shortcut: SW1 is a panel toggle (MTS-103) wired to 3 pads; replace pads with the real switch footprint if PCB-mounted
 DEFAULT_MPN = {"J1": "B2B-XH-A", "SW1": "MTS-103 (ON-OFF-ON)", "J3": "USB4105-GF-A",
-               "SW2": "TS-6x6", "SW3": "TS-6x6", "RV1": "3296W-1-502"}
+               "SW2": "TS-6x6", "SW3": "TS-6x6"}
 
 
 def default_footprint(lib, ref, value):
@@ -176,15 +170,6 @@ def load_libraries():
            [(1, "VIN", -4, "power_in"), (2, "GND", 4, "power_in"), (3, "EN", 10, "input")],
            [(5, "VOUT", -4, "power_out"), (4, "NC", 8, "no_connect")],
            width=12, height=14)
-    custom("TL431ACDR", [(1, "K", -12, "passive"), (8, "REF", -5, "input")],
-           [(pin, "A", row, "passive") for pin, row in [(2, -14), (3, -8), (6, -2), (7, 4)]]
-           + [(4, "NC", 12, "no_connect"), (5, "NC", 17, "no_connect")], width=11, height=21)
-    custom("LM393DR",
-           [(3, "A IN+", -13, "input"), (2, "A IN−", -7, "input"),
-            (5, "B IN+", 7, "input"), (6, "B IN−", 13, "input")],
-           [(8, "VCC", -23, "power_in"), (1, "A OUT", -10, "open_collector"),
-            (7, "B OUT", 10, "open_collector"), (4, "GND", 23, "power_in")],
-           width=15, height=26)
     # AO3401A SOT-23: G=1 S=2 D=3 (AOS datasheet Rev 3.1 p.1); project symbol since KiCad's extends TP0610T
     custom("AO3401A", [(3, "D", 0, "passive"), (1, "G", 6, "input")],
            [(2, "S", 0, "passive")], width=5, height=9)
@@ -425,132 +410,32 @@ def power_input(s):
 
 
 def reset(s):
-    s.note("Chuẩn áp shunt", 15, 30)
-    s.note("Ngưỡng và hysteresis", 112, 30)
-    s.note("Timer và ngõ EN", 221, 30)
+    # D35: Espressif default RC on EN (10 kOhm / 1 uF) + ESP32-S3 hardware brownout (firmware, level 2.98 V)
+    s.note("Reset EN: RC 10 kΩ / 1 µF + brownout nội ESP32-S3 (D35)", 40, 45)
+    pull = resistance(s, "R14", "10k 1%", 120, 80)
+    c_en = cap(s, "C6", "1µF", 150, 100)
+    button = s.symbol("Switch:SW_Push", "SW2", "RESET", 190, 90)
+    s.supply("3V3_SYS", (120, 70))
+    s.wire((120, 70), pull[1])
+    s.port("3V3_SYS", (120, 70), (100, 70), left=True)
+    s.junction((120, 70))
+    s.wire(pull[2], (120, 90), (150, 90), button[1])
+    s.port("EN", (120, 90), (100, 90), left=True)
+    s.junction((120, 90))
+    s.wire((150, 90), c_en[1])
+    s.junction((150, 90))
+    ground(s, c_en[2], (150, 112))
+    ground(s, button[2], (205, 90), (205, 112))
+    s.wire((150, 112), (205, 112))
+    s.port("GND", (205, 112), (225, 112))
+    s.junction((150, 112))
+    s.junction((205, 112))
 
-    ref = s.symbol("Stetho:TL431ACDR", "U3", "TL431ACDR", 49, 82,
-                   fields=((0,-28),(0,-25)), mpn="TL431ACDR", datasheet=TL431, footprint=SOIC8)
-    bias = resistance(s, "R15", "220R 1%", 22, 51, note="Rbias")
-    s.port("3V3_SYS", bias[1], (22,44), (20,44), left=True)
-    s.wire(bias[2], (22,70), ref[1])
-    s.wire((22,70), (22,77), ref[8])
-    s.junction((22,70))
-    s.wire(probe(s, "TP8", "TP_K", 14, 66), (14,77), (22,77))
-    s.junction((22,77))
-    s.label("K", (24,77))
-
-    anodes = [(75, ref[pin][1]) for pin in (2, 3, 6, 7)]
-    for pin, tap in zip((2, 3, 6, 7), anodes):
-        s.wire(ref[pin], tap)
-    s.wire(*anodes)
-    s.port("GND", anodes[-1], (89,86))
-    ground(s, anodes[-1], (75,96))
-    for tap in anodes[1:]:
-        s.junction(tap)
-    s.nc(ref[4])
-    s.nc(ref[5])
-
-    ra1 = resistance(s, "R16", "1k 1%", 34, 117, angle=90, note="RA, phần 1")
-    ra2 = resistance(s, "R17", "1k 1%", 60, 117, angle=90, note="RA, phần 2")
-    rb = resistance(s, "R18", "1k 1%", 79, 137, note="RB")
-    s.wire((20,117), ra1[1])
-    s.label("K", (20,117))
-    s.wire(ra1[2], ra2[1])
-    s.label("RA_MID", (40,117))
-    s.wire(ra2[2], (79,117), (94,117), probe(s, "TP9", "TP_VREF", 94, 105))
-    s.wire((79,117), rb[1])
-    s.label("VREF", (80,117))
-    s.junction((79,117))
-    ground(s, rb[2], (79,148))
-
-    rt = resistance(s, "R19", "7.5k 1%", 121, 59, note="RT cố định")
-    trim = s.symbol("Device:R_Potentiometer_Trim", "RV1", "5k", 121, 74,
-                    fields=((-8,-2),(-8,1)), note="RT: wiper 2 nối đầu 3")
-    rbot = resistance(s, "R20", "3.30k 1%", 121, 119, note="Rbot")
-    rh = resistance(s, "R22", "1.00M 1%", 165, 45, angle=90, note="Rh")
-    s.supply("3V3_SYS", (121,52))
-    s.wire((121,52), rt[1])
-    s.wire(rt[2], (121,66), trim[1])
-    s.label("RT_TRIM", (121,66))
-    s.wire(trim[2], (131,74), (131,78))
-    s.wire(trim[3], (121,78), (131,78))
-    s.wire((121,78), (121,103), rbot[1])
-    ground(s, rbot[2], (121,131))
-    s.wire(probe(s, "TP10", "TP_S", 130, 96), (130,103), (121,103))
-    s.label("S", (122,103))
-    s.junction((121,78))
-    s.junction((121,103))
-    s.junction((131,78))
-    s.wire((147,45), rh[1])
-    s.label("GOOD", (147,45))
-    s.wire(rh[2], (179,45))
-    s.label("S", (179,45), left=True)
-
-    comp = s.symbol("Stetho:LM393DR", "U4", "LM393DR", 169, 91,
-                    fields=((0,-34),(0,-31)), mpn="LM393DR", datasheet=LM393, footprint=SOIC8)
-    s.wire((131,78), comp[3])
-    for pin, net, x in [(2, "VREF", 138), (5, "TD", 138), (6, "VREF", 138)]:
-        point = (x, comp[pin][1])
-        s.wire(point, comp[pin])
-        s.label(net, point)
-    for pin, net in [(1, "GOOD"), (7, "EN")]:
-        point = (202, comp[pin][1])
-        s.wire(comp[pin], point)
-        s.label(net, point, left=True)
-    c5 = cap(s, "C5", "100nF", 204, 62)
-    s.wire(comp[8], (192,68), (192,53), (204,53), c5[1])
-    s.supply("3V3_SYS", (192,49))
-    s.wire((192,49), (192,53))
-    s.junction((192,53))
-    ground(s, c5[2], (204,71))
-    ground(s, comp[4], (194,114), (194,125))
-    s.note("C5 sát chân 8/4 của U4 trên PCB.", 148, 139, size=1.35)
-
-    rg = resistance(s, "R21", "4.70k 1%", 222, 87, note="Rg")
-    rtime = resistance(s, "R23", "47k 1%", 255, 100, angle=90)
-    rd = resistance(s, "R24", "1.2k 1%", 270, 117, angle=270, note="Xả TD")
-    ctime = cap(s, "C12", "1µF", 288, 126)
-    diode = s.symbol("Diode:BAT54S", "D1", "BAT54S", 248, 117, angle=180,
-                     fields=((0,4),(0,7)), mpn="BAT54S-7-F", datasheet=BAT54S,
-                     footprint="Package_TO_SOT_SMD:SOT-23")
-    s.supply("3V3_SYS", (222,78))
-    s.wire((222,78), rg[1])
-    s.wire(rg[2], (222,100), (240,100), rtime[1])
-    s.wire(probe(s, "TP11", "TP_GOOD", 240, 91), (240,100))
-    s.label("GOOD", (223,100))
-    s.junction((222,100))
-    s.junction((240,100))
-    s.wire((222,100), (222,111), (248,111), diode[3])
-    s.wire(diode[1], rd[2])
-    s.label("TD_DISCH", (255,117))
-    s.nc(diode[2])
-    s.wire(rtime[2], (288,100), (288,117), ctime[1])
-    s.wire(probe(s, "TP12", "TP_TD", 288, 91), (288,100))
-    s.label("TD", (275,100))
-    s.wire(rd[1], (288,117))
-    s.junction((288,100))
-    s.junction((288,117))
-    ground(s, ctime[2], (288,133))
-
-    pull = resistance(s, "R14", "10k 1%", 222, 141)
-    button = s.symbol("Switch:SW_Push", "SW2", "RESET", 292, 149)
-    c_en = s.symbol("Device:C", "C6", "1nF DNP", 267, 161,
-                    fields=((8,-1),(8,1)), dnp=True, note="C_EN, khảo sát timing T01")
-    s.supply("3V3_SYS", (222,134))
-    s.wire((222,134), pull[1])
-    s.wire(pull[2], (222,149), (244,149), (267,149), (278,149), button[1])
-    s.wire((267,149), c_en[1])
-    s.port("EN", (278,149), (278,140), (305,140))
-    for x in (267, 278):
-        s.junction((x,149))
-    ground(s, c_en[2], (267,170))
-    ground(s, button[2], (305,149), (305,170))
-
-    s.panel(15, 177, 290, 19, "PROVISIONAL | D30 · Giá trị chờ SIM02 Rev.D và T01. BAT54S dẫn xả TD về GOOD khi GOOD xuống thấp.\n"
-            "Chỉnh tại 25 °C: cấp 3,3 V, hạ rail chậm, chỉnh RV1 để GOOD rơi tại 3,045 V đo ở WROOM.\n"
-            "Tăng RV1 làm tăng ngưỡng rơi. Lặp quét xuống/lên, ghi Vrise, độ trễ TD–EN và mức EN thấp.\n"
-            "Nút RESET kéo trực tiếp EN xuống GND. Khi nhả nút, EN có thể lên ngay nếu U4B đã nhả.")
+    s.panel(35, 140, 250, 22, "Reset theo Espressif ESP32-S3 Schematic Checklist: R14 10 kΩ lên 3V3_SYS, C6 1 µF xuống GND.\n"
+            "D35: bỏ supervisor rời TL431 + LM393 (SIM02 Rev.D FAIL: EN nhả sớm khi nguồn thấp, không bắt sụt ngắn).\n"
+            "Firmware bật brownout detector nội ở mức 2,98 V (CONFIG_ESP_BROWNOUT_DET_LVL_SEL_3).\n"
+            "Rủi ro còn lại: nguồn tăng chậm (SIM02 RC-only FAIL ở ramp 50 ms). Đo ramp VIN/3V3 và EN ở T01.\n"
+            "Nút RESET kéo EN xuống GND; C6 giới hạn tốc độ, giữ nút ≥ 50 ms.")
 
 
 def mcu(s):
@@ -761,12 +646,12 @@ def testpoints(s):
         s.port(net, probe(s, f"TP{n}", value, x, y), (x,y+10), (x-13,y+10), left=True)
     s.panel(35, 158, 249, 22, "Test points T01–T03 | Nguồn theo AP2112 DS tr. 2, I²S theo INMP441 hình 7\n"
             "TP_VBAT tại VIN sau SW1. TP_BCLK/WS/SD tại phía breakout. Dùng TP_GND làm tham chiếu.\n"
-            "Sheet 02_Reset_Supervisor: TP8 K, TP9 VREF, TP10 S, TP11 GOOD, TP12 TD. Dùng probe trở kháng cao.\n"
+            "TP_EN đo thời điểm EN nhả so với 3V3 khi cấp nguồn (T01).\n"
             "PROVISIONAL: footprint, khoảng trống cho đầu probe và vị trí gần tải trên PCB.")
 
 
 TITLES = [
-    "01_Power_Input", "02_Reset_Supervisor", "03_ESP32_S3", "04_INMP441",
+    "01_Power_Input", "02_Reset_EN", "03_ESP32_S3", "04_INMP441",
     "05_USB_Programming", "06_Battery_Monitor", "07_Testpoints_Connectors"
 ]
 
@@ -807,12 +692,12 @@ def root_sheet(children):
 
     for x, y, content in [
         (29,53,"Chọn AA / USB\nLDO AP2112"),
-        (29,103,"Supervisor + EN\nNút RESET"),
+        (29,103,"RC EN 10k/1µF\nNút RESET"),
         (143,100,"ESP32-S3-WROOM\nI²S, USB, UART\nBOOT tay"),
         (263,47,"Mic I²S\nHS1271V"),
         (262,113,"USB Type-C\nNạp / bench"),
         (29,149,"Chia áp VIN\nADC1_CH0"),
-        (264,159,"TP1–TP7\nTP8–TP12: sheet 02"),
+        (264,159,"TP1–TP7\nVBAT, 3V3, EN, GND, I²S"),
     ]:
         top.note(content, x, y)
 
