@@ -136,11 +136,11 @@ def make_libraries() -> dict[str, str]:
         ('NC', 4, 17.78, -5.08, 180, 'no_connect'),
         ('VOUT', 5, 17.78, 5.08, 180, 'power_out'),
     ], 25.4, 20.32, 'Diodes AP2112 tr.2, pin SOT-23-5')
-    libs['Stetho:TLV803EA30DBZR'] = lib_symbol('Stetho:TLV803EA30DBZR', [
+    libs['Stetho:MAX809T'] = lib_symbol('Stetho:MAX809T', [
         ('GND', 1, -17.78, -5.08, 0, 'power_in'),
-        ('RESET_N', 2, 17.78, 0, 180, 'open_collector'),
-        ('VDD', 3, -17.78, 5.08, 0, 'power_in'),
-    ], 25.4, 20.32, 'TI SLVSES2J tr.4/26: DBZ pin 1 GND, 2 RESET, 3 VDD')
+        ('RESET_N', 2, 17.78, 0, 180, 'output'),
+        ('VCC', 3, -17.78, 5.08, 0, 'power_in'),
+    ], 25.4, 20.32, 'ADI 19-0344 Rev.11 tr.5: 1 GND, 2 RESET push-pull active-low, 3 VCC')
     libs['Stetho:INMP441'] = lib_symbol('Stetho:INMP441', [
         ('SCK', 1, -17.78, 15.24, 0, 'input'),
         ('SD', 2, 17.78, 15.24, 180, 'tri_state'),
@@ -185,8 +185,9 @@ class Sheet:
         self.count = 0
 
     def symbol(self, lib: str, ref: str, value: str, x: float, y: float,
-               nets: dict[int | str, str | None], *, mpn: str = '', datasheet: str = '',
-               footprint: str = '', note: str = '', dnp: bool = False) -> None:
+               nets: dict[int | str, str | None] | None, *, mpn: str = '', datasheet: str = '',
+               footprint: str = '', note: str = '', dnp: bool = False, angle: int = 0,
+               fields_dx: float = 0) -> None:
         x, y = round(x / 1.27) * 1.27, round(y / 1.27) * 1.27
         if mpn == 'PROVISIONAL' and not note:
             note = 'PROVISIONAL: gia tri/MPN/footprint can review'
@@ -199,15 +200,16 @@ class Sheet:
         prop_lines = []
         for j, (key, val) in enumerate(props):
             hide = '' if j < 2 else ' (hide yes)'
-            prop_lines.append(f'(property {q(key)} {q(val)} (at {x:g} {y-3.81-j*2.54:g} 0) '
+            prop_lines.append(f'(property {q(key)} {q(val)} (at {x+fields_dx:g} {y-3.81-j*2.54:g} {angle}) '
                               f'(effects (font (size 1.27 1.27)){hide}))')
-        self.items.append(f'''(symbol (lib_id {q(lib)}) (at {x:g} {y:g} 0) (unit 1)
+        self.items.append(f'''(symbol (lib_id {q(lib)}) (at {x:g} {y:g} {angle}) (unit 1)
           (in_bom {'no' if dnp or ref.startswith('#') else 'yes'})
           (on_board {'no' if ref.startswith('#') else 'yes'})
           (dnp {'yes' if dnp else 'no'}) (fields_autoplaced yes) (uuid {q(sid)})
           {' '.join(prop_lines)}
           (instances (project {q(PROJECT)} (path {q('/' + ROOT + '/' + self.uuid)} (reference {q(ref)}) (unit 1)))))''')
-        # Chân không dùng của WROOM được đánh dấu NC; net khác nối bằng global label.
+        if nets is None:
+            return  # Sheet đi dây trực tiếp.
         for p in PINS[lib]:
             pname, pnum, px, py, _, _ = p
             ax, ay = x + px, y - py
@@ -218,6 +220,22 @@ class Sheet:
                 self.items.append(f'''(global_label {q(net)} (shape bidirectional) (at {ax:g} {ay:g} 0)
                    (effects (font (size 1 1)) (justify left))
                    (uuid {q(uid(f'{self.name}/{ref}/{pnum}/net'))}))''')
+
+    def wire(self, *points: tuple[float, float]) -> None:
+        for (x1, y1), (x2, y2) in zip(points, points[1:]):
+            coords = f'{x1:g} {y1:g}/{x2:g} {y2:g}'
+            self.items.append(f'(wire (pts (xy {x1:g} {y1:g}) (xy {x2:g} {y2:g})) '
+                              f'(stroke (width 0) (type default)) (uuid {q(uid(self.name + coords))}))')
+
+    def junction(self, x: float, y: float) -> None:
+        self.items.append(f'(junction (at {x:g} {y:g}) (diameter 0) (color 0 0 0 0) '
+                          f'(uuid {q(uid(f"{self.name}/junction/{x:g}/{y:g}"))}))')
+
+    def global_label(self, net: str, x: float, y: float, *, left: bool = False) -> None:
+        angle, justify = (180, 'right') if left else (0, 'left')
+        self.items.append(f'(global_label {q(net)} (shape bidirectional) (at {x:g} {y:g} {angle}) '
+                          f'(effects (font (size 1 1)) (justify {justify})) '
+                          f'(uuid {q(uid(f"{self.name}/{net}/{x:g}/{y:g}"))}))')
 
     def text(self, content: str, x: float, y: float):
         self.items.append(f'(text {q(content)} (at {x:g} {y:g} 0) '
@@ -244,7 +262,7 @@ PINS: dict[str, list[tuple]] = {
     'Stetho:PWR_FLAG': [('PWR', 1, -10.16, 0, 0, 'power_out')],
     'Stetho:SW_AA_OFF_USB': [('AA', 1, -17.78, 5.08, 0, 'passive'), ('USB', 3, -17.78, -5.08, 0, 'passive'), ('VIN', 2, 17.78, 0, 180, 'passive')],
     'Stetho:AP2112K-3.3': [('VIN', 1, -17.78, 5.08, 0, 'power_in'), ('GND', 2, -17.78, 0, 0, 'power_in'), ('EN', 3, -17.78, -5.08, 0, 'input'), ('NC', 4, 17.78, -5.08, 180, 'no_connect'), ('VOUT', 5, 17.78, 5.08, 180, 'power_out')],
-    'Stetho:TLV803EA30DBZR': [('GND', 1, -17.78, -5.08, 0, 'power_in'), ('RESET_N', 2, 17.78, 0, 180, 'open_collector'), ('VDD', 3, -17.78, 5.08, 0, 'power_in')],
+    'Stetho:MAX809T': [('GND', 1, -17.78, -5.08, 0, 'power_in'), ('RESET_N', 2, 17.78, 0, 180, 'output'), ('VCC', 3, -17.78, 5.08, 0, 'power_in')],
     'Stetho:INMP441': [('SCK', 1, -17.78, 15.24, 0, 'input'), ('SD', 2, 17.78, 15.24, 180, 'tri_state'), ('WS', 3, -17.78, 10.16, 0, 'input'), ('L/R', 4, -17.78, 5.08, 0, 'input'), ('GND', 5, -17.78, 0, 0, 'power_in'), ('GND', 6, -17.78, -5.08, 0, 'power_in'), ('VDD', 7, 17.78, 5.08, 180, 'power_in'), ('CHIPEN', 8, 17.78, -5.08, 180, 'input'), ('GND', 9, -17.78, -10.16, 0, 'power_in')],
     'RF_Module:ESP32-S3-WROOM-1': sides([(n, i+1, 'power_in' if n in {'GND','3V3','EPAD'} else 'bidirectional') for i,n in enumerate(WROOM_PINS[:21])], True, 25.4) + sides([(n, i+22, 'power_in' if n in {'GND','3V3','EPAD'} else 'bidirectional') for i,n in enumerate(WROOM_PINS[21:])], False, 25.4),
     'Stetho:Conn_01x02': sides([(str(i), i, 'passive') for i in range(1,3)]),
@@ -263,7 +281,6 @@ def add_parts() -> list[tuple[str, Sheet]]:
     sheets = {t: Sheet(t, uid('sheet/' + t), i+2) for i,t in enumerate(titles)}
     power, reset, mcu, mic, usb, adc, test = (sheets[t] for t in titles)
     ap = 'https://www.diodes.com/datasheet/download/AP2112.pdf'
-    ti = 'https://www.ti.com/lit/ds/symlink/tlv803e.pdf'
     inv = 'E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/INMP441.pdf'
     esp = 'E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/ESP32-S3-WROOM-1.pdf'
     power.symbol('Stetho:Conn_01x02','J1','3xAA alkaline',60,55,{1:'AA_PLUS',2:'GND'},
@@ -285,15 +302,38 @@ def add_parts() -> list[tuple[str, Sheet]]:
                      note='PROVISIONAL: voltage derating/ESR/footprint')
     power.text('AA va USB duoc chon doc quyen; VIN >=3.8 V khi tai la moc so bo.\nBao ve VBUS/inrush va nhiet LDO can review.',45,160)
 
-    reset.symbol('Stetho:TLV803EA30DBZR','U3','TLV803EA30',145,65,
-                 {1:'GND',2:'EN',3:'3V3_SYS'},mpn='TLV803EA30DBZR',datasheet=ti,
-                 footprint='Package_TO_SOT_SMD:SOT-23',note='PROVISIONAL: mua dung suffix, do T01')
-    reset.symbol('Device:R','R1','10k',70,65,{1:'3V3_SYS',2:'EN'},mpn='PROVISIONAL')
-    reset.symbol('Device:C','C5','100nF',70,100,{1:'3V3_SYS',2:'GND'},mpn='PROVISIONAL')
-    reset.symbol('Device:C','C6','DNP',145,115,{1:'EN',2:'GND'},mpn='PROVISIONAL',
-                 note='DNP mac dinh; footprint de thu 1nF',dnp=True)
-    reset.symbol('Switch:SW_Push','SW2','RESET',230,65,{1:'EN',2:'GND'},mpn='PROVISIONAL')
-    reset.text('Supervisor open-drain pin 2 -> EN; pin 1 GND, pin 3 VDD.\nNut RESET keo EN thap; C6 DNP mac dinh.',45,155)
+    reset.symbol('Stetho:MAX809T','U3','MAX809T',127,66.04,None,mpn='MAX809TEUR+T',
+                 datasheet='https://www.analog.com/media/en/technical-documentation/data-sheets/MAX803-MAX810Z.pdf',
+                 footprint='Package_TO_SOT_SMD:SOT-23',note='PROVISIONAL: kiem ma lo va do T01')
+    reset.symbol('Device:R','R1','8.2k',203.2,66.04,None,mpn='PROVISIONAL',angle=90,
+                 note='1%: gioi han dong khi nut RESET keo EN thap')
+    reset.symbol('Device:C','C5','100nF',86.36,80.01,None,mpn='PROVISIONAL',fields_dx=8.89)
+    reset.symbol('Device:C','C6','DNP',228.6,91.44,None,mpn='PROVISIONAL',
+                 note='DNP mac dinh; footprint de thu 1nF',dnp=True,fields_dx=8.89)
+    reset.symbol('Device:R','R13','100k',172.72,91.44,None,mpn='PROVISIONAL',
+                 note='1%: pulldown tai RESET_N theo ADI Fig. 2',fields_dx=8.89)
+    reset.symbol('Switch:SW_Push','SW2','RESET',254,66.04,None,mpn='PROVISIONAL')
+    reset.wire((73.66,60.96), (86.36,60.96), (109.22,60.96))
+    reset.wire((86.36,60.96), (86.36,76.2))
+    reset.junction(86.36,60.96)
+    reset.global_label('3V3_SYS',73.66,60.96,left=True)
+    reset.wire((109.22,71.12), (104.14,71.12), (104.14,104.14), (86.36,104.14), (86.36,83.82))
+    reset.global_label('GND',86.36,104.14,left=True)
+    reset.wire((144.78,66.04), (172.72,66.04), (199.39,66.04))
+    reset.wire((172.72,66.04), (172.72,87.63))
+    reset.wire((172.72,66.04), (172.72,57.15))
+    reset.junction(172.72,66.04)
+    reset.global_label('RESET_N',172.72,57.15)
+    reset.wire((207.01,66.04), (228.6,66.04), (248.92,66.04))
+    reset.wire((228.6,66.04), (228.6,87.63))
+    reset.wire((228.6,66.04), (228.6,57.15))
+    reset.junction(228.6,66.04)
+    reset.global_label('EN',228.6,57.15)
+    reset.wire((259.08,66.04), (269.24,66.04), (269.24,104.14), (228.6,104.14), (172.72,104.14), (172.72,95.25))
+    reset.wire((228.6,104.14), (228.6,95.25))
+    reset.junction(228.6,104.14)
+    reset.global_label('GND',269.24,104.14)
+    reset.text('MAX809T push-pull. R1 gioi han dong khi SW2 keo EN thap.\nC6 DNP mac dinh. Kiem bien ap va timing o T01.',73.66,132.08)
 
     used = {1:'GND',2:'3V3_SYS',3:'EN',4:'MCU_BCLK',5:'MCU_WS',6:'I2S_SD',
             10:'CAPTURE_TX',13:'USB_DM_MCU',14:'USB_DP_MCU',

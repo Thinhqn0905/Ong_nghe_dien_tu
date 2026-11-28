@@ -12,7 +12,7 @@
 | USB_DM / USB_DP | GPIO19 / 13, GPIO20 / 14 | Hai chiều | D− / D+ native USB, dành riêng |
 | VSENSE | GPIO1 / 39 | Analog vào | ADC1_CH0 đề xuất, chưa khai báo Kconfig; đọc VIN sau selector trong chế độ AA |
 | LED_STATUS | GPIO7 / 7 | Ra | Tùy chọn, 1 kΩ khởi đầu. Firmware thu hiện chưa điều khiển |
-| EN | EN / 3 | Vào | R pull-up, supervisor open-drain, nút RESET, TP_EN |
+| EN | EN / 3 | Vào | RESET_N của MAX809T qua R1 8,2 kΩ, nút RESET xuống GND, TP_EN |
 | BOOT_N | GPIO0 / 27 | Vào lúc strap | Nút BOOT xuống GND; 10 kΩ pull-up đề xuất; tránh tụ lớn trên strap |
 | 3V3_SYS / GND | VDD / 2, GND / 1, 40, EPAD 41 | Nguồn / mass | Decoupling sát module; áp dụng footprint và hướng dẫn lắp hãng |
 | MIC_LR / MIC_CHIPEN | GND / 3V3_MIC | Mức cố định | L/R kéo thấp để lấy trái, CHIPEN lên VDD tại mic nếu có chân. Giữ GND chung với WROOM |
