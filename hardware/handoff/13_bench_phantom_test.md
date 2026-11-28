@@ -17,6 +17,8 @@
 
 Điền sơ đồ fixture A-B02/03 theo [netlist A1](../../docs/v2/afe/reference_netlist.md), [ICD](08_pin_map_icd.md) và [nguồn D-V2-10](09_power_budget.md). Ghi mapping theo tên net, kiểm tụ ghép đã có trên module và xác nhận fixture trước cấp điện. Với A1, bắt đầu đánh giá settling tại mốc ≥3,5 s sau khi rail/clock ổn định (DESIGN_ASSUMPTION).
 
+Khi dùng FT-2R cấp CH1 thẳng MAIN.TP2 với pin/VOUT U2 đã cách ly, thu bằng preset `bench_ft2r` theo D-V2-17. Dùng lệnh build/nạp của cấu hình đó và lưu UART0 cùng metadata I2S4. Khi MCU dùng nguồn có sense trước LDO hợp lệ, dùng preset PCM1808 chuẩn với lockout VBAT. [Firmware FT-2R](../breadboard/fixture_two_rail.md#firmware-thu-cho-ft-2r) · [Bàn giao firmware](12_firmware_handoff.md)
+
 Tắt nguồn trước khi đổi dây/nhánh, dùng fixture hàn cho WROOM/IC SMD, xác nhận mass nối đất scope/generator, tách USB khỏi rail lab theo wiring. Chỉ thử phantom khi nối thiết bị lab. DevKit cần xác nhận của giảng viên. Kết quả thật toàn bộ PENDING_HARDWARE; mỗi ca giữ trace LA/scope, ảnh, raw/WAV, setup, log và hash trong manifest. [Quy cách lưu](../../docs/02_output_contract.md)
 
 Đo G2 tuyệt đối khi có Pa RMS tham chiếu, ADC scale và hồ sơ gain/ID trùng capture. Khi thiếu điều kiện đó, báo G2 CONDITIONAL ở phạm vi tương đối và ghi uncertainty. G3 dùng paired ON/OFF, SNR theo băng cùng điều kiện gain/lực/fixture, giữ kết luận tương đối đến khi hiệu chuẩn sang đơn vị vật lý chung. S01–S04 đã PASS ở SYNTHETIC_TEST; A-B01–03, G2/G3 vật lý PENDING_HARDWARE. [Handoff sửa scaling](../../reports/handoff/v2_w3-fix-bench.md)
