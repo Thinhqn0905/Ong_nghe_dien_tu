@@ -1,9 +1,17 @@
 # Thu và phân tích bench Phase 1
 
+| Tệp hoặc thư mục | Vai trò |
+|---|---|
+| [`tools/bench.py`](tools/bench.py), [`tools/bench_wire.py`](tools/bench_wire.py) | Capture, kiểm transport và packing, xuất WAV, tính đáp tuyến và SNR |
+| [`tools/check_bench.py`](tools/check_bench.py) | Tái lập kiểm host trên dữ liệu tổng hợp |
+| `raw/`, `processed/` | Dữ liệu gốc và dữ liệu dẫn xuất cục bộ, bị gitignore |
+
+Chạy lệnh từ gốc worktree. Handoff Wave 3 ghi `BUILD_PASS` cho firmware và `TOOL_CHECK` cho pipeline host. T01–T06 trên thiết bị và G2 vẫn chờ fixture, trace và phép đo. [Handoff build/host](../reports/handoff/wave3_bench-fw.md) · [Protocol phantom](../mechanical/phantom_protocol_t04_t07.md)
+
 ## Chuẩn bị trên phantom
 
 1. Sau G0, xác nhận pin map của mẫu thật và L/R nối GND. Chạy T01 với scope trước khi thu, ghi rail, EN, ripple, nguồn và revision. Trong T02, lưu trace BCLK/WS/SD để kiểm 1.024 MHz, 16 kHz, 64 BCLK mỗi frame và trễ Philips 1 bit. Ghi ID và lô mic, adapter, chiều dài ống, lực/điểm đặt và khoảng cách đến nguồn.
-2. Dự án `firmware/capture_i2s/` dùng ESP-IDF v6.1.1, target `esp32s3` và flash 8 MB. Kích hoạt ESP-IDF rồi kiểm tra `idf.py --version`. Với build mới, chạy `idf.py -C firmware/capture_i2s set-target esp32s3` và `idf.py -C firmware/capture_i2s build`. Mục **Bench capture** trong `menuconfig` đặt BCLK/WS/SD mặc định GPIO4/5/6 và UART1 TX mặc định GPIO17. Xác nhận các chân theo G0 trước khi nối. Nạp bằng `idf.py -C firmware/capture_i2s -p COM<NẠP> flash`.
+2. Dự án `firmware/capture_i2s/` dùng ESP-IDF v6.1.1, target `esp32s3` và flash 8 MB. Kích hoạt môi trường và build theo [README firmware](../firmware/README.md). Mục **Bench capture** trong `menuconfig` đặt BCLK/WS/SD mặc định GPIO4/5/6 và UART1 TX mặc định GPIO17. Xác nhận chân theo G0 trước khi nối. Nạp bằng tác vụ `flash` của ESP-IDF với các tham số build đã dùng và `-p` trỏ tới cổng nạp thực tế.
 3. Nối UART1 TX vào RX của USB–UART mức 3.3 V và nối chung GND. Stream 921600 baud, 8N1, không flow control. Dùng cổng COM của bộ chuyển cho host và cổng console riêng để xem log. Reset board trước mỗi lần thu để bắt đầu với bộ đếm DMA mới. Giữ tone hoặc trạng thái ON/OFF ổn định suốt cửa sổ. Chỉ dùng USB và thiết bị lab khi thử trên phantom.
 
 Mỗi packet little-endian có `I2S1 | seq_u32 | count_u32 | dma_overflows_u32 | crc_u32 | count × int32`. CRC-32/ISO-HDLC tính trên 16 byte đầu cộng payload. `count=256`, sequence quay vòng modulo 2³². Firmware đọc hai slot 32 bit từ DMA và gửi nguyên từ slot trái, trong đó INMP441 phát 24 bit có nghĩa. [API I²S ESP-IDF v6.1.1](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32s3/api-reference/peripherals/i2s.html), [API UART ESP-IDF v6.1.1](https://docs.espressif.com/projects/esp-idf/en/v6.1.1/esp32s3/api-reference/peripherals/uart.html).
@@ -24,11 +32,11 @@ Tạo `setup.json` theo mẫu và thay các giá trị bằng thông tin phép �
 }
 ```
 
-Đặt cùng stem theo §13 cho `.bin`, `.json`, `.wire` và `.wav`. Công cụ in đường dẫn run có manifest, log và metrics. Capture bench sao lưu `.bin` và JSON sang `experiments/raw/<run_id>/` trong repo chính. Giữ `.wire` để xem lại lỗi truyền. Dùng 480.000 mẫu mặc định cho cửa sổ tone 1 kHz trong 30 s. Với T04–T06, có thể đặt `--samples` theo bội 256 và điều chỉnh `--timeout-s`.
+Đặt cùng stem theo [đề bài, mục 13](../ong_nghe_dien_tu.md) cho `.bin`, `.json`, `.wire` và `.wav`. Công cụ in đường dẫn run có manifest, log và metrics. Capture bench sao lưu `.bin` và JSON sang `experiments/raw/<run_id>/` trong repo chính. Giữ `.wire` để xem lại lỗi truyền. Dùng 480.000 mẫu mặc định cho cửa sổ tone 1 kHz trong 30 s. Với T04–T06, có thể đặt `--samples` theo bội 256 và điều chỉnh `--timeout-s`. Thay COM7 bằng cổng thu thực tế và đặt `$captureMetadata` thành đường dẫn JSON từ lệnh capture.
 
 ```powershell
 python experiments/tools/bench.py capture --test-id T03 --case micA_tone --port COM7 --setup setup.json --stem 20261128_T03_micA_adapterL30_run01
-python experiments/tools/bench.py inspect --test-id T03 --case micA_tone_wav --metadata <duong-dan-JSON-capture> --packing-shift 8 --packing-proof packing.json
+python experiments/tools/bench.py inspect --test-id T03 --case micA_tone_wav --metadata $captureMetadata --packing-shift 8 --packing-proof packing.json
 ```
 
 Chọn shift sau khi đối chiếu với LA của chính capture đang giải mã. Lấy `capture_run_id` từ `run_id` trong JSON capture và sao chép `raw_sha256`, `firmware_commit`. Trong `packing.json`, thêm `trace_file` (đường dẫn tương đối tính từ proof) và `trace_sha256`. Trong mảng `pairs`, mỗi cặp ghi các trường sau.
@@ -47,9 +55,16 @@ Chọn cả mẫu âm và dương đủ để xác định duy nhất shift. Pro
 - **T04** thu và chạy `inspect --test-id T04` cho từng tần số trong lưới Phase 1. Tháo/lắp lại ít nhất 3 lần. Lập `sweep.csv` với các cột `mount,frequency_hz,metadata,reference_amplitude_rms,reference_unit,reference_file,quality`. Dùng JSON từ `inspect`, giữ file đo tham chiếu cùng điều kiện và cùng đơn vị RMS. Đặt `quality=OK` cho điểm đủ tín hiệu, hoặc `WEAK`/`CLIPPED` khi nguồn yếu hoặc clip. Đường dẫn tương đối tính từ CSV. Công cụ xuất từng lần gá và đánh dấu cảnh báo G2 trong vùng 20–60 Hz.
 - **T05/T06** thu ON/OFF thành hai capture cùng số mẫu, gain, vị trí gá và môi trường. Chạy `inspect` với đúng ID trước khi tính SNR. Ghi đặc trưng S1/S2 hoặc chu kỳ thở qua các lần gá bên cạnh chỉ số SNR. Với `P_on <= P_noise` hoặc `P_noise <= 0`, SNR để trống với trạng thái `BLOCKED`.
 
+Đặt `$onMetadata` và `$offMetadata` thành đường dẫn JSON từ các lượt `inspect` tương ứng.
+
 ```powershell
 python experiments/tools/bench.py sweep --test-id T04 --case adapterL30 --table sweep.csv
-python experiments/tools/bench.py snr --test-id T05 --case heart_micA --on <JSON-inspect-ON> --off <JSON-inspect-OFF>
+python experiments/tools/bench.py snr --test-id T05 --case heart_micA --on $onMetadata --off $offMetadata
+```
+
+Kiểm pipeline host trước khi có fixture.
+
+```powershell
 python experiments/tools/check_bench.py
 ```
 

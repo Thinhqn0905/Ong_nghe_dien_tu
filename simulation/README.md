@@ -1,8 +1,15 @@
-# Source mô phỏng
+# Mô phỏng Phase 1
 
-- `python/` dành cho mô hình, DSP và báo cáo tái lập.
-- `matlab/` dành cho đối chiếu độc lập và phân tích tín hiệu.
-- `ltspice/` dành cho nguồn, reset, decoupling, I²S và AFE có điều kiện.
-- `configs/phase1.json` lưu baseline dùng chung. Xem spec và output contract trong `docs/`.
+| Thư mục | Công cụ, đầu vào và đầu ra |
+|---|---|
+| [`python/`](python/README.md) | Python cho mô hình cảm biến và replay DSP. Đọc JSON, WAV hoặc CSV Fig. 5, xuất CSV, WAV, PNG/PDF và manifest theo bài. |
+| [`matlab/`](matlab/README.md) | MATLAB và Signal Processing Toolbox đối chiếu độc lập DSP01. Đọc cùng JSON, xuất CSV và phiên bản công cụ. |
+| [`ltspice/`](ltspice/README.md) | LTspice cho SIM01–05. Đọc netlist/model, giữ `.cir/.raw/.log`, trích CSV và đồ thị. [SIM02/SIM05 Rev.B](ltspice/REVB.md) |
 
-Các thư mục source sẵn sàng cho task implementation. Artifact của mỗi run đi vào `runs/`.
+Bắt đầu từ test ID trong [đặc tả](../docs/01_phase1_sensor_simulation.md) và dùng entry point của nhóm. Lệnh sau kiểm parser và đối chứng RC từ gốc worktree đã có các gói Python theo [requirements](python/requirements.txt).
+
+```powershell
+python simulation/ltspice/tools/run.py self-check
+```
+
+Self-check là `TOOL_CHECK`. DSP01–07 có `MODEL_SIM`, SIM01–05 có `CIRCUIT_SIM`. Giữ các case FAIL của reset và nguồn khi đọc Rev.B. SIM06 phụ thuộc G2, nghiệm thu PDN/clock, reset và tải/nhiệt chờ PCB/bench. [Handoff SIM01–05](../reports/handoff/wave1_ltspice.md) · [Kết quả Rev.B](../reports/handoff/wave3_power-reset.md) · [Quy cách đầu ra](../docs/02_output_contract.md)
