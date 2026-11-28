@@ -49,8 +49,11 @@ def compare(label, actual, expected):
 
 
 def header(nets, ref):
-    return {int(pin): name for name, nodes in nets.items()
+    pins = {int(pin): name for name, nodes in nets.items()
             for node in nodes for part, pin in [node.split(":")] if part == ref}
+    if not pins:
+        raise ValueError(f"{ref}: map chân netlist rỗng")
+    return pins
 
 
 def document_rows(path, pattern):
@@ -127,16 +130,20 @@ def run(kicad, main_repo):
             result.check_returncode()
         main, analog = [json.loads((output / f"{folder.name}-nets.json").read_text(encoding="utf-8"))
                         for folder in (MAIN, A1)]
-        compare("J_CART", header(main, "J_CART"), {p: row[1] for p, row in EXPECTED.items()})
-        compare("J1", header(analog, "J1"), {p: row[2] for p, row in EXPECTED.items()})
-        compare("ICD", document_rows(ICD, r"^\| ([1-8]) \| ([A-Z0-9_]+)"),
-                {p: (row[0],) for p, row in EXPECTED.items()})
+        # Checker main đã kiểm Value J_CART của J7.
+        main_pins = header(main, "J7")
+        analog_pins = header(analog, "J1")
+        compare("MAIN.J7", main_pins, {p: row[1] for p, row in EXPECTED.items()})
+        compare("A1.J1", analog_pins, {p: row[2] for p, row in EXPECTED.items()})
+        icd_pins = document_rows(ICD, r"^\| ([1-8]) \| ([A-Z0-9_]+)")
+        compare("ICD", icd_pins, {p: (row[0],) for p, row in EXPECTED.items()})
         pattern = r"^\| ([1-8]) \| `([A-Z0-9_]+)` \| `([A-Z0-9_]+)` \| `([A-Z0-9_]+)` \|"
         for path in (BENCH / "wiring.md", REF):
             compare(path.name, document_rows(path, pattern), EXPECTED)
-        (output / "connector.json").write_text(json.dumps(EXPECTED, indent=2) + "\n", encoding="utf-8")
+        actual = {p: (icd_pins[p][0], main_pins[p], analog_pins[p]) for p in sorted(main_pins)}
+        (output / "connector.json").write_text(json.dumps(actual, indent=2) + "\n", encoding="utf-8")
         manifest["outcome"] = "PASS"
-        print("PASS: J_CART ↔ J1, 8/8 circuit, wiring và reference netlist khớp ICD 08.")
+        print("PASS: MAIN.J7 (J_CART) ↔ A1.J1, 8/8 circuit, wiring và reference netlist khớp ICD 08.")
     finally:
         manifest["outputs"] = {p.name: sha256(p) for p in sorted(output.iterdir()) if p.is_file()}
         (output / "manifest.json").write_text(
