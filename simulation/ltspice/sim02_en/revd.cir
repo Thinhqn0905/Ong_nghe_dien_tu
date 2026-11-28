@@ -1,0 +1,39 @@
+* SIM02 Rev.D; K,A,REF model pins are independent of package pin numbers.
+.include TL431_LT.lib
+.include BAT54S.lib
+.include lm393_revd_behavioral.lib
+.include tlv803e_behavioral.lib
+@PARAMETERS@
+Vsource source 0 @SUPPLY@
+Vrail source vdd 0
+* Comparator feed can differ from the WROOM rail in the trace-drop case.
+Vtrace vdd vcc {TRACE}
+Cbypass vcc 0 100n
+Rbias vcc k {RBIAS}
+@REFERENCE@
+Ra k vref {RA}
+Rb vref 0 {RB}
+Rt vdd s {RT}
+Rbot s 0 {RBOT}
+Rh good s {RH}
+Rg vcc good {RG}
+Xa s vref vcc good LM393_REVD VOS={VOSA} IB={IB} LOW={LOW} VOL={VOL} TP={TP}
+Rdelay good td {RD}
+Cdelay td 0 {CD}
+Rdis td da {RDIS}
+@DIODE@
+Xb td vref vcc en LM393_REVD VOS={VOSB} IB={IB} LOW={LOW} VOL={VOL} TP={TP}
+Rpu vdd en {RPU}
+Cen en 0 {CEN}
+Rrc source rc 10k
+Crc rc 0 1u
+Rrevb source en_revb 10k
+Crevb en_revb 0 1n
+Xrevb source en_revb ready TLV803E_APPROX
+.tran 0 {STOP} 0 {STEP}
+.options plotwinsize=0 reltol=0.0001 method=gear
+.temp {TEMPCASE}
+.save V(vdd) V(vcc) V(k) V(vref) V(s) V(good) V(td) V(en) V(rc) V(en_revb) I(Vrail) I(Rdis) I(Rpu) I(Rg) I(Rbias)
+.meas tran en_final FIND V(en) AT={STOP-STEP}
+.meas tran iq_final FIND I(Vrail) AT={STOP-STEP}
+.end
