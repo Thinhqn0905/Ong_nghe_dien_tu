@@ -8,7 +8,7 @@ Dùng board/fixture đã xác nhận G0, trên bàn hoặc phantom. USB, nguồn
 | TP_VIN | Ngay chân 1 AP2112 sau selector | Kiểm VIN có tải, chuyển nguồn và đối chiếu ADC |
 | TP_3V3 | Sát pad 2 WROOM | Startup, ripple, undershoot/overshoot, brownout |
 | TP_3V3_MIC | Tại breakout hoặc đầu nhận trên fixture | VDD/timing tại mic, phân biệt sụt dây với sụt rail chính |
-| TP_EN | Pad 3 WROOM phía sau R pull-up | Ngưỡng và thời gian assert/nhả reset |
+| TP_EN | Pad 3 WROOM phía sau R1 8,2 kΩ | Ngưỡng và thời gian assert/nhả reset, đo đầu còn lại của R1 để lấy RESET_N |
 | TP_GND | Cạnh nhóm nguồn/reset và nhóm I²S; có chỗ gắn ground spring/LA | Mass chung cho đo nhỏ và cạnh nhanh |
 | TP_BCLK, TP_WS | Phía nhận sau R series và đầu nối, có điểm phù hợp ở breakout khi dùng dây | Tần số, 64 clock/frame, timing, ringing |
 | TP_SD | Phía nhận tại WROOM, nhánh probe ngắn | Alignment, mức logic và packing T02 |
@@ -19,7 +19,7 @@ Dùng board/fixture đã xác nhận G0, trên bàn hoặc phantom. USB, nguồn
 
 1. **Chưa cấp nguồn.** Kiểm đúng lô, cực pin, footprint WROOM/regulator/supervisor, selector OFF và hai đường dương độc lập. Đo continuity GND và kiểm short VBAT/VIN/3V3. Ghi board rev, part marking, giá trị lắp và C_EN DNP/lắp.
 2. **Cấp nguồn lần đầu.** Tháo mic. Dùng nguồn lab giới hạn dòng trên đường đã chọn, theo dõi VIN, 3V3 và EN từ lúc cấp; xác nhận dòng khởi động hợp lý trước khi mở limit. Dừng nếu rail vượt 3,6 V ở WROOM, tiêu thụ bất thường, lắp ngược hoặc thấy nóng lên nhanh. Kiểm scope với mass ngắn và ghi bandwidth/probe.
-3. **Timing và reset.** Ghi đồng thời VIN/3V3/EN, dùng math `0,25×VDD` và `0,75×VDD` để xác định các mốc. Ghi t_rail_valid, t_EN_release, thời gian EN thấp, VOL, lần reset và log boot. Đo ramp nhanh/chậm, power cycle, nút tay, brownout/recovery, load dip và nhiễu cận ngưỡng với các độ sâu/thời gian khác nhau. Đối chiếu ≥50 µs sau rail ổn định và reset low ≥50 µs theo RST-02. Kiểm boot chuẩn, BOOT/RESET tay, native USB và UART0. Thử hai chiều cắm USB-C.
+3. **Timing và reset.** Ghi VIN/3V3/RESET_N/EN, dùng math `0,25×VDD` và `0,75×VDD` để xác định các mốc. Ghi t_rail_valid, t_EN_release, thời gian EN thấp, VOL, VOH, lần reset và log boot. Đo ramp nhanh/chậm, power cycle, nút tay, brownout/recovery, load dip và nhiễu cận ngưỡng với các độ sâu/thời gian khác nhau. Giữ nút khi U3 lái HIGH, đo sụt trên R1 và tính dòng qua R1. Đối chiếu ≥50 µs sau rail ổn định và reset low ≥50 µs theo RST-02. Kiểm boot chuẩn, BOOT/RESET tay, tự vào download mode qua native USB và UART0 dự phòng. Thử hai chiều cắm USB-C.
 4. **Envelope/nhiệt.** Chạy chế độ lab/USB/AA riêng, kiểm min/max khi boot, idle và thu. Dùng nguồn lab để khảo sát xung tải 50–500 mA, stress 600 mA theo duty có kiểm soát. Tăng tải theo từng bước và ghi giới hạn/điều kiện dừng đã duyệt. Ghi VINmin dưới tải, VOUTmin/max, ripple, nhiệt môi trường/vỏ và profile tải. Dùng AP2112 thermal estimate và phép đo để thiết lập tải liên tục. Đo lại có RF/BLE khi phase đó có firmware, ghi tách case.
 5. **Tách nguồn và pin yếu.** Với fixture dùng nguồn giả lập pack có giới hạn dòng, thử USB và AA riêng rồi đồng thời hiện diện, các trạng thái AA/OFF/USB và cắm/rút. Đo VBUS/VBAT và chiều dòng trên nhánh chưa chọn, kiểm đường D±/UART/ADC gây phantom power. Đo ngưỡng ADC so DMM và scope. Khi firmware hỗ trợ, kiểm cảnh báo, dừng/flush, tắt/thay pin và rebound sau khi tải giảm. Giữ trace cả khi FAIL. Cắm mic sau khi đã tắt nguồn, lặp kiểm VDD mic, EN và clock transition trước T02.
 

@@ -7,7 +7,10 @@ from pathlib import Path
 
 
 EXPECTED = {
-    'EN': {'U1:3', 'U3:2', 'R1:2', 'SW2:1', 'TP3:1'},
+    'EN': {'U1:3', 'R1:2', 'C6:1', 'SW2:1', 'TP3:1'},
+    'RESET_N': {'U3:2', 'R1:1', 'R13:1'},
+    '3V3_SYS': {'U1:2', 'U3:3', 'C5:1'},
+    'GND': {'U3:1', 'R13:2', 'C5:2', 'C6:2', 'SW2:2'},
     'I2S_BCLK': {'J2:3', 'R2:2', 'TP5:1'},
     'I2S_WS': {'J2:4', 'R3:2', 'TP6:1'},
     'I2S_SD': {'U1:6', 'J2:5', 'R4:1', 'TP7:1'},
@@ -58,9 +61,12 @@ def main(path: Path) -> int:
             nets[name.group(1)] = nodes
     failures = []
     for name, expected in EXPECTED.items():
-        missing = expected - nets.get(name, set())
+        actual = nets.get(name, set())
+        missing = expected - actual
         if missing:
             failures.append(f'{name}: thiếu {sorted(missing)}')
+        if name in {'EN', 'RESET_N'} and (extra := actual - expected):
+            failures.append(f'{name}: thừa {sorted(extra)}')
     if failures:
         print('\n'.join(failures))
         return 1
