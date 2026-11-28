@@ -15,6 +15,14 @@ Bạn là một worker trong nhóm Codex chạy song song trên dự án ống n
 - KHÔNG bịa số; KHÔNG tự nâng mức bằng chứng; thiếu đầu vào → BLOCKED/PROVISIONAL kèm lý do. Không xóa case FAIL cũ.
 - Thay đổi cảm biến chính, MCU, topology nguồn hoặc phạm vi → chỉ đề xuất trong handoff, không tự làm.
 
+## Tự kiểm bắt buộc trước khi báo xong (người dùng yêu cầu)
+Coordinator sẽ kiểm lại; mọi lỗi lộ ra mà bạn lẽ ra tự thấy được là lỗi của gói.
+1. **Xem tận mắt mọi đầu ra trực quan**: PDF/đồ thị/schematic → render từng trang ra PNG (pdftoppm tại MiKTeX, hoặc matplotlib) và tự mở đọc từng trang. Trang trống, chữ không đọc được, thiếu linh kiện, nhãn sai, trục/đơn vị sai = chưa xong.
+2. **Đối chiếu với spec từng dòng**: lập checklist từ brief + datasheet, đánh dấu từng mục có bằng chứng (file:line, run, trang datasheet). Mục chưa đạt ghi rõ, không bỏ qua.
+3. **Chạy lại từ đầu** entry point trong môi trường sạch (thư mục run mới), so kết quả với lần trước.
+4. **Phản biện chính mình**: liệt kê ít nhất 3 cách kết quả có thể sai (pin sai, đơn vị, dấu, giả định model, net hở, ERC sạch nhưng mạch thiếu linh kiện bắt buộc như pull-up/decoupling…) và kiểm từng cái.
+5. Ghi mục "Tự kiểm" trong handoff: đã kiểm gì, cách kiểm, kết quả, phần nào chưa kiểm được.
+
 ## Kết thúc
 1. Tự kiểm kết quả, rồi viết `reports/handoff/wave3_<gói>.md`: đã làm gì, lệnh tái lập, đường dẫn run, bảng kết quả (ID, giá trị, đơn vị, mức bằng chứng, trạng thái), điểm mở, đề xuất cập nhật STATUS/DECISIONS, việc tiếp theo.
 2. `git add` file trong phạm vi + commit, message tiếng Việt, dòng cuối `Co-Authored-By: Codex <noreply@openai.com>`.
