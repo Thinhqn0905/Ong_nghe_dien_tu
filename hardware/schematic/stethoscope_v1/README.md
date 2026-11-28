@@ -1,26 +1,24 @@
-# Source schematic KiCad V1
+# Schematic KiCad V1
 
-Mở `stethoscope_v1.kicad_pro` bằng KiCad 10. Project gồm sheet gốc và 7 sheet con: nguồn, reset, ESP32-S3, mic, USB/nạp, đo pin, test point. Các global label cùng tên tạo kết nối xuyên sheet; netlist và ERC là đầu ra kiểm tra kết nối. Bản vẽ dừng trước PCB.
+Mở `stethoscope_v1.kicad_pro` bằng KiCad 10 hoặc đọc [PDF A3, 8 trang](stethoscope_v1.pdf). Trang gốc nối bảy sheet con bằng chân phân cấp và dây. Các ký hiệu nguồn local chỉ có hiệu lực trong từng sheet. Các mạch nguồn, reset, I²S, USB và ADC có ghi chú ngay trên bản vẽ.
 
 ## Tái tạo và kiểm tra
 
+Chạy từ gốc worktree trên Windows với Python 3.10, KiCad 10 và `pdftoppm` trên PATH.
+
 ```powershell
-python hardware/schematic/stethoscope_v1/generate.py
-kicad-cli sch erc hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_sch -o erc.rpt
-kicad-cli sch export pdf hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_sch -o stethoscope_v1.pdf
-kicad-cli sch export netlist hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_sch -o stethoscope_v1.net
-python hardware/schematic/stethoscope_v1/check_netlist.py stethoscope_v1.net
+py -3.10 hardware/schematic/stethoscope_v1/verify.py
+py -3.10 hardware/schematic/stethoscope_v1/verify.py --repeat-of <duong-dan-run-truoc>
 ```
 
-Đặt output vào run mới theo `docs/02_output_contract.md`; ví dụ trên chỉ biểu diễn cú pháp. `generate.py` lấy `Device:R/C`, `Switch:SW_Push`, `Connector:TestPoint` và `RF_Module:ESP32-S3-WROOM-1` từ bộ thư viện cài cùng KiCad 10, rồi nhúng bản sao vào `.kicad_sch`. Ký hiệu IC thiếu hoặc cần pinout cố định nằm trong `lib/Stetho.kicad_sym`. Đường dẫn thư viện chuẩn được khai báo ở `sym-lib-table`.
+`verify.py` tạo run mới trong repo chính, sinh source vào thư mục sạch, chạy ERC, xuất netlist/PDF và render 150 dpi. Manifest ghi đầu vào, lệnh, phiên bản và SHA-256 đầu ra. `check_netlist.py` đối chiếu đầy đủ đầu chân, cờ NC và các giá trị điện quan trọng. Dùng `generate.py --output-dir <thu-muc>` nếu chỉ cần tạo source. Generator đọc các symbol chuẩn từ bộ cài KiCad 10 hoặc thư mục `KICAD10_SYMBOL_DIR` và nhúng vào từng sheet.
 
-## Điểm cần review trước khi vẽ PCB
+## Các mục cần duyệt trước PCB
 
-- U3 dùng MAX809TEUR+T, R1 8,2 kΩ nối RESET_N→EN, R13 100 kΩ kéo RESET_N xuống GND. SW2 kéo EN xuống phía sau R1, C6 DNP. Nạp qua USB-Serial/JTAG gốc, có BOOT/RESET tay và UART0 dự phòng. Biên rail, tải EN và timing chờ sweep push-pull và T01. [Tính R/C](../../handoff/reference_circuits.md#reset-và-nạp--rst-0103-mcu-01)
-- U4 INMP441 IC trần là DNP; J2 breakout được dùng cho baseline. Thứ tự chân J2 chỉ là đề xuất, phải đối chiếu module mua được.
-- SW1 phải là loại AA–OFF–USB, break-before-make. MPN, bảo vệ đầu pin/USB, chống backfeed, USB ESD, connector và shield chưa chốt. Giá trị linh kiện ghi PROVISIONAL trong field `Note`/`MPN` nếu chưa xác minh.
-- Mốc VIN ≥ 3,8 V, cảnh báo 3,9 V, dừng thu 3,8 V và nhiệt AP2112 vẫn cần SIM05 Rev.B và T01. ERC chỉ là TOOL_CHECK; không xác nhận phần cứng.
-- Pad 4/5/6 của WROOM là GPIO4/5/6 theo firmware; pad 13/14 là USB D−/D+; pad 39 là ADC1_CH0. IO0/3/45/46 là strap; IO35–37 của N8R8 dùng cho PSRAM.
-- Footprint trong field chỉ là đề xuất. Kỹ sư phần cứng cần xác minh package và vị trí anten, decoupling, trở kháng USB, tải nguồn, cơ khí và đo trên mẫu trước release.
+- U3 dùng symbol `U_SUP` open-drain SOT-23 ở trạng thái TBD/DNP. R14 10 kΩ kéo EN lên. SW2 kéo EN xuống, C6 là tùy chọn 1 nF DNP. Hồ sơ reset-alt đề xuất TL431ACDR + LM393DR cho mẫu thử. Chờ duyệt mạch rời, sơ đồ chân, timing EN và brownout tại T01.
+- VBAT và TP_VBAT nằm sau SW1 ngay tại VIN AP2112. Vị trí USB đo VIN từ VBUS. Kiểm ADC và VIN thực tại C07/T01, đồng thời xác minh bộ chọn AA–OFF–USB break-before-make, backfeed, tải xung và nhiệt LDO.
+- J2 là header cho Hshop HS1271V. Xác minh thứ tự chân, tụ onboard và pull-down SD trên mẫu thật.
+- R6/R7 kéo CC1/CC2 xuống GND độc lập. ESD, shield và bảo vệ VBUS ở trạng thái PROVISIONAL.
+- Kết quả ERC và netlist ở mức TOOL_CHECK. Xem [handoff và checklist](../../../reports/handoff/wave3_sch-redraw.md) để kiểm lại nguồn, số liệu và các mục bench còn mở.
 
-Nguồn pinout gồm ESP32-S3-WROOM-1 v1.8 tr.11–13, INMP441 DS-INMP441-00 Rev.1.1 tr.8, AP2112 tr.2 và MAX809T ADI 19-0344 Rev.11 tr.5. KiCad standard symbols từ bản cài 10.0.8 theo [giấy phép thư viện CC-BY-SA 4.0 kèm ngoại lệ](https://www.kicad.org/libraries/license/). Xem [handoff schematic gốc](../../../reports/handoff/wave3_schematic-src.md) và [run cập nhật MAX809T](../../../reports/handoff/wave3_bom-vn.md).
+Các symbol chuẩn dùng thư viện KiCad 10.0.8 theo [giấy phép thư viện KiCad](https://www.kicad.org/libraries/license/).
