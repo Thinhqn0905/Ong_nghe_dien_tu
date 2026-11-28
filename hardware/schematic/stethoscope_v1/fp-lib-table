@@ -1,4 +1,5 @@
 (fp_lib_table
+  (lib (name "Package_SO") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Package_SO.pretty") (options "") (descr "KiCad standard"))
   (lib (name "Package_TO_SOT_SMD") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Package_TO_SOT_SMD.pretty") (options "") (descr "KiCad standard"))
   (lib (name "RF_Module") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/RF_Module.pretty") (options "") (descr "KiCad standard"))
 )
