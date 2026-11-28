@@ -1,0 +1,7 @@
+* AP2112-3.3 DS39724 Rev2-2 pp3,8. Static engineering model, NOT vendor SPICE.
+* shortcut: no loop dynamics, thermal shutdown or foldback; replace for transient/thermal sign-off.
+.subckt AP2112_REVB vin out params: VREF=3.3 RLOADREG=0.033 RDROP=0.666666667 IQVAL=80u
+Bpass vin out I=limit(min((VREF-V(out))/RLOADREG,(V(vin)-V(out)-0.002)/RDROP),0,0.65)
+Iq vin 0 {IQVAL}
+Rbleed out 0 100Meg
+.ends AP2112_REVB

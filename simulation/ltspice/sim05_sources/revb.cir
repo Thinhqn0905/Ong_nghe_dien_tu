@@ -1,0 +1,23 @@
+* SIM05 Rev.B: 3xAA alkaline Thevenin pack; selected input only, no USB parallel.
+.param OCV=4.5 RI=0.9 REXT=0.1 IHI=0.5 ILO=0.05 WIDTH=2m CIN=10u COUT=32u ESR=0.03 VREF=3.3 RTOP=120k RBOT=47k CADC=100n STOP=40m STEP=5u
+.include ap2112_revb.lib
+Vcell ocv 0 {OCV}
+Rcell ocv pack {RI}
+Rswitch pack in {REXT}
+Cin in 0 {CIN} Rser={ESR}
+Xldo in out AP2112_REVB VREF={VREF}
+Cout out 0 {COUT} Rser={ESR}
+Vload load 0 PULSE({ILO} {IHI} 10m 1u 1u {WIDTH} 10m)
+* Taper prevents an ideal current sink from pulling an unpowered rail negative.
+Bload out 0 I=V(load)*limit(V(out)/2.5,0,1)
+Rtop in adc {RTOP}
+Rbottom adc 0 {RBOT}
+Cadc adc 0 {CADC}
+.tran 0 {STOP} 0 {STEP}
+.options plotwinsize=0
+.save V(ocv) V(pack) V(in) V(out) V(adc) V(load) I(Bload) I(Vcell)
+.meas tran rail_min MIN V(out) FROM 5m TO 40m
+.meas tran rail_max MAX V(out) FROM 5m TO 40m
+.meas tran vin_min MIN V(in) FROM 5m TO 40m
+.meas tran p_loss AVG ((V(in)-V(out))*I(Bload)+80u*V(in)) FROM 20m TO 40m
+.end

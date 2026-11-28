@@ -1,0 +1,91 @@
+{
+  "checker": {
+    "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\tools\\verify_revb.py",
+    "sha256": "c4d29fe56fd4313655304012d27c5947afcb8633bfda35501eefdc7585257d4d"
+  },
+  "analysis": {
+    "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\tools\\revb.py",
+    "sha256": "643bf413898d6ca040a6b83f99a5de7a111348a7ce9e6ed7017eebb967fe2c72"
+  },
+  "parser": {
+    "path": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\tools\\run.py",
+    "sha256": "6e74d8b84b040498cfb01d06fcbc7991cd0e55e14679209ebb3d8ea35be7e1ef"
+  },
+  "results": [
+    {
+      "run": "20261128T124825Z_SIM02_revb",
+      "manifest": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T124825Z_SIM02_revb\\manifest.json",
+        "sha256": "24715c4169e8812c5a62969ca08132dc3b14ad1bc27fb3770a0ff38e8d75d695"
+      },
+      "hashes_verified": 560,
+      "snapshot_fallbacks": [
+        {
+          "original": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\tools\\revb.py",
+          "snapshot": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T124825Z_SIM02_revb\\revb.py"
+        },
+        {
+          "original": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\REVB.md",
+          "snapshot": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T124825Z_SIM02_revb\\model_notes.md"
+        }
+      ],
+      "cases_verified": 75,
+      "log_raw_max_delta_v": 5.065271782012104e-06,
+      "log_raw_tolerance_v": 5e-05,
+      "en_final_high_ratio_min": 0.998924787821311,
+      "boundary_vin_max_delta_v": null,
+      "status": "TOOL_CHECK_PASS",
+      "scope": "Integrity and extraction, not hardware acceptance"
+    },
+    {
+      "run": "20261128T125736Z_SIM05_revb",
+      "manifest": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\manifest.json",
+        "sha256": "96a5fcae46fea025c5ad2298342b3ca26ffb8e2fbc68d0e726fe0e345e4b377a"
+      },
+      "hashes_verified": 1655,
+      "snapshot_fallbacks": [
+        {
+          "original": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\tools\\revb.py",
+          "snapshot": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\revb.py"
+        },
+        {
+          "original": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\REVB.md",
+          "snapshot": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T125736Z_SIM05_revb\\model_notes.md"
+        }
+      ],
+      "cases_verified": 264,
+      "log_raw_max_delta_v": 5.129946796245122e-06,
+      "log_raw_tolerance_v": 5e-05,
+      "en_final_high_ratio_min": null,
+      "boundary_vin_max_delta_v": null,
+      "status": "TOOL_CHECK_PASS",
+      "scope": "Integrity and extraction, not hardware acceptance"
+    },
+    {
+      "run": "20261128T130646Z_SIM05_revb_boundary",
+      "manifest": {
+        "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\manifest.json",
+        "sha256": "19b85e71d1d46a76fbec27d244def1f29aed3b804f5ddfc93086f969c7be4a99"
+      },
+      "hashes_verified": 205,
+      "snapshot_fallbacks": [
+        {
+          "original": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\tools\\revb.py",
+          "snapshot": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\revb.py"
+        },
+        {
+          "original": "E:\\PROJECTS\\ong_nghe_wt\\power-reset\\simulation\\ltspice\\REVB.md",
+          "snapshot": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T130646Z_SIM05_revb_boundary\\model_notes.md"
+        }
+      ],
+      "cases_verified": 28,
+      "log_raw_max_delta_v": 4.611159502232454e-06,
+      "log_raw_tolerance_v": 5e-05,
+      "en_final_high_ratio_min": null,
+      "boundary_vin_max_delta_v": 6.513456440870868e-07,
+      "status": "TOOL_CHECK_PASS",
+      "scope": "Integrity and extraction, not hardware acceptance"
+    }
+  ]
+}
