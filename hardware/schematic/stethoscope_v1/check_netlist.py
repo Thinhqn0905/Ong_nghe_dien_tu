@@ -9,7 +9,9 @@ from generate import balanced
 
 # Kỳ vọng theo D23/D28/D30, datasheet và reset_alt_model_params.md.
 EXPECTED = {
-    "AA_PLUS": "J1:1 SW1:1",
+    "BAT_RAW": "J1:1 Q1:3",
+    "AA_PLUS": "Q1:2 SW1:1",
+    "Q1_GATE": "Q1:1 R25:1",
     "VBAT": "SW1:2 U2:1 U2:3 C1:1 C2:1 R11:1 TP1:1",
     "3V3_SYS": "U2:5 C3:1 C4:1 U4:8 C5:1 R14:1 R15:1 R19:1 R21:1 U1:2 C7:1 C8:1 R10:1 R5:1 J4:4 TP2:1",
     "GND": (
@@ -17,7 +19,7 @@ EXPECTED = {
         "R18:2 R20:2 C12:2 "
         "U1:1 U1:40 U1:41 C7:2 C8:2 SW3:2 J4:1 J5:2 "
         "J2:2 J2:6 C9:2 C11:2 R4:2 J3:A1 J3:A12 J3:B1 J3:B12 "
-        "R6:2 R7:2 R12:2 C10:2 TP4:1"
+        "R6:2 R7:2 R12:2 C10:2 TP4:1 R25:2 U5:2"
     ),
     "EN": "U4:7 R14:2 SW2:1 C6:1 U1:3 TP3:1",
     "K": "U3:1 U3:8 R15:2 R16:1 TP8:1",
@@ -35,11 +37,11 @@ EXPECTED = {
     "I2S_WS": "R3:2 J2:4 TP6:1",
     "I2S_SD": "U1:6 J2:5 R4:1 TP7:1",
     "3V3_MIC": "R5:2 J2:1 C9:1 C11:1",
-    "USB_VBUS": "J3:A4 J3:A9 J3:B4 J3:B9 SW1:3",
+    "USB_VBUS": "J3:A4 J3:A9 J3:B4 J3:B9 SW1:3 U5:5",
     "CC1": "J3:A5 R6:1",
     "CC2": "J3:B5 R7:1",
-    "USB_DP": "J3:A6 J3:B6 R8:1",
-    "USB_DM": "J3:A7 J3:B7 R9:1",
+    "USB_DP": "J3:A6 J3:B6 R8:1 U5:1 U5:6",
+    "USB_DM": "J3:A7 J3:B7 R9:1 U5:3 U5:4",
     "USB_DP_MCU": "R8:2 U1:14",
     "USB_DM_MCU": "R9:2 U1:13",
     "VBAT_ADC": "R11:2 R12:1 C10:1 U1:39",
@@ -56,7 +58,7 @@ NC = {"U2:4", "U3:4", "U3:5", "D1:2", "J3:A8", "J3:B8", "J3:S1"} | {
 
 VALUES = {
     "R6": "5.1k", "R7": "5.1k", "R10": "10k", "R11": "160k 1%", "R12": "51k 1%",
-    "R14": "10k 1%", "C5": "100nF", "C6": "1nF DNP",
+    "R14": "10k 1%", "R25": "10k", "Q1": "AO3401A", "U5": "USBLC6-2SC6", "C5": "100nF", "C6": "1nF DNP",
     "C7": "22µF", "C8": "100nF", "C9": "100nF",
     "C10": "100nF", "C11": "4.7µF", "U1": "ESP32-S3-WROOM-1-N8R8", "U2": "AP2112K-3.3",
     "U3": "TL431ACDR", "U4": "LM393DR", "D1": "BAT54S", "RV1": "5k",
@@ -68,6 +70,8 @@ FOOTPRINTS = {
     "U3": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
     "U4": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
     "D1": "Package_TO_SOT_SMD:SOT-23",
+    "Q1": "Package_TO_SOT_SMD:SOT-23",
+    "U5": "Package_TO_SOT_SMD:SOT-23-6",
 }
 DNP = {"C6"}
 

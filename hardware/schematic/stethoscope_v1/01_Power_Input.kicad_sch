@@ -30,7 +30,155 @@
 (pin power_in line (at -20.3200 -5.0800 0) (length 5.08) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
 (pin input line (at -20.3200 -12.7000 0) (length 5.08) (name "EN" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
 (pin power_out line (at 20.3200 5.0800 180) (length 5.08) (name "VOUT" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
-(pin no_connect line (at 20.3200 -10.1600 180) (length 5.08) (name "NC" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))))) (symbol "Stetho:GND_local"
+(pin no_connect line (at 20.3200 -10.1600 180) (length 5.08) (name "NC" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))))) (symbol "Stetho:AO3401A"
+      (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
+      (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "AO3401A" (at 0 0 0) (effects (font (size 1.27 1.27))))
+      (symbol "AO3401A_0_1"
+        (rectangle (start -6.3500 11.4300) (end 6.3500 -11.4300)
+          (stroke (width 0.254) (type default)) (fill (type background))))
+      (symbol "AO3401A_1_1" (pin passive line (at -11.4300 0.0000 0) (length 5.08) (name "D" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+(pin input line (at -11.4300 -7.6200 0) (length 5.08) (name "G" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 11.4300 0.0000 180) (length 5.08) (name "S" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))))) (symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Stetho:GND_local"
 		(power local)
 		(pin_numbers
 			(hide yes)
@@ -551,14 +699,21 @@
 		)
 		(embedded_fonts no)
 	))
-  (symbol (lib_id "Stetho:Battery") (at 58.4200 90.1700 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "J1" (at 58.4200 73.6600 0) (effects (font (size 1.27 1.27)))) (property "Value" "3 × AA alkaline" (at 58.4200 77.4700 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 58.4200 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 58.4200 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 58.4200 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL: đầu cắm và phân cực" (at 58.4200 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "c1c39f4f-4512-59f5-993a-3dfd85e63ed3") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "J1") (unit 1)))))
+  (symbol (lib_id "Stetho:Battery") (at 38.1000 90.1700 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "J1" (at 38.1000 73.6600 0) (effects (font (size 1.27 1.27)))) (property "Value" "3 × AA alkaline" (at 38.1000 77.4700 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 38.1000 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 38.1000 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 38.1000 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL: đầu cắm và phân cực" (at 38.1000 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "c1c39f4f-4512-59f5-993a-3dfd85e63ed3") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "J1") (unit 1)))))
 (symbol (lib_id "Stetho:Selector_BBM") (at 130.8100 90.1700 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "SW1" (at 130.8100 68.5800 0) (effects (font (size 1.27 1.27)))) (property "Value" "AA–OFF–USB" (at 130.8100 72.3900 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 130.8100 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 130.8100 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 130.8100 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL: SPDT center-off, break-before-make" (at 130.8100 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "340d7739-0e98-52db-807c-177da34f268f") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "SW1") (unit 1)))))
 (symbol (lib_id "Stetho:AP2112K-3.3") (at 243.8400 90.1700 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "U2" (at 243.8400 66.0400 0) (effects (font (size 1.27 1.27)))) (property "Value" "AP2112K-3.3" (at 243.8400 69.8500 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 243.8400 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.diodes.com/datasheet/download/AP2112.pdf" (at 243.8400 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "AP2112K-3.3TRG1" (at 243.8400 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 243.8400 90.1700 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "6d8b1313-e1ad-5d76-a490-2df0d99ee7fe") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "U2") (unit 1)))))
-(wire (pts (xy 73.6600 85.0900) (xy 113.0300 85.0900)) (stroke (width 0) (type default)) (uuid "ddd4403d-0058-5830-be5c-e5520341f9cc"))
-(label "AA_PLUS" (at 83.8200 85.0900 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cf3cb7d8-4041-5264-8d96-55c972d57180"))
-(wire (pts (xy 73.6600 95.2500) (xy 86.3600 95.2500)) (stroke (width 0) (type default)) (uuid "94fcdf24-1386-5667-b6d3-8855f2ecf2d8"))
-(wire (pts (xy 86.3600 95.2500) (xy 86.3600 105.4100)) (stroke (width 0) (type default)) (uuid "7bfba55a-c3ca-5a7b-bcca-61500982c9a3"))
-(symbol (lib_id "Stetho:GND_local") (at 86.3600 105.4100 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0201" (at 86.3600 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 86.3600 111.7600 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 86.3600 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 86.3600 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 86.3600 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 86.3600 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "75ed6bab-5e6b-5fef-84c0-b01c4d40fe4f") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0201") (unit 1)))))
+(symbol (lib_id "Stetho:AO3401A") (at 78.7400 85.0900 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "Q1" (at 78.7400 68.5800 0) (effects (font (size 1.27 1.27)))) (property "Value" "AO3401A" (at 78.7400 72.3900 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 78.7400 85.0900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.aosmd.com/res/datasheets/AO3401A.pdf" (at 78.7400 85.0900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "AO3401A" (at 78.7400 85.0900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "Chống lắp ngược pin; VGS max ±12 V > 4,95 V pack" (at 78.7400 85.0900 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "133babc8-ba02-5656-a400-ee609ccaf43c") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "Q1") (unit 1)))))
+(wire (pts (xy 53.3400 85.0900) (xy 67.3100 85.0900)) (stroke (width 0) (type default)) (uuid "7342a119-de03-5b7a-baae-8e796d575bbd"))
+(label "BAT_RAW" (at 54.6100 85.0900 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0da9719c-1273-5181-bb45-5022fefb175c"))
+(wire (pts (xy 90.1700 85.0900) (xy 113.0300 85.0900)) (stroke (width 0) (type default)) (uuid "efc5344f-f352-5607-8fdc-228a2918a423"))
+(label "AA_PLUS" (at 92.7100 85.0900 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c384fcb6-eb75-5ff0-8a38-79fead329670"))
+(symbol (lib_id "Device:R") (at 67.3100 111.7600 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R25" (at 77.4700 110.4900 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k" (at 77.4700 113.0300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 67.3100 111.7600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 67.3100 111.7600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 67.3100 111.7600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "Giữ cổng Q1 ở GND" (at 67.3100 111.7600 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "56f2f940-3abf-57a8-94cb-dee9e50db82a") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "R25") (unit 1)))))
+(wire (pts (xy 67.3100 92.7100) (xy 67.3100 107.9500)) (stroke (width 0) (type default)) (uuid "5dbb06de-e7c3-5bd8-81d9-6762c5770280"))
+(label "Q1_GATE" (at 67.3100 102.8700 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9fde8bec-cc19-51ac-873b-11db9059f713"))
+(wire (pts (xy 67.3100 115.5700) (xy 67.3100 120.6500)) (stroke (width 0) (type default)) (uuid "2850813d-18c3-566d-8165-b0ed066e38e2"))
+(symbol (lib_id "Stetho:GND_local") (at 67.3100 120.6500 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0201" (at 67.3100 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 67.3100 127.0000 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 67.3100 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 67.3100 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 67.3100 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 67.3100 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "75ed6bab-5e6b-5fef-84c0-b01c4d40fe4f") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0201") (unit 1)))))
+(wire (pts (xy 53.3400 95.2500) (xy 53.3400 105.4100)) (stroke (width 0) (type default)) (uuid "71c179ee-8040-5407-9f09-cd5cd4b90f12"))
+(symbol (lib_id "Stetho:GND_local") (at 53.3400 105.4100 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0202" (at 53.3400 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 53.3400 111.7600 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 53.3400 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 53.3400 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 53.3400 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 53.3400 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "c5fc59bf-5579-56ec-ba76-1fca9896d2b7") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0202") (unit 1)))))
 (wire (pts (xy 113.0300 100.3300) (xy 93.9800 100.3300)) (stroke (width 0) (type default)) (uuid "e56af595-b3e0-5996-82f5-9857d1a9b4cf"))
 (hierarchical_label "USB_VBUS" (shape input) (at 93.9800 100.3300 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bb79930e-b92f-5c22-b3db-6e724f0bbf30"))
 (wire (pts (xy 148.5900 90.1700) (xy 167.6400 90.1700)) (stroke (width 0) (type default)) (uuid "4d4cd5c4-5fda-5833-991d-b324e1fdb255"))
@@ -574,14 +729,14 @@
 (wire (pts (xy 167.6400 90.1700) (xy 167.6400 123.1900)) (stroke (width 0) (type default)) (uuid "1baab8bc-1613-518f-807b-93dddd36db3f"))
 (junction (at 167.6400 90.1700) (diameter 0) (color 0 0 0 0) (uuid "de5de92c-637e-5adb-be77-737cf84ddc8b"))
 (wire (pts (xy 167.6400 130.8100) (xy 167.6400 144.7800)) (stroke (width 0) (type default)) (uuid "98d7b366-5d80-54f4-adc7-3e0171e5ff40"))
-(symbol (lib_id "Stetho:GND_local") (at 167.6400 144.7800 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0202" (at 167.6400 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 167.6400 151.1300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 167.6400 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 167.6400 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 167.6400 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 167.6400 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "c5fc59bf-5579-56ec-ba76-1fca9896d2b7") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0202") (unit 1)))))
+(symbol (lib_id "Stetho:GND_local") (at 167.6400 144.7800 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0203" (at 167.6400 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 167.6400 151.1300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 167.6400 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 167.6400 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 167.6400 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 167.6400 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "64cc72f4-b5f6-54b4-97e5-735823e03f0c") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0203") (unit 1)))))
 (symbol (lib_id "Device:C") (at 190.5000 127.0000 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C2" (at 200.6600 125.7300 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 200.6600 128.2700 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 190.5000 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 190.5000 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 190.5000 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 190.5000 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "e506187f-0cf2-520f-b09c-2c4c895e5f71") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "C2") (unit 1)))))
 (wire (pts (xy 190.5000 90.1700) (xy 190.5000 123.1900)) (stroke (width 0) (type default)) (uuid "c40c7c39-e97c-54f5-b249-c65cf122cea0"))
 (junction (at 190.5000 90.1700) (diameter 0) (color 0 0 0 0) (uuid "00e47b20-647b-5cb7-8713-2d8672c520a6"))
 (wire (pts (xy 190.5000 130.8100) (xy 190.5000 144.7800)) (stroke (width 0) (type default)) (uuid "14bfcadb-e4a8-5ea4-852c-b1047b1931cf"))
-(symbol (lib_id "Stetho:GND_local") (at 190.5000 144.7800 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0203" (at 190.5000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 190.5000 151.1300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 190.5000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 190.5000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 190.5000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 190.5000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "64cc72f4-b5f6-54b4-97e5-735823e03f0c") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0203") (unit 1)))))
+(symbol (lib_id "Stetho:GND_local") (at 190.5000 144.7800 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0204" (at 190.5000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 190.5000 151.1300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 190.5000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 190.5000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 190.5000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 190.5000 144.7800 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "ef3da962-c983-5e06-ae0c-ea8741050032") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0204") (unit 1)))))
 (wire (pts (xy 190.5000 90.1700) (xy 190.5000 68.5800)) (stroke (width 0) (type default)) (uuid "d7ae3634-1998-5c95-9fa4-2b1a16047d09"))
-(symbol (lib_id "power:PWR_FLAG") (at 190.5000 68.5800 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0204" (at 190.5000 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 190.5000 62.2300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 190.5000 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 190.5000 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 190.5000 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 190.5000 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "ef3da962-c983-5e06-ae0c-ea8741050032") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0204") (unit 1)))))
+(symbol (lib_id "power:PWR_FLAG") (at 190.5000 68.5800 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0205" (at 190.5000 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 190.5000 62.2300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 190.5000 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 190.5000 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 190.5000 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 190.5000 68.5800 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "478b6cf7-7fbd-5da6-b170-4db4c10b800e") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0205") (unit 1)))))
 (wire (pts (xy 167.6400 90.1700) (xy 167.6400 68.5800)) (stroke (width 0) (type default)) (uuid "6577ff13-8bc1-5ded-9b7c-cc1d9ce5dd23"))
 (wire (pts (xy 167.6400 68.5800) (xy 151.1300 68.5800)) (stroke (width 0) (type default)) (uuid "2b07636c-eb0e-513d-8aba-db89aebc3f37"))
 (hierarchical_label "VBAT" (shape output) (at 151.1300 68.5800 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fc26584b-d398-586f-a6b7-f5cbb7792492"))
@@ -594,14 +749,14 @@
 (wire (pts (xy 288.2900 85.0900) (xy 288.2900 116.8400)) (stroke (width 0) (type default)) (uuid "79fbbbc5-8000-5d6b-8ccb-669f51acb375"))
 (junction (at 288.2900 85.0900) (diameter 0) (color 0 0 0 0) (uuid "f37d4714-5112-5f8f-8944-a7a70a7b5407"))
 (wire (pts (xy 288.2900 124.4600) (xy 288.2900 142.2400)) (stroke (width 0) (type default)) (uuid "35dd17f7-7f21-55d1-b014-6efd34b8df27"))
-(symbol (lib_id "Stetho:GND_local") (at 288.2900 142.2400 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0205" (at 288.2900 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 288.2900 148.5900 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 288.2900 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 288.2900 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 288.2900 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 288.2900 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "478b6cf7-7fbd-5da6-b170-4db4c10b800e") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0205") (unit 1)))))
+(symbol (lib_id "Stetho:GND_local") (at 288.2900 142.2400 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0206" (at 288.2900 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 288.2900 148.5900 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 288.2900 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 288.2900 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 288.2900 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 288.2900 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "eaea1eb5-efdb-5286-8546-2dedc5757b4a") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0206") (unit 1)))))
 (symbol (lib_id "Device:C") (at 316.2300 120.6500 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C4" (at 326.3900 119.3800 0) (effects (font (size 1.27 1.27)))) (property "Value" "10µF" (at 326.3900 121.9200 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 316.2300 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 316.2300 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 316.2300 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 316.2300 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "2efef9ad-3d9c-5304-9f12-708d6eb22099") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "C4") (unit 1)))))
 (wire (pts (xy 316.2300 85.0900) (xy 316.2300 116.8400)) (stroke (width 0) (type default)) (uuid "0377c369-b2c3-5f40-9ec9-016fdbfd3f13"))
 (junction (at 316.2300 85.0900) (diameter 0) (color 0 0 0 0) (uuid "0c65faa3-5e87-50c4-956e-34151e25ec81"))
 (wire (pts (xy 316.2300 124.4600) (xy 316.2300 142.2400)) (stroke (width 0) (type default)) (uuid "69e2d242-b990-5615-8258-f031e1494ed9"))
-(symbol (lib_id "Stetho:GND_local") (at 316.2300 142.2400 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0206" (at 316.2300 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 316.2300 148.5900 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 316.2300 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 316.2300 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 316.2300 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 316.2300 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "eaea1eb5-efdb-5286-8546-2dedc5757b4a") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0206") (unit 1)))))
+(symbol (lib_id "Stetho:GND_local") (at 316.2300 142.2400 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0207" (at 316.2300 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 316.2300 148.5900 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 316.2300 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 316.2300 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 316.2300 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 316.2300 142.2400 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "328f97ff-b5b2-5de4-b4a0-9453622e03cb") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0207") (unit 1)))))
 (wire (pts (xy 341.6300 85.0900) (xy 341.6300 69.8500)) (stroke (width 0) (type default)) (uuid "77ebc6c0-ef02-5bd6-b80d-0fca8363c4fc"))
-(symbol (lib_id "Stetho:Rail_local") (at 341.6300 69.8500 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0207" (at 341.6300 69.8500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "3V3_SYS" (at 341.6300 62.2300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 341.6300 69.8500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 341.6300 69.8500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 341.6300 69.8500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 341.6300 69.8500 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "328f97ff-b5b2-5de4-b4a0-9453622e03cb") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0207") (unit 1)))))
+(symbol (lib_id "Stetho:Rail_local") (at 341.6300 69.8500 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0208" (at 341.6300 69.8500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "3V3_SYS" (at 341.6300 62.2300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 341.6300 69.8500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 341.6300 69.8500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 341.6300 69.8500 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 341.6300 69.8500 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "e4b8cd54-ff84-511b-be22-97d4a4f86efe") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0208") (unit 1)))))
 (junction (at 341.6300 85.0900) (diameter 0) (color 0 0 0 0) (uuid "2f4c505a-b81d-5d11-a845-cbbfd21961ae"))
 (wire (pts (xy 223.5200 95.2500) (xy 214.6300 95.2500)) (stroke (width 0) (type default)) (uuid "f2c7e02a-e786-5842-aaea-e062fbdd9086"))
 (wire (pts (xy 214.6300 95.2500) (xy 214.6300 146.0500)) (stroke (width 0) (type default)) (uuid "ec0e287e-3a84-57ba-a5eb-e940d30eebe0"))
@@ -609,13 +764,13 @@
 (wire (pts (xy 238.7600 146.0500) (xy 252.7300 146.0500)) (stroke (width 0) (type default)) (uuid "c37df4ea-d007-59a9-bd07-6a0c467c4d7c"))
 (wire (pts (xy 252.7300 146.0500) (xy 274.3200 146.0500)) (stroke (width 0) (type default)) (uuid "38c26086-6347-5728-9b15-5ca93cf6bb31"))
 (hierarchical_label "GND" (shape passive) (at 274.3200 146.0500 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0ef48206-e5c6-5f28-a25f-e1efef05afc6"))
-(symbol (lib_id "Stetho:GND_local") (at 238.7600 151.1300 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0208" (at 238.7600 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 238.7600 157.4800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 238.7600 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 238.7600 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 238.7600 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 238.7600 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "e4b8cd54-ff84-511b-be22-97d4a4f86efe") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0208") (unit 1)))))
+(symbol (lib_id "Stetho:GND_local") (at 238.7600 151.1300 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0209" (at 238.7600 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 238.7600 157.4800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 238.7600 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 238.7600 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 238.7600 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 238.7600 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "a10df309-6501-5be4-b436-2462fbe536e1") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0209") (unit 1)))))
 (wire (pts (xy 238.7600 146.0500) (xy 238.7600 151.1300)) (stroke (width 0) (type default)) (uuid "db492e67-b68f-5f18-909f-49652ee304cf"))
 (junction (at 238.7600 146.0500) (diameter 0) (color 0 0 0 0) (uuid "9776efb4-307e-51da-b0fd-eb40790268e7"))
-(symbol (lib_id "power:PWR_FLAG") (at 252.7300 137.1600 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0209" (at 252.7300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 252.7300 130.8100 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 252.7300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 252.7300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 252.7300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 252.7300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "a10df309-6501-5be4-b436-2462fbe536e1") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0209") (unit 1)))))
+(symbol (lib_id "power:PWR_FLAG") (at 252.7300 137.1600 0) (unit 1) (in_bom no) (on_board no) (dnp no) (property "Reference" "#PWR0210" (at 252.7300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 252.7300 130.8100 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 252.7300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 252.7300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 252.7300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "" (at 252.7300 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "8da3ca01-8469-5e1d-aa5a-3b43aa2f6244") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/975b5e35-c6a9-50c3-9e55-093f23f57b96" (reference "#PWR0210") (unit 1)))))
 (wire (pts (xy 252.7300 146.0500) (xy 252.7300 137.1600)) (stroke (width 0) (type default)) (uuid "0ef21a58-fcf1-59fd-824f-3caf1c3c4e68"))
 (junction (at 252.7300 146.0500) (diameter 0) (color 0 0 0 0) (uuid "c5c250d1-1373-535c-9205-4ca190ed61b7"))
 (polyline (pts (xy 44.4500 176.5300) (xy 355.6000 176.5300) (xy 355.6000 203.2000) (xy 44.4500 203.2000) (xy 44.4500 176.5300)) (stroke (width 0.254) (type default)) (fill (type none)) (uuid "6c923e29-6e96-51fc-8b5b-e4f00221eb6d"))
-(text "Nguồn 3,3 V | AP2112 DS tr. 2 và mạch ứng dụng tr. 1\nVBAT là VIN sau SW1, kể cả khi chọn USB. SW1 phải ngắt nguồn cũ trước khi đóng nguồn mới.\nPROVISIONAL: mã SW1, chống backfeed khi chuyển nguồn, bảo vệ đầu vào và điện dung hiệu dụng.\nD25: AP2112 CONDITIONAL, chỉ BLE. Kiểm VIN khi tải ≥ 3,8 V, dòng xung và nhiệt trên bench." (at 49.5300 181.6100 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "95268628-dcd8-536d-8616-a0ea56dd7cda"))
+(text "Nguồn 3,3 V | AP2112 DS tr. 2 và mạch ứng dụng tr. 1\nVBAT là VIN sau SW1, kể cả khi chọn USB. SW1 phải ngắt nguồn cũ trước khi đóng nguồn mới.\nD33: Q1 AO3401A chống lắp ngược pin (cổng qua R25 xuống GND). SW1 break-before-make chặn backfeed USB↔pin.\nPROVISIONAL: mã SW1 và điện dung hiệu dụng.\nD25: AP2112 CONDITIONAL, chỉ BLE. Kiểm VIN khi tải ≥ 3,8 V, dòng xung và nhiệt trên bench." (at 49.5300 181.6100 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "95268628-dcd8-536d-8616-a0ea56dd7cda"))
   (embedded_fonts no)
 )

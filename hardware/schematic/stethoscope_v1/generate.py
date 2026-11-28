@@ -97,6 +97,8 @@ USB = "https://gct.co/connector/usb4105"
 TL431 = "https://www.ti.com/lit/ds/symlink/tl431.pdf"
 LM393 = "https://www.ti.com/lit/ds/symlink/lm393.pdf"
 BAT54S = "https://www.diodes.com/datasheet/download/BAT54S.pdf"
+AO3401A = "https://www.aosmd.com/res/datasheets/AO3401A.pdf"
+USBLC6 = "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
 SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 
 
@@ -159,6 +161,13 @@ def load_libraries():
            [(8, "VCC", -23, "power_in"), (1, "A OUT", -10, "open_collector"),
             (7, "B OUT", 10, "open_collector"), (4, "GND", 23, "power_in")],
            width=15, height=26)
+    # AO3401A SOT-23: G=1 S=2 D=3 (AOS datasheet Rev 3.1 p.1); project symbol since KiCad's extends TP0610T
+    custom("AO3401A", [(3, "D", 0, "passive"), (1, "G", 6, "input")],
+           [(2, "S", 0, "passive")], width=5, height=9)
+    # USBLC6-2SC6 SOT-23-6: 1/6 I/O1, 3/4 I/O2, 2 GND, 5 VBUS (ST USBLC6-2; KiCad Power_Protection pinout)
+    custom("USBLC6-2SC6", [(1, "I/O1", -10, "passive"), (2, "GND", 0, "passive"), (3, "I/O2", 10, "passive")],
+           [(6, "I/O1", -10, "passive"), (5, "VBUS", 0, "passive"), (4, "I/O2", 10, "passive")],
+           width=6, height=13)
     connector("Breakout_6", [(1, "VDD", -14), (3, "SCK", -4), (4, "WS", 2), (5, "SD", 8)],
               [(2, "GND", 2), (6, "L/R", 8)], width=12, height=18)
     connector("UART0_4", [(1, "GND", -6), (2, "TX", -2), (3, "RX", 2), (4, "3V3", 6)],
@@ -327,16 +336,26 @@ def probe(sheet, ref, value, x, y):
 
 
 def power_input(s):
-    battery = s.symbol("Stetho:Battery", "J1", "3 × AA alkaline", 46, 71,
+    battery = s.symbol("Stetho:Battery", "J1", "3 × AA alkaline", 30, 71,
                        fields=((0,-13),(0,-10)), note="PROVISIONAL: đầu cắm và phân cực")
     selector = s.symbol("Stetho:Selector_BBM", "SW1", "AA–OFF–USB", 103, 71,
                         fields=((0,-17),(0,-14)), note="PROVISIONAL: SPDT center-off, break-before-make")
     ldo = s.symbol("Stetho:AP2112K-3.3", "U2", "AP2112K-3.3", 192, 71,
                    fields=((0,-19),(0,-16)), mpn="AP2112K-3.3TRG1", datasheet=AP,
                    footprint="Package_TO_SOT_SMD:SOT-23-5")
-    s.wire(battery[1], selector[1])
-    s.label("AA_PLUS", (66, 67))
-    ground(s, battery[2], (68,75), (68,83))
+    # Reverse-battery protection: P-MOSFET, drain to pack +, source to load, gate to GND via R25
+    q1 = s.symbol("Stetho:AO3401A", "Q1", "AO3401A", 62, 67, fields=((0,-13),(0,-10)),
+                  mpn="AO3401A", datasheet=AO3401A, footprint="Package_TO_SOT_SMD:SOT-23",
+                  note="Chống lắp ngược pin; VGS max ±12 V > 4,95 V pack")
+    s.wire(battery[1], q1[3])
+    s.label("BAT_RAW", (43, 67))
+    s.wire(q1[2], selector[1])
+    s.label("AA_PLUS", (73, 67))
+    r25 = resistance(s, "R25", "10k", 53, 88, note="Giữ cổng Q1 ở GND")
+    s.wire(q1[1], r25[1])
+    s.label("Q1_GATE", (53, 81), left=True)
+    ground(s, r25[2], (53,95))
+    ground(s, battery[2], (42,83))
     s.port("USB_VBUS", selector[3], (74,79), left=True)
     s.wire(selector[2], (132,71), (150,71), (161,71), (161,67), ldo[1])
     s.wire((161,71), (161,81), ldo[3])
@@ -373,7 +392,8 @@ def power_input(s):
 
     s.panel(35, 139, 245, 21, "Nguồn 3,3 V | AP2112 DS tr. 2 và mạch ứng dụng tr. 1\n"
             "VBAT là VIN sau SW1, kể cả khi chọn USB. SW1 phải ngắt nguồn cũ trước khi đóng nguồn mới.\n"
-            "PROVISIONAL: mã SW1, chống backfeed khi chuyển nguồn, bảo vệ đầu vào và điện dung hiệu dụng.\n"
+            "D33: Q1 AO3401A chống lắp ngược pin (cổng qua R25 xuống GND). SW1 break-before-make chặn backfeed USB↔pin.\n"
+            "PROVISIONAL: mã SW1 và điện dung hiệu dụng.\n"
             "D25: AP2112 CONDITIONAL, chỉ BLE. Kiểm VIN khi tải ≥ 3,8 V, dòng xung và nhiệt trên bench.")
 
 
@@ -659,10 +679,20 @@ def usb_programming(s):
     ground(s, (195,109), (195,117), (195,128))
     s.junction((195,117))
 
+    # ESD: both I/O1 pins on D+, both I/O2 pins on D−, VBUS pin on USB_VBUS (place close to J3 on PCB)
+    esd = s.symbol("Stetho:USBLC6-2SC6", "U5", "USBLC6-2SC6", 250, 125, fields=((0,-17),(0,-15)),
+                   mpn="USBLC6-2SC6", datasheet=USBLC6, footprint="Package_TO_SOT_SMD:SOT-23-6",
+                   note="ESD USB; đặt sát J3")
+    for pin, end, net in [(1, (228,115), "USB_DP"), (3, (228,135), "USB_DM"),
+                          (6, (272,115), "USB_DP"), (4, (272,135), "USB_DM"), (5, (272,125), "USB_VBUS")]:
+        s.wire(esd[pin], end)
+        s.label(net, end, left=end[0] < 250)
+    ground(s, esd[2], (234,125), (234,128))
+
     s.panel(35, 146, 250, 23, "USB-C thiết bị USB 2.0 | Pad theo GCT USB4105, bản vẽ tr. 1\n"
             "CC1 và CC2 mỗi chân có Rd 5,1 kΩ riêng. Nối các pad D+ với nhau, và các pad D− với nhau.\n"
-            "PROVISIONAL: USBLC6-2SC6 là ứng viên ESD; xác minh nguồn mua, điện dung và layout trước khi thêm.\n"
-            "Shield và bảo vệ VBUS chờ review. Kiểm backfeed với SW1 tại từng vị trí và khi chuyển nguồn.\n"
+            "D33: U5 USBLC6-2SC6 bảo vệ ESD D+/D−/VBUS; đặt sát J3, đi dây ngắn tới GND. Có ở icdayroi/thegioiic.\n"
+            "Shield chờ review layout. Backfeed USB↔pin do SW1 break-before-make chặn.\n"
             "Nạp native USB hoặc BOOT/RESET tay. Dùng USB trên bench; header UART ở trang 03.")
 
 
