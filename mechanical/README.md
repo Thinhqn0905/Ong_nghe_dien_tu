@@ -1,5 +1,15 @@
 # Adapter FT-801 và phantom
 
+## FreeCAD V1 · PROVISIONAL
+
+Adapter nối qua đầu cắt PVC Y‑05, giữ đầu nghe và mối ghép gốc tại shaft. Mở [adapter_v1.FCStd](adapter_v1.FCStd) và bảng **Tham số adapter V1**. [Hình tách lớp](exploded_view.png) · [Mặt cắt](cross_section.png).
+
+- [Đo mẫu](measurement_checklist.md) và [lắp ráp](assembly_guide.md).
+- [Thông số chế thử](print_specification.md) và [protocol T04–T07 cho FreeCAD V1](acoustic_test_protocol.md).
+- [Lệnh tái lập, run kiểm và bàn giao](../reports/handoff/wave3_adapter-v1.md).
+
+## OpenSCAD và tài liệu phantom r1
+
 | Tệp | Vai trò |
 |---|---|
 | [`phantom_adapter_plan.md`](phantom_adapter_plan.md) | Kế hoạch đồ gá và phép đo |
