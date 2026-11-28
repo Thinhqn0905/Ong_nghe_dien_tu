@@ -632,7 +632,7 @@ def battery_monitor(s):
             "VADC = VBAT × 51/211. Tại VBAT = 5,5 V, biên R ±1% cho VADC tối đa ≈ 1,35 V.\n"
             "Espressif ADC: VADC ≤ 1,4 V trong 5 ms đầu sau khi EN đạt 0,75 × VDD ở mỗi lần khởi động.\n"
             "D31: < 4,0 V dừng thu; 4,0–4,1 V cảnh báo; > 4,1 V bình thường. D26: không tự thu lại.\n"
-            "ADC 6 dB, curve fitting; chờ ≥ 20 ms (tạm). T01/C07: kiểm settling, sai số và dòng chích.")
+            "ADC 6 dB, curve fitting; chờ 30 ms (D36, bound 117 mV). T01/C07: kiểm settling, sai số và dòng chích.")
 
 
 def testpoints(s):
