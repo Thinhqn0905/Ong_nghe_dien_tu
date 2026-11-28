@@ -1,6 +1,7 @@
 # Cài ESP-IDF v6.1.1 cho ESP32-S3, toàn bộ trên ổ E (ổ C gần đầy)
 $ErrorActionPreference = 'Stop'
 $env:IDF_TOOLS_PATH = 'E:\Espressif\tools'
+$env:PIP_CONFIG_FILE = 'nul'  # global pip config has an unreachable NVIDIA extra-index; ignore it for this install only
 $idf = 'E:\Espressif\esp-idf-v6.1.1'
 New-Item -ItemType Directory -Force E:\Espressif | Out-Null
 if (-not (Test-Path "$idf\.git")) {
