@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>E:\PROJECTS\ong_nghe_dien_tu\runs\20261128T180757Z_V2-W2C_schematic\source\analog_v2.kicad_sch</source>
-    <date>2026-11-29T01:08:44</date>
+    <source>E:\PROJECTS\ong_nghe_dien_tu\runs\20261128T182219Z_V2-W2C_schematic\source\analog_v2.kicad_sch</source>
+    <date>2026-11-29T01:22:31</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -908,9 +908,9 @@
             <pin num="2"/>
             <pin num="5"/>
             <pin num="6"/>
-            <pin num="4"/>
             <pin num="1"/>
             <pin num="7"/>
+            <pin num="4"/>
           </pins>
         </unit>
       </units>

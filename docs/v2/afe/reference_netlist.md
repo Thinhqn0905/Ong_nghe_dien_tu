@@ -60,6 +60,19 @@ Nguồn đối chiếu từng chân: SLES177B tr.3 bảng Pin Functions; mode tr
 
 ## Giao diện J1 theo ICD 08 và D-V2-09
 
+**CẢNH BÁO ĐẤU DÂY:** bảng header Gate C1 cũ có **5VA ở chân 3** không được dùng cho J_CART/J1 hiện tại. **Chân 3 là BCLK logic 3,3 V; 5 V chỉ ở chân 8.** Cắm theo bảng cũ có thể đưa 5 V vào GPIO4/clock. Chân 4 là WS, chân 5 là GND_IO. Kiểm số circuit JST, dấu chân 1 và continuity từng dây khi tắt mọi nguồn trước khi cấp điện; hai mặt ghép nhìn trực diện bị phản chiếu. Fixture cũ phải chuyển theo tên net, không cắm thẳng dựa vào số chân cũ.
+
+| Chân J_CART = J1 | Net theo ICD | Điểm đến trên cartridge analog |
+|---|---|---|
+| 1 | `3V3_CART` | U1.1 VDD, U3.4 VDD; 3,3 V |
+| 2 | `GND_PWR` | GND chung, hồi nguồn |
+| 3 | `BCLK` | U3.8 BCK ← GPIO4; logic 3,3 V |
+| 4 | `WS` | U3.7 LRCK ← GPIO5; logic 3,3 V |
+| 5 | `GND_IO` | GND chung, hồi tín hiệu |
+| 6 | `DIN` | ADC_DOUT: U3.9 DOUT → GPIO6; logic 3,3 V |
+| 7 | `MCLK` | U3.6 SCKI ← GPIO8; logic 3,3 V |
+| 8 | `5V_ANA` | U2.8 VDD, U3.3 VCC; 5 V |
+
 **Bỏ pinout header A1 cũ**, dùng [ICD 08](../../../hardware/handoff/08_pin_map_icd.md): **1 3V3_CART; 2 GND_PWR; 3 BCLK; 4 WS; 5 GND_IO; 6 ADC_DOUT (DIN main); 7 MCLK; 8 5V_ANA**. Hai GND cùng net. J1 B8B-XH-A(LF)(SN), pitch 2,50 mm, là đầu fixture trên cartridge; dây XHP-8/SXH-001T-P0.6 nối số circuit 1:1 tới J_CART main. ICD cho phép đầu cartridge hàn trực tiếp; J1 ở đây là phương án fixture có thể tháo, **DESIGN_ASSUMPTION**, cần engineer/E review envelope. Không ép header qua khe 7 mm; xem [cơ khí connector](../../../hardware/handoff/11_connector_mechanical.md). Không phải J2 V1 6 chân. Dây analog đặt cùng cartridge; dây digital mẫu 50 mm, giới hạn thử 100 mm theo ICD, cần scope. Không suy thứ tự chân từ hai mặt phích nhìn trực diện vì chúng phản chiếu.
 
 MCLK **GPIO8 (D-V2-09, coordinator chốt 2026-11-29: firmware Gate D và ICD đã dùng GPIO8; GPIO8 là đề xuất ban đầu của C)**. D28 đã dùng GPIO4/5/6 cho BCLK/WS/DIN; GPIO8 không thuộc các chân cần tránh được ghi ở D28. D phải đối chiếu GPIO matrix/board thực, conflict với phần khác và scope tại ADC. V1 không phát MCLK, không đổi pin map V1. Tháo cartridge khi tắt nguồn; chỉ một DOUT nối GPIO6.

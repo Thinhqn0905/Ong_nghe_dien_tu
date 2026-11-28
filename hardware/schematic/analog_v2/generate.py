@@ -37,17 +37,18 @@ def libraries():
     draw.custom("ICS-40730", [(1, "VDD", -6, "power_in"), (4, "GND", 6, "power_in")],
                 [(2, "OUT+", -6, "output"), (3, "OUT-", 6, "output")], width=12, height=11)
     draw.custom("MCP6022", [(3, "INA+", -16, "input"), (2, "INA-", -8, "input"),
-                            (5, "INB+", 8, "input"), (6, "INB-", 16, "input"),
-                            (8, "VDD", -28, "power_in"), (4, "VSS", 28, "power_in")],
-                [(1, "OUTA", -16, "output"), (7, "OUTB", 8, "output")], width=15, height=33)
-    draw.custom("PCM1808", [(3, "VCC 5V", -30, "power_in"), (4, "VDD 3V3", -22, "power_in"),
-                            (13, "VINL", -8, "input"), (14, "VINR", 0, "input"),
-                            (1, "VREF", 12, "passive"), (2, "AGND", 24, "power_in"),
-                            (5, "DGND", 32, "power_in")],
+                            (5, "INB+", 22, "input"), (6, "INB-", 30, "input"),
+                            (8, "VDD", -42, "power_in")],
+                [(1, "OUTA", -16, "output"), (7, "OUTB", 22, "output"),
+                 (4, "VSS", 48, "power_in")], width=15, height=53)
+    draw.custom("PCM1808", [(3, "VCC 5V", -48, "power_in"), (4, "VDD 3V3", -18, "power_in"),
+                            (13, "VINL", 8, "input"), (14, "VINR", 24, "input"),
+                            (1, "VREF", 42, "passive"), (2, "AGND", 56, "power_in"),
+                            (5, "DGND", 64, "power_in")],
                 [(6, "SCKI", -30, "input"), (8, "BCK", -22, "input"),
                  (7, "LRCK", -14, "input"), (9, "DOUT", -6, "output"),
                  (10, "MD0", 10, "input"), (11, "MD1", 18, "input"),
-                 (12, "FMT", 26, "input")], width=18, height=37)
+                 (12, "FMT", 26, "input")], width=18, height=69)
     draw.connector("J_CART_8", [], [(i, name, -21 + (i-1)*6) for i, name in enumerate(
         ["3V3", "GND_PWR", "BCLK", "WS", "GND_IO", "DIN", "MCLK", "5V_ANA"], 1)],
         width=13, height=26)
@@ -63,37 +64,33 @@ def port(s, net, point, dx=-18):
     s.port(net, point, (point[0]+dx, point[1]), left=dx < 0)
 
 
-def passive(s, ref, value, x, y, first, second, *, horizontal=False, polarized=False):
+def passive(s, ref, value, x, y, *, horizontal=False, polarized=False, reverse=False):
     resistor = ref.startswith("R")
     lib = "Device:R" if resistor else "Device:C_Polarized" if polarized else "Device:C"
     size = "0603_1608" if resistor or value in {"100nF", "10nF C0G"} else "0805_2012"
     fp = f'{"Resistor" if resistor else "Capacitor"}_SMD:{"R" if resistor else "C"}_{size}Metric'
     if polarized:
         fp = "Capacitor_SMD:CP_Elec_5x5.4" if ref=="C3" else "Capacitor_SMD:CP_Elec_4x5.4"
-    pins = s.symbol(lib, ref, value, x, y, angle=90 if horizontal else 0,
+    pins = s.symbol(lib, ref, value, x, y, angle=(270 if reverse else 90) if horizontal else 0,
                     fields=((0,-9),(0,-6)) if horizontal else ((10,-1),(10,2)),
                     footprint=fp, note="PROVISIONAL; exact MPN chưa được sourcing xác nhận")
-    if horizontal:
-        stub(s, first, pins[1], -12)
-        stub(s, second, pins[2], 12)
-    else:
-        for n, net, dy in [(1,first,-9),(2,second,9)]:
-            end = (pins[n][0], pins[n][1]+dy)
-            s.wire(pins[n], end)
-            s.label(net, end)
+    return pins
 
 
 def microphone(s):
     u = s.symbol("Stetho:ICS-40730", "U1", "ICS-40730", 108,68,
                  fields=((0,-19),(0,-16)), mpn="ICS-40730", datasheet=MIC,
                  footprint="AnalogV2:ICS-40730_DS000139", note="DS-000139 Rev1.1 tr.6,11,13; bottom-port")
-    port(s,"3V3_CART",u[1]); port(s,"GND",u[4])
-    port(s,"MIC_P",u[2],28); s.nc(u[3])
-    passive(s,"C1","100nF",48,109,"3V3_CART","GND")
-    passive(s,"C2","2.2uF >=10V",207,62,"MIC_P","AFE_IN",horizontal=True)
-    passive(s,"R1","100k 1%",207,109,"AFE_IN","VBIAS")
-    port(s,"AFE_IN",(263,85),22); s.wire((263,85),(263,76)); s.label("AFE_IN",(263,76))
-    port(s,"VBIAS",(263,120),22); s.wire((263,120),(263,111)); s.label("VBIAS",(263,111))
+    c1=passive(s,"C1","100nF",74,68)
+    s.wire(u[1],(74,62),c1[1]); port(s,"3V3_CART",(74,62),-25)
+    s.wire(u[4],(74,74),c1[2]); port(s,"GND",(74,74),-25)
+    s.junction((74,62)); s.junction((74,74)); s.nc(u[3])
+    c2=passive(s,"C2","2.2uF >=10V",159,62,horizontal=True)
+    s.wire(u[2],(141,62),c2[1]); s.wire((141,62),(141,42)); port(s,"MIC_P",(141,42),12)
+    s.junction((141,62))
+    r1=passive(s,"R1","100k 1%",197,92)
+    s.wire(c2[2],(197,62),(197,89),r1[1]); port(s,"AFE_IN",(197,62),35)
+    s.junction((197,62)); s.wire(r1[2],(197,116)); port(s,"VBIAS",(197,116),35)
     s.note("A1: OUT- để hở theo DS-000139 tr.8. Không nối chân 3 xuống GND.",37,148)
     s.note("C1 sát chân 1/4. C2 không phân cực; Cin hiệu dụng >= 1,1 uF (D-V2-08).",37,157)
     s.note("Bottom-port: lỗ PCB khuyến nghị Ø2 mm, tối thiểu Ø1,5 mm (tr.11).\n"
@@ -104,29 +101,43 @@ def microphone(s):
 
 def amplifier(s):
     u = s.symbol("Stetho:MCP6022", "U2", "MCP6022-I/SN", 160,91,
-                 fields=((0,-41),(0,-38)),mpn="MCP6022-I/SN",datasheet=AMP,
+                 fields=((0,-61),(0,-58)),mpn="MCP6022-I/SN",datasheet=AMP,
                  footprint="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",note="DS20001685F tr.15 bảng3-1")
-    for pin, net in [(8,"5V_ANA"),(4,"GND"),(3,"AFE_IN"),(5,"VMID")]:
-        if net in s.ports and net != "VMID": port(s,net,u[pin])
-        else: stub(s,net,u[pin])
-    stub(s,"FB",u[2])
-    s.wire(u[6],(131,107),(131,126),(199,126),(199,99),u[7])
-    s.junction((199,99))
-    # Đường follower B: OUTB nối trực tiếp INB-; nhãn VBIAS trên vòng hồi tiếp.
-    s.label("VBIAS",(156,126))
-    port(s,"VBIAS",(199,99),15)
-    port(s,"AMP_OUT",u[1],27)
-    passive(s,"R2","9k 0.1%",75,69,"AMP_OUT","FB",horizontal=True)
-    passive(s,"R3","1k 0.1%",75,104,"FB","VBIAS",horizontal=True)
-    passive(s,"R4","10k 1%",43,153,"5V_ANA","VMID")
-    passive(s,"R5","10k 1%",100,153,"VMID","GND")
-    passive(s,"C3","47uF 10V",158,168,"VMID","GND",polarized=True)
-    passive(s,"C4","100nF",216,153,"5V_ANA","GND")
-    passive(s,"C5","1uF 10V",272,153,"5V_ANA","GND")
-    passive(s,"R6","100R 1%",264,56,"AMP_OUT","AA",horizontal=True)
-    passive(s,"C6","10nF C0G",271,97,"AA","GND")
-    passive(s,"C7","2.2uF >=10V",264,128,"AA","ADC_L",horizontal=True)
-    port(s,"ADC_L",(276,191),22); s.wire((276,191),(276,182)); s.label("ADC_L",(276,182))
+    c4=passive(s,"C4","100nF",105,59)
+    c5=passive(s,"C5","1uF 10V",80,59)
+    s.wire(u[8],(105,49),(80,49),(50,49)); port(s,"5V_ANA",(50,49),-20)
+    for x,c in [(80,c5),(105,c4)]:
+        s.wire((x,49),c[1]); s.junction((x,49))
+        s.wire(c[2],(x,70),(35 if x==80 else 80,70)); s.junction((80,70))
+    s.wire((35,70),(35,165),(70,165),(100,165),(245,165),(270,165))
+    s.wire(u[4],(245,139),(245,165)); s.junction((245,165))
+    port(s,"GND",(35,165),-5)
+    port(s,"AFE_IN",u[3],-22)
+    r2=passive(s,"R2","9k 0.1%",172,22,horizontal=True,reverse=True)
+    r3=passive(s,"R3","1k 0.1%",128,94)
+    s.wire(u[1],(215,75),(215,22),r2[1]); s.junction((215,75))
+    s.wire(r2[2],(128,22),(128,83),u[2]); s.junction((128,83)); s.label("FB",(128,83),left=True)
+    s.wire((128,83),r3[1]); s.wire(r3[2],(128,150),(215,150))
+    # VBIAS cắt VMID không có junction; B hồi tiếp trực tiếp, R3 về VBIAS.
+    s.wire(u[6],(137,121),(137,155),(215,155),(215,150),(215,113),u[7])
+    s.junction((215,150)); s.junction((215,113)); port(s,"VBIAS",(215,113),22)
+    r4=passive(s,"R4","10k 1%",70,93)
+    r5=passive(s,"R5","10k 1%",70,132)
+    c3=passive(s,"C3","47uF 10V",100,132,polarized=True)
+    s.wire((50,49),(50,81),(70,81),r4[1]); s.junction((50,49))
+    s.wire(r4[2],(70,113),(100,113),u[5]); s.junction((70,113)); s.junction((100,113))
+    s.wire((70,113),r5[1]); s.wire((100,113),c3[1])
+    for x,c in [(70,r5),(100,c3)]:
+        s.wire(c[2],(x,165)); s.junction((x,165))
+    port(s,"VMID",(70,113),-25)
+    r6=passive(s,"R6","100R 1%",245,75,horizontal=True)
+    c6=passive(s,"C6","10nF C0G",270,100)
+    c7=passive(s,"C7","2.2uF >=10V",300,75,horizontal=True)
+    s.wire((215,75),(225,75),r6[1]); s.junction((225,75))
+    s.wire((225,75),(225,90)); port(s,"AMP_OUT",(225,90),12)
+    s.wire(r6[2],(270,75),c7[1]); s.junction((270,75)); s.label("AA",(270,75))
+    s.wire((270,75),c6[1]); s.wire(c6[2],(270,165)); s.junction((270,165))
+    port(s,"ADC_L",c7[2],17)
     s.note("G = 1 + 9k/1k = 10. Feedback lấy trước R6. Pin đối chiếu: DS20001685F tr.15.\n"
            "VMID = 5V/2, buffer B -> VBIAS. C3 (+) ở VMID; không gắn tụ lớn vào OUTB.\n"
            "C7 không phân cực, hiệu dụng >=1,1 uF. RC 100R/10nF ≈159 kHz; không là lọc Nyquist.\n"
@@ -134,19 +145,29 @@ def amplifier(s):
 
 
 def adc(s):
-    u = s.symbol("Stetho:PCM1808", "U3", "PCM1808PWR",155,83,
-                 fields=((0,-45),(0,-42)),mpn="PCM1808PWR",datasheet=ADC,
+    u = s.symbol("Stetho:PCM1808", "U3", "PCM1808PWR",195,100,
+                 fields=((0,-77),(0,-74)),mpn="PCM1808PWR",datasheet=ADC,
                  footprint="Package_SO:TSSOP-14_4.4x5mm_P0.65mm",note="SLES177B tr.3,16,17,19,21; slave")
-    for pin,net in [(3,"5V_ANA"),(4,"3V3_CART"),(13,"ADC_L"),(2,"GND")]: port(s,net,u[pin])
-    stub(s,"GND",u[5]); stub(s,"ADC_R",u[14]); port(s,"ADC_VREF",u[1])
+    for pin,net,y,parts in [
+        (3,"5V_ANA",52,[("C9","100nF"),("C10","10uF 10V")]),
+        (4,"3V3_CART",82,[("C11","100nF"),("C12","10uF 10V")]),
+        (1,"ADC_VREF",142,[("C13","100nF"),("C14","10uF 10V")])]:
+        s.wire(u[pin],(155,y),(125,y),(105,y)); port(s,net,(105,y),-22)
+        for x,(ref,value) in zip([155,125],parts):
+            c=passive(s,ref,value,x,y+7,polarized=value=="10uF 10V")
+            s.wire((x,y),c[1]); s.junction((x,y))
+            s.wire(c[2],(x,y+16),(95 if x==125 else 125,y+16)); s.junction((125,y+16))
+    c8=passive(s,"C8","2.2uF >=10V",145,131)
+    s.wire(u[14],(145,124),c8[1]); s.label("ADC_R",(145,124),left=True)
+    s.wire(c8[2],(145,138),(95,138)); s.junction((95,138))
+    s.wire((95,68),(95,98),(95,138),(95,158),(95,174),(160,174),(275,174))
+    s.wire(u[2],(160,156),(160,164),u[5]); s.junction((160,164))
+    s.wire((160,164),(160,174)); s.junction((160,174)); port(s,"GND",(95,174),-12)
+    port(s,"ADC_L",u[13],-28)
     for pin,net in [(6,"MCLK"),(8,"BCLK"),(7,"WS"),(9,"ADC_DOUT")]: port(s,net,u[pin],25)
-    for pin in [10,11,12]: stub(s,"GND",u[pin],25)
-    passive(s,"C8","2.2uF >=10V",58,137,"ADC_R","GND")
-    for ref,value,x,y,net in [
-        ("C9","100nF",39,70,"5V_ANA"),("C10","10uF 10V",39,107,"5V_ANA"),
-        ("C11","100nF",258,123,"3V3_CART"),("C12","10uF 10V",258,162,"3V3_CART"),
-        ("C13","100nF",115,159,"ADC_VREF"),("C14","10uF 10V",177,159,"ADC_VREF")]:
-        passive(s,ref,value,x,y,net,"GND",polarized=value=="10uF 10V")
+    for pin in [10,11,12]:
+        s.wire(u[pin],(275,u[pin][1])); s.junction((275,u[pin][1]))
+    s.wire((275,110),(275,118),(275,126),(275,174)); s.junction((275,174))
     s.note("FMT/MD0/MD1 = 0/0/0 nối cứng GND. Slave, Philips I2S, 24 bit / slot 32 bit.\n"
            "SCKI/MCLK GPIO8 =4,096 MHz; BCK GPIO4 =1,024 MHz; LRCK GPIO5 =16 kHz.\n"
            "DOUT -> GPIO6, slot trái. 64 BCK/frame; SLES177B tr.14/16/17.\n"
@@ -189,7 +210,8 @@ def root(children):
     s.note("ICD 08: 1=3V3, 2=GND, 3=BCLK, 4=WS, 5=GND, 6=DIN, 7=MCLK GPIO8, 8=5V.\n"
            "J1: đầu fixture trên cartridge; nối 1:1 tới main bằng XHP-8/SXH-001T-P0.6, kiểm continuity.\n"
            "Chỉ thay cartridge khi tắt mọi nguồn; một DOUT. 5V_ANA chưa duyệt nguồn từ pin/USB thô.\n"
-           "PROVISIONAL / CONDITIONAL: source tham chiếu, không layout; rail/noise/fit PENDING_HARDWARE.",30,207,size=1.25)
+           "PROVISIONAL / CONDITIONAL: source tham chiếu, không layout; rail/noise/fit PENDING_HARDWARE.\n"
+           "CẢNH BÁO: J1.3 = BCLK logic 3V3; 5 V chỉ ở J1.8. Không cắm theo header C1 cũ.",30,207,size=1.25)
     return s
 
 
@@ -255,8 +277,6 @@ def main():
         Sheet('04_PCM1808',4,dict.fromkeys(['5V_ANA','3V3_CART','GND','ADC_L','ADC_VREF','MCLK','BCLK','WS','ADC_DOUT'],'passive')),
     ]
     for fn,s in zip([microphone,amplifier,adc],children): fn(s)
-    # VMID chỉ để root đo; có port riêng tới cùng net cục bộ.
-    s=children[1]; s.wire((43,193),(43,184)); s.label('VMID',(43,184)); port(s,'VMID',(43,193),22)
     for s in [root(children),*children]:
         name='analog_v2' if s.page==1 else s.name
         text=s.render().replace('Ống nghe điện tử V1 –','Cartridge analog V2 A1 –')

@@ -7,16 +7,170 @@
       (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
       (property "Value" "MCP6022" (at 0 0 0) (effects (font (size 1.27 1.27))))
       (symbol "MCP6022_0_1"
-        (rectangle (start -19.0500 41.9100) (end 19.0500 -41.9100)
+        (rectangle (start -19.0500 67.3100) (end 19.0500 -67.3100)
           (stroke (width 0.254) (type default)) (fill (type background))))
       (symbol "MCP6022_1_1" (pin input line (at -24.1300 20.3200 0) (length 5.08) (name "INA+" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
 (pin input line (at -24.1300 10.1600 0) (length 5.08) (name "INA-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
-(pin input line (at -24.1300 -10.1600 0) (length 5.08) (name "INB+" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
-(pin input line (at -24.1300 -20.3200 0) (length 5.08) (name "INB-" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
-(pin power_in line (at -24.1300 35.5600 0) (length 5.08) (name "VDD" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
-(pin power_in line (at -24.1300 -35.5600 0) (length 5.08) (name "VSS" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+(pin input line (at -24.1300 -27.9400 0) (length 5.08) (name "INB+" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+(pin input line (at -24.1300 -38.1000 0) (length 5.08) (name "INB-" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at -24.1300 53.3400 0) (length 5.08) (name "VDD" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
 (pin output line (at 24.1300 20.3200 180) (length 5.08) (name "OUTA" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
-(pin output line (at 24.1300 -10.1600 180) (length 5.08) (name "OUTB" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))))) (symbol "Device:R"
+(pin output line (at 24.1300 -27.9400 180) (length 5.08) (name "OUTB" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+(pin power_in line (at 24.1300 -60.9600 180) (length 5.08) (name "VSS" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))))) (symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Device:R"
 		(pin_numbers
 			(hide yes)
 		)
@@ -331,241 +485,98 @@
 			)
 		)
 		(embedded_fonts no)
-	) (symbol "Device:C"
-		(pin_numbers
-			(hide yes)
-		)
-		(pin_names
-			(offset 0.254)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "C"
-			(at 0.635 2.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "C"
-			(at 0.635 -2.54 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 0.9652 -3.81 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_keywords" "cap capacitor"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "ki_fp_filters" "C_*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "C_0_1"
-			(polyline
-				(pts
-					(xy -2.032 0.762) (xy 2.032 0.762)
-				)
-				(stroke
-					(width 0.508)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-			(polyline
-				(pts
-					(xy -2.032 -0.762) (xy 2.032 -0.762)
-				)
-				(stroke
-					(width 0.508)
-					(type default)
-				)
-				(fill
-					(type none)
-				)
-			)
-		)
-		(symbol "C_1_1"
-			(pin passive line
-				(at 0 3.81 270)
-				(length 2.794)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 0 -3.81 90)
-				(length 2.794)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(embedded_fonts no)
 	))
-  (symbol (lib_id "Stetho:MCP6022") (at 203.2000 115.5700 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "U2" (at 203.2000 63.5000 0) (effects (font (size 1.27 1.27)))) (property "Value" "MCP6022-I/SN" (at 203.2000 67.3100 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 203.2000 115.5700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf" (at 203.2000 115.5700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "MCP6022-I/SN" (at 203.2000 115.5700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "DS20001685F tr.15 bảng3-1" (at 203.2000 115.5700 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "42067d1a-7217-5c04-923b-bbadb2e6bd06") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "U2") (unit 1)))))
-(wire (pts (xy 179.0700 80.0100) (xy 156.2100 80.0100)) (stroke (width 0) (type default)) (uuid "cda47883-d797-5390-b9d7-8caf2c5f3305"))
-(hierarchical_label "5V_ANA" (shape passive) (at 156.2100 80.0100 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bad2ac1c-ebc0-52b2-b48b-2db1e865d22b"))
-(wire (pts (xy 179.0700 151.1300) (xy 156.2100 151.1300)) (stroke (width 0) (type default)) (uuid "12982fbb-5078-5ddc-8fa6-8ed7c55db351"))
-(hierarchical_label "GND" (shape passive) (at 156.2100 151.1300 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e369b574-a8b9-5201-ab77-a5cc4439c3f9"))
-(wire (pts (xy 179.0700 95.2500) (xy 156.2100 95.2500)) (stroke (width 0) (type default)) (uuid "d4872d03-1cca-543e-bac9-05b3445a1f06"))
-(hierarchical_label "AFE_IN" (shape passive) (at 156.2100 95.2500 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4380b765-9692-5014-b9d0-91dba7b3a16a"))
-(wire (pts (xy 179.0700 125.7300) (xy 156.2100 125.7300)) (stroke (width 0) (type default)) (uuid "5fe941fe-d6e6-553c-8a2e-a1bbc820d889"))
-(label "VMID" (at 156.2100 125.7300 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d2871ab2-ae74-5149-909d-6824bef5c453"))
-(wire (pts (xy 179.0700 105.4100) (xy 156.2100 105.4100)) (stroke (width 0) (type default)) (uuid "0844592e-23b6-544e-82c7-70d23829e6a6"))
-(label "FB" (at 156.2100 105.4100 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "197ba386-8f0f-5973-bf72-e6003ac477c5"))
-(wire (pts (xy 179.0700 135.8900) (xy 166.3700 135.8900)) (stroke (width 0) (type default)) (uuid "ca0ba4c5-d24f-58b6-a8c6-2b281d6bc4c6"))
-(wire (pts (xy 166.3700 135.8900) (xy 166.3700 160.0200)) (stroke (width 0) (type default)) (uuid "4a2e0104-a0e8-58a0-bd79-cdd7276af6e8"))
-(wire (pts (xy 166.3700 160.0200) (xy 252.7300 160.0200)) (stroke (width 0) (type default)) (uuid "9ebe3456-669f-5430-affa-f94e6de09144"))
-(wire (pts (xy 252.7300 160.0200) (xy 252.7300 125.7300)) (stroke (width 0) (type default)) (uuid "2f475980-cfaf-52c4-bf1d-b5138eebf74f"))
-(wire (pts (xy 252.7300 125.7300) (xy 227.3300 125.7300)) (stroke (width 0) (type default)) (uuid "a2e0ff57-7184-5c76-aaea-1b6880cb249e"))
-(junction (at 252.7300 125.7300) (diameter 0) (color 0 0 0 0) (uuid "4f7da369-199b-5b61-88db-932598d8e62d"))
-(label "VBIAS" (at 198.1200 160.0200 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e02037ca-2f7e-55f8-8c1d-622674090227"))
-(wire (pts (xy 252.7300 125.7300) (xy 271.7800 125.7300)) (stroke (width 0) (type default)) (uuid "c1666d9e-e4c8-5651-ae5a-09c281cb4b58"))
-(hierarchical_label "VBIAS" (shape passive) (at 271.7800 125.7300 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8c8c4833-c6db-5b79-8958-59492677e43d"))
-(wire (pts (xy 227.3300 95.2500) (xy 261.6200 95.2500)) (stroke (width 0) (type default)) (uuid "c6b14b49-29e0-53d9-86a5-904fdb34e5a6"))
-(hierarchical_label "AMP_OUT" (shape passive) (at 261.6200 95.2500 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "267b18e7-358d-5ff2-8ed4-63bed7eb515d"))
-(symbol (lib_id "Device:R") (at 95.2500 87.6300 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R2" (at 95.2500 76.2000 90) (effects (font (size 1.27 1.27)))) (property "Value" "9k 0.1%" (at 95.2500 80.0100 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 95.2500 87.6300 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 95.2500 87.6300 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 95.2500 87.6300 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 95.2500 87.6300 90) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "4c3ed1d1-21ff-5460-86f1-80218335ceee") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "R2") (unit 1)))))
-(wire (pts (xy 91.4400 87.6300) (xy 76.2000 87.6300)) (stroke (width 0) (type default)) (uuid "1527667f-1d85-5967-a8c7-8dade376b096"))
-(label "AMP_OUT" (at 76.2000 87.6300 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1e6cb965-4035-5091-822d-56657b6763a2"))
-(wire (pts (xy 99.0600 87.6300) (xy 114.3000 87.6300)) (stroke (width 0) (type default)) (uuid "a753e4c1-8b44-5036-b62e-c7a267bda2d1"))
-(label "FB" (at 114.3000 87.6300 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "eb754f4b-8b7f-5834-966a-bf21df7add72"))
-(symbol (lib_id "Device:R") (at 95.2500 132.0800 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R3" (at 95.2500 120.6500 90) (effects (font (size 1.27 1.27)))) (property "Value" "1k 0.1%" (at 95.2500 124.4600 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 95.2500 132.0800 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 95.2500 132.0800 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 95.2500 132.0800 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 95.2500 132.0800 90) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "f680f14f-ee97-534d-9dc3-185aaf160338") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "R3") (unit 1)))))
-(wire (pts (xy 91.4400 132.0800) (xy 76.2000 132.0800)) (stroke (width 0) (type default)) (uuid "87d72db1-b8b7-532d-aeab-044f0a8b4a64"))
-(label "FB" (at 76.2000 132.0800 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "bda16cb7-caa3-50bc-a3ce-7d45b63899d1"))
-(wire (pts (xy 99.0600 132.0800) (xy 114.3000 132.0800)) (stroke (width 0) (type default)) (uuid "93002feb-7a0a-5f8a-9ffa-f3414a7f53be"))
-(label "VBIAS" (at 114.3000 132.0800 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9f020183-8e14-5045-9237-bd3d80d93020"))
-(symbol (lib_id "Device:R") (at 54.6100 194.3100 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R4" (at 67.3100 193.0400 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 1%" (at 67.3100 196.8500 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 54.6100 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 54.6100 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 54.6100 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 54.6100 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "1495eafe-b9ac-54eb-ac54-59852ae5f862") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "R4") (unit 1)))))
-(wire (pts (xy 54.6100 190.5000) (xy 54.6100 179.0700)) (stroke (width 0) (type default)) (uuid "440dfbad-a967-5668-b089-e88a14cd0132"))
-(label "5V_ANA" (at 54.6100 179.0700 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8a165ad9-ef25-59ff-847a-d2f3a77aa2ad"))
-(wire (pts (xy 54.6100 198.1200) (xy 54.6100 209.5500)) (stroke (width 0) (type default)) (uuid "e0e0f9d7-2432-578c-aced-2b39b95997c2"))
-(label "VMID" (at 54.6100 209.5500 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2e46a8cd-56dd-56d0-9ddb-cf14fe5036ae"))
-(symbol (lib_id "Device:R") (at 127.0000 194.3100 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R5" (at 139.7000 193.0400 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 1%" (at 139.7000 196.8500 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 127.0000 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 127.0000 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 127.0000 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 127.0000 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "8f93b397-42ff-593a-b245-b6e5f8743d19") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "R5") (unit 1)))))
-(wire (pts (xy 127.0000 190.5000) (xy 127.0000 179.0700)) (stroke (width 0) (type default)) (uuid "4b1aabb5-4329-54f2-a016-191b73c044f0"))
-(label "VMID" (at 127.0000 179.0700 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6d8a6b47-60c3-55fd-b58e-f92ffaefa54e"))
-(wire (pts (xy 127.0000 198.1200) (xy 127.0000 209.5500)) (stroke (width 0) (type default)) (uuid "57bc0c47-aab6-5731-8a01-8fca9cedd8b0"))
-(label "GND" (at 127.0000 209.5500 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d0e9fc54-b32f-5af1-8403-2926eef14a28"))
-(symbol (lib_id "Device:C_Polarized") (at 200.6600 213.3600 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C3" (at 213.3600 212.0900 0) (effects (font (size 1.27 1.27)))) (property "Value" "47uF 10V" (at 213.3600 215.9000 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:CP_Elec_5x5.4" (at 200.6600 213.3600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 200.6600 213.3600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 200.6600 213.3600 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 200.6600 213.3600 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "c3603429-0064-5d4f-82a7-82eb58023819") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "C3") (unit 1)))))
-(wire (pts (xy 200.6600 209.5500) (xy 200.6600 198.1200)) (stroke (width 0) (type default)) (uuid "f56db56c-cd75-54ad-abd6-0f729535ea5c"))
-(label "VMID" (at 200.6600 198.1200 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cd47e8d8-64a4-599c-a4e4-c1359a60b683"))
-(wire (pts (xy 200.6600 217.1700) (xy 200.6600 228.6000)) (stroke (width 0) (type default)) (uuid "2e41fe50-e094-5846-8cb5-25fb59d5998a"))
-(label "GND" (at 200.6600 228.6000 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b6e60a2c-f19a-56b9-b66f-d83940310930"))
-(symbol (lib_id "Device:C") (at 274.3200 194.3100 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C4" (at 287.0200 193.0400 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 287.0200 196.8500 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 274.3200 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 274.3200 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 274.3200 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 274.3200 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "e119d1d5-6056-5d8b-9d32-5bc63a48b56d") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "C4") (unit 1)))))
-(wire (pts (xy 274.3200 190.5000) (xy 274.3200 179.0700)) (stroke (width 0) (type default)) (uuid "ba5e279a-054b-5078-8927-0d056a34d805"))
-(label "5V_ANA" (at 274.3200 179.0700 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7ca68ddd-014d-5857-b991-d850c371d9d4"))
-(wire (pts (xy 274.3200 198.1200) (xy 274.3200 209.5500)) (stroke (width 0) (type default)) (uuid "4b1fdd5a-114d-5823-a707-c5cd01074aa3"))
-(label "GND" (at 274.3200 209.5500 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "38f9be20-4bf3-5c77-b1e0-3d0078a283cb"))
-(symbol (lib_id "Device:C") (at 345.4400 194.3100 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C5" (at 358.1400 193.0400 0) (effects (font (size 1.27 1.27)))) (property "Value" "1uF 10V" (at 358.1400 196.8500 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 345.4400 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 345.4400 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 345.4400 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 345.4400 194.3100 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "6a255c42-9c0c-585b-9b8b-c1bda9d1a4d8") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "C5") (unit 1)))))
-(wire (pts (xy 345.4400 190.5000) (xy 345.4400 179.0700)) (stroke (width 0) (type default)) (uuid "2f75439a-e24e-58cc-b7b3-f7609a854f8f"))
-(label "5V_ANA" (at 345.4400 179.0700 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a9ac0771-c53b-55c9-a3a0-b479d3726aad"))
-(wire (pts (xy 345.4400 198.1200) (xy 345.4400 209.5500)) (stroke (width 0) (type default)) (uuid "5ea22166-7077-534d-9235-72fc83c0e5ab"))
-(label "GND" (at 345.4400 209.5500 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "39554da8-290a-5dda-a2a4-ce531cfef4cb"))
-(symbol (lib_id "Device:R") (at 335.2800 71.1200 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R6" (at 335.2800 59.6900 90) (effects (font (size 1.27 1.27)))) (property "Value" "100R 1%" (at 335.2800 63.5000 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 335.2800 71.1200 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 335.2800 71.1200 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 335.2800 71.1200 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 335.2800 71.1200 90) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "17f2e852-f872-561c-a3cb-1fea714efe8b") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "R6") (unit 1)))))
-(wire (pts (xy 331.4700 71.1200) (xy 316.2300 71.1200)) (stroke (width 0) (type default)) (uuid "7e0af038-6e4a-5c59-9c49-551e94d26656"))
-(label "AMP_OUT" (at 316.2300 71.1200 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "21ebc740-e833-5102-be48-5be51e07a59d"))
-(wire (pts (xy 339.0900 71.1200) (xy 354.3300 71.1200)) (stroke (width 0) (type default)) (uuid "1c7f6892-151c-5112-8be6-3f692e06ae23"))
-(label "AA" (at 354.3300 71.1200 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "72b64729-78a9-5cab-a50d-edc004176298"))
-(symbol (lib_id "Device:C") (at 344.1700 123.1900 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C6" (at 356.8700 121.9200 0) (effects (font (size 1.27 1.27)))) (property "Value" "10nF C0G" (at 356.8700 125.7300 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 344.1700 123.1900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 344.1700 123.1900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 344.1700 123.1900 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 344.1700 123.1900 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "d9516cca-1e18-583d-987b-78f061e9c8d5") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "C6") (unit 1)))))
-(wire (pts (xy 344.1700 119.3800) (xy 344.1700 107.9500)) (stroke (width 0) (type default)) (uuid "16b8ac15-6c3d-57e8-9a61-52abdf774a18"))
-(label "AA" (at 344.1700 107.9500 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "883d9578-92da-5188-a4ad-55f903843b57"))
-(wire (pts (xy 344.1700 127.0000) (xy 344.1700 138.4300)) (stroke (width 0) (type default)) (uuid "7290625c-8333-5eb9-93db-9c1968bad315"))
-(label "GND" (at 344.1700 138.4300 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c92d747c-cd22-5f25-97f5-84fd0020e9c3"))
-(symbol (lib_id "Device:C") (at 335.2800 162.5600 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C7" (at 335.2800 151.1300 90) (effects (font (size 1.27 1.27)))) (property "Value" "2.2uF >=10V" (at 335.2800 154.9400 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 335.2800 162.5600 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 335.2800 162.5600 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 335.2800 162.5600 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 335.2800 162.5600 90) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "2a0f4905-1d29-5bd4-9f21-5a97090fec33") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "C7") (unit 1)))))
-(wire (pts (xy 331.4700 162.5600) (xy 316.2300 162.5600)) (stroke (width 0) (type default)) (uuid "3b96e5ad-6e0d-5913-a15d-27d2b720c97e"))
-(label "AA" (at 316.2300 162.5600 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "024dca2a-3e90-5bc5-a47e-3a86e17ce214"))
-(wire (pts (xy 339.0900 162.5600) (xy 354.3300 162.5600)) (stroke (width 0) (type default)) (uuid "86f4fc1d-1986-53ef-abc0-0a19a75daa40"))
-(label "ADC_L" (at 354.3300 162.5600 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a8b1f4bb-6dd7-5e8a-b6ad-39ca25c33be0"))
-(wire (pts (xy 350.5200 242.5700) (xy 378.4600 242.5700)) (stroke (width 0) (type default)) (uuid "4e0daed2-d779-5f37-b33e-d3f30e5df17e"))
-(hierarchical_label "ADC_L" (shape passive) (at 378.4600 242.5700 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4a39ce9a-a067-5427-af99-a1f4773f269f"))
-(wire (pts (xy 350.5200 242.5700) (xy 350.5200 231.1400)) (stroke (width 0) (type default)) (uuid "4d912e69-5488-54f6-bfa8-2dc06c530ee6"))
-(label "ADC_L" (at 350.5200 231.1400 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "56601aa1-0fbd-5e42-a1a0-402733235ee0"))
+  (symbol (lib_id "Stetho:MCP6022") (at 203.2000 115.5700 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "U2" (at 203.2000 38.1000 0) (effects (font (size 1.27 1.27)))) (property "Value" "MCP6022-I/SN" (at 203.2000 41.9100 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 203.2000 115.5700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf" (at 203.2000 115.5700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "MCP6022-I/SN" (at 203.2000 115.5700 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "DS20001685F tr.15 bảng3-1" (at 203.2000 115.5700 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "42067d1a-7217-5c04-923b-bbadb2e6bd06") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "U2") (unit 1)))))
+(symbol (lib_id "Device:C") (at 133.3500 74.9300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C4" (at 146.0500 73.6600 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 146.0500 77.4700 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 133.3500 74.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 133.3500 74.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 133.3500 74.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 133.3500 74.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "e119d1d5-6056-5d8b-9d32-5bc63a48b56d") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "C4") (unit 1)))))
+(symbol (lib_id "Device:C") (at 101.6000 74.9300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C5" (at 114.3000 73.6600 0) (effects (font (size 1.27 1.27)))) (property "Value" "1uF 10V" (at 114.3000 77.4700 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 101.6000 74.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 101.6000 74.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 101.6000 74.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 101.6000 74.9300 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "6a255c42-9c0c-585b-9b8b-c1bda9d1a4d8") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "C5") (unit 1)))))
+(wire (pts (xy 179.0700 62.2300) (xy 133.3500 62.2300)) (stroke (width 0) (type default)) (uuid "e35c6dec-4f5a-5cc7-a321-45009fcb1fc6"))
+(wire (pts (xy 133.3500 62.2300) (xy 101.6000 62.2300)) (stroke (width 0) (type default)) (uuid "f793550f-1812-514b-97ce-bdcc1b123f6b"))
+(wire (pts (xy 101.6000 62.2300) (xy 63.5000 62.2300)) (stroke (width 0) (type default)) (uuid "cf64982a-9a61-53ec-8449-50ac5bf55c73"))
+(wire (pts (xy 63.5000 62.2300) (xy 38.1000 62.2300)) (stroke (width 0) (type default)) (uuid "8022e0e5-dcc4-53c8-9e52-17c92b3c5fe0"))
+(hierarchical_label "5V_ANA" (shape passive) (at 38.1000 62.2300 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bad2ac1c-ebc0-52b2-b48b-2db1e865d22b"))
+(wire (pts (xy 101.6000 62.2300) (xy 101.6000 71.1200)) (stroke (width 0) (type default)) (uuid "7ef2e8b7-03d1-5277-a221-33e1a9b877fc"))
+(junction (at 101.6000 62.2300) (diameter 0) (color 0 0 0 0) (uuid "307b55a2-1e67-5030-af45-716d174d6d84"))
+(wire (pts (xy 101.6000 78.7400) (xy 101.6000 88.9000)) (stroke (width 0) (type default)) (uuid "a3820462-7a95-5853-9b42-6190c0e64140"))
+(wire (pts (xy 101.6000 88.9000) (xy 44.4500 88.9000)) (stroke (width 0) (type default)) (uuid "7b46938f-af3e-528d-8458-51621a0b7ef3"))
+(junction (at 101.6000 88.9000) (diameter 0) (color 0 0 0 0) (uuid "cf361a59-61e2-5f60-8e34-bf8a9a621618"))
+(wire (pts (xy 133.3500 62.2300) (xy 133.3500 71.1200)) (stroke (width 0) (type default)) (uuid "e44b9ca7-5514-51d0-aa75-98f398a23598"))
+(junction (at 133.3500 62.2300) (diameter 0) (color 0 0 0 0) (uuid "d9b550ea-d45c-52e8-ae32-467757c2fc88"))
+(wire (pts (xy 133.3500 78.7400) (xy 133.3500 88.9000)) (stroke (width 0) (type default)) (uuid "4cb661c7-8653-596c-981e-546f3f9b538b"))
+(wire (pts (xy 133.3500 88.9000) (xy 101.6000 88.9000)) (stroke (width 0) (type default)) (uuid "a3c4eb64-fe48-5735-b5a9-347a83a84d1c"))
+(wire (pts (xy 44.4500 88.9000) (xy 44.4500 209.5500)) (stroke (width 0) (type default)) (uuid "8ec88bf2-513c-5a65-8d8d-a05d930a917f"))
+(wire (pts (xy 44.4500 209.5500) (xy 88.9000 209.5500)) (stroke (width 0) (type default)) (uuid "ca3036b6-2673-518c-91ea-d661288c1772"))
+(wire (pts (xy 88.9000 209.5500) (xy 127.0000 209.5500)) (stroke (width 0) (type default)) (uuid "634a398a-f853-5a57-b227-15c9b304a75c"))
+(wire (pts (xy 127.0000 209.5500) (xy 311.1500 209.5500)) (stroke (width 0) (type default)) (uuid "d8b2b6f3-81d0-538c-9ac7-602ba70acff0"))
+(wire (pts (xy 311.1500 209.5500) (xy 342.9000 209.5500)) (stroke (width 0) (type default)) (uuid "1062b56d-578b-5c40-a900-d189c51cd1af"))
+(wire (pts (xy 227.3300 176.5300) (xy 311.1500 176.5300)) (stroke (width 0) (type default)) (uuid "aa92425f-d2db-5826-8b58-c097140daefb"))
+(wire (pts (xy 311.1500 176.5300) (xy 311.1500 209.5500)) (stroke (width 0) (type default)) (uuid "a9d1f761-d377-5c21-8e54-8507f70095a6"))
+(junction (at 311.1500 209.5500) (diameter 0) (color 0 0 0 0) (uuid "420346fb-0fa8-55cf-92b5-1b7b263c4083"))
+(wire (pts (xy 44.4500 209.5500) (xy 38.1000 209.5500)) (stroke (width 0) (type default)) (uuid "3767473f-d1f7-5464-a7a6-aca95655e929"))
+(hierarchical_label "GND" (shape passive) (at 38.1000 209.5500 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e369b574-a8b9-5201-ab77-a5cc4439c3f9"))
+(wire (pts (xy 179.0700 95.2500) (xy 151.1300 95.2500)) (stroke (width 0) (type default)) (uuid "91513e60-9aef-5728-9617-8b445a6b3498"))
+(hierarchical_label "AFE_IN" (shape passive) (at 151.1300 95.2500 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4380b765-9692-5014-b9d0-91dba7b3a16a"))
+(symbol (lib_id "Device:R") (at 218.4400 27.9400 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R2" (at 218.4400 16.5100 90) (effects (font (size 1.27 1.27)))) (property "Value" "9k 0.1%" (at 218.4400 20.3200 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 218.4400 27.9400 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 218.4400 27.9400 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 218.4400 27.9400 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 218.4400 27.9400 90) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "4c3ed1d1-21ff-5460-86f1-80218335ceee") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "R2") (unit 1)))))
+(symbol (lib_id "Device:R") (at 162.5600 119.3800 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R3" (at 175.2600 118.1100 0) (effects (font (size 1.27 1.27)))) (property "Value" "1k 0.1%" (at 175.2600 121.9200 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 162.5600 119.3800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 162.5600 119.3800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 162.5600 119.3800 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 162.5600 119.3800 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "f680f14f-ee97-534d-9dc3-185aaf160338") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "R3") (unit 1)))))
+(wire (pts (xy 227.3300 95.2500) (xy 273.0500 95.2500)) (stroke (width 0) (type default)) (uuid "5c107efa-1ed8-5776-82e2-20b869da1fbd"))
+(wire (pts (xy 273.0500 95.2500) (xy 273.0500 27.9400)) (stroke (width 0) (type default)) (uuid "7cb44a8f-cb48-5827-b51e-3bbcc0184a99"))
+(wire (pts (xy 273.0500 27.9400) (xy 222.2500 27.9400)) (stroke (width 0) (type default)) (uuid "aa80b0c1-8303-5a00-8a1e-0a8999ce29aa"))
+(junction (at 273.0500 95.2500) (diameter 0) (color 0 0 0 0) (uuid "bc047189-bfe9-560c-9334-01e7f764451d"))
+(wire (pts (xy 214.6300 27.9400) (xy 162.5600 27.9400)) (stroke (width 0) (type default)) (uuid "4bc7353e-a0ee-5b95-96be-1736bd71c760"))
+(wire (pts (xy 162.5600 27.9400) (xy 162.5600 105.4100)) (stroke (width 0) (type default)) (uuid "e7266616-0f45-585e-960a-51ea54b877d1"))
+(wire (pts (xy 162.5600 105.4100) (xy 179.0700 105.4100)) (stroke (width 0) (type default)) (uuid "27ceed12-abc5-503a-811d-653e40b90341"))
+(junction (at 162.5600 105.4100) (diameter 0) (color 0 0 0 0) (uuid "ddb10fe3-1cb3-58c7-8d61-b4521904f238"))
+(label "FB" (at 162.5600 105.4100 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "b33ce064-031d-56ca-9566-4851f698a40b"))
+(wire (pts (xy 162.5600 105.4100) (xy 162.5600 115.5700)) (stroke (width 0) (type default)) (uuid "0ea351b8-ea9e-59ae-8532-c28693f7be24"))
+(wire (pts (xy 162.5600 123.1900) (xy 162.5600 190.5000)) (stroke (width 0) (type default)) (uuid "909e5471-143e-512f-9f85-628d9f1b2e94"))
+(wire (pts (xy 162.5600 190.5000) (xy 273.0500 190.5000)) (stroke (width 0) (type default)) (uuid "6d11637a-7e35-5b1e-89c9-fd1b08cedcd6"))
+(wire (pts (xy 179.0700 153.6700) (xy 173.9900 153.6700)) (stroke (width 0) (type default)) (uuid "8a7db041-051c-5a1c-9d9f-a11e4ea5ff95"))
+(wire (pts (xy 173.9900 153.6700) (xy 173.9900 196.8500)) (stroke (width 0) (type default)) (uuid "511c05fd-774c-5c05-ab28-3ecae8d835a4"))
+(wire (pts (xy 173.9900 196.8500) (xy 273.0500 196.8500)) (stroke (width 0) (type default)) (uuid "07861018-49aa-585a-91b6-14b26f773185"))
+(wire (pts (xy 273.0500 196.8500) (xy 273.0500 190.5000)) (stroke (width 0) (type default)) (uuid "a442f079-d70b-5b63-8b54-ef8f1e5a5a30"))
+(wire (pts (xy 273.0500 190.5000) (xy 273.0500 143.5100)) (stroke (width 0) (type default)) (uuid "713d9529-47da-5baa-9df1-8d8f508efa5a"))
+(wire (pts (xy 273.0500 143.5100) (xy 227.3300 143.5100)) (stroke (width 0) (type default)) (uuid "f6bca067-c528-54a9-bcd0-4b4f231c743f"))
+(junction (at 273.0500 190.5000) (diameter 0) (color 0 0 0 0) (uuid "937a1919-5de6-5e9f-b7b2-0f15f527fed2"))
+(junction (at 273.0500 143.5100) (diameter 0) (color 0 0 0 0) (uuid "287df21b-aa34-51c5-9226-716671d38ca5"))
+(wire (pts (xy 273.0500 143.5100) (xy 300.9900 143.5100)) (stroke (width 0) (type default)) (uuid "66ab9f6d-22c8-5e40-953b-9a78ad9a49cf"))
+(hierarchical_label "VBIAS" (shape passive) (at 300.9900 143.5100 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8c8c4833-c6db-5b79-8958-59492677e43d"))
+(symbol (lib_id "Device:R") (at 88.9000 118.1100 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R4" (at 101.6000 116.8400 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 1%" (at 101.6000 120.6500 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 88.9000 118.1100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 88.9000 118.1100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 88.9000 118.1100 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 88.9000 118.1100 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "1495eafe-b9ac-54eb-ac54-59852ae5f862") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "R4") (unit 1)))))
+(symbol (lib_id "Device:R") (at 88.9000 167.6400 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R5" (at 101.6000 166.3700 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k 1%" (at 101.6000 170.1800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 88.9000 167.6400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 88.9000 167.6400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 88.9000 167.6400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 88.9000 167.6400 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "8f93b397-42ff-593a-b245-b6e5f8743d19") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "R5") (unit 1)))))
+(symbol (lib_id "Device:C_Polarized") (at 127.0000 167.6400 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C3" (at 139.7000 166.3700 0) (effects (font (size 1.27 1.27)))) (property "Value" "47uF 10V" (at 139.7000 170.1800 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:CP_Elec_5x5.4" (at 127.0000 167.6400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 127.0000 167.6400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 127.0000 167.6400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 127.0000 167.6400 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "c3603429-0064-5d4f-82a7-82eb58023819") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "C3") (unit 1)))))
+(wire (pts (xy 63.5000 62.2300) (xy 63.5000 102.8700)) (stroke (width 0) (type default)) (uuid "fce211e6-7705-59d1-b738-9d72ae8c2ea0"))
+(wire (pts (xy 63.5000 102.8700) (xy 88.9000 102.8700)) (stroke (width 0) (type default)) (uuid "588a7c12-e382-5430-b333-d58c903c632c"))
+(wire (pts (xy 88.9000 102.8700) (xy 88.9000 114.3000)) (stroke (width 0) (type default)) (uuid "d562bb92-e746-56bb-a6ec-95b333da42c8"))
+(junction (at 63.5000 62.2300) (diameter 0) (color 0 0 0 0) (uuid "23147cb5-e5c9-5d25-885b-cfd57bd01a7a"))
+(wire (pts (xy 88.9000 121.9200) (xy 88.9000 143.5100)) (stroke (width 0) (type default)) (uuid "054a2477-1217-532c-ba23-3042dc677694"))
+(wire (pts (xy 88.9000 143.5100) (xy 127.0000 143.5100)) (stroke (width 0) (type default)) (uuid "09e34c2a-c910-5430-b9cf-f61cf8b48445"))
+(wire (pts (xy 127.0000 143.5100) (xy 179.0700 143.5100)) (stroke (width 0) (type default)) (uuid "db19542d-ab63-56fd-928d-51b0db1fb6e0"))
+(junction (at 88.9000 143.5100) (diameter 0) (color 0 0 0 0) (uuid "62c9fdc7-9b37-5757-9ed5-2dd7b7a93135"))
+(junction (at 127.0000 143.5100) (diameter 0) (color 0 0 0 0) (uuid "4f9dec5d-967f-56c1-92c0-cba1011be3ce"))
+(wire (pts (xy 88.9000 143.5100) (xy 88.9000 163.8300)) (stroke (width 0) (type default)) (uuid "27ff4acd-5137-5a13-bc54-f2b30254bc34"))
+(wire (pts (xy 127.0000 143.5100) (xy 127.0000 163.8300)) (stroke (width 0) (type default)) (uuid "ca696d3c-5ee1-5363-a726-7400ef281486"))
+(wire (pts (xy 88.9000 171.4500) (xy 88.9000 209.5500)) (stroke (width 0) (type default)) (uuid "081bc2b1-efa2-5940-8a9a-49661bb4d2bf"))
+(junction (at 88.9000 209.5500) (diameter 0) (color 0 0 0 0) (uuid "f689ba33-2e46-551e-a6ec-26ef780e3dbb"))
+(wire (pts (xy 127.0000 171.4500) (xy 127.0000 209.5500)) (stroke (width 0) (type default)) (uuid "0c05aa44-96ec-5d41-aa0f-4ab38bde666e"))
+(junction (at 127.0000 209.5500) (diameter 0) (color 0 0 0 0) (uuid "9395ad69-0b51-512e-9250-e5e41877c7ce"))
+(wire (pts (xy 88.9000 143.5100) (xy 57.1500 143.5100)) (stroke (width 0) (type default)) (uuid "631a5b86-b303-5060-afae-f780638ee142"))
+(hierarchical_label "VMID" (shape passive) (at 57.1500 143.5100 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "049b82d6-2b59-5f97-a087-5e3b8a5cbf88"))
+(symbol (lib_id "Device:R") (at 311.1500 95.2500 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R6" (at 311.1500 83.8200 90) (effects (font (size 1.27 1.27)))) (property "Value" "100R 1%" (at 311.1500 87.6300 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 311.1500 95.2500 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 311.1500 95.2500 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 311.1500 95.2500 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 311.1500 95.2500 90) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "17f2e852-f872-561c-a3cb-1fea714efe8b") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "R6") (unit 1)))))
+(symbol (lib_id "Device:C") (at 342.9000 127.0000 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C6" (at 355.6000 125.7300 0) (effects (font (size 1.27 1.27)))) (property "Value" "10nF C0G" (at 355.6000 129.5400 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 342.9000 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 342.9000 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 342.9000 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 342.9000 127.0000 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "d9516cca-1e18-583d-987b-78f061e9c8d5") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "C6") (unit 1)))))
+(symbol (lib_id "Device:C") (at 381.0000 95.2500 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "C7" (at 381.0000 83.8200 90) (effects (font (size 1.27 1.27)))) (property "Value" "2.2uF >=10V" (at 381.0000 87.6300 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 381.0000 95.2500 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 381.0000 95.2500 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 381.0000 95.2500 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL; exact MPN chưa được sourcing xác nhận" (at 381.0000 95.2500 90) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "2a0f4905-1d29-5bd4-9f21-5a97090fec33") (instances (project "analog_v2" (path "/795da84b-e0c1-56a4-a4b7-9a281220d669/c93af371-f46e-51c8-af4d-d4261bdce398" (reference "C7") (unit 1)))))
+(wire (pts (xy 273.0500 95.2500) (xy 285.7500 95.2500)) (stroke (width 0) (type default)) (uuid "87c90f12-f949-589e-9f2f-15540b34cede"))
+(wire (pts (xy 285.7500 95.2500) (xy 307.3400 95.2500)) (stroke (width 0) (type default)) (uuid "931d0ad3-4cae-5e99-b035-d1a9861a9320"))
+(junction (at 285.7500 95.2500) (diameter 0) (color 0 0 0 0) (uuid "f2887b4c-d269-5fc1-937a-348888ee50f9"))
+(wire (pts (xy 285.7500 95.2500) (xy 285.7500 114.3000)) (stroke (width 0) (type default)) (uuid "39820a8e-4ebc-5388-b0c2-ecc1fc592ab1"))
+(wire (pts (xy 285.7500 114.3000) (xy 300.9900 114.3000)) (stroke (width 0) (type default)) (uuid "3fe543e7-a394-5084-becb-35084ed5011b"))
+(hierarchical_label "AMP_OUT" (shape passive) (at 300.9900 114.3000 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "267b18e7-358d-5ff2-8ed4-63bed7eb515d"))
+(wire (pts (xy 314.9600 95.2500) (xy 342.9000 95.2500)) (stroke (width 0) (type default)) (uuid "c931a225-8967-570a-8da9-92788b5fff93"))
+(wire (pts (xy 342.9000 95.2500) (xy 377.1900 95.2500)) (stroke (width 0) (type default)) (uuid "f4c91a07-5173-5d6a-b345-19541774d5de"))
+(junction (at 342.9000 95.2500) (diameter 0) (color 0 0 0 0) (uuid "6c17017d-877d-52b8-b4bc-f2cafbdcd4ac"))
+(label "AA" (at 342.9000 95.2500 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ac9c9ca9-a973-5c48-b132-9d4e961e066c"))
+(wire (pts (xy 342.9000 95.2500) (xy 342.9000 123.1900)) (stroke (width 0) (type default)) (uuid "48ebcb4e-2f40-5c7c-a785-dbf77ab171dc"))
+(wire (pts (xy 342.9000 130.8100) (xy 342.9000 209.5500)) (stroke (width 0) (type default)) (uuid "daf10857-e6a3-55c9-aecd-0d3326ea220a"))
+(junction (at 342.9000 209.5500) (diameter 0) (color 0 0 0 0) (uuid "6730b9fd-ec59-5710-b4b5-35a4eac7a1fe"))
+(wire (pts (xy 384.8100 95.2500) (xy 406.4000 95.2500)) (stroke (width 0) (type default)) (uuid "9d9d4fcb-7b8e-5e6a-9179-4428833caf8e"))
+(hierarchical_label "ADC_L" (shape passive) (at 406.4000 95.2500 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "4a39ce9a-a067-5427-af99-a1f4773f269f"))
 (text "G = 1 + 9k/1k = 10. Feedback lấy trước R6. Pin đối chiếu: DS20001685F tr.15.\nVMID = 5V/2, buffer B -> VBIAS. C3 (+) ở VMID; không gắn tụ lớn vào OUTB.\nC7 không phân cực, hiệu dụng >=1,1 uF. RC 100R/10nF ≈159 kHz; không là lọc Nyquist.\nNguồn 5 V và noise/stability thật: PENDING_HARDWARE. Discard đề xuất >=3,5 s." (at 43.1800 254.0000 0) (effects (font (size 1.35 1.35)) (justify left top)) (uuid "b2c45ea8-4fab-52ea-b28f-787aa7427410"))
-(wire (pts (xy 54.6100 245.1100) (xy 54.6100 233.6800)) (stroke (width 0) (type default)) (uuid "5794b0fe-72e3-56c3-bad6-fbb55a46f4e1"))
-(label "VMID" (at 54.6100 233.6800 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ddc2554b-fe37-5753-b5e0-e9210334b4fc"))
-(wire (pts (xy 54.6100 245.1100) (xy 82.5500 245.1100)) (stroke (width 0) (type default)) (uuid "567952cb-aaff-5ad6-bad5-1bd4ce153687"))
-(hierarchical_label "VMID" (shape passive) (at 82.5500 245.1100 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "049b82d6-2b59-5f97-a087-5e3b8a5cbf88"))
   (embedded_fonts no)
 )
