@@ -25,6 +25,7 @@ MAIN_REPO = Path("E:/PROJECTS/ong_nghe_dien_tu")
 WORKTREE = Path(__file__).resolve().parents[2]
 BASELINE = WORKTREE / "configs/phase1.json"
 DEFAULT_SAMPLES = 30 * FS
+V2_BENCH_IDS = ("A-B01", "A-B02", "A-B03", "G2", "G3")
 FULL_SCALE = 1 << 23
 METADATA_FIELDS = (
     "sensor_id", "mic_lot", "pcb_rev", "firmware_commit", "gain", "mode",
@@ -133,7 +134,7 @@ class Run:
                     capture_output=True, text=True, check=False,
                 ).stdout.strip() or None,
                 "sha256": {name: sha256(Path(__file__).with_name(name))
-                           for name in ("bench.py", "bench_wire.py")},
+                     for name in ("bench.py", "bench_wire.py", *getattr(self, "extra_sources", ()))},
             },
             "inputs": [{"path": str(path), "sha256": digest} for path, digest in self.inputs.items()],
             "parameters": self.parameters,
@@ -158,6 +159,8 @@ def baseline(run):
 
 
 def capture(args, run, _config):
+    if args.wire_file and args.test_id in V2_BENCH_IDS:
+        run.evidence = "SYNTHETIC_TEST"
     if args.samples <= 0 or args.samples % PACKET_SAMPLES or args.samples // PACKET_SAMPLES >= (1 << 31):
         raise ValueError(f"--samples phải là bội dương của {PACKET_SAMPLES}, dưới 2^31 frame.")
     if args.test_id in ("T02", "T03") and args.samples != DEFAULT_SAMPLES and args.port:
@@ -194,9 +197,12 @@ def capture(args, run, _config):
         status = "BLOCKED" if value is None else ("PASS" if value == expected else "FAIL")
         run.metric(key, value, unit, f"= {expected}", status, raw_path)
         outcomes.append(status)
+    wrong_version = args.test_id in V2_BENCH_IDS and metadata and metadata["wire_version"] != 2
     outcome = "BLOCKED" if stats["first_sequence"] is None else (
-        "FAIL" if "FAIL" in outcomes or stats["stream_error"] else "PASS"
+        "FAIL" if "FAIL" in outcomes or stats["stream_error"] or wrong_version else "PASS"
     )
+    if wrong_version:
+        stats["stream_error"] = "ID Wave 3 yêu cầu I2S2."
     if args.port and stats["first_sequence"] is not None:
         run.evidence = "BENCH_MEASURED"
     if stats["first_sequence"] is None:
@@ -519,8 +525,8 @@ def parse_args():
     parser.add_argument("--repo-root", type=Path, default=MAIN_REPO)
     actions = parser.add_subparsers(dest="action", required=True)
     test_ids = {
-        "capture": ("T02", "T03", "T04", "T05", "T06"),
-        "inspect": ("T02", "T03", "T04", "T05", "T06"),
+        "capture": ("T02", "T03", "T04", "T05", "T06", *V2_BENCH_IDS),
+        "inspect": ("T02", "T03", "T04", "T05", "T06", *V2_BENCH_IDS),
         "sweep": ("T04",),
         "snr": ("T05", "T06"),
     }
