@@ -1,0 +1,21 @@
+{
+  "evidence": "MODEL_SIM",
+  "source_run": "E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T173812Z_ANA_SIM_release2",
+  "source_evidence_dir": "simulation/ltspice/analog/evidence",
+  "source_manifest_sha256": "dcc01fa646456e62897e218c113e3ee5433435d8cb554f41cde289014d02106a",
+  "source_handoff": "reports/handoff/v2_w1-afe.md",
+  "source_handoff_lf_sha256": "39daa5c794889192d2aa1491dc08f6f5cf2f227c03170583d650d6d79adcfc32",
+  "source_transfer_sha256": "3986d438f7953d2e5d27afe4c423a3d3b2751e43bc94bc1d6cae82cd5a6695c2",
+  "source_noise_budget_sha256": "44bbf220d5fa23165c89448f2d1c259d45f7dd4225b10970817848555df26a07",
+  "source_budget_summary_sha256": "4d1f5fa6b449cb5b0dd043aad98a90d9ac2689bc32e9a6022d18510d7ff1c665",
+  "topology": "A1 ICS-40730 OUT+ -> MCP6022 -> PCM1808; CONDITIONAL",
+  "gain_v_per_v": 10.0,
+  "coupling_poles_hz": [0.7221317224082803, 1.203713077385383],
+  "adc_hpf_hz": 0.304,
+  "adc_full_scale_vpeak": 1.5,
+  "adc_full_scale_vrms": 1.0606601717798212,
+  "noise_psd_fs2_per_hz": 1.998925425632976e-14,
+  "noise_psd_definition": "Tương đương phẳng 20-500 Hz: (total_electronics_output_uvrms*1e-6/adc_full_scale_vrms)^2/480; C knee=0, ADC factor=1; chỉ dùng cho hook regression, không là PSD vật lý của C.",
+  "mic_fc_hz_assumed": 20.0,
+  "note": "ANA_DSP03 dùng complex AFE và ADC HPF trực tiếp từ transfer.csv của C; coupling_poles_hz chỉ là xấp xỉ cho hook regression, không nhân thêm vào transfer.csv. Mic HPF20 Hz chỉ nhân một lần riêng."
+}

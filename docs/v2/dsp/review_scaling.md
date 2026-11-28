@@ -21,7 +21,7 @@
 | S02 · **major** | `w3-benchtools/experiments/tools/bench_v2.py:53–59,167–174,467–470`; INMP441 DS tr. 10, 12 | `tone_level` là RMS so 1 FS **đỉnh**. Một sine có mức −26 dBFS theo datasheet INMP441 sẽ cho khoảng −29,01 dBFS rms ở metric này. Nhãn `dBFS rms` và chú thích đúng nội bộ, nhưng so trực tiếp với sensitivity −26 dBFS hoặc `AB_DSP` theo peak sẽ lệch 3,01 dB. | Ghi rõ `tone_peak_dbfs = 20log10(√2 × tone_rms_fs)` khi đối chiếu độ nhạy sine; giữ RMS cho noise/SNR, ghi convention trong CSV/sidecar. |
 | S03 · **major** cho đo noise bằng WAV | `experiments/tools/bench.py:308–339`; `dsp/stetho_dsp/pipeline.py:61–67`; `simulation/python/ab_dsp/run.py:55–56` | Bench WAV cắt 8 LSB 24-bit bằng `>> 8` và không dither; DSP `pcm16` làm tròn và bão hòa. Sai khác trên cùng raw tối đa 1 LSB PCM16 (test xác nhận), nhưng noise và dynamic range thấp hơn khoảng −96 dBFS có thể biến dạng nếu dùng WAV. `AB_DSP` còn dùng scale 32767 cho cả hai dấu, khác đường DSP canonical ở âm rail. | Tính noise/SNR và so tuyệt đối từ raw 24 bit/float trước lượng tử; ghi `quantization=floor`, `dither=none`, `full_scale_counts=8388608`, `packing_shift` trong sidecar của mọi WAV. Thống nhất một hàm xuất PCM16 nếu cần bit-exact. |
 | S04 · **major** | `experiments/tools/bench.py:234–257,321–339`; `w3-benchtools/experiments/tools/bench_v2.py:126–143`; INMP441 DS tr. 11–12; PCM1808 DS tr. 16–17 | Host có cơ chế proof LA bắt buộc cho `BENCH_MEASURED`; đúng hướng. Shift, vị trí slot và trễ một bit vẫn chưa có trace từ từng chip; test synthetic chỉ chứng minh decoder với word đã đóng gói đúng. Nếu shift sai, biên độ và dấu có thể sai lớn dù CRC và WAV hợp lệ. | Trước G2/G3 bench, lưu trace WS/BCK/SD + từ DMA tương ứng, cả mẫu âm/dương, kiểm duy nhất shift, kênh và 1-bit delay riêng cho INMP441 và PCM1808. Giữ `PENDING_HARDWARE` tới lúc đó. |
-| S05 · **minor** | `simulation/python/ab_dsp/config.json:4–7`; `simulation/python/ab_dsp/run.py:93–96`; PCM1808 DS tr. 4 §6.3 | Model A/B giả định `adc_full_scale_vrms=1.0`. PCM1808 danh định 3 Vpp sine tương đương 1,06066 Vrms; khác 0,512 dB. Đây là tham số model, không phải hiệu chuẩn ADC đo được. | Khi dùng PCM1808 thực, ghi rõ full scale **peak** 1,5 V / RMS 1,06066 V và hệ số AFE đo được; giữ model cũ là `DESIGN_ASSUMPTION`, không suy ra độ nhạy thực. |
+| S05 · **minor**, finding trước sửa | `simulation/python/ab_dsp/config.json:4–7`; `simulation/python/ab_dsp/run.py:93–96`; PCM1808 DS tr. 4 §6.3 | Model A/B ban đầu giả định `adc_full_scale_vrms=1.0`. PCM1808 danh định 3 Vpp sine tương đương 1,06066 Vrms; khác 0,512 dB. Đây là tham số model, không phải hiệu chuẩn ADC đo được. | Ghi rõ full scale **peak** 1,5 V / RMS 1,06066 V và hệ số AFE đo được; giữ run model cũ là `DESIGN_ASSUMPTION`, không suy ra độ nhạy thực. Xem kết quả sửa ở dưới. |
 
 ## Test chéo và phạm vi
 
@@ -30,3 +30,20 @@
 ## Đề xuất quyết định D-V2-03 (bổ sung, coordinator ghi)
 
 Giữ native signed 24 bit trong raw và chuẩn DSP `float = signed24 / 8388608`, 1 FS là **biên độ đỉnh**. Dùng cùng gain/calibration profile đã đo và hash trước khi so A/B tuyệt đối; để trống profile thì chỉ báo kết quả tương đối `CONDITIONAL`. Ghi riêng metric RMS dBFS và peak dBFS. WAV PCM16 là bản xuất nghe/trao đổi, không thay raw cho phép đo noise. Chỉ chốt shift/slot I²S sau proof LA riêng cho từng backend.
+
+## Sửa trong phạm vi DSP/AB — `w2-fix-s05`
+
+- S05: `ab_dsp/config.json` dùng 3 Vpp = 1,5 Vpeak = 1,06066017 Vrms theo PCM1808 SLES177B tr. 4 §6.3 tại VCC 5 V. Model cũ 1,0 Vrms được giữ trong run cũ để đối chiếu; SNR analog giảm 0,511525 dB khi noise FS giả định giữ nguyên. Chưa có hiệu chuẩn điện áp/áp suất thực nên S01 vẫn `BLOCKED` cho kết luận absolute A/B.
+- S01: sidecar AB gắn `absolute_calibration_status=BLOCKED`; không tạo verdict absolute. S02: AB không có metric `tone_level` RMS dBFS, nên không đổi thuật toán; khi so sine với sensitivity INMP441 −26 dBFS **peak** (tr. 10), đổi từ RMS bằng +3,0103 dB. S03: AB dùng chung PCM16 canonical, noise/SNR vẫn tính trước lượng tử; metadata ghi cách lượng tử. S04: không có trace LA của hai backend; giữ `PENDING_HARDWARE`.
+- Tự kiểm bổ sung: tone 100 Hz nằm ngoài dải 20–60 Hz; `band_energy.csv` hiện ghi `nan` cho tỷ lệ phần trăm của hai nhánh ở dải này khi input power gần 0, tránh tỷ số giả rất lớn. Không đổi các dải có năng lượng đầu vào xác định.
+
+## Đề xuất cho D
+
+Các vị trí dưới đây theo baseline đã hợp nhất Gate C1 (`9a6272c`). Đối chiếu khi tích hợp với gói sửa bench của D.
+
+| Finding | File:dòng | Thay đổi cụ thể |
+|---|---|---|
+| S01 | `experiments/tools/bench_v2.py:327,429`; `firmware/capture_i2s/main/capture_profile.c:32–33` | Trước khi ghi `absolute_chain_transfer` hoặc `absolute_*`, yêu cầu profile hiệu chuẩn có SHA256, gain AFE đo được, full scale ADC, áp suất tham chiếu và điều kiện đo. `gain_mdb=-100001`/`calibration_id=0` hoặc thiếu trường thì đánh dấu `BLOCKED`; chỉ cho relative 100 Hz `CONDITIONAL`. Firmware tiếp tục truyền sentinel tới khi nạp profile đo. |
+| S02 | `experiments/tools/bench_v2.py:173–174` | Giữ `tone_rms` và `tone_level` RMS. Thêm `tone_peak_dbfs = 20log10(√2 × tone_rms_fs)` cho sine khi đối chiếu INMP441 −26 dBFS peak tr. 10. Ghi quy ước trong CSV/sidecar và dùng RMS cho noise/SNR. |
+| S03 | `experiments/tools/bench.py:308–347` | Metadata WAV ghi `quantization=floor`, `dither=none`, `full_scale_counts=8388608`, `packing_shift` đã xác minh. Metric noise/SNR dùng `samples` raw 24 bit hoặc float trước xuất WAV. Nếu cần WAV bit-exact với DSP, dùng chung hàm PCM16 canonical và ghi quy ước lượng tử tương ứng. |
+| S04 | `experiments/tools/bench.py:266–301,326–344`; `experiments/tools/bench_v2.py:126–143` | Giữ yêu cầu proof LA: lưu WS/BCK/SD cùng từ DMA, cặp mẫu âm/dương, kiểm shift duy nhất, slot và trễ 1 bit riêng cho INMP441 và PCM1808. Chỉ đóng `PENDING_HARDWARE` sau khi có trace có hash của từng backend. |
