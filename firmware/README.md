@@ -24,17 +24,6 @@ py -3.10 simulation/python/regress_all.py
 
 ## Giao diện backend
 
-<<<<<<< HEAD
-| Thuộc tính | `INMP441_I2S` (mặc định) | `ICS40730_ADC_I2S` (Gate C1) |
-|---|---|---|
-| Vai trò | ESP32-S3 master, INMP441 slave | ESP32-S3 master, PCM1808 slave với MD1 = MD0 = FMT = 0 |
-| I²S | Philips, 16 kHz, BCLK 1,024 MHz, 2 slot × 32 bit, 24 bit có nghĩa | Cùng định dạng Philips, lấy dữ liệu PCM1808 qua DOUT |
-| GPIO từ ESP32-S3 | 4 BCLK, 5 WS, 6 DIN | 4 BCLK, 5 LRCK, 6 DIN, 8 MCLK cố định theo D-V2-09 |
-| Kênh | Trái, L/R của mic nối GND | Trái, AFE nối VINL theo D-V2-08 |
-| Khởi động | Bỏ 32 block đủ 256 mẫu, 512 ms | Phát MCLK trước, bật RX sau khoảng ngắn rồi bỏ tối thiểu 3,5 s theo block |
-
-GPIO8 → SCKI cấp 4,096 MHz (256 Fs). Trong Kconfig, `CAPTURE_PCM1808_SETTLING_MS` mặc định 3500, làm tròn lên thành 219 block hay 56.064 mẫu. Gain AFE mặc định 20000 milli-dB (10×), có thể ghi đè cùng ID hiệu chuẩn. Các trường này dùng cho metadata. Tắt nguồn trước khi thay cartridge. [Kconfig](capture_i2s/main/Kconfig.projbuild) · [Trình tự cấp nguồn và clock ADC](../docs/v2/fw/capture_contract.md)
-=======
 Chọn lúc build trong `idf.py menuconfig` → **Bench capture** → **Capture backend**. Trong `sdkconfig`, `CONFIG_CAPTURE_BACKEND_INMP441=y` chọn `INMP441_I2S`, còn `CONFIG_CAPTURE_BACKEND_ICS40730=y` chọn `ICS40730_ADC_I2S (PCM1808, provisional)`. Lệnh Gate D dùng hai preset [INMP441](capture_i2s/sdkconfig.defaults.inmp441) và [PCM1808](capture_i2s/sdkconfig.defaults.pcm1808) để tái lập cả hai build. [Kconfig](capture_i2s/main/Kconfig.projbuild)
 
 Để chọn và build tương tác, chạy trong PowerShell riêng rồi chọn backend ở `menuconfig`.
@@ -49,16 +38,15 @@ idf.py menuconfig
 idf.py build
 ```
 
-| Thuộc tính | `INMP441_I2S` (mặc định) | `ICS40730_ADC_I2S` (provisional) |
+| Thuộc tính | `INMP441_I2S` (mặc định) | `ICS40730_ADC_I2S` (Gate C1) |
 |---|---|---|
 | Vai trò | ESP32-S3 master, INMP441 slave | ESP32-S3 master, PCM1808 slave với MD1 = MD0 = FMT = 0 |
 | I²S | Philips, 16 kHz, BCLK 1,024 MHz, 2 slot × 32 bit, 24 bit có nghĩa | Cùng định dạng Philips, lấy dữ liệu PCM1808 qua DOUT |
-| GPIO tại ESP32-S3 | 4 BCLK, 5 WS, 6 DIN | 4 BCLK, 5 LRCK, 6 DIN, 8 MCLK theo D-V2-09 |
-| Kênh | Trái, L/R của mic nối GND | Trái mặc định, chọn bằng `CAPTURE_PCM1808_CHANNEL` theo đầu vào ADC được nối |
-| Warm-up | Bỏ 32 block đủ 256 sample, 512 ms | Bỏ 70 block đủ 256 sample, 1,12 s |
+| GPIO từ ESP32-S3 | 4 BCLK, 5 WS, 6 DIN | 4 BCLK, 5 LRCK, 6 DIN, 8 MCLK cố định theo D-V2-09 |
+| Kênh | Trái, L/R của mic nối GND | Trái, AFE nối VINL theo D-V2-08 |
+| Khởi động | Bỏ 32 block đủ 256 mẫu, 512 ms | Phát MCLK trước, bật RX sau khoảng ngắn rồi bỏ tối thiểu 3,5 s theo block |
 
-GPIO8 → SCKI cấp 4,096 MHz (256 Fs) theo D-V2-09. Đặt slot theo VINL/VINR thực tế, gain AFE (milli-dB) và ID hiệu chuẩn trong Kconfig. Gain và ID chỉ ghi metadata. Preset bỏ 1,12 s cho ADC. Với A1, dự trù ≥3,5 s để kiểm settling cả chuỗi theo hồ sơ bàn giao. Rail, clock và packing chờ đo. Tắt nguồn trước khi thay cartridge. [ICD](../hardware/handoff/08_pin_map_icd.md) · [Handoff firmware](../hardware/handoff/12_firmware_handoff.md)
->>>>>>> v2w/w5-docs
+GPIO8 → SCKI cấp 4,096 MHz (256 Fs). Trong Kconfig, `CAPTURE_PCM1808_SETTLING_MS` mặc định 3500, làm tròn lên thành 219 block hay 56.064 mẫu. Gain AFE mặc định 20000 milli-dB (10×), có thể ghi đè cùng ID hiệu chuẩn. Các trường này dùng cho metadata. Tắt nguồn trước khi thay cartridge. [Kconfig](capture_i2s/main/Kconfig.projbuild) · [Trình tự cấp nguồn và clock ADC](../docs/v2/fw/capture_contract.md)
 
 ## Stream UART1
 
@@ -81,8 +69,4 @@ Dùng GPIO17 TX và GND chung với USB–TTL mức 3,3 V, 921600 baud 8N1. UART
 
 Timeout có thể đồng thời là short-read. Firmware bỏ cả block lỗi, tăng sequence sau warm-up và báo bộ đếm trong frame hợp lệ kế tiếp. Overflow ghi theo sự kiện driver, sample loss chưa xác định. Gap phía host có thể chứa block đã đếm tại nguồn. `PWR1` giữ định dạng Wave 3. Parser đọc cả bản ghi `I2S1` cũ.
 
-<<<<<<< HEAD
-Dùng `bench.py capture` để lưu `.wire`, raw DMA và JSON. Dùng `bench.py inspect` để xác minh packing với proof LA và xuất WAV. Shift 8 là dự kiến ở cả hai backend. Dùng PCM24 cho phân tích clipping, FFT và noise, PCM16 để nghe. [Quy trình thu](../docs/v2/fw/capture_contract.md)
-=======
 Dùng `bench.py capture` để lưu `.wire`, raw DMA và JSON, rồi `bench.py inspect` với proof LA của cùng capture. Shift 8 là dự kiến ở cả hai backend. V2 xuất PCM24 để phân tích và PCM16 để nghe, dùng hệ số 32768 phía âm và 32767 phía dương, làm tròn đến mã gần nhất với điểm giữa về mã chẵn. Mặc định dither tắt. [Hợp đồng capture](../docs/v2/fw/capture_contract.md) · [Quy trình thu V2](../experiments/README.md#bench-v2)
->>>>>>> v2w/w5-docs

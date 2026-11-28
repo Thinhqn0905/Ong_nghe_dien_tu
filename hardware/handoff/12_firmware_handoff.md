@@ -9,7 +9,7 @@
 | Preset · FIRMWARE_BUILD | Bus và cấu hình |
 |---|---|
 | INMP441 | GPIO4/5/6, BCLK 1,024 MHz, WS 16 kHz, 2×32 bit, Philips slot trái, bỏ 512 ms. |
-| PCM1808 A1 | ESP32-S3 master, PCM1808 slave Philips I²S (FMT/MD0/MD1 = 0/0/0). GPIO8 MCLK 4,096 MHz (256 Fs), BCLK/WS/DIN GPIO4/5/6, VINL/slot 0 mặc định, discard ADC 1,12 s. Mốc A1 ≥3,5 s là DESIGN_ASSUMPTION để kiểm settling. Clock/rail/packing PENDING_HARDWARE. |
+| PCM1808 A1 | ESP32-S3 master, PCM1808 slave Philips I²S (FMT/MD0/MD1 = 0/0/0). GPIO8 MCLK 4,096 MHz (256 Fs), BCLK/WS/DIN GPIO4/5/6, VINL/slot 0 mặc định, discard mặc định 3,5 s = 56.064 mẫu (D-V2-11). Mốc A1 ≥3,5 s là DESIGN_ASSUMPTION để kiểm settling. Clock/rail/packing PENDING_HARDWARE. |
 
 Build bằng ESP-IDF v6.1.1. Sau khi export SDK, chạy `powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File firmware/capture_i2s/tests/build_gate_d.ps1 -Run <thư_mục_run_mới>` từ root để build cả hai cấu hình với SDKCONFIG riêng. Dùng `py -3.10 experiments/tools/check_capture_v2.py <thư_mục_run>` để replay theo manifest. Với PCM1808, ghi slot, gain đã hiệu chuẩn và ID calibration vào config/metadata. Preset hiện hành giữ mặc định dừng dưới 4,0 V khi theo dõi pin; dùng lab cho A1, ngưỡng pin analog D-V2-10 chờ đo. [Cấu hình và lệnh capture](../../docs/v2/fw/capture_contract.md)
 
