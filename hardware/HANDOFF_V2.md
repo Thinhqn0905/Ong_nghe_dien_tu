@@ -1,15 +1,15 @@
 # Bàn giao phần cứng V2
 
-**HANDOFF_DRAFT · 29/11/2026 · Mốc tham chiếu `6fe5d89`.** INMP441 (I²S) và ICS-40730 (A1 analog) dùng chung main ESP32-S3 và đầu nghe FT-801. Thay một cartridge mỗi lần khi đã tắt mọi nguồn. Kỹ sư phụ trách layout, DFM và nghiệm thu PCB. [Changelog V1 → V2](../docs/v2/CHANGELOG_V2.md) · [Hồ sơ đầy đủ](handoff/README.md)
+**HANDOFF_DRAFT · 29/11/2026.** Baseline = commit merge cuối trên `v2/dual-path` tại thời điểm release, xem `git log`. INMP441 (I²S) và ICS-40730 (A1 analog) dùng chung main ESP32-S3 và đầu nghe FT-801. Thay một cartridge mỗi lần khi đã tắt mọi nguồn. Kỹ sư phụ trách layout, DFM và nghiệm thu PCB. [Changelog V1 → V2](../docs/v2/CHANGELOG_V2.md) · [Hồ sơ đầy đủ](handoff/README.md)
 
 ## Đọc theo thứ tự
 
 1. [Yêu cầu](handoff/requirements.md) và [kiến trúc](handoff/02_architecture.md). Xem [ICD](handoff/08_pin_map_icd.md) trước khi làm harness. Main J7 có Value J_CART, nối 1:1 với J1 của A1. BCLK/WS/DIN/MCLK dùng GPIO4/5/6/8, 5 V chỉ ở chân 8. Dùng J2 khi J7 rời.
 2. Schematic KiCad 10. Main V2 giữ tên project cũ [stethoscope_v1.kicad_pro](schematic/stethoscope_v1/stethoscope_v1.kicad_pro) · [PDF main, 9 trang](schematic/stethoscope_v1/stethoscope_v1.pdf). Cartridge A1 [analog_v2.kicad_pro](schematic/analog_v2/analog_v2.kicad_pro) · [PDF A1, 4 trang](schematic/analog_v2/analog_v2.pdf). Xem [BOM V2](handoff/07_bom.csv) · [Mạch và netlist](handoff/reference_circuits.md) · [Ràng buộc PCB](handoff/10_pcb_constraints.md).
-3. [Ngân sách nguồn](handoff/09_power_budget.md) và [D-V2-16](../decisions/DECISIONS.md). F1 chọn Bourns MF-NSMF020X-2 (1206, hold 200 mA). Ở mốc trên, CAD/PDF/BOM còn ghi 100 mA. Bản hồ sơ cập nhật cần khớp D-V2-16 trước khi dùng để lắp. [Cơ sở chọn F1](../docs/v2/power/f1_selection.md)
-4. [FT-2R r1](breadboard/fixture_two_rail.md) và [wiring](breadboard/wiring.md) trước [bench/phantom](handoff/13_bench_phantom_test.md). Cách ly AP2112 VOUT trước khi cấp 3,30 V vào TP2. Cấp 5,00 V qua J6, giới hạn 30 mA. Theo D-V2-15, kiểm continuity/cách ly khi tắt nguồn, đo từng hốc với cartridge rời trước A-B01. Thử ADC (A-B01) rồi AFE (A-B02). A-B03 chờ mic/carrier. Cấp thẳng TP2 dùng để kiểm điện. Capture ở cấu hình này `BLOCKED`, chờ bench bypass. [Firmware](handoff/12_firmware_handoff.md) · [Phiếu đo](breadboard/phieu_do.md)
+3. [Ngân sách nguồn](handoff/09_power_budget.md) và [D-V2-16](../decisions/DECISIONS.md). F1 chọn Bourns MF-NSMF020X-2 (1206, hold 200 mA). CAD/PDF/BOM đã đồng bộ tại `995b0e5`. Đo R F1 và VCC PCM1808 dưới tải trước A-B01. [Cơ sở chọn F1](../docs/v2/power/f1_selection.md)
+4. [FT-2R r2](breadboard/fixture_two_rail.md) và [wiring](breadboard/wiring.md) trước [bench/phantom](handoff/13_bench_phantom_test.md). Cách ly AP2112 VOUT trước khi cấp 3,30 V vào TP2. Cấp 5,00 V qua J6, giới hạn 30 mA. Theo D-V2-15, kiểm continuity/cách ly khi tắt nguồn, đo từng hốc với cartridge rời trước A-B01. Thử ADC (A-B01) rồi AFE (A-B02). A-B03 chờ mic/carrier. Đo điện trước khi thu. Cấu hình cấp thẳng TP2 dùng preset `bench_ft2r` theo D-V2-17 ở nhánh release. Thu thật `PENDING_HARDWARE`. [Firmware](handoff/12_firmware_handoff.md) · [Phiếu đo](breadboard/phieu_do.md)
 
-## Gate tại mốc tham chiếu
+## Gate bàn giao
 
 | Trạng thái | Tiêu chí §16 theo [checklist phát hành](handoff/15_release_checklist.md) |
 |---|---|

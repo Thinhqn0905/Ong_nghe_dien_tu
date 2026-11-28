@@ -4,6 +4,14 @@
 
 Giao diện tham chiếu `CONDITIONAL` cho ESP32-S3-WROOM-1-N8R8. Cùng một cổng trên main cho hai cartridge, mỗi lần lắp một cartridge khi đã tắt mọi nguồn. Digital GPIO4/5/6 và preset analog GPIO4/5/6/8 có bằng chứng `FIRMWARE_BUILD`. Đầu nối và dây là `DESIGN_ASSUMPTION`, fit và tín hiệu điện `PENDING_HARDWARE`. [Firmware w1-fw](../../reports/handoff/v2_w1-fw.md)
 
+## Tên rail và tín hiệu giữa hai board
+
+| Vị trí | Tên trên main | Tên trên A1 / ý nghĩa |
+|---|---|---|
+| MAIN.TP1 | `VBAT` | VIN sau SW1, trước AP2112. Cực dương pack tại MAIN.J1.1 là `BAT_RAW`. |
+| MAIN.J7.1 → A1.J1.1 | `3V3_MIC` sau MAIN.R5 | `3V3_CART`, nguồn 3,3 V từ main tới cartridge. |
+| A1.J1.6 → MAIN.J7.6 | `I2S_SD`, gọi là `DIN` theo chiều vào MCU | `ADC_DOUT`, dữ liệu ra từ A1.U3.9 tới MCU GPIO6. |
+
 ## J_CART · đầu nối đề xuất
 
 Trên schematic main V2, `J7 = J_CART` (reference `J7`, Value `J_CART`).
@@ -28,6 +36,16 @@ Số chân là **No. 1 circuit** theo bản vẽ JST ở cả header và housing
 | 8 | 5V_ANA | Main → cartridge · 5,0 V danh định | Hốc bỏ cos, NC. Rail tắt với fixture digital | VCC PCM1808 chân 3 và VDD MCP6022 chân 8 theo A1. Cần rail 5 V đã được duyệt và đo dưới tải |
 
 GND_PWR và GND_IO là hai dây hồi của cùng một GND main. Nối cả hai ở cartridge. Với PCM1808, nối trực tiếp AGND và DGND dưới IC như TI §10.1.2, giữ dòng hồi clock tránh đường mic/bias. Bó dây mẫu dùng hai dây hồi GND, không có dây shield riêng. Đường analog mic → AFE → ADC ở cùng cartridge. [PCM1808 tr. 3–4, 21](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
+
+## Lắp main theo nhánh
+
+| Linh kiện / cổng | Digital qua J7 | Digital fixture V1 qua J2 | Analog qua J7 |
+|---|---|---|---|
+| MAIN.R5 0 Ω, MAIN.C9 100 nF, MAIN.C11 4,7 µF | Lắp | Lắp | Lắp. Kiểm 3,3 V tại MAIN.J7.1 trước khi gắn A1. |
+| MAIN.R4 100 kΩ trên SD | Lắp theo phương án V1 sau khi kiểm pull-down trên breakout | Như cấu hình J7 | Để trống khi lắp riêng analog theo nhóm BOM. Nếu dùng lại main đã lắp R4, ghi cấu hình và kiểm DOUT khi đo A-B01. |
+| Cổng cảm biến | Gắn INMP441 vào J7 và để J2 rỗng | Gắn INMP441 vào J2 và để J7 rỗng | Gắn A1 vào J7 và để J2 rỗng. Có thể giữ header J2 trên main dùng chung. |
+
+Lọc BOM main theo `COMMON` và nhóm nhánh tương ứng. Đối chiếu bảng lắp với schematic main trang 5 và 9, netlist, BOM và FT-2R. [BOM V2](07_bom.csv) · [Fixture](../breadboard/fixture_two_rail.md)
 
 ## Chế độ và chân cục bộ
 
@@ -54,5 +72,19 @@ Tập GPIO cartridge **4, 5, 6, 8** có bốn pad riêng **4, 5, 6, 12**. So v�
 - **Chiều dài dây điện `DESIGN_ASSUMPTION`.** Mẫu đầu 50 mm, giới hạn thử ban đầu 100 mm, đo theo đường dây từ đầu header main tới đầu hàn hoặc đầu nối trên cartridge. Giữ dây clock và đường hồi gần nhau, cố định bó dây, tránh đường mic/bias và antenna. Chừa vị trí R series tại nguồn phát clock trên main và tại nguồn phát DIN trên cartridge để tinh chỉnh theo trace. [Ghi chú gá và khe dây PROVISIONAL](11_connector_mechanical.md)
 - **Lắp nguội.** Dừng capture, tắt SW1, ngắt AA, USB, nguồn bench và adapter USB–UART đang cấp điện. Xác nhận 3V3_CART và 5V_ANA đã về 0 V trước khi tháo. Tháo cartridge cũ, chọn preset tương ứng, kiểm cực tính và continuity hai GND, kiểm cách ly rail/clock, strap và pin 1, rồi lắp đến hết gờ giữ. Dùng duy nhất một cartridge, một nguồn phát DIN, **cấm hot-swap và cấm dây Y/DIN song song**.
 - **Cấp nguồn và thu.** Chọn AA hoặc USB cho baseline digital theo SW1. Analog chỉ chạy khi đã cấp được rail VDD và VCC đúng tại ADC, chung GND, kiểm chống cấp ngược và trình tự rail trước khi phát clock. Gate nguồn `PENDING_HARDWARE`. Nguồn 3×AA/VIN/USB thô chưa được duyệt làm 5V_ANA. Với bench, rail 5 V điều chỉnh chỉ đi qua đường nguồn fixture đã kiểm cách ly, tránh cấp đồng thời qua module ADC và J_CART. Digital dùng warm-up 512 ms của preset. Analog firmware bỏ mặc định 3,5 s = 56.064 mẫu (`CAPTURE_PCM1808_SETTLING_MS` = 3500, D-V2-11, FIRMWARE_BUILD). Mốc A1 ≥3,5 s tính từ khi hai rail và clock ổn định là DESIGN_ASSUMPTION để kiểm settling AFE. C/D đối chiếu bằng trace trước khi chốt. [Nguồn và giới hạn](09_power_budget.md) · [Firmware w1-fw](../../reports/handoff/v2_w1-fw.md)
-- **Điểm đo V2.** Main có TP8 MCLK và TP9 5V_ANA, giữ TP1–7. J6 nhận CH2 5,00 V / 30 mA qua F1 Bourns MF-NSMF020X-2 (PTC 1206, giữ 200 mA tại 23 °C) và Q2 AO3401A đến J_CART.8 theo D-V2-16. Nguồn 3V3 main đi qua AP2112/R5. Cách ly đầu ra LDO nếu fixture cấp trực tiếp 3,30 V theo D-V2-10. Trên cartridge đo rail tại chân IC, GND gần tín hiệu, SCK/BCK, WS/LRCK, SD/DOUT, MIC_P, AFE_IN, VMID, VBIAS, AMP_OUT, ADC_L và ADC_VREF. Dùng probe điện dung thấp, đường mass ngắn, trace clock tại đầu nhận và DIN tại MCU. Kiểm overshoot, 64 BCLK/frame, trễ một bit, slot trái, đồng bộ SCKI và setup/hold. TI đặc tả tải DOUT 20 pF. Ghi LA/scope/raw cùng chiều dài dây và preset. [PCM1808 tr. 4, 7, 21](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [Mạch tham chiếu](reference_circuits.md)
-- **Đối chiếu V1.** J2 chân 1–6 lần lượt 3V3_MIC, GND, SCK, WS, SD, GND cho L/R. TP1–7 lần lượt VIN, 3V3, EN, GND, SCK, WS, SD. Dùng sơ đồ J2 V1 cho fixture cũ và Bảng J_CART cho bó V2. [Netlist V1](../schematic/stethoscope_v1/check_netlist.py) · [Điểm đo V1](test_points_bringup.md) · [Dây bench](../breadboard/wiring.md)
+- **Điểm đo V2.** Ghi cả tên board và net theo bảng dưới. Dùng MAIN.TP2 khi cấp CH1 theo FT-2R và đo MAIN.TP9 sau Q2. J6 nhận CH2 5,00 V / 30 mA qua F1 Bourns MF-NSMF020X-2 (PTC 1206, giữ 200 mA tại 23 °C) và Q2 AO3401A đến J_CART.8 theo D-V2-16. Nguồn 3V3 main đi qua AP2112/R5. Cách ly đầu ra LDO nếu fixture cấp trực tiếp 3,30 V theo D-V2-10. Trên cartridge đo rail tại chân IC, GND gần tín hiệu, SCK/BCK, WS/LRCK, SD/DOUT, MIC_P, AFE_IN, VMID, VBIAS, AMP_OUT, ADC_L và ADC_VREF. Dùng probe điện dung thấp, đường mass ngắn, trace clock tại đầu nhận và DIN tại MCU. Kiểm overshoot, 64 BCLK/frame, trễ một bit, slot trái, đồng bộ SCKI và setup/hold. TI đặc tả tải DOUT 20 pF. Ghi LA/scope/raw cùng chiều dài dây và preset. [PCM1808 tr. 4, 7, 21](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [Mạch tham chiếu](reference_circuits.md)
+- **Đối chiếu V1.** J2 chân 1–6 lần lượt 3V3_MIC, GND, SCK, WS, SD, GND cho L/R. MAIN.TP1–TP7 giữ các net trong bảng dưới. Dùng sơ đồ J2 V1 cho fixture cũ và Bảng J_CART cho bó V2. [Netlist V1](../schematic/stethoscope_v1/check_netlist.py) · [Điểm đo V1](test_points_bringup.md) · [Dây bench](../breadboard/wiring.md)
+
+| Pad trên main | Net main | Pad cùng số trên A1 | Net A1 |
+|---|---|---|---|
+| MAIN.TP1 | VBAT (VIN sau SW1) | A1.TP1 | VBIAS |
+| MAIN.TP2 | 3V3_SYS | A1.TP2 | AMP_OUT |
+| MAIN.TP3 | EN | A1.TP3 | ADC_VREF |
+| MAIN.TP4 | GND | A1.TP4 | MCLK |
+| MAIN.TP5 | I2S_SCK | A1.TP5 | BCLK |
+| MAIN.TP6 | I2S_WS | A1.TP6 | WS |
+| MAIN.TP7 | I2S_SD | A1.TP7 | ADC_DOUT |
+| MAIN.TP8 | MCLK | A1.TP8 | 5V_ANA |
+| MAIN.TP9 | 5V_ANA | A1.TP9 | 3V3_CART |
+
+Các pad còn lại trên A1 gồm A1.TP10 GND, A1.TP11 MIC_P, A1.TP12 AFE_IN, A1.TP13 VMID và A1.TP14 ADC_L. [Netlist main](../schematic/stethoscope_v1/stethoscope_v1.net) · [Netlist A1](../schematic/analog_v2/analog_v2.net)

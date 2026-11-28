@@ -1,6 +1,8 @@
 # Nguồn V2 cho INMP441 và ICS-40730 + PCM1808
 
-**Trạng thái** · AP2112 và nguồn pin analog **CONDITIONAL** · Mô hình **MODEL_SIM** · Bench và lựa chọn module **PENDING_HARDWARE / PENDING_PROCUREMENT**. PCM1808 + AFE MCP6022 là đối tượng của ngân sách này, chờ Gate C1. Thay cartridge khi tắt nguồn và chỉ cấp nguồn cho nhánh đang thử. [D-V2-02/05/06, D25/D31/D32/D35/D36](../../../decisions/DECISIONS.md)
+**Trạng thái** · AP2112 và nguồn pin analog **CONDITIONAL** · Mô hình **MODEL_SIM** · Bench và lựa chọn module **PENDING_HARDWARE / PENDING_PROCUREMENT**. Gate C1 đã chọn A1 (ICS-40730, MCP6022 và PCM1808) ở mức **CONDITIONAL** theo D-V2-08. Kiểm trên mẫu còn **PENDING_HARDWARE**. Thay cartridge khi tắt nguồn và chỉ cấp nguồn cho nhánh đang thử. [D-V2-02/05/06/08, D25/D31/D32/D35/D36](../../../decisions/DECISIONS.md)
+
+Baseline = commit merge cuối trên `v2/dual-path` tại thời điểm release, xem `git log`.
 
 ## 1. Đường nguồn và điểm đo
 
