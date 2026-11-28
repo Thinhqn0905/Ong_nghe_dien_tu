@@ -28,12 +28,12 @@ config CAPTURE_VBAT_GPIO
 config CAPTURE_VBAT_R_TOP_KOHM
     int "VBAT divider upper resistor (kohm)"
     range 1 1000
-    default 120
+    default 160
 
 config CAPTURE_VBAT_R_BOTTOM_KOHM
     int "VBAT divider lower resistor (kohm)"
     range 1 1000
-    default 47
+    default 51
 
 config CAPTURE_VBAT_SETTLE_MS
     int "VBAT settling before first read (ms)"
