@@ -64,7 +64,9 @@ A2 CMRR chỉ do worst4R độc lập: gain10≈48,63dB với1%,68,77dB với0,1
 
 PCM1808 slave được phépFs16kHz, SCKI256Fs=4,096MHz theo SLES177B tr.14 bảng1/tr.16 bảng2; không cần mặc định48kHz. MD1=MD0=0,FMT=0. ESP32 master cấp đồng bộMCLK/BCLK/WS từ cùng clocktree, BCLK64Fs=1,024MHz,2slot32bit, mỗi slot24bit có nghĩa, Philips1bit delay, leftWS=low. Không dùng32BCLK/frame;48BCLK chỉ cho384Fs. Không dùngBCLK thaySCKI.
 
-MCLK period244,14ns, half122,07ns đạt high/low≥8ns và duty40–60%; BCLK half488,28ns≥1,5MCLKperiod366,21ns (tr.7). Scope xác minh rise/fall≤20ns, LRCKsetup50ns/hold10ns trước BCK rising; DOUTvalid≤40ns sauBCK falling. Timing số từ datasheet không thay build/LA. ChọnMCLK GPIO8 **đề xuất chưa freeze**, giữGPIO4/5/6 theoD28. Tắt/ tháo digital cartridge tránh contention.
+MCLK period244,14ns, half122,07ns đạt high/low≥8ns và duty40–60%; BCLK half488,28ns≥1,5MCLKperiod366,21ns (tr.7). Scope xác minh rise/fall≤20ns, LRCKsetup50ns/hold10ns trước BCK rising; DOUTvalid≤40ns sauBCK falling. Timing số từ datasheet không thay build/LA. **MCLK GPIO8 theo D-V2-09**, giữGPIO4/5/6 theoD28; timing thực CONDITIONAL đến khi đo. Tắt/ tháo digital cartridge tránh contention.
+
+**Cập nhật schematic Wave 2:** [Reference netlist hiện hành](reference_netlist.md) dùng đúng pinout ICD 08, không dùng header A1 cũ. MD0/MD1/FMT nối cứng GND theo brief Wave 2, bỏ R7/R8/R9. Schematic cố định gain 10×; Cin/Cout 2,2 µF theo D-V2-08; C10/C12/C14 điện phân theo TI tr.19/21. Không thay topology hay model C1.
 
 Startup tr.16/17: reset1024SCKI=0,25ms, DOUTvalid sau8960/Fs=560ms, fade-in48/fin=2,4s cho20Hz; trường hợp khôngzero-cross timeout8192/Fs rồi48/Fs. Đề xuất discard≥3,5s sau hai rail ổn và clock liên tục; không ghi mặc định chỉ30ms (30ms là VBAT D36). Clock halt≥4µs gây reset, sync loss cần bỏ dữ liệu/đánh dấu discontinuity, chờ lại ổn. D phải verify alignment/sign extension/rawint32, kênh phải vẫn clock nhưng bỏ ở monooutput, lưugain/calibration/nativeFs. Group delay digital nominal17,4/Fs=1,0875ms, khác startup.
 
@@ -92,4 +94,4 @@ ANA_SIM04 là overlay tổng quan nhiều case; định danh/giá trị chi ti�
 
 Công suất tham chiếu: PCM1808 tr.6 có ICC8,6/11mA typ/max, IDD5,9/8mA tại48kHz. MCP6022 tr.3 có1/1,35mA mỗi amplifier; divider10k/10k tốn0,25mA tại5V. Dòng5V tham chiếu typ≈10,85mA, max≈14mA (chưa kể tải tín hiệu); 3V3 tối đa tham chiếu≈8,375mA gồm mic. Đây không phải guarantee Fs16k. Nguồn5V từ pin chưa thiết kế; boost/thermal/ripple cần Wave2. V1 AP2112 và các ngưỡng D31–36 giữ nguyên.
 
-Kết quả/tự kiểm ở [handoff](../../../reports/handoff/v2_w1-afe.md). Wave2 dựng schematic KiCad và review pin/footprint/ERC trước khi bàn giao phần cứng.
+Kết quả mô hình C1 ở [handoff w1-afe](../../../reports/handoff/v2_w1-afe.md). Schematic KiCad, review pin/footprint/ERC và giới hạn Wave2 ở [handoff w2-sch-analog](../../../reports/handoff/v2_w2-sch-analog.md).
