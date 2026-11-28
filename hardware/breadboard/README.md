@@ -6,7 +6,7 @@ Chuẩn bị [sơ đồ đấu dây](wiring.md), [BOM thử](bom_thu.md) và [ph
 
 1. G0 ghi MPN/lô, ảnh hai mặt có thước, nhãn/continuity, rail và kích thước theo [checklist cơ khí](../../mechanical/measurement_checklist.md). Chụp pin map thật của DevKit/fixture, HS1271V, PCM1808 và carrier trước khi đấu. Nếu nhãn khác sơ đồ, dừng hàng đó để truy mạch.
 2. Trải thảm/vòng ESD, tắt nguồn trước khi đổi dây hoặc cartridge. Rút nhánh đối diện. Đặt giới hạn dòng theo tải và khả năng fixture. Soi package/pin 1, đo short giữa rail và GND, xác nhận rail riêng trước khi nối module. Dùng DMM, scope và logic analyzer mức 3,3 V. Đầu probe mass ngắn. Kiểm mass nối đất của scope, generator và nguồn trước khi nối, dùng điểm GND đã định, tránh tạo vòng mass hoặc kẹp mass vào rail.
-3. Tách cấp điện USB và nguồn lab bằng cấu hình được fixture hỗ trợ. USB–UART chỉ nối tín hiệu và GND. Lab cấp 3,30 V số và 5,00 V analog với GND chung. **5V_ANA chỉ vào VCC PCM1808 và VDD MCP6022.** Cấm cấp 5 V vào PCM1808 VDD, mic hoặc các GPIO. Kiểm chống cấp ngược trước khi nối. Khi rail ADC tắt, giữ clock và data ở trạng thái không drive. Giữ dây clock ngắn và dây analog sát đường hồi mass.
+3. Dùng [fixture hai rail](fixture_two_rail.md) cho main V2 analog, gồm cách ly LDO, giới hạn dòng và đo đủ tám hốc khi cartridge rời theo D-V2-15. USB–UART chỉ nối tín hiệu và GND. **5V_ANA chỉ vào VCC PCM1808 và VDD MCP6022.** Giữ I²S không drive khi ADC chưa có đủ nguồn. Với INMP441 cấp riêng, chỉ phát WS/SCK khi VDD mic hợp lệ và dừng clock trước khi cắt VDD mic. Giữ dây clock ngắn và dây analog sát đường hồi mass.
 4. Chỉ đặt đầu nghe lên phantom khi có USB, generator, scope hoặc nguồn lab nối mạch. Thử người nằm ngoài protocol này. Nếu làm sau, cần pin độc lập không dây nối thiết bị lưới, cách ly được đánh giá và quy trình giảng viên/lab phê duyệt.
 
 ## Trình tự và điều kiện
@@ -31,7 +31,7 @@ Chuẩn bị [sơ đồ đấu dây](wiring.md), [BOM thử](bom_thu.md) và [ph
 
 ### Build và nạp PCM1808
 
-Chạy tại gốc worktree bằng PowerShell. `$flashPort` là cổng nạp của fixture. UART1 GPIO17 → RX USB–UART 3,3 V dùng cổng thu riêng, 921600 baud 8N1, lấy GND chung và để hở dây VCC. Giữ log console riêng. Trước khi boot để thu, đấu VBAT sense theo D31/D32/D36 từ nguồn trước LDO của **MCU** đã kiểm, chẳng hạn test point VBUS của USB đang cấp DevKit trong cấu hình đã cách ly nguồn lab. Dùng cầu 160 kΩ/51 kΩ 1% và 100 nF tại GPIO1. Với fixture MCU cấp 3,3 V trực tiếp, cần điểm sense đại diện hợp lệ của nguồn MCU. Xác minh số đọc >4,1 V và GPIO1 trong giới hạn D32. Firmware chờ 30 ms khi đọc lần đầu và dừng dưới 4,0 V. [Đấu dây và VBAT](wiring.md) · [Quyết định](../../decisions/DECISIONS.md)
+Chạy tại gốc worktree bằng PowerShell. `$flashPort` là cổng nạp của fixture. UART1 GPIO17 → RX USB–UART 3,3 V dùng cổng thu riêng, 921600 baud 8N1, lấy GND chung và để hở dây VCC. Giữ log console riêng. Trước khi boot để thu, đấu VBAT sense theo D31/D32/D36 từ nguồn trước LDO của **MCU** đã kiểm, chẳng hạn test point VBUS của USB đang cấp DevKit trong cấu hình đã cách ly nguồn lab 3,3 V. Dùng cầu 160 kΩ/51 kΩ 1% và 100 nF tại GPIO1. Xác minh số đọc >4,1 V và GPIO1 trong giới hạn D32. Firmware chờ 30 ms khi đọc lần đầu. D31 dừng dưới 4,0 V cho digital và là mặc định của preset bench khi sense hợp lệ. Ngưỡng chạy pin analog chờ D-V2-10. Thu bằng preset hiện tại khi cấp CH1 thẳng TP2 **BLOCKED** cho đến khi có cấu hình bench/capture VBAT phù hợp đã xác nhận. [Fixture hai rail](fixture_two_rail.md) · [Quyết định](../../decisions/DECISIONS.md)
 
 ```powershell
 $env:IDF_TOOLS_PATH = 'E:\Espressif\tools'

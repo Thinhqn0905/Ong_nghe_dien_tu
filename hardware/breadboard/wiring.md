@@ -21,6 +21,7 @@ VIN_sense** ─┤160 kΩ├─┬─ GPIO1        GND scope/LA ───── 
 ```
 
 - (*) Kiểm C sát VDD và R kéo SD trên breakout. Bổ sung linh kiện nếu thiếu. HS1271V ảnh tham chiếu thấy hai cụm `L/R–WS–SCK` và `GND–VDD–SD`. Đánh dấu hướng nhìn bằng ảnh mẫu và đấu theo chữ từng chân. Kiểm CHIPEN đã lên VDD trên breakout nếu truy được. Nguồn 5 V không vào chân mic. [Review D03](../../reports/review/wave3_schematic_review_by_D.md), [DS-INMP441-00 tr. 8, 11, 15](https://product.tdk.cn/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf)
+- Khi mic cấp từ rail riêng, giữ WS/SCK thấp hoặc high-Z đến khi VDD mic ổn định và dừng cả hai trước khi ngắt VDD. Dùng scope xác nhận ở đầu mic khi bật/tắt. [DS-INMP441-00 tr. 10](https://product.tdk.cn/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf)
 - (**) Khi dùng capture V1, VIN_sense là rail trước LDO (ví dụ test point VBUS của chính USB cấp cho DevKit, nếu đã đo và xác minh sơ đồ mẫu). Chỉ đưa rail đó vào đầu 160 kΩ. Xác minh GPIO1 nằm trong giới hạn D32, rail ổn định >4,1 V theo firmware để thực hiện bài tone. Nếu dùng fixture rời, chạy VBAT từ nguồn trước LDO tương ứng. [D31/D32/D36](../../decisions/DECISIONS.md)
 
 ## A-B01 · PCM1808 độc lập
@@ -39,20 +40,22 @@ J_CART và J1 của A1 nối 1:1 theo số circuit. Xác định chân 1 trên h
 >
 > Khi tắt mọi nguồn, kiểm continuity cả 8 đường và cách ly rail với nhau, với GND và tín hiệu. Giữ cartridge rời, cấp nguồn giới hạn dòng cho fixture và đo từng hốc so với GND theo bảng dưới. Xác nhận chân 1 có 3,3 V và chỉ chân 8 có 5 V. Tắt nguồn và chờ rail về 0 V trước khi gắn cartridge. Dừng nếu sai pin, sai rail hoặc có chập.
 
-| Chân | Net / đầu main | Đích ở fixture analog |
-|---:|---|---|
-| 1 | 3V3_CART, lab 3,30 V | PCM1808 VDD (4), thêm ICS-40730 VDD (1) ở A-B03 |
-| 2 | GND_PWR | AGND (2) và GND nguồn analog |
-| 3 | BCLK, GPIO4 → | BCK (8), 1,024 MHz |
-| 4 | WS, GPIO5 → | LRCK (7), 16 kHz |
-| 5 | GND_IO | DGND (5), hồi clock/DOUT |
-| 6 | DIN, GPIO6 ← | DOUT (9) |
-| 7 | MCLK, GPIO8 → | SCKI (6), 4,096 MHz (256 × Fs) |
-| 8 | 5V_ANA, lab 5,00 V | PCM1808 VCC (3), thêm MCP6022 VDD (8) ở A-B02/A-B03 |
+| J_CART = J1 | Net ICD | Net KiCad main | Net KiCad A1 | Đích ở fixture analog |
+|---:|---|---|---|---|
+| 1 | `3V3_CART` | `3V3_MIC` | `3V3_CART` | PCM1808 VDD (4), thêm ICS-40730 VDD (1) ở A-B03 |
+| 2 | `GND_PWR` | `GND` | `GND` | AGND (2) và GND nguồn analog |
+| 3 | `BCLK` | `I2S_SCK` | `BCLK` | GPIO4 → BCK (8), 1,024 MHz |
+| 4 | `WS` | `I2S_WS` | `WS` | GPIO5 → LRCK (7), 16 kHz |
+| 5 | `GND_IO` | `GND` | `GND` | DGND (5), hồi clock/DOUT |
+| 6 | `DIN` | `I2S_SD` | `ADC_DOUT` | GPIO6 ← DOUT (9) |
+| 7 | `MCLK` | `MCLK` | `MCLK` | GPIO8 → SCKI (6), 4,096 MHz (256 × Fs) |
+| 8 | `5V_ANA` | `5V_ANA` | `5V_ANA` | PCM1808 VCC (3), thêm MCP6022 VDD (8) ở A-B02/A-B03 |
+
+Main V2 theo D-V2-12 nhận lab 5,00 V tại J6.1 (+)/J6.2 (GND). J6.1 → F1 100 mA → Q2 AO3401A → `5V_ANA` → J_CART.8. Lab 3,30 V vào `3V3_SYS` (TP2) sau khi cô lập đầu ra AP2112, qua R5 đến J_CART.1. [Sheet 08](../schematic/stethoscope_v1/08_Cartridge_V2.kicad_sch) · [Fixture hai rail và phiếu kiểm hốc](fixture_two_rail.md)
 
 1. **5V_ANA chỉ cấp VCC PCM1808 và VDD MCP6022.** Dải làm việc của PCM1808 tại chân IC là VCC 4,5–5,5 V và VDD 2,7–3,6 V. Giữ GPIO, VDD số và ICS-40730 ở miền 3,3 V. Nối cả hai dây GND của JST. Nối AGND–DGND ngay dưới/gần ADC, bố trí đường hồi clock xa bias/mic. Trên bare PCM1808PWR đã hàn carrier, đặt 100 nF // 10 µF sát từng nút VCC→AGND, VDD→DGND, VREF (1)→AGND. VREF chỉ decouple.
-2. Bare theo netlist A1 nối cứng MD0 (10), MD1 (11), FMT (12) về DGND. Phương án pull-down 10 kΩ chờ quyết định F02. Với module, xác minh strap thực cho cả ba mức thấp và ngoại vi đã lắp, gồm LDO, tụ AC, oscillator và chân nối GND. Chỉ nối SCKI/BCK/LRCK khi đã xác minh các chân này là input và clock onboard đã cô lập. Module thiếu đường vào rail tách biệt hoặc không chứng minh được mode/clock thì dùng bare fixture. Dùng một bộ tụ AC cho mỗi đường, tính cả tụ sẵn trên module.
-3. Tắt lab, USB và adapter đang cấp điện, kiểm rail về 0 V rồi mới thay dây. Kiểm continuity từng net, gồm hai GND, pin 1 và strap. Kiểm short 5V–3V3, mỗi rail–GND và các chân kề nhau. Đo 3,30/5,00 V trước khi cắm và tại chân IC dưới tải, dùng giới hạn dòng theo fixture. Giữ MCU reset (EN thấp) trong lúc cấp rail và kiểm bias, rồi thả reset cho MCLK chạy trước RX. Khi tắt, dừng clock trước khi tắt rail ADC. Cấm hot-swap.
+2. Bare A1 kéo MD0 (10) qua R7, MD1 (11) qua R8 và FMT (12) qua R9 xuống DGND. Mỗi R là 10 kΩ, 1%. Kiểm trạng thái 000 chọn slave Philips I²S 24 bit. Với module, xác minh strap thực cho cả ba mức thấp và ngoại vi đã lắp, gồm LDO, tụ AC, oscillator và chân nối GND. Chỉ nối SCKI/BCK/LRCK khi đã xác minh các chân này là input và clock onboard đã cô lập. Module thiếu đường vào rail tách biệt hoặc không chứng minh được mode/clock thì dùng bare fixture. Dùng một bộ tụ AC cho mỗi đường, tính cả tụ sẵn trên module. [SLES177B tr. 16 Bảng 2–3](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
+3. Thực hiện [quy trình hai rail](fixture_two_rail.md), gồm kiểm cách ly LDO, continuity, đo đủ tám hốc và kiểm backfeed khi cartridge rời. Giữ MCU reset (EN thấp), bật 3,30 V rồi 5,00 V, kiểm rail và bias trước khi nhả EN. Khi tắt, dừng clock, tắt 5,00 V rồi 3,30 V và kiểm rail về 0 V. Cấm hot-swap.
 4. Bật generator sine zero offset sau khi bias ổn định. Kiểm Hi-Z/50 Ω của generator và đo biên độ thực tại VINL sau tụ bằng probe trở kháng cao. Dùng tụ ghép AC không phân cực theo BOM thử. VREF và bias VINL/R xấp xỉ 2,5 V. VINR luôn có tụ về AGND khi đo VINL. Với bài xác minh slot, đổi tone sang VINR trong một ca chẩn đoán riêng, giữ VINL ghép AC về AGND và chuyển lại VINL trước sweep. Kiểm scope và PCM cùng lúc. [Tiêu chí mức kích và kế hoạch thu](README.md#thu-analog)
 5. Với `SHORT`, tháo generator và nối đầu phía nguồn của tụ VINL về AGND. Với `TERMINATED`, thay bằng trở kết cuối đã ghi, ví dụ 50 Ω về AGND để mô phỏng trở ra generator. Giữ nguyên tụ AC và bias DC nội ở cả hai ca.
 
