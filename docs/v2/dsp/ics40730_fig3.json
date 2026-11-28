@@ -1,0 +1,31 @@
+{
+  "document": "ICS-40730 DS-000139 Rev 1.1 (2020-05-19)",
+  "pdf_path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ICS-40730_DS-000139_Rev1.1.pdf",
+  "pdf_sha256": "184cb0761955eb8d676e963d21ebd7a20c1078461f04607d67f4c6924145b901",
+  "source_url": "https://www.invensense.tdk.com/en-us/products/microphone/ics-40730",
+  "tdk_pdf_url": "https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf",
+  "url_verification": "Trang TDK liệt kê DS-000139 v1.1; tải lại URL PDF bị HTTP 403 trong môi trường này; hash thuộc PDF local đã kiểm %PDF và nội dung revision.",
+  "accessed_utc": "2026-11-28T17:26:51.708701+00:00",
+  "page": 7,
+  "figure": 3,
+  "source_level": "SOURCE_REPORTED typical curve",
+  "method": "Trích tâm nét cubic Bézier PDF; hồi quy các vạch thập phân; nội suy tuyến tính theo tọa độ PDF/log Hz.",
+  "axes": {
+    "x_pdf_pt_per_decade": 62.64000000000001,
+    "x_pdf_pt_offset": 18.55000000000004,
+    "y_zero_pdf_pt": 159.2,
+    "y_pdf_pt_per_db": -3.804
+  },
+  "read_uncertainty": {
+    "gain_db": 0.35,
+    "frequency_percent": 2.0,
+    "basis": "Ước lượng đọc hình gồm nửa nét, tọa độ grid làm tròn và nội suy; không phải tolerance sản phẩm."
+  },
+  "normalization": "Figure 3: dB re 1 kHz; cột thứ ba trừ giá trị nội suy 100 Hz.",
+  "absolute_1khz": "Table 1 p.3: -32 dBV differential / -38 dBV single-ended at 94 dB SPL, 1 kHz, typical; không cộng vào CSV relative.",
+  "csv_sha256": "79716bc64ab6da07d956d13c1ba88d86734216fab9c9bf2aaad84ca270d531e2",
+  "coverage_hz": [
+    20,
+    20000
+  ]
+}
