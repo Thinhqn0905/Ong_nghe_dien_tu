@@ -1,4 +1,4 @@
-"""Phân tích bench Wave 3 từ sidecar và raw I2S2/I2S3."""
+"""Phân tích bench Wave 3 từ sidecar và raw I2S2–I2S4."""
 
 import argparse
 import math
@@ -26,7 +26,7 @@ CONDITION = ("fixture_id", "geometry_id", "tube_length_mm", "mode", "contact_for
              "contact_point", "source_distance_mm", "source_id", "environment")
 CALIBRATION_FIELDS = ("gain_mdb", "calibration_id")
 CHAIN = ("backend_id", "adc_mpn", "channel", *CALIBRATION_FIELDS, "gain",
-         "firmware_commit", "pcb_rev", "mic_lot", "power_source", "sensor_id", "adapter_id")
+         "firmware_commit", "pcb_rev", "mic_lot", "power_source", "sensor_id", "adapter_id", "vbat_bypass")
 INTEGRITY = ("dropped_frames", "missing_frames_at_end", "crc_errors", "invalid_headers",
              "discarded_bytes_after_sync", *COUNTER_NAMES)
 
@@ -120,10 +120,11 @@ class Analysis:
         mpn = "INMP441" if backend == DIGITAL else "PCM1808"
         actual = tuple(sidecar[key] for key in ("test_id", "wire_version", "backend_id", "adc_mpn",
                                                 "channel", "fs_hz", "frame_format", "slot_bits"))
-        versions = (2, 3) if backend == ANALOG else (2,)
+        versions = (2, 3, 4) if backend == ANALOG else (2, 4)
         expected = (self.run.args.test_id, actual[1], backend, mpn, channel, FS,
                     "philips_s24_slot32_stereo", 32)
-        if actual[1] not in versions or actual != expected or sidecar.get("source_state") != state:
+        if (actual[1] not in versions or actual != expected or sidecar.get("source_state") != state
+                or sidecar.get("vbat_bypass", 0) != int(actual[1] == 4)):
             raise Failed(f"Sai ID/backend/kênh/format/Fs hoặc source_state tại {path}. "
                          f"Thực tế {actual}, kỳ vọng {expected}, source_state kỳ vọng {state}.")
         if sidecar["run_id"] in self.ids:
@@ -307,6 +308,7 @@ class Analysis:
             "capture_run_id": info["run_id"], "source_raw": str(raw),
             "raw_sha256": self.run.inputs[raw], "measured_or_synthetic_fs_hz": fs,
             "wav_fs_hz": FS, "packing_shift": info["packing_shift"],
+            "vbat_bypass": info["vbat_bypass"], "vbat_mv": info.get("vbat_mv"),
             "full_scale_counts": FULL_SCALE, "files": wavs, **details,
         })
 

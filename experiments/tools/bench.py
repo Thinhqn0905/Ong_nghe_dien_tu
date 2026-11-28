@@ -37,7 +37,7 @@ METADATA_FIELDS = (
     "contact_point", "source_distance_mm",
 )
 MATCH_FIELDS = tuple(key for key in METADATA_FIELDS if key != "reference_level") + (
-    "backend_id", "adc_mpn", "channel", "gain_mdb", "calibration_id",
+    "backend_id", "adc_mpn", "channel", "gain_mdb", "calibration_id", "vbat_bypass",
 )
 LIMITATIONS = {
     "capture": [
@@ -184,7 +184,7 @@ def capture(args, run, _config):
     with source, raw_path.open("xb") as raw, wire_path.open("xb") as wire:
         stats = receive(source, wire, raw, target, args.timeout_s, live=bool(args.port))
     metadata = stats["stream_metadata"]
-    counters = COUNTER_NAMES if metadata and metadata["wire_version"] in (2, 3) else COUNTER_NAMES[:1]
+    counters = COUNTER_NAMES if metadata and metadata["wire_version"] >= 2 else COUNTER_NAMES[:1]
     outcomes = []
     for key, expected, unit in (
         ("sample_count", args.samples, "samples"),
@@ -200,12 +200,12 @@ def capture(args, run, _config):
         status = "BLOCKED" if value is None else ("PASS" if value == expected else "FAIL")
         run.metric(key, value, unit, f"= {expected}", status, raw_path)
         outcomes.append(status)
-    wrong_version = args.test_id in V2_BENCH_IDS and metadata and metadata["wire_version"] not in (2, 3)
+    wrong_version = args.test_id in V2_BENCH_IDS and metadata and metadata["wire_version"] == 1
     outcome = "BLOCKED" if stats["first_sequence"] is None else (
         "FAIL" if "FAIL" in outcomes or stats["stream_error"] or wrong_version else "PASS"
     )
     if wrong_version:
-        stats["stream_error"] = "ID Wave 3 yêu cầu I2S2 hoặc I2S3."
+        stats["stream_error"] = "ID Wave 3 yêu cầu I2S2, I2S3 hoặc I2S4."
     if args.port and stats["first_sequence"] is not None:
         run.evidence = "BENCH_MEASURED"
     if stats["first_sequence"] is None:

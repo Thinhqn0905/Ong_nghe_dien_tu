@@ -26,6 +26,12 @@ _Static_assert(CONFIG_CAPTURE_VBAT_STOP_MV < CONFIG_CAPTURE_VBAT_WARN_MV, "VBAT 
 #ifdef CONFIG_ESP_CONSOLE_UART_NUM
 _Static_assert(CONFIG_ESP_CONSOLE_UART_NUM != STREAM_UART, "Keep console off the audio UART");
 #endif
+#ifdef CONFIG_CAPTURE_VBAT_BENCH_BYPASS
+#ifndef CONFIG_ESP_CONSOLE_UART_NUM
+#error "VBAT bypass requires a UART0 console"
+#endif
+_Static_assert(CONFIG_ESP_CONSOLE_UART_NUM == UART_NUM_0, "VBAT bypass warning requires UART0");
+#endif
 
 typedef struct {
     uint8_t magic[4];
@@ -43,6 +49,9 @@ static const battery_limits_t battery_limits = {
     .warn_mv = CONFIG_CAPTURE_VBAT_WARN_MV,
     .hysteresis_mv = CONFIG_CAPTURE_VBAT_HYSTERESIS_MV,
     .debounce_reads = CONFIG_CAPTURE_VBAT_DEBOUNCE_READS,
+#ifdef CONFIG_CAPTURE_VBAT_BENCH_BYPASS
+    .vbat_bypass = true,
+#endif
 };
 
 static void send_power_status(battery_status_t status, uint32_t mv, bool boot)
@@ -66,11 +75,6 @@ static void send_power_status(battery_status_t status, uint32_t mv, bool boot)
 
 static uint32_t read_boot_min_mv(void)
 {
-    const esp_err_t err = battery_adc_init();
-    if (err != ESP_OK) {
-        ESP_LOGE("vbat", "ADC khong san sang: %s", esp_err_to_name(err));
-        return BATTERY_INVALID_MV;
-    }
     vTaskDelay(pdMS_TO_TICKS(CONFIG_CAPTURE_VBAT_SETTLE_MS) + 1);
     uint32_t min_mv = BATTERY_INVALID_MV;
     for (unsigned i = 0; i < battery_limits.debounce_reads; ++i) {
@@ -98,6 +102,9 @@ void app_main(void)
 {
     const esp_reset_reason_t reset = esp_reset_reason();
     ESP_LOGI("capture", "Ma nguyen nhan reset: %d", (int)reset);
+#ifdef CONFIG_CAPTURE_VBAT_BENCH_BYPASS
+    ESP_LOGW("vbat", "VBAT BYPASS: chi dung nguon lab gioi han dong cap 3V3 vao TP2.");
+#endif
     if (reset != ESP_RST_POWERON && reset != ESP_RST_EXT) {
         return;
     }
@@ -129,7 +136,11 @@ void app_main(void)
     ESP_ERROR_CHECK(uart_set_pin(STREAM_UART, CONFIG_CAPTURE_UART_TX_GPIO,
                                  UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
 
-    const uint32_t boot_mv = read_boot_min_mv();
+    const esp_err_t adc_err = battery_adc_init();
+    if (adc_err != ESP_OK) {
+        ESP_LOGE("vbat", "ADC khong san sang: %s", esp_err_to_name(adc_err));
+    }
+    const uint32_t boot_mv = adc_err == ESP_OK ? read_boot_min_mv() : BATTERY_INVALID_MV;
     battery_state_t battery = battery_start(&battery_limits, boot_mv);
     send_power_status(battery.status, boot_mv, true);
     if (battery.status == BATTERY_STOP) {
@@ -137,6 +148,9 @@ void app_main(void)
     }
 
     packet.header = capture_backend_header;
+#ifdef CONFIG_CAPTURE_VBAT_BENCH_BYPASS
+    packet.header.vbat_mv = boot_mv;
+#endif
     esp_err_t err = capture_backend_init();
     if (err != ESP_OK) {
         ESP_LOGE("capture", "Loi khoi tao I2S: %s", esp_err_to_name(err));
@@ -154,7 +168,10 @@ void app_main(void)
     int64_t next_vbat_us = esp_timer_get_time() + vbat_period_us;
     for (;;) {
         if (esp_timer_get_time() >= next_vbat_us) {
-            const uint32_t mv = battery_adc_read_mv();
+            const uint32_t mv = adc_err == ESP_OK ? battery_adc_read_mv() : BATTERY_INVALID_MV;
+#ifdef CONFIG_CAPTURE_VBAT_BENCH_BYPASS
+            packet.header.vbat_mv = mv;
+#endif
             next_vbat_us = esp_timer_get_time() + vbat_period_us;
             const battery_status_t previous = battery.status;
             battery_update(&battery, &battery_limits, mv);

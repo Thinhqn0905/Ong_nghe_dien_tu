@@ -1,4 +1,4 @@
-"""Đọc I2S1–I2S3 và giữ nguyên từ DMA của các frame hợp lệ."""
+"""Đọc I2S1–I2S4 và giữ nguyên từ DMA của các frame hợp lệ."""
 
 import struct
 import time
@@ -9,13 +9,15 @@ PACKET_SAMPLES = 256
 MAGIC = b"I2S1"
 MAGIC_V2 = b"I2S2"
 MAGIC_V3 = b"I2S3"
+MAGIC_V4 = b"I2S4"
 POWER_MAGIC = b"PWR1"
 POWER_BOOT = 1 << 8
-POWER_STATES = ("NORMAL", "WARN", "STOP")
+POWER_STATES = ("NORMAL", "WARN", "STOP", "BYPASS")
 HEADER = struct.Struct("<4sIIII")
 HEADER_V2 = struct.Struct("<4sHHIIIBBBB8si6I")
 HEADER_V3 = struct.Struct("<4sHHIIIBBBB8si7I")
-AUDIO_HEADERS = {MAGIC_V2: (2, HEADER_V2), MAGIC_V3: (3, HEADER_V3)}
+HEADER_V4 = struct.Struct("<4sHHIIIBBBB8si9I")
+AUDIO_HEADERS = {MAGIC_V2: (2, HEADER_V2), MAGIC_V3: (3, HEADER_V3), MAGIC_V4: (4, HEADER_V4)}
 PACKET_BYTES = HEADER.size + 4 * PACKET_SAMPLES
 PACKET_BYTES_V2 = HEADER_V2.size + 4 * PACKET_SAMPLES
 STREAM_BAUD = 921600
@@ -29,12 +31,12 @@ LEGACY_METADATA = {
     "wire_version": 1, "backend_id": "INMP441_I2S", "adc_mpn": "INMP441",
     "fs_hz": FS, "frame_format": "philips_s24_slot32_stereo", "channel": "left",
     "representation": "dma_i32le", "gain_mdb": None, "calibration_id": None,
-    "settling_discarded_samples": None,
+    "settling_discarded_samples": None, "vbat_bypass": 0,
 }
 
 
 def audio_metadata(magic, version, header_size, fs, backend, fmt, slot, representation, adc,
-                   gain, calibration, settling):
+                   gain, calibration, settling, bypass):
     expected_version, header = AUDIO_HEADERS[magic]
     if (version, header_size, fs, fmt, representation) != (expected_version, header.size, FS, 1, 1):
         return None
@@ -42,8 +44,14 @@ def audio_metadata(magic, version, header_size, fs, backend, fmt, slot, represen
         return None
     if (backend == 1 and (slot != 0 or gain != 0)) or not -100001 <= gain <= 100000:
         return None
-    if version == 3 and (backend != 2 or slot != 0 or settling % PACKET_SAMPLES
-                         or not 3500 * (FS // 1000) <= settling <= 60000 * (FS // 1000)):
+    if version == 4 and bypass != 1:
+        return None
+    if version == 4 and backend == 1:
+        if settling != 0:
+            return None
+        settling = None
+    elif version >= 3 and (backend != 2 or slot != 0 or settling % PACKET_SAMPLES
+                           or not 3500 * (FS // 1000) <= settling <= 60000 * (FS // 1000)):
         return None
     return {
         **LEGACY_METADATA, "wire_version": version, "backend_id": BACKENDS[backend][0],
@@ -51,6 +59,7 @@ def audio_metadata(magic, version, header_size, fs, backend, fmt, slot, represen
         "gain_mdb": None if gain == -100001 else gain,
         "calibration_id": None if calibration == 0 else calibration,
         "settling_discarded_samples": settling,
+        "vbat_bypass": bypass,
     }
 
 
@@ -71,6 +80,7 @@ def receive(source, wire, raw, packet_target, timeout, live):
         "sample_count": 0,
         "sequence_gaps": [],
         "power_events": [],
+        "vbat_mv": None,
         "stream_error": None,
     }
     buffer = bytearray()
@@ -111,7 +121,8 @@ def receive(source, wire, raw, packet_target, timeout, live):
                         del buffer[0]
                         continue
                     status = overflows & ~POWER_BOOT
-                    if status >= len(POWER_STATES) or (count == U32_MASK and status != 2):
+                    if (status >= len(POWER_STATES) or (count == U32_MASK and status not in (2, 3))
+                            or (status == 3 and not overflows & POWER_BOOT)):
                         stats["invalid_headers"] += 1
                         del buffer[:HEADER.size]
                         continue
@@ -131,6 +142,7 @@ def receive(source, wire, raw, packet_target, timeout, live):
                         stats["stream_error"] = "Firmware khởi động lại trong cửa sổ thu."
                         end_seen = True
                     continue
+                vbat_mv = None
                 if magic in AUDIO_HEADERS:
                     _, header = AUDIO_HEADERS[magic]
                     if len(buffer) < header.size:
@@ -138,9 +150,10 @@ def receive(source, wire, raw, packet_target, timeout, live):
                     (_, version, size, sequence, count, fs, backend, fmt, slot, representation,
                      adc, gain, calibration, *values, crc) = header.unpack_from(buffer)
                     counters = values[:len(COUNTER_NAMES)]
-                    settling = values[-1] if magic == MAGIC_V3 else None
+                    settling = values[len(COUNTER_NAMES)] if magic != MAGIC_V2 else None
+                    bypass, vbat_mv = values[5:] if magic == MAGIC_V4 else (0, None)
                     metadata = audio_metadata(magic, version, size, fs, backend, fmt, slot,
-                                              representation, adc, gain, calibration, settling)
+                                              representation, adc, gain, calibration, settling, bypass)
                     header_bytes, packet_bytes = header.size, header.size + 4 * PACKET_SAMPLES
                 else:
                     _, sequence, count, overflows, crc = HEADER.unpack_from(buffer)
@@ -182,6 +195,7 @@ def receive(source, wire, raw, packet_target, timeout, live):
                 next_offset = min(offset + 1, packet_target)
                 if offset < packet_target:
                     raw.write(payload)
+                    stats["vbat_mv"] = None if vbat_mv == U32_MASK else vbat_mv
                     stats["last_sequence"] = sequence
                     stats.update(counter_values)
                     stats["received_frames"] += 1

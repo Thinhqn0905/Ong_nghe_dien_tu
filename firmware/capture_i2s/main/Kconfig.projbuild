@@ -79,6 +79,16 @@ config CAPTURE_VBAT_GPIO
     range 1 1
     default 1
 
+config CAPTURE_VBAT_BENCH_BYPASS
+    bool "Bypass VBAT lockout for direct 3.3 V bench supply"
+    default n
+    help
+        Use only on a fixture powered by a current-limited lab supply,
+        with the battery and onboard regulator isolated (FT-2R at TP2).
+        Capture continues with low or invalid VBAT. The ADC remains
+        active, UART0 warns at boot, and I2S4 carries VBAT and a bypass flag.
+        Keep disabled for battery operation. Brownout remains active.
+
 config CAPTURE_VBAT_R_TOP_KOHM
     int "VBAT divider upper resistor (kohm)"
     range 1 1000

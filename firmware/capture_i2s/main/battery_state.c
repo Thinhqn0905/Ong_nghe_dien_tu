@@ -1,9 +1,10 @@
 #include "battery_state.h"
 
-#include <stdbool.h>
-
 battery_state_t battery_start(const battery_limits_t *limits, uint32_t min_mv)
 {
+    if (limits->vbat_bypass) {
+        return (battery_state_t){.status = BATTERY_BYPASS};
+    }
     if (min_mv == BATTERY_INVALID_MV || min_mv < limits->stop_mv) {
         return (battery_state_t){.status = BATTERY_STOP};
     }
@@ -12,6 +13,9 @@ battery_state_t battery_start(const battery_limits_t *limits, uint32_t min_mv)
 
 void battery_update(battery_state_t *state, const battery_limits_t *limits, uint32_t mv)
 {
+    if (state->status == BATTERY_BYPASS) {
+        return;
+    }
     if (state->status == BATTERY_STOP || mv == BATTERY_INVALID_MV) {
         state->status = BATTERY_STOP;
         return;
