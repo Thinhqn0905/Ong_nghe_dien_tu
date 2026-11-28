@@ -6,7 +6,7 @@
 |---|---|
 | Digital | HS1271V (INMP441), Hshop niêm yết 45.000 đ. Đối chiếu mẫu 6 chân, pinout và kích thước, xác nhận lượng/giao khi đặt. |
 | Analog | ICS‑40730 đúng MPN. Chưa tìm thấy listing đúng mã trên ba kênh ưu tiên đối với cả IC lẻ và carrier. JLC niêm yết đúng bare IC theo báo giá, 462.000 đ/cái cho bậc 1–9, giao dự kiến 2–3 tuần theo trang. Snapshot cũ hiển thị 458.800 đ, ưu tiên bản trang đọc lại. DigiKey UK có listing đúng flex EVB, Obsolete theo PCN. Điều kiện giao VN chưa xác minh. Trạng thái `PENDING_PROCUREMENT / BLOCKING_ANALOG_BENCH`. |
-| AFE | MCP6022-I/SN SOIC‑8 là ứng viên chính cho gain/noise. Shopee cung cấp đầu mối cần `MANUAL_CHECK`. MCP6002T-E/SN SOIC‑8 làm đối chứng, seed gói 4 trả 404 trên hai domain. Chưa có giá dùng được. |
+| AFE | MCP6022-I/SN SOIC‑8 là ứng viên chính cho gain/noise. MCP6002T-E/SN SOIC‑8 làm đối chứng, ở trạng thái `PENDING_PROCUREMENT`. Trang Shopee gộp nhiều biến thể, cần xác nhận đúng SKU và giá trước khi tính vào dự toán. [CSV nguồn mua](sourcing_v2.csv) |
 | ADC chính | Module PCM1808, Shopee AI GoodShop (shop công bố ở TP.HCM), 59.000 đ giá chỉ mục. Một lựa chọn lắp cho reference schematic là TI PCM1808PWR TSSOP‑14, ncclabs niêm yết gói 2 giá 36.000 đ. Bench ưu tiên module khi xác nhận chip, 5 V/3,3 V, strap, SCKI và nguồn giao. |
 | ADC dự phòng | **TI PCM1861DBT**, TSSOP‑30, Mouser mã 595-PCM1861DBT là đầu mối phân phối quốc tế đúng mã. Xác nhận giá lẻ, giao VN và xin duyệt ngoại lệ nếu cần mua. Kiểm PGA/rail/HPF/clock theo [bảng kỹ thuật](sensor_specs.md). PCM1860 chỉ dùng so sánh dữ liệu. |
 | Nguồn và linh kiện dùng chung | BOM V1 theo D31, D32, D35, D36. Dùng đúng AP2112K‑3.3TRG1 của Diodes nếu còn đi theo D25. Seed Shopee là truy vấn. Dự trù rail 5 V phù hợp nếu PCM1808. |
