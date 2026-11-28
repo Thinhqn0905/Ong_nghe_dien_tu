@@ -1,6 +1,6 @@
 # Bàn giao Wave 3 · Hardware Handoff Package
 
-Ngày 2026-11-28, branch `wave3/hw-handoff`. Đã soạn bảy tệp cho kỹ sư phần cứng theo [Wave 3 §5](../../flow/wave3/WAVE3_BRIEF.md#5-profile-default-thay-e--hardware-handoff-package) và [D15–D20](../../decisions/DECISIONS.md). Gói cung cấp yêu cầu, pin map, kết nối tham khảo, BOM ứng viên, TP, T01–T03 và câu hỏi review. Phần schematic, layout và hồ sơ chế tạo thuộc kỹ sư phần cứng. [Mở gói bàn giao](../../hardware/handoff/README.md)
+Ngày 2026-11-28, branch `wave3/hw-handoff`. Đã soạn bảy tệp cho kỹ sư phần cứng theo Wave 3 §5 (`flow/wave3/WAVE3_BRIEF.md#5-profile-default-thay-e--hardware-handoff-package`, local) và [D15–D20](../../decisions/DECISIONS.md). Gói cung cấp yêu cầu, pin map, kết nối tham khảo, BOM ứng viên, TP, T01–T03 và câu hỏi review. Phần schematic, layout và hồ sơ chế tạo thuộc kỹ sư phần cứng. [Mở gói bàn giao](../../hardware/handoff/README.md)
 
 Đối chiếu TLV803EA30DBZR và AP2112K-3.3TRG1 từ datasheet, tổng hợp lại số liệu mô phỏng từ `metrics.csv` và kiểm Kconfig bên firmware. Gói chọn C_EN DNP, GPIO1/ADC1_CH0 với cầu chia 36 kΩ/10 kΩ lấy VIN sau selector và phương án AA–OFF–USB làm điểm xuất phát review. Các giá trị và linh kiện đề xuất có trạng thái `PROVISIONAL` tại chỗ.
 

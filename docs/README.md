@@ -7,4 +7,4 @@
 
 Bắt đầu bằng test ID trong đặc tả, rồi dùng entry point tại [mô phỏng](../simulation/README.md) hoặc [bench](../experiments/README.md). Đầu vào gồm cấu hình, nguồn hoặc mẫu theo test. Đầu ra đi kèm log, đơn vị, cách tính, raw và hash.
 
-Kết quả hiện có gồm `MODEL_SIM`, `CIRCUIT_SIM` và các kiểm tra công cụ. Bench trên phantom và SIM06 vẫn phụ thuộc phần cứng/G2. [Trạng thái](../STATUS.md) · [Bằng chứng](../Instruction/Evidence_Integrity.md)
+Kết quả hiện có gồm `MODEL_SIM`, `CIRCUIT_SIM` và các kiểm tra công cụ. Bench trên phantom và SIM06 vẫn phụ thuộc phần cứng/G2. Trạng thái (`STATUS.md`, local) · Bằng chứng (`Instruction/Evidence_Integrity.md`, local)

@@ -1,6 +1,6 @@
 # Bàn giao Wave 3 · docs
 
-Hoàn thành README gốc và 17 README thư mục, gồm Getting Started trên Windows, sơ đồ hệ thống Mermaid, quy trình worktree và điểm vào theo nhóm test. Thêm trình kiểm liên kết trong gói bàn giao. Cơ sở kiểm là `wave3/docs` tại `0139470ea1ecba5754da94bc4a6098d42464c663` trước thay đổi. [README gốc](../../README.md) · [Brief gói](../../flow/wave3/docs.md) · [Trình kiểm link](check_wave3_docs_links.py)
+Hoàn thành README gốc và 17 README thư mục, gồm Getting Started trên Windows, sơ đồ hệ thống Mermaid, quy trình worktree và điểm vào theo nhóm test. Thêm trình kiểm liên kết trong gói bàn giao. Cơ sở kiểm là `wave3/docs` tại `0139470ea1ecba5754da94bc4a6098d42464c663` trước thay đổi. [README gốc](../../README.md) · Brief gói (`flow/wave3/docs.md`, local) · [Trình kiểm link](check_wave3_docs_links.py)
 
 ## Tự kiểm
 
@@ -9,7 +9,7 @@ Hoàn thành README gốc và 17 README thư mục, gồm Getting Started trên 
 | Brief docs §Phạm vi | 18 README, gồm 4 tệp cập nhật và 14 tệp mới. `runs/` được giải thích tại `README.md:58–69`. Kiểm danh sách tệp stage, phạm vi bổ sung gồm handoff và script kiểm link. | Đạt |
 | Brief docs §Nội dung mỗi README | Đọc lần lượt bảng file, đầu vào/ra, mức bằng chứng, điểm mở và lối vào của 17 thư mục. Thư mục có source dẫn đến runner/handoff. `app/README.md:3` ghi Phase 6, chưa có code. | Đạt |
 | Kiến trúc, Wave 3 §0 và D15/D25/D28/D30 | `README.md:5–26` có FT-801, adapter, INMP441, I²S, MCU, UART1 qua USB–UART và USB native nạp/debug. Sơ đồ có nguồn 3×AA/USB qua bộ chọn và AP2112, rail 3V3, supervisor tới EN, BLE/app phase cuối. I²S 24 bit có nghĩa, 64 SCK/frame theo DS-INMP441-00 Rev. 1.1 tr. 10–11. AP2112 DS39724 Rev. 2-2 tr. 8 giới hạn số liệu theo VIN/tải. [Pin map](../../hardware/handoff/pinmap.md) · [Quyết định](../../decisions/DECISIONS.md) | Đạt ở mức kiến trúc mục tiêu |
-| Phase 1 và Wave 3 §7–8 | `README.md:28–32` dẫn STATUS, ca FAIL Wave 1 và Rev.B, bằng chứng build, replay KAUH và G2. `README.md:77–81` dẫn quy cách manifest và định nghĩa mức bằng chứng. [STATUS](../../STATUS.md) · [Contract](../../docs/02_output_contract.md) | Đạt, T01–T10 vẫn cần bằng chứng vật lý/tích hợp |
+| Phase 1 và Wave 3 §7–8 | `README.md:28–32` dẫn STATUS, ca FAIL Wave 1 và Rev.B, bằng chứng build, replay KAUH và G2. `README.md:77–81` dẫn quy cách manifest và định nghĩa mức bằng chứng. STATUS (`STATUS.md`, local) · [Contract](../../docs/02_output_contract.md) | Đạt, T01–T10 vẫn cần bằng chứng vật lý/tích hợp |
 | Getting Started, worker và bàn giao phần cứng | `README.md:34–75` có Python/pip, kiểm workspace, công cụ và branch phần cứng. Đã đọc trực tiếp `git show hardware/v1-handoff:hardware/handoff/README.md`. `flow/README.md:3–18` đối chiếu tham số và đích log từ launcher. | Đạt, installer/launcher chỉ kiểm tĩnh |
 | Lệnh và link | Chạy parser Markdown trên đủ 18 README. Đọc mọi block PowerShell bằng PowerShell parser. Chạy các lệnh nhẹ và các mode tái lập bên dưới trong thư mục run mới. | Đạt, ngoại lệ phụ thuộc được ghi theo lệnh |
 

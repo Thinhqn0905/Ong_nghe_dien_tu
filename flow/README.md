@@ -15,4 +15,4 @@ Coordinator chuẩn bị profile Codex, brief và worktree tại `E:/PROJECTS/on
 
 Tham số `-Wave` chọn thư mục brief, mặc định là `wave1`. `-Brief` dùng khi tên tệp brief khác tên gói. Launcher đọc brief từ checkout chính `E:/PROJECTS/ong_nghe_dien_tu` và ghi log cùng tệp `.last.md` dưới `runs/_<wave>_logs/`. Wave 3 dùng profile default cho gói docs.
 
-Worker tự kiểm theo brief, ghi run và [handoff](../reports/handoff), rồi commit file trong phạm vi. Coordinator kiểm lại, xử lý tích hợp và cập nhật [trạng thái chung](../STATUS.md) cùng [quyết định](../decisions/DECISIONS.md). Bằng chứng và các blocker được giữ theo từng gói và test ID. Xem [quy tắc phiên](../Instruction/README.md) và [bảng thư mục ở README gốc](../README.md).
+Worker tự kiểm theo brief, ghi run và [handoff](../reports/handoff), rồi commit file trong phạm vi. Coordinator kiểm lại, xử lý tích hợp và cập nhật trạng thái chung (`STATUS.md`, local) cùng [quyết định](../decisions/DECISIONS.md). Bằng chứng và các blocker được giữ theo từng gói và test ID. Xem quy tắc phiên (`Instruction/README.md`, local) và [bảng thư mục ở README gốc](../README.md).

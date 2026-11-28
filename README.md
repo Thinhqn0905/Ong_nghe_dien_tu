@@ -14,6 +14,8 @@ flowchart LR
     battery["3×AA alkaline"] --> selector["Chọn một nguồn"]
     usb["USB bench"] --> selector
     selector --> ldo["AP2112K-3.3"]
+    selector --> divider["Cầu chia 160k/51k"]
+    divider -->|"VBAT · GPIO1 ADC1"| mcu
     ldo --> rail["Rail 3V3"]
     rail --> mic
     rail --> mcu
@@ -23,11 +25,11 @@ flowchart LR
     ble -.-> app["Ứng dụng di động · phase cuối"]
 ```
 
-Sơ đồ thể hiện kiến trúc mục tiêu D15/D25/D28/D30. AP2112 còn `CONDITIONAL` theo nhiệt và tải. Schematic ở mốc bàn giao `sch-redraw` dùng vị trí supervisor TBD/DNP. Xem gói bàn giao để xác nhận revision và các điểm mở trước khi dùng. [Phần cứng V1](hardware/README.md)
+Sơ đồ thể hiện kiến trúc mục tiêu D15/D25/D28/D30/D32. AP2112 còn `CONDITIONAL` theo nhiệt và tải. Schematic đã có supervisor TL431 + LM393 và cầu chia 160k/51k, giá trị còn `PROVISIONAL` chờ SIM02 Rev.D và đo T01. Bàn giao phần cứng ở branch `hardware/v1-handoff`. [Phần cứng V1](hardware/README.md)
 
 ## Trạng thái Phase 1
 
-- DSP01–07 đã chạy ở mức `MODEL_SIM`. DSP02/03 có replay PCG và tám WAV nguồn KAUH v3 trong Wave 3. T04–T06 trên phantom vẫn chờ thực hiện để quyết định G2. [Trạng thái Wave 1–2](STATUS.md) · [Replay KAUH](reports/handoff/wave3_lung-replay.md) · [Protocol phantom](mechanical/phantom_protocol_t04_t07.md)
+- DSP01–07 đã chạy ở mức `MODEL_SIM`. DSP02/03 có replay PCG và tám WAV nguồn KAUH v3 trong Wave 3. T04–T06 trên phantom vẫn chờ thực hiện để quyết định G2. Trạng thái Wave 1–2 (`STATUS.md`, local) · [Replay KAUH](reports/handoff/wave3_lung-replay.md) · [Protocol phantom](mechanical/phantom_protocol_t04_t07.md)
 - SIM01–05 có bằng chứng `CIRCUIT_SIM`. Wave 1 còn ca FAIL ở SIM02/SIM05. Rev.B khảo sát reset và giới hạn vận hành nguồn. Các kết quả phụ thuộc model và cần T01 trên phần cứng. [Handoff Wave 1](reports/handoff/wave1_ltspice.md) · [Handoff Rev.B](reports/handoff/wave3_power-reset.md)
 - Firmware capture có `BUILD_PASS` trên ESP-IDF v6.1.1 và kiểm host `TOOL_CHECK` trên dữ liệu tổng hợp. T01–T10 chưa có nghiệm thu bench/hệ thống trong các bàn giao này. [Firmware và các điểm mở](firmware/README.md)
 
@@ -59,7 +61,7 @@ Sơ đồ thể hiện kiến trúc mục tiêu D15/D25/D28/D30. AP2112 còn `CO
 
 | Thư mục | Nội dung |
 |---|---|
-| [`requirements/`](requirements/README.md), [`decisions/`](decisions/README.md), [`Instruction/`](Instruction/README.md) | Truy vết và G0, quyết định kỹ thuật, hướng dẫn phiên và quy tắc bằng chứng |
+| [`requirements/`](requirements/README.md), [`decisions/`](decisions/README.md), `Instruction/` (`Instruction/README.md`, local) | Truy vết và G0, quyết định kỹ thuật, hướng dẫn phiên và quy tắc bằng chứng |
 | [`docs/`](docs/README.md), [`configs/`](configs/README.md) | Đặc tả Phase 1, quy cách đầu ra và JSON mô phỏng |
 | [`references/`](references/README.md) | Catalog, provenance, ghi chú và cách lấy nguồn cục bộ |
 | [`simulation/`](simulation/README.md), [`dsp/`](dsp/README.md) | Python, MATLAB, LTspice và thư viện bộ lọc/phổ |
@@ -70,12 +72,12 @@ Sơ đồ thể hiện kiến trúc mục tiêu D15/D25/D28/D30. AP2112 còn `CO
 
 ## Worktree và bàn giao
 
-Coordinator phân công gói trong brief. Worker làm trong `E:/PROJECTS/ong_nghe_wt/<gói>`, dùng launcher [`flow/wave1/launch.ps1`](flow/wave1/launch.ps1), tự kiểm và commit phạm vi được giao. Ghi lệnh, run, kết quả và điểm mở tại [`reports/handoff/`](reports/handoff) để coordinator kiểm lại và tích hợp. [Quy trình worker](flow/README.md)
+Coordinator phân công gói trong brief. Worker làm trong `E:/PROJECTS/ong_nghe_wt/<gói>`, dùng launcher `flow/wave1/launch.ps1` (`flow/wave1/launch.ps1`, local), tự kiểm và commit phạm vi được giao. Ghi lệnh, run, kết quả và điểm mở tại [`reports/handoff/`](reports/handoff) để coordinator kiểm lại và tích hợp. [Quy trình worker](flow/README.md)
 
 Gói phần cứng nằm ở branch `hardware/v1-handoff`, đường dẫn `hardware/handoff/`. Đọc bản trên branch bằng `git show hardware/v1-handoff:hardware/handoff/README.md` khi ref cục bộ đã có. Bản trong checkout hiện tại và schematic nằm dưới [`hardware/`](hardware/README.md).
 
 ## Bằng chứng
 
-`SOURCE_REPORTED` là số liệu hãng hoặc bài báo. `DERIVED` là tính toán từ đầu vào đã ghi. `TOOL_CHECK` và `BUILD_PASS` ghi kiểm môi trường, định dạng, thử tổng hợp hoặc build. `MODEL_SIM` và `CIRCUIT_SIM` phụ thuộc giả định mô hình. `BENCH_MEASURED` yêu cầu dữ liệu từ phép đo thật. `SYSTEM_DEMO` cần pipeline tích hợp. Dùng `NOT_RUN`, `BLOCKED` hoặc `PROVISIONAL` khi còn thiếu phép thử, đầu vào hoặc xác nhận thiết kế. [Quy tắc bằng chứng](Instruction/Evidence_Integrity.md)
+`SOURCE_REPORTED` là số liệu hãng hoặc bài báo. `DERIVED` là tính toán từ đầu vào đã ghi. `TOOL_CHECK` và `BUILD_PASS` ghi kiểm môi trường, định dạng, thử tổng hợp hoặc build. `MODEL_SIM` và `CIRCUIT_SIM` phụ thuộc giả định mô hình. `BENCH_MEASURED` yêu cầu dữ liệu từ phép đo thật. `SYSTEM_DEMO` cần pipeline tích hợp. Dùng `NOT_RUN`, `BLOCKED` hoặc `PROVISIONAL` khi còn thiếu phép thử, đầu vào hoặc xác nhận thiết kế. Quy tắc bằng chứng (`Instruction/Evidence_Integrity.md`, local)
 
 Mỗi run giữ `manifest.json`, log, dữ liệu gốc, tham số có đơn vị, phiên bản công cụ và SHA256 theo [quy cách đầu ra](docs/02_output_contract.md).
