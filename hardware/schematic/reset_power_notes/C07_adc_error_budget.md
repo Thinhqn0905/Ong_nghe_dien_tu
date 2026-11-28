@@ -1,4 +1,20 @@
-# C07 — ngân sách sai số VBAT, D23/D24/D26
+# C07 — ngân sách sai số VBAT
+
+> **Cập nhật D32/D31/D36 (2026-11-28, hiện hành):** cầu chia **160 kΩ / 51 kΩ** (k = 0,241706), ngưỡng dừng 4,0 V / cảnh báo 4,1 V, chờ **30 ms** trước lần đọc đầu. Tính lại bằng `c07_budget_d32.py` (cùng phương pháp và nguồn như phần D23 bên dưới; script tự kiểm tái tạo đúng 129,53 mV của bản D23).
+>
+> | Thành phần (quy về VIN) | 4,0 V | 4,1 V |
+> |---|---:|---:|
+> | R ratio worst overread (±1 %) | +60,98 mV | +62,50 mV |
+> | ADC calibrated ±10 mV / k | ±41,37 mV | ±41,37 mV |
+> | Rò pad 50 nA × Rtop,max | ±8,08 mV | ±8,08 mV |
+> | Startup, τmax 4,69 ms, chờ 30 ms (underread) | −6,6 mV | −6,8 mV |
+> | **Overread tĩnh đã định lượng** | **110,4 mV** | 112,0 mV |
+> | Bound tuyệt đối bảo thủ (chờ 30 ms) | 117,1 mV | 119,4 mV |
+>
+> Biên D31 = 4,0 − 3,8 = **200 mV** → còn ~83 mV cho nhiệt, TCR, sag tải và chênh sense–VIN (chưa định lượng, đo T01). Với chờ 20 ms bound là 166,5 mV (startup −56,1 mV) nên D36 tăng lên 30 ms. Mức bằng chứng: DERIVED; chưa phải phép đo ADC.
+>
+> Phần dưới là bản **D23 (120 k/47 k, ngưỡng 3,9/4,0 V) — HISTORY**, giữ để truy vết.
+
 
 **Kết luận: chưa chứng minh được tổng sai số ≤0.1 V.** Bound bảo thủ của các phần đã định lượng tại 20 ms là 127.33/129.53 mV ở 3.9/4.0 V, chưa gồm nhiệt độ, SAR acquisition và động học tải thật. Riêng overread tĩnh ở 25 °C đã chiếm 97.89/99.33 mV. D24 vẫn PROVISIONAL; C07 = PENDING_HARDWARE. Các con số là DERIVED hoặc CIRCUIT_SIM, không phải phép đo ADC.
 
