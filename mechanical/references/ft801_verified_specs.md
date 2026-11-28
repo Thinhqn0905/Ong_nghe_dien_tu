@@ -9,7 +9,7 @@
 | FT801-03 | Mặt diaphragm Ø47 | mm | SOURCE_REPORTED · VERIFIED | PDF tr. 1, mục «形状・構造等», dòng «ダイアフラム型». |
 | FT801-04 | Màng nhựa Ø44, giữ bằng vành | mm | SOURCE_REPORTED · VERIFIED | PDF tr. 1, chú thích «振動板» cạnh hình «ヘッド部». |
 | FT801-05 | Xoay shaft để chọn bell hoặc diaphragm | — | SOURCE_REPORTED · VERIFIED | PDF tr. 1, «使用方法» bước 3, và nhãn «切り替えシャフト» ở hình «ヘッド部». |
-| FT801-06 | Y-tube PVC No.Y-05, ID Ø4, chiều dài 600 (60 cm) | mm | SOURCE_REPORTED · VERIFIED | ALPK2, Description, mục Y-Tube. PDF tr. 1, dòng «Yチューブ» cạnh hình bộ ống nghe. |
+| FT801-06 | Y-tube PVC No.Y-05, ID Ø4, chiều dài 600 (60 cm) | mm | SOURCE_REPORTED · VERIFIED | Mã No.Y-05 và vật liệu PVC theo mục Description → Y-Tube của [ALPK2](https://alpk2.jp/en/product/double-head-stethoscope-standard-no-ft-801/). ID 4 mm và chiều dài 60 cm theo dòng «Yチューブ», mục «形状・構造等» trên [PDF hướng dẫn, tr. 1](https://www.matsuyoshi.co.jp/assets/pdf/att/att_00115788.pdf#page=1). |
 | FT801-07 | OD ống PVC, độ ôvan, độ dày thành, dung sai ID | mm | UNVERIFIED · PROVISIONAL | Đo mẫu. Con số Ø5 mm trên PDF nằm ở mục ống kim loại của gọng tai. |
 | FT801-08 | OD đỉnh/chân gờ shaft, ID lỗ âm, độ dài hữu dụng, độ ngập tới vai, hình học và góc đầu ra | mm, ° | UNVERIFIED · PROVISIONAL | PDF tr. 1 có ảnh và sơ đồ lắp, thiếu kích thước giao diện. Đo trực tiếp ở đầu tháo ống và ghi mặt đang mở. |
 | FT801-09 | Bề dày màng, dung tích đầu nghe, biên dung sai cơ khí | mm, mm³ | UNVERIFIED · PROVISIONAL | Chưa có số công bố trong hai nguồn đã đọc. Đo khi thiết kế cần các giá trị này. |

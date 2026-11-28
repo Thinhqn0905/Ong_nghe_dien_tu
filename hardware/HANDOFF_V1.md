@@ -28,7 +28,7 @@ Branch `hardware`. Mức bằng chứng tối đa: CIRCUIT_SIM / DERIVED / BUILD
 
 1. **Nguồn tăng chậm:** SIM02 RC-only FAIL ở ramp 50 ms; brownout chỉ bảo vệ khi chip đã chạy. Đo ramp VIN/3V3/EN ở T01.
 2. **Breakout INMP441 HS1271V:** thứ tự chân J2 và kích thước chờ mẫu thật (review D03).
-3. **USBLC6-2SC6:** pinout lấy theo symbol KiCad; PDF ST chưa tải được — đối chiếu khi mua.
+3. **USBLC6-2SC6:** STMicroelectronics DS4260 Rev. 7 (12/2021), tr. 1, sơ đồ chức năng nhìn từ trên, khớp symbol KiCad U5 ở cả sáu chân (1/6 I/O1, 3/4 I/O2, 2 GND, 5 VBUS). Bản `references/datasheets/USBLC6-2_ST.pdf` ở repo chính có chữ ký `%PDF`, kiểm ngày 29/11/2026 (ICT), SHA256 `bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068`. Kiểm marking và chân 1 trên mẫu lúc nhập, `PENDING_HARDWARE`. [Datasheet ST](https://www.st.com/content/st_com/en/technical-documents/DS4260.html)
 4. **AP2112:** quá độ tải, ổn định vòng, PSRR chưa kiểm (behavioral model, không có model hãng); đo nhiệt và dòng đỉnh trên PCB.
 5. **Sai số đo pin (D36):** overread tĩnh 110 mV, bound bảo thủ 117 mV tại 4,0 V khi chờ 30 ms — trong biên 200 mV. Nhiệt, TCR, sag tải chưa định lượng; hiệu chuẩn 2 điểm và đo ở T01.
 6. **Pin yếu:** trạng thái STOP mất khi MCU reset (C07 PENDING_HARDWARE); UVLO/latch nếu cần ngắt hẳn.

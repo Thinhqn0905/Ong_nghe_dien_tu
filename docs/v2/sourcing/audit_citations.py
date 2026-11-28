@@ -22,6 +22,7 @@ import pymupdf
 
 
 WORKTREE = Path(__file__).resolve().parents[3]
+FT801_SPECS = 'mechanical/references/ft801_verified_specs.md'
 SCOPE = (
     'docs/v2', 'hardware/handoff', 'hardware/HANDOFF_V1.md',
     'hardware/REVIEW_CHECKLIST.md', 'mechanical', 'reports/handoff', 'decisions/DECISIONS.md',
@@ -276,6 +277,7 @@ def main():
     revision = git('rev-parse', '--verify', f'{args.revision}^{{commit}}').decode().strip()
     files = git('ls-tree', '-r', '-z', '--name-only', revision, '--', *SCOPE).decode('utf-8').split('\0')
     files = [file for file in files if file and (
+        file == FT801_SPECS or
         not file.startswith(('mechanical/', 'reports/handoff/')) or
         (file.startswith('mechanical/') and file.count('/') == 1 and file.endswith('.md')) or
         (file.startswith('reports/handoff/v2_') and file.endswith('.md')))]
