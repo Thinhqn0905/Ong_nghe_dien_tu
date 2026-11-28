@@ -2,7 +2,7 @@
 
 ## Giao diện firmware
 
-| Tín hiệu | ESP32-S3-WROOM-1-N8R8 | INMP441 | PCM1808 ứng viên |
+| Tín hiệu | ESP32-S3-WROOM-1-N8R8 | INMP441 | PCM1808 Gate C1 |
 |---|---|---|---|
 | BCLK/BCK | GPIO4, ra | SCK vào | BCK chân 8 vào |
 | WS/LRCK | GPIO5, ra | WS vào | LRCK chân 7 vào |
@@ -12,31 +12,38 @@
 | UART1 audio | GPIO17 TX, 3,3 V | USB–TTL RX và GND | USB–TTL RX và GND |
 | UART0 log | GPIO43 TX, GPIO44 RX | Console, reset reason | Console, reset reason |
 
-I²S Philips 24 bit signed, MSB trước và trễ một BCLK sau cạnh WS. ESP32-S3 làm master, 16.000 WS/s, 2 slot × 32 bit, BCLK 1,024 MHz. Firmware lấy một slot trước khi phát UART. INMP441 lấy slot trái, bỏ 32 block đầu (512 ms danh định). PCM1808 đặt MD1 = MD0 = FMT = thấp, bỏ 70 block đầu (1,12 s danh định). Cấu hình analog mặc định chọn VINL, slot trái. VINR đi với slot phải. Đấu VIN qua mạng AC coupling theo schematic/fixture đã review và dùng phương án termination giữ bias đầu vào. Ghi chiều dài dây thực tế và xác minh cạnh xung trên LA. Chiều dài cực đại và connector analog chờ bring-up. Ngắt nguồn, tháo cartridge đang gắn, lắp cartridge tiếp theo rồi cấp điện. Gắn một nguồn SD vào GPIO6 mỗi lần.
+I²S Philips 24 bit signed, MSB trước và trễ một BCLK sau cạnh WS. ESP32-S3 làm master, 16.000 WS/s, 2 slot × 32 bit, BCLK 1,024 MHz. Firmware lấy một slot trước khi phát UART. INMP441 lấy slot trái, bỏ 32 block đầu (512 ms danh định). D-V2-08/09 dùng PCM1808 với MD1 = MD0 = FMT = thấp, AFE nối qua C7 tới VINL, thu slot trái. VINR ghép AC xuống GND qua C8 để giữ bias DC nội. Ghi chiều dài dây thực tế và xác minh cạnh xung trên LA. Ngắt nguồn, tháo cartridge đang gắn, lắp cartridge tiếp theo rồi cấp điện. Gắn một nguồn SD vào GPIO6 mỗi lần. [Review clock/data và connector](review_clock_data.md)
 
-Trong ESP-IDF v6.1.1, chọn **Bench capture → Capture backend** tại `idf.py menuconfig` hoặc dùng các preset `sdkconfig.defaults.inmp441` và `sdkconfig.defaults.pcm1808` cùng `sdkconfig.defaults` với build và `SDKCONFIG` riêng. Dùng `CONFIG_CAPTURE_BACKEND_INMP441` hoặc `CONFIG_CAPTURE_BACKEND_ICS40730` khi build. Với analog, `CONFIG_CAPTURE_PCM1808_CHANNEL` là 0/1, `CONFIG_CAPTURE_PCM1808_MCLK_GPIO` mặc định 8, `CONFIG_CAPTURE_PCM1808_GAIN_MDB` mô tả thiết lập gain. `CONFIG_CAPTURE_CALIBRATION_ID` là ID hồ sơ hiệu chuẩn. Đối chiếu preset, `sdkconfig` đã sinh và metadata mỗi lần thu. [Kconfig](../../../firmware/capture_i2s/main/Kconfig.projbuild) · [Build hai profile](../../../firmware/capture_i2s/tests/build_gate_d.ps1)
+Trong ESP-IDF v6.1.1, chọn **Bench capture → Capture backend** tại `idf.py menuconfig` hoặc dùng hai preset cùng `sdkconfig.defaults` với build và `SDKCONFIG` riêng. Kconfig của PCM1808 cố định MCLK GPIO8, BCLK/WS/DIN GPIO4/5/6 và slot 0. `CONFIG_CAPTURE_PCM1808_GAIN_MDB` mặc định 20000 milli-dB (10× danh định), có thể ghi đè theo gain đo. `CONFIG_CAPTURE_CALIBRATION_ID` mặc định 0, cần ID hồ sơ khác 0 để so sánh tuyệt đối. Đối chiếu `sdkconfig` đã sinh và metadata mỗi lần thu. [Kconfig](../../../firmware/capture_i2s/main/Kconfig.projbuild) · [Build hai profile](../../../firmware/capture_i2s/tests/build_gate_d.ps1)
+
+Driver ESP-IDF đưa MCLK ra từ lúc khởi tạo STD I²S, sau đó firmware đợi hai tick ở cấu hình mặc định 100 Hz rồi bật RX để phát BCLK/LRCK. Thời gian đợi theo tick xấp xỉ 10–20 ms trước jitter lập lịch. PCM1808 cần 1024 chu kỳ SCKI (0,25 ms), 8960/Fs (560 ms) đến dữ liệu hợp lệ và thời gian fade-in. Sau khi SCKI chạy lại, BCLK/LRCK cần đồng bộ trong 4480/Fs (280 ms). Hai rail phải ổn định trước cửa sổ bỏ mẫu. Firmware chưa có tín hiệu power-good PCM1808. [SLES177B tr. 8–9, 16–18](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
+
+`CONFIG_CAPTURE_PCM1808_SETTLING_MS` cho 3500–60000 ms, tính từ lúc bật RX và làm tròn lên theo block DMA 256 mẫu. Mặc định bỏ 219 block đọc đủ (56.064 mẫu, 3,504 s danh định), bao gồm reset/khởi tạo/fade-in và khoảng ổn định AFE. Mức 3,5 s là giả định bench của Gate C1. Firmware vẫn giám sát VBAT trong lúc bỏ block. Block đọc lỗi đi vào counter lỗi, còn `settling_discarded_samples` đếm mẫu trong các block startup đọc đủ. [Thiết kế AFE](../afe/design.md)
+
+Khi bắt đầu capture trước lúc cấp nguồn và tăng thời gian bỏ mẫu, đặt `--timeout-s` đủ cho thời gian khởi động, cửa sổ thu và biên truyền UART.
 
 VBAT theo D31/D32/D35/D36. GPIO1/ADC1_CH0 dùng cầu 160 kΩ/51 kΩ và chờ 30 ms. Firmware dừng ở <4,0 V theo máy trạng thái, cảnh báo đến 4,1 V và hồi ở ≥4,15 V. EN dùng RC 10 kΩ/1 µF, brownout nội 2,98 V danh định. Firmware mở phiên thu khi bật nguồn hoặc reset ngoài. Supervisor rời thuộc lịch sử thiết kế. [Quyết định](../../../decisions/DECISIONS.md)
 
-## I2S2 trên UART
+## I2S2 và I2S3 trên UART
 
 Các trường số little-endian. Offset tính từ đầu frame.
 
 | Offset | Kiểu | Giá trị hoặc ý nghĩa |
 |---:|---|---|
-| 0 | 4 byte | ASCII `I2S2` |
-| 4, 6 | u16, u16 | Version 2, header 60 byte |
+| 0 | 4 byte | ASCII `I2S2` (INMP441 và capture analog cũ), `I2S3` (PCM1808 Gate C1) |
+| 4, 6 | u16, u16 | Version 2/3, header 60/64 byte tương ứng |
 | 8, 12, 16 | u32 × 3 | Sequence modulo 2³², 256 mẫu, Fs danh định 16000 Hz |
 | 20, 21, 22, 23 | u8 × 4 | Backend 1 `INMP441_I2S` hoặc 2 `ICS40730_ADC_I2S`, format 1 `philips_s24_slot32_stereo`, slot 0 trái/1 phải, representation 1 `dma_i32le` |
 | 24 | ASCII 8 byte | `INMP441\0` hoặc `PCM1808\0` |
-| 32, 36 | i32, u32 | Gain milli-dB (INMP441 0, analog −100001 khi chưa biết), ID calibration (0 khi chưa hiệu chuẩn). Các giá trị chưa biết thành `null` trong JSON. |
+| 32, 36 | i32, u32 | Gain milli-dB (INMP441 0, PCM1808 mặc định 20000, −100001 khi chưa biết), ID calibration (0 khi chưa hiệu chuẩn). Các giá trị chưa biết thành `null` trong JSON. |
 | 40, 44, 48, 52 | u32 × 4 | Từ lúc boot, theo thứ tự overflow hàng đợi DMA, timeout DMA, block bỏ tại nguồn, short-read |
-| 56 | u32 | CRC32 zlib qua header byte 0–55 rồi payload |
-| 60 | 256 × 4 byte | Từ DMA mono chưa unpack, giữ cả byte đệm |
+| 56 (chỉ I2S3) | u32 | `settling_discarded_samples`, lặp trong mỗi frame. Capture I2S1/I2S2 có giá trị `null` trong JSON. |
+| 56 / 60 | u32 | CRC32 zlib qua toàn bộ header trước CRC rồi payload |
+| 60 / 64 | 256 × 4 byte | Từ DMA mono chưa unpack, giữ cả byte đệm |
 
-Kích thước frame 1084 byte. Sequence tăng cả khi nguồn bỏ block. Timeout có thể đồng thời là short-read. Overflow là số sự kiện hàng đợi, số mẫu bị mất cần đối chiếu thêm. Counter trong frame hợp lệ cuối có thể thiếu lỗi xảy ra sau frame đó. Sequence gap và counter drop có thể cùng chỉ một block. Parser ghi lỗi CRC/header, byte bỏ sau sync, gap, frame thiếu cuối, counter, metadata đổi và `PWR1` boot/STOP. Cửa sổ thu tính từ frame hợp lệ đầu tiên. `PWR1` là record 20 byte, mang trạng thái pin, mV và sequence tiếp theo. Parser V1 tiếp tục đọc I2S1/PWR1.
+Kích thước frame I2S2/I2S3 là 1084/1088 byte. Sequence bắt đầu sau startup và tăng cả khi nguồn bỏ block trong phiên. Timeout có thể đồng thời là short-read. Overflow là số sự kiện hàng đợi, số mẫu bị mất cần đối chiếu thêm. Counter trong frame hợp lệ cuối có thể thiếu lỗi xảy ra sau frame đó. Sequence gap và counter drop có thể cùng chỉ một block. Parser ghi lỗi CRC/header, byte bỏ sau sync, gap, frame thiếu cuối, counter, metadata đổi và `PWR1` boot/STOP. Cửa sổ thu tính từ frame hợp lệ đầu tiên. `PWR1` là record 20 byte, mang trạng thái pin, mV và sequence tiếp theo. Công cụ bench cũng đọc capture I2S1 cũ.
 
-Raw mono = 16.000 × 4 = 64.000 byte/s. Có header thì 62,5 frame/s × 1084 = 67.750 byte/s (67,75 kB/s thập phân). 8N1 tại 921600 baud có ngân sách danh định 92.160 byte/s, dư 24.410 byte/s trước các packet PWR1. 115200 baud cho 11.520 byte/s. Firmware dùng UART1. USB CDC và phép đo throughput 30 s liên tục còn `PENDING_HARDWARE`. Đối chiếu thực tế trên đúng USB–TTL, cáp và máy host bằng 480.000 mẫu, 1.875 frame và toàn bộ bộ đếm lỗi bằng 0.
+Raw mono = 16.000 × 4 = 64.000 byte/s. Có header, I2S2 dùng 67.750 byte/s, I2S3 dùng 68.000 byte/s. 8N1 tại 921600 baud có ngân sách danh định 92.160 byte/s, dư 24.160 byte/s cho analog trước các packet PWR1. 115200 baud cho 11.520 byte/s. Firmware dùng UART1. USB CDC và phép đo throughput 30 s liên tục còn `PENDING_HARDWARE`. Đối chiếu thực tế trên đúng USB–TTL, cáp và máy host bằng 480.000 mẫu, 1.875 frame và toàn bộ bộ đếm lỗi bằng 0.
 
 Sau khi đối chiếu LA, giải mã từ DMA thành signed 24 bit, vị trí dự kiến [31:8]. Biên mã −8.388.608 đến 8.388.607, một LSB = 2⁻²³ FS. Giữ từ DMA gốc và xuất WAV mono PCM24 little-endian chứa đúng mẫu đã giải mã. Dùng bản PCM24 hoặc raw để đo noise và dynamic range. Các bản WAV nghe PCM16 dùng hàm lượng tử hóa của DSP, làm tròn đến mã gần nhất (điểm giữa về mã chẵn), bão hòa về [−32768,32767], hệ số 32768 phía âm và 32767 phía dương. Sidecar ghi định dạng, mục đích, lượng tử hóa và loại dither. Mặc định dither là `none`. Thêm `--pcm16-dither-seed 31` vào `inspect` hoặc `bench_v2.py` để dùng TPDF có seed và biên độ 2⁻¹⁵ FS cho PCM16. WAV khai báo 16 kHz danh định. Phân tích tone/PSD dùng Fs đo và mẫu raw trước lượng tử hóa PCM16.
 

@@ -18,7 +18,7 @@ from bench import (
     write_wav,
 )
 from bench_v2 import POINTS
-from bench_wire import HEADER_V2
+from bench_wire import HEADER_V2, HEADER_V3
 
 FS = 16000
 N = 8192
@@ -31,8 +31,11 @@ def tone(frequency, peak=1, n=N):
 
 def packet(sequence, samples, analog, channel, fs, gain, calibration):
     adc = b"PCM1808" if analog else b"INMP441"
-    header = HEADER_V2.pack(b"I2S2", 2, 60, sequence, 256, fs, 2 if analog else 1,
-                            1, channel, 1, adc, gain, calibration, 0, 0, 0, 0, 0)
+    # Fixture VINR dùng wire lịch sử để kiểm bench vẫn từ chối sai kênh.
+    version, layout, extension = (3, HEADER_V3, (56064,)) if analog and channel == 0 else (2, HEADER_V2, ())
+    header = layout.pack(f"I2S{version}".encode(), version, layout.size, sequence, 256, fs,
+                         2 if analog else 1, 1, channel, 1, adc, gain, calibration,
+                         0, 0, 0, 0, *extension, 0)
     payload = ((samples.astype(np.uint32) << 8) | 0xA5).astype("<u4").tobytes()
     checksum = zlib.crc32(payload, zlib.crc32(header[:-4]))
     return header[:-4] + checksum.to_bytes(4, "little") + payload
@@ -76,6 +79,7 @@ class Fixtures:
         metadata = cap.path / f"{stem}.json"
         info = cap.json_input(metadata)
         assert info["evidence_level"] == "SYNTHETIC_TEST"
+        assert info["settling_discarded_samples"] == (56064 if analog and fault != "right_channel" else None)
         if fault in ("drop", "wrong_fs"):
             assert outcome == "FAIL" and info["dropped_frames"] == 1
             assert info["invalid_headers"] == int(fault == "wrong_fs")

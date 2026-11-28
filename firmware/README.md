@@ -18,38 +18,41 @@ New-Item -ItemType Directory $run | Out-Null
 powershell -NoProfile -ExecutionPolicy Bypass -File firmware/capture_i2s/tests/build_gate_d.ps1 -Run $run
 py -3.10 experiments/tools/check_capture_v2.py $run
 py -3.10 experiments/tools/check_bench.py
+py -3.10 experiments/tools/check_bench_v2.py --case pcm1808
+py -3.10 simulation/python/regress_all.py
 ```
 
 ## Giao diện backend
 
-| Thuộc tính | `INMP441_I2S` (mặc định) | `ICS40730_ADC_I2S` (provisional) |
+| Thuộc tính | `INMP441_I2S` (mặc định) | `ICS40730_ADC_I2S` (Gate C1) |
 |---|---|---|
 | Vai trò | ESP32-S3 master, INMP441 slave | ESP32-S3 master, PCM1808 slave với MD1 = MD0 = FMT = 0 |
 | I²S | Philips, 16 kHz, BCLK 1,024 MHz, 2 slot × 32 bit, 24 bit có nghĩa | Cùng định dạng Philips, lấy dữ liệu PCM1808 qua DOUT |
-| GPIO từ ESP32-S3 | 4 BCLK, 5 WS, 6 DIN | 4 BCLK, 5 LRCK, 6 DIN, 8 MCLK ứng viên |
-| Kênh | Trái, L/R của mic nối GND | Trái mặc định, chọn bằng `CAPTURE_PCM1808_CHANNEL` theo đầu vào ADC được nối |
-| Warm-up | Bỏ 32 block đủ 256 sample, 512 ms | Bỏ 70 block đủ 256 sample, 1,12 s |
+| GPIO từ ESP32-S3 | 4 BCLK, 5 WS, 6 DIN | 4 BCLK, 5 LRCK, 6 DIN, 8 MCLK cố định theo D-V2-09 |
+| Kênh | Trái, L/R của mic nối GND | Trái, AFE nối VINL theo D-V2-08 |
+| Khởi động | Bỏ 32 block đủ 256 mẫu, 512 ms | Phát MCLK trước, bật RX sau khoảng ngắn rồi bỏ tối thiểu 3,5 s theo block |
 
-GPIO8 → SCKI cấp 4,096 MHz (256 Fs). Ghi cấu hình pin ứng viên, gain AFE (milli-dB) và ID hiệu chuẩn bằng [Kconfig](capture_i2s/main/Kconfig.projbuild). Gain và ID hiệu chuẩn chỉ mô tả thiết lập. Chờ Gate C1 để chốt pin, rail và đầu vào ADC. Tắt nguồn trước khi thay cartridge.
+GPIO8 → SCKI cấp 4,096 MHz (256 Fs). Trong Kconfig, `CAPTURE_PCM1808_SETTLING_MS` mặc định 3500, làm tròn lên thành 219 block hay 56.064 mẫu. Gain AFE mặc định 20000 milli-dB (10×), có thể ghi đè cùng ID hiệu chuẩn. Các trường này dùng cho metadata. Tắt nguồn trước khi thay cartridge. [Kconfig](capture_i2s/main/Kconfig.projbuild) · [Trình tự cấp nguồn và clock ADC](../docs/v2/fw/capture_contract.md)
 
 ## Stream UART1
 
 Dùng GPIO17 TX và GND chung với USB–TTL mức 3,3 V, 921600 baud 8N1. UART0 dùng cho log và mã nguyên nhân reset. Firmware chỉ khởi động phiên thu khi ESP-IDF báo bật nguồn hoặc reset ngoài. Ngưỡng VBAT theo D31, cầu chia 160/51 kΩ theo D32, settle ≥30 ms theo D36 và mức brownout danh định 2,98 V theo D35 ở cấu hình mặc định.
 
-`I2S2` little-endian mang 256 từ DMA 32 bit mono mỗi frame. Header lặp ở mỗi frame để có thể bắt đầu giữa luồng. Header có bố cục sau.
+`I2S2` (INMP441) và `I2S3` (PCM1808) mang 256 từ DMA 32 bit mono mỗi frame, little-endian. Header lặp ở mỗi frame để có thể bắt đầu giữa luồng.
 
 | Byte offset | Trường |
 |---:|---|
-| 0 | Bốn byte magic ASCII `I2S2` |
-| 4 | Version u16 = 2, độ dài header u16 = 60 |
+| 0 | Bốn byte magic ASCII `I2S2` hoặc `I2S3` |
+| 4 | Version u16 = 2/3, độ dài header u16 = 60/64 |
 | 8 | Sequence u32, số mẫu u32, Fs u32 |
 | 20 | Bốn byte: backend (1 INMP441, 2 ICS-40730), format (1 Philips 24/32 stereo), channel (0 trái, 1 phải), representation (1 DMA i32 little-endian) |
 | 24 | Mã ADC ASCII 8 byte gồm NUL cuối (`INMP441` có ADC tích hợp, `PCM1808` là ADC rời) |
 | 32 | i32 gain milli-dB (0 dB gain thêm ở INMP441, −100001 là chưa xác định), u32 calibration ID (0 nếu chưa hiệu chuẩn) |
 | 40 | Bốn u32 tích lũy: overflow hàng đợi DMA, timeout DMA, block bỏ tại nguồn, short-read |
-| 56 | CRC32 tương thích zlib của byte 0–55 nối tiếp payload |
-| 60 | 1024 byte từ DMA, lưu cả byte đệm |
+| 56 (I2S3) | u32 `settling_discarded_samples`, số mẫu startup trong các block đọc thành công đã bỏ |
+| 56 / 60 | CRC32 tương thích zlib của toàn bộ header trước CRC nối tiếp payload |
+| 60 / 64 | 1024 byte từ DMA, lưu cả byte đệm |
 
 Timeout có thể đồng thời là short-read. Firmware bỏ cả block lỗi, tăng sequence sau warm-up và báo bộ đếm trong frame hợp lệ kế tiếp. Overflow ghi theo sự kiện driver, sample loss chưa xác định. Gap phía host có thể chứa block đã đếm tại nguồn. `PWR1` giữ định dạng Wave 3. Parser đọc cả bản ghi `I2S1` cũ.
 
-Dùng `bench.py capture` để lưu `.wire`, raw DMA và JSON. Dùng `bench.py inspect` để xác minh packing với proof LA và xuất PCM16. Shift 8 là dự kiến ở cả hai backend. Sau giải mã signed 24 bit, PCM16 chia cho 256, làm tròn xuống và bão hòa trong [−32768, 32767]. Phân tích clipping, FFT và noise tiếp tục dùng mẫu 24 bit. [Quy trình thu](../experiments/README.md)
+Dùng `bench.py capture` để lưu `.wire`, raw DMA và JSON. Dùng `bench.py inspect` để xác minh packing với proof LA và xuất WAV. Shift 8 là dự kiến ở cả hai backend. Dùng PCM24 cho phân tích clipping, FFT và noise, PCM16 để nghe. [Quy trình thu](../docs/v2/fw/capture_contract.md)

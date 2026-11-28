@@ -2,6 +2,8 @@
 
 #include "driver/i2s_std.h"
 #include "esp_attr.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "sdkconfig.h"
 #include "capture_backend.h"
 
@@ -56,6 +58,10 @@ esp_err_t capture_backend_init(void)
 
 esp_err_t capture_backend_start(void)
 {
+#ifdef CONFIG_CAPTURE_BACKEND_ICS40730
+    // MCLK đã chạy từ init; đủ 1024 chu kỳ trước khi bật RX.
+    vTaskDelay(pdMS_TO_TICKS(1) + 2);
+#endif
     return i2s_channel_enable(rx);
 }
 

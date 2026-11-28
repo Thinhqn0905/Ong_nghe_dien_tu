@@ -1,4 +1,4 @@
-"""Kiểm thử host I2S2 với header và từ DMA tạo từ mã C của hai bản build."""
+"""Kiểm thử host I2S2/I2S3 với header và từ DMA của hai bản build."""
 
 import argparse
 import io
@@ -19,9 +19,12 @@ from bench_wire import receive
 
 def frame(template, sequence, counters=(0, 0, 0, 0)):
     packet = bytearray(template)
+    header_bytes = struct.unpack_from("<H", packet, 6)[0]
+    crc_offset = header_bytes - 4
     struct.pack_into("<I", packet, 8, sequence)
     struct.pack_into("<4I", packet, 40, *counters)
-    struct.pack_into("<I", packet, 56, zlib.crc32(packet[60:], zlib.crc32(packet[:56])))
+    struct.pack_into("<I", packet, crc_offset,
+                     zlib.crc32(packet[header_bytes:], zlib.crc32(packet[:crc_offset])))
     return bytes(packet)
 
 
@@ -31,19 +34,38 @@ def replay(data, target):
     return stats, raw.getvalue()
 
 
-def check(root, config, backend, adc, gain):
+def check_pcm1808_timing(left, right):
+    # Theo SLES177B Hình 4/24: LRCK đổi một BCK trước MSB; trái trước.
+    # Mỗi mẫu dưới đây là (LRCK, DOUT) ở cạnh lên BCK.
+    lrck = "0" * 32 + "1" * 32
+    dout = ("0" "000100100011010001010110" "0000000"
+            "0" "111011011100101110101010" "0000000")
+    assert len(lrck) == len(dout) == 64
+    assert (lrck[0], lrck[32]) == ("0", "1")
+    words = [int(dout[edge + 1:edge + 25], 2) << 8 for edge in (0, 32)]
+    assert struct.pack("<II", *words) == bytes.fromhex("00563412 00aacbed")
+    np.testing.assert_array_equal(unpack24(np.asarray(words, dtype="<u4"), 8),
+                                  [1193046, -1193046])
+    assert (left & 0xffffff00, right & 0xffffff00) == tuple(words)
+    assert int(dout[:24], 2) << 8 != words[0]
+    assert int(dout[1:25][::-1], 2) << 8 != words[0]
+
+
+def check(root, config, backend, adc, gain, settling=None):
     case = root / config
     fixture = (case / "capture_fixture.bin").read_bytes()
-    assert len(fixture) == 1084 + 1024
-    template, other = fixture[:1084], fixture[1084:]
-    assert template[:60] == struct.pack(
-        "<4sHHIIIBBBB8si6I", b"I2S2", 2, 60, 0, 256, 16000, backend, 1, 0, 1,
-        adc, gain, 0, 0, 0, 0, 0, 0,
-    )
+    version, size = (2, 60) if settling is None else (3, 64)
+    packet_size = size + 1024
+    assert len(fixture) == packet_size + 1024
+    template, other = fixture[:packet_size], fixture[packet_size:]
+    prefix = struct.pack("<4sHHIIIBBBB8si5I", f"I2S{version}".encode(), version, size,
+                         0, 256, 16000, backend, 1, 0, 1, adc, gain, 0, 0, 0, 0, 0)
+    extension = b"" if settling is None else struct.pack("<I", settling)
+    assert template[:size] == prefix + extension + bytes(4)
     # Hai slot có mẫu khác nhau và byte đệm khác không.
-    assert template[60:80] == bytes.fromhex("a5000080 5affff7f ff000000 01ffffff 78563412")
+    assert template[size:size + 20] == bytes.fromhex("a5000080 5affff7f ff000000 01ffffff 78563412")
     assert other[:20] == bytes.fromhex("01ffff7f ff000080 5affffff a5000000 78aacbed")
-    left = unpack24(np.frombuffer(template[60:], dtype="<u4"), 8)
+    left = unpack24(np.frombuffer(template[size:], dtype="<u4"), 8)
     right = unpack24(np.frombuffer(other, dtype="<u4"), 8)
     np.testing.assert_array_equal(left, np.resize([-8388608, 8388607, 0, -1, 1193046], 256))
     np.testing.assert_array_equal(right, np.resize([8388607, -8388608, -1, 0, -1193046], 256))
@@ -62,7 +84,7 @@ def check(root, config, backend, adc, gain):
     last = frame(template, 2, (2, 1, 1, 1))
     # Magic đầu tiên cắt qua biên read 4096, rồi sequence quay vòng.
     stats, raw = replay(b"x" * 4094 + first + bad_crc + bad_header + last, 4)
-    assert raw == first[60:] + last[60:]
+    assert raw == first[size:] + last[size:]
     assert stats["sample_count"] == 512 and stats["last_sequence"] == 2
     assert stats["dropped_frames"] == 2 and stats["missing_frames_at_end"] == 0
     assert stats["crc_errors"] == stats["invalid_headers"] == 1
@@ -79,16 +101,28 @@ def check(root, config, backend, adc, gain):
     mismatched, _ = replay(first + frame(changed, 0) + b"x" * 4096 + frame(template, 0), 2)
     assert mismatched["stream_error"] and mismatched["sample_count"] == 256
     if backend == 2:
-        alternate = bytearray(template[:60] + other)
+        check_pcm1808_timing(struct.unpack_from("<I", template, size + 16)[0],
+                             struct.unpack_from("<I", other, 16)[0])
+        # Bản analog I2S2 cũ còn đọc được, kể cả fixture lấy VINR.
+        alternate = bytearray(template[:56] + bytes(4) + other)
+        struct.pack_into("<4sHH", alternate, 0, b"I2S2", 2, 60)
         alternate[22] = 1
         right_stats, right_raw = replay(frame(alternate, 0), 1)
         assert right_stats["stream_metadata"]["channel"] == "right" and right_raw == other
+        assert right_stats["stream_metadata"]["settling_discarded_samples"] is None
+        changed_settling = bytearray(template)
+        struct.pack_into("<I", changed_settling, 56, settling + 256)
+        mixed, _ = replay(first + frame(changed_settling, 0), 2)
+        assert mixed["stream_error"] and mixed["sample_count"] == 256
+        struct.pack_into("<I", changed_settling, 56, settling - 256)
+        rejected, _ = replay(frame(changed_settling, 0), 1)
+        assert rejected["invalid_headers"] == 1 and rejected["sample_count"] == 0
 
     # 16 mẫu mỗi chu kỳ ở Fs 16 kHz, dùng lại để chạy bench.py T03.
     tone = np.rint(1_000_000 * np.sin(2 * np.pi * np.arange(16) / 16)).astype(np.int32)
     tone_payload = (np.tile(tone, 16) * 256).astype("<i4").tobytes()
     packets = 1875
-    data = b"".join(frame(template[:60] + tone_payload, i) for i in range(packets))
+    data = b"".join(frame(template[:size] + tone_payload, i) for i in range(packets))
     (case / "synthetic-30s.wire").write_bytes(data)
     started = time.perf_counter()
     stats, raw = replay(data, packets)
@@ -96,10 +130,11 @@ def check(root, config, backend, adc, gain):
     assert stats["sample_count"] == 480000 and stats["dropped_frames"] == 0
     assert stats["source_dropped_packets_since_boot"] == 0 and stats["stream_error"] is None
     assert stats["stream_metadata"] == {
-        "wire_version": 2, "backend_id": ("INMP441_I2S", "ICS40730_ADC_I2S")[backend - 1],
+        "wire_version": version, "backend_id": ("INMP441_I2S", "ICS40730_ADC_I2S")[backend - 1],
         "adc_mpn": adc.decode("ascii"), "fs_hz": 16000,
         "frame_format": "philips_s24_slot32_stereo", "channel": "left",
-        "representation": "dma_i32le", "gain_mdb": None if backend == 2 else 0, "calibration_id": None,
+        "representation": "dma_i32le", "gain_mdb": gain, "calibration_id": None,
+        "settling_discarded_samples": settling,
     }
     assert raw == tone_payload * packets
     wav_path = case / "synthetic-30s.wav"
@@ -129,7 +164,9 @@ def check_bench_cli(root, repo, backend):
     assert capture.returncode == 0, capture.stdout + capture.stderr
     capture_dir = Path(capture.stdout.splitlines()[0])
     info = json.loads((capture_dir / f"{stem}.json").read_text(encoding="utf-8"))
-    assert info["wire_version"] == 2 and info["sample_count"] == 480000
+    expected = (3, 56064) if backend == "pcm1808" else (2, None)
+    assert (info["wire_version"], info["settling_discarded_samples"]) == expected
+    assert info["sample_count"] == 480000
     inspect = subprocess.run(
         [*base, "inspect", "--test-id", "T03", "--case", f"v2_{backend}_inspect",
          "--metadata", str(capture_dir / f"{stem}.json"), "--packing-shift", "8"],
@@ -149,18 +186,21 @@ def main():
     args = parser.parse_args()
     results = {
         "inmp441": check(args.run, "inmp441", 1, b"INMP441", 0),
-        "pcm1808": check(args.run, "pcm1808", 2, b"PCM1808", -100001),
+        "pcm1808": check(args.run, "pcm1808", 2, b"PCM1808", 20000, 56064),
     }
     for backend, result in results.items():
         result["bench_cli"] = check_bench_cli(args.run, args.repo_root, backend)
     wire_bps = results["inmp441"]["wire_bytes"] / 30
     assert 115200 / 10 < wire_bps < 921600 / 10
     assert wire_bps == 67750
+    analog_wire_bps = results["pcm1808"]["wire_bytes"] / 30
+    assert analog_wire_bps == 68000 < 921600 / 10
     results["transport"] = {"raw_bytes_per_s": 64000, "wire_bytes_per_s": wire_bps,
                             "uart_8n1_min_baud": wire_bps * 10,
-                            "uart_921600_margin_bytes_per_s": 921600 / 10 - wire_bps}
+                            "pcm1808_wire_bytes_per_s": analog_wire_bps,
+                            "uart_921600_margin_bytes_per_s": 921600 / 10 - analog_wire_bps}
     (args.run / "capture-v2-results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
-    print("PASS: I2S2 INMP441/PCM1808, PCM16 và ngân sách UART 8N1")
+    print("PASS: PCM1808 Philips Fig. 4/24, I2S2/I2S3, PCM16 và ngân sách UART 8N1")
 
 
 if __name__ == "__main__":

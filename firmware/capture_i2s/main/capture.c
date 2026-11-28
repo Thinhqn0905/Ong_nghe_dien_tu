@@ -184,6 +184,9 @@ void app_main(void)
         }
         if (remaining_warmup != 0) {
             --remaining_warmup;
+#ifdef CONFIG_CAPTURE_BACKEND_ICS40730
+            packet.header.settling_discarded_samples += CAPTURE_PACKET_SAMPLES;
+#endif
             continue;
         }
 
