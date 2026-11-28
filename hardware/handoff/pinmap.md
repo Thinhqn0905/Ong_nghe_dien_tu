@@ -10,9 +10,9 @@
 | CAPTURE_TX | GPIO17 / 10 | Ra | `CAPTURE_UART_TX_GPIO=17`, UART1 921600 baud 8N1 → RX USB–TTL 3,3 V; GND chung; adapter không cấp VCC vào board |
 | UART0_TX / UART0_RX | GPIO43 / 37, GPIO44 / 36 | Ra / vào | Header TTL 3,3 V + GND để log/nạp dự phòng. Có thể dùng adapter với DTR/RTS khi mạch tương thích |
 | USB_DM / USB_DP | GPIO19 / 13, GPIO20 / 14 | Hai chiều | D− / D+ native USB, dành riêng |
-| VSENSE | GPIO1 / 39 | Analog vào | ADC1_CH0 đề xuất, chưa khai báo Kconfig; đọc VIN sau selector trong chế độ AA |
+| VSENSE | GPIO1 / 39 | Analog vào | ADC1_CH0; đọc VBAT (VIN sau selector) qua R11/R12/C10 theo D32; kiểm config firmware trước T01 |
 | LED_STATUS | GPIO7 / 7 | Ra | Tùy chọn, 1 kΩ khởi đầu. Firmware thu hiện chưa điều khiển |
-| EN | EN / 3 | Vào | RESET_N của MAX809T qua R1 8,2 kΩ, nút RESET xuống GND, TP_EN |
+| EN | EN / 3 | Vào | LM393DR U4B pin 7 open-collector, R14 10 kΩ kéo lên 3V3_SYS, nút RESET xuống GND, TP_EN |
 | BOOT_N | GPIO0 / 27 | Vào lúc strap | Nút BOOT xuống GND; 10 kΩ pull-up đề xuất; tránh tụ lớn trên strap |
 | 3V3_SYS / GND | VDD / 2, GND / 1, 40, EPAD 41 | Nguồn / mass | Decoupling sát module; áp dụng footprint và hướng dẫn lắp hãng |
 | MIC_LR / MIC_CHIPEN | GND / 3V3_MIC | Mức cố định | L/R kéo thấp để lấy trái, CHIPEN lên VDD tại mic nếu có chân. Giữ GND chung với WROOM |

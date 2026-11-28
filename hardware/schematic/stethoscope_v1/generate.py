@@ -671,8 +671,8 @@ def usb_programming(s):
 
 
 def battery_monitor(s):
-    high = resistance(s, "R11", "120k 1%", 133,77, note="D23, R trên")
-    low = resistance(s, "R12", "47k 1%", 133,120, note="D23, R dưới")
+    high = resistance(s, "R11", "160k 1%", 133,77, note="D32, R trên")
+    low = resistance(s, "R12", "51k 1%", 133,120, note="D32, R dưới")
     cap_adc = cap(s, "C10", "100nF", 172,120)
     s.port("VBAT", high[1], (133,58), (106,58), left=True)
     s.wire((133,58), (133,48))
@@ -688,11 +688,11 @@ def battery_monitor(s):
     s.junction((172,137))
     ground(s, (151,137), (151,145))
     s.junction((151,137))
-    s.panel(35, 158, 246, 23, "Đo nguồn sau SW1 | D23, D26, D31 | ESP32-S3-WROOM-1 tr. 12, GPIO1 / ADC1_CH0\n"
-            "VADC = VBAT × 47 / 167. Firmware: atten 6 dB, curve fitting, chờ ≥ 20 ms trước khi đọc.\n"
-            "D31: < 4,0 V dừng thu; 4,0–4,1 V cảnh báo; > 4,1 V bình thường.\n"
-            "Kiểm pin khi khởi động; dừng nếu yếu và không tự thu lại. Nếu sai số > 0,1 V, hiệu chuẩn lại.\n"
-            "Kiểm settling, sai số ADC và giới hạn VIN 3,8 V khi tải trong T01/C07.")
+    s.panel(35, 158, 246, 27, "Đo nguồn sau SW1 | D32 | ESP32-S3-WROOM-1 tr. 12, GPIO1 / ADC1_CH0\n"
+            "VADC = VBAT × 51/211. Tại VBAT = 5,5 V, biên R ±1% cho VADC tối đa ≈ 1,35 V.\n"
+            "Espressif ADC: VADC ≤ 1,4 V trong 5 ms đầu sau khi EN đạt 0,75 × VDD ở mỗi lần khởi động.\n"
+            "D31: < 4,0 V dừng thu; 4,0–4,1 V cảnh báo; > 4,1 V bình thường. D26: không tự thu lại.\n"
+            "ADC 6 dB, curve fitting; chờ ≥ 20 ms (tạm). T01/C07: kiểm settling, sai số và dòng chích.")
 
 
 def testpoints(s):
