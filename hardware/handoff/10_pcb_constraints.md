@@ -27,13 +27,15 @@ U3 PCM1808 có **AGND chân 2** và **DGND chân 5**. Nối hai chân trực ti�
 
 | Tụ trên A1 | Chân cấp và chân hồi cục bộ | Kiểm bố trí |
 |---|---|---|
-| U3 C9 100 nF / C10 10 µF | VCC chân 3 (5V_ANA) → AGND chân 2 | Ưu tiên C9 sát VCC, C10 ngay sau C9 trên cùng nhánh cấp cục bộ. |
-| U3 C11 100 nF / C12 10 µF | VDD chân 4 (3V3_CART) → DGND chân 5 | Ưu tiên C11 sát VDD, C12 ngay sau C11 trên cùng nhánh cấp cục bộ. |
-| U3 C13 100 nF / C14 10 µF | VREF chân 1 → AGND chân 2 | Ưu tiên C13 sát VREF, C14 cạnh C13. Giữ vòng VREF riêng khỏi đường hồi xung số. |
+| U3 C9 100 nF / C10 10 µF 16 V | VCC chân 3 (5V_ANA) → AGND chân 2 | Ưu tiên C9 sát VCC, C10 ngay sau C9 trên cùng nhánh cấp cục bộ. |
+| U3 C11 100 nF / C12 10 µF 16 V | VDD chân 4 (3V3_CART) → DGND chân 5 | Ưu tiên C11 sát VDD, C12 ngay sau C11 trên cùng nhánh cấp cục bộ. |
+| U3 C13 100 nF / C14 10 µF 16 V | VREF chân 1 → AGND chân 2 | Ưu tiên C13 sát VREF, C14 cạnh C13. Giữ vòng VREF riêng khỏi đường hồi xung số. |
 | U2 C4 100 nF / C5 1 µF | MCP6022 VDD chân 8 (5V_ANA) → VSS chân 4 | C4 cách VDD tối đa 2 mm, đường hồi ngắn về VSS. C5 là tụ đệm trên cùng rail, đặt trong 100 mm theo hãng. |
 | U1 C1 100 nF | ICS-40730 VDD chân 1 (3V3_CART) → GND chân 4 | Đặt C1 sát chân VDD và GND của mic. |
 
-Với U3, TI yêu cầu tụ 100 nF ceramic và 10 µF điện phân đặt sát chân, vòng từ chân cấp qua tụ về chân mass tương ứng phải ngắn nhất có thể. Dùng Hình 28 để rà vị trí tụ, đồng hồi và via. Với U2, dùng giới hạn 2 mm và 100 mm do Microchip công bố. [TI SLES177B tr. 21–22 §10.1.1/4 và Hình 28](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [Microchip DS20001685F tr. 3, 19 §4.7](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf) · [TDK DS-000139 Rev. 1.1 tr. 6, 8](https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf)
+Với U3, đặt tụ 100 nF ceramic và 10 µF điện phân sát chân, giữ vòng hồi cục bộ ngắn. D-V2-21 dùng Nichicon UWT1C100MCL1GB, pad 1 (+) về 5V_ANA/3V3_CART/ADC_VREF tương ứng, pad 2 (−) về mass. Dùng Hình 28 để rà vị trí tụ, đồng hồi và via. Với U2, dùng giới hạn 2 mm và 100 mm do Microchip công bố. [Chọn tụ A1](../../docs/v2/afe/cap_selection.md) · [TI SLES177B tr. 21–22 §10.1.1/4 và Hình 28](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [Microchip DS20001685F tr. 3, 19 §4.7](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf) · [TDK DS-000139 Rev. 1.1 tr. 6, 8](https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf)
+
+C2/C7 dùng TDK C2012X7R1E225K125AB. Kỹ sư duyệt pad 0805 và stencil trước khi dùng footprint tham chiếu. [CR12](14_OPEN_ISSUES.md)
 
 ## Keep-out anten ESP32-S3-WROOM-1
 

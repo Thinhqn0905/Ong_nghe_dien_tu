@@ -5,8 +5,8 @@
 | Trang | Nội dung |
 |---|---|
 | 1 | J1 JST XH 8 chân theo ICD 08, phân cấp và TP1–14 |
-| 2 | ICS-40730 bottom-port, OUT− NC, Cin 2,2 µF, bias input |
-| 3 | MCP6022-I/SN 5 V, buffer VBIAS, gain 10×, RC và Cout 2,2 µF |
+| 2 | ICS-40730 bottom-port, OUT− NC, Cin 2,2 µF / 25 V, bias input |
+| 3 | MCP6022-I/SN 5 V, buffer VBIAS, gain 10×, RC và Cout 2,2 µF / 25 V |
 | 4 | PCM1808PWR VCC 5 V/VDD 3,3 V, strap 000 qua R7/R8/R9 10 kΩ xuống DGND, VREF và decoupling |
 
 Linh kiện trong từng cụm nối bằng dây: C1 sát U1, C2/R1 trên đường tín hiệu; R2/R3 hồi tiếp quanh U2, R4/R5/C3 chung nút VMID; các tụ nguồn/VREF và C8 cạnh chân U3 tương ứng. Nhãn chỉ dành cho net đi xa/điểm đo/liên trang. Sheet con dùng `port` phân cấp tới trang 1; GND chỉ có một net, hai dây hồi J1.2/J1.5. PWR_FLAG khai báo nguồn ngoài ở đầu nối cho ERC, không phải linh kiện tạo rail.
@@ -23,12 +23,16 @@ py -3.10 hardware/schematic/analog_v2/check_netlist.py hardware/schematic/analog
 
 `generate.py` dùng lại `Sheet`, `label`, `port`, kiểm dây và symbol chuẩn từ `../stethoscope_v1/generate.py`; revision V1 được hash/snapshot trong run. Nguồn code nội bộ cùng repo; baseline `40abf84`. Symbol/footprint chuẩn KiCad 10.0.8 dùng theo [giấy phép KiCad libraries](https://www.kicad.org/libraries/license/); không sao chép mã vendor ngoài repo. Symbol custom và footprint mic là bản vẽ mới từ datasheet có provenance trong [sources.json](../../../docs/v2/afe/sources.json), không nhập CAD không rõ giấy phép.
 
-`verify.py` tạo run mới ở repo chính, snapshot bộ sinh và đầu vào, kiểm `%PDF`/hash datasheet, ERC 0/0, 21 net khớp netlist lưu trong repo, 1 NC, 42 giá trị/BOM/footprint, 34 chân custom và sáu lỗi cố ý (gồm đảo J1.3/.8, nối cứng MD0 và điện trở strap 0 Ω). D-V2-20 đặt R28 0 Ω giữa `ADC_DOUT_SRC` tại U3.9 và `ADC_DOUT` tại TP7/J1.6. R7/R8/R9 lần lượt kéo U3.10/11/12 xuống GND chung DGND U3.5 qua 10 kΩ theo SLES177B tr. 20 §8.2.2.1. Bảng header trong reference netlist phải khớp đủ 8 chân ICD và netlist KiCad. PDF render từng trang 150 dpi. Lần chạy lặp so source, netlist, PNG và footprint. Manifest giữ lệnh, phiên bản, hash và mọi lỗi. Kết quả xem ảnh ghi trong handoff.
+`verify.py` tạo run mới ở repo chính, snapshot bộ sinh và đầu vào, kiểm `%PDF`/hash datasheet IC, ERC 0/0, 21 net và 1 NC, 42 giá trị/BOM/footprint, 34 chân custom và chín lỗi cố ý, gồm đảo cực C10, sai MPN C2 và sai footprint C14. Bảng header đối chiếu đủ 8 chân giữa reference netlist, ICD và netlist KiCad. PDF render từng trang 150 dpi. Lần chạy lặp so source, netlist, PNG và footprint. Manifest giữ lệnh, phiên bản, hash và mọi lỗi. [Handoff D-V2-21](../../../reports/handoff/v2_w4-cap-apply.md)
+
+D-V2-20 đặt R28 0 Ω giữa `ADC_DOUT_SRC` tại U3.9 và `ADC_DOUT` tại TP7/J1.6. R7/R8/R9 lần lượt kéo U3.10/11/12 xuống GND chung DGND U3.5 qua 10 kΩ theo SLES177B tr. 20 §8.2.2.1.
 
 Footprint mic: `AnalogV2.pretty/ICS-40730_DS000139.kicad_mod`, DS-000139 Rev1.1 tr.6/11/13. Nhìn từ trên PCB: ba pad bên trái 1/2/3 từ trên xuống, vòng GND bên phải; đây là hình tr.6 xoay 90°. Pad Ø0,9/pitch 1,2; tâm hàng pad tới ring 2,34; ring đồng Ø2,9/2,3; lỗ NPTH Ø2. Paste pad nhỏ Ø0,65, ring Ø2,75/2,45 chia bốn cung với khe khoảng 0,15 theo Fig9. Kỹ sư phải review chiều đặt, mask/paste/NPTH, DFM và mẫu thật. Không coi footprint này là đã duyệt sản xuất.
 
-J1 là đầu fixture có header trên cartridge và dây nối circuit 1:1 tới main. ICD còn cho phép dây hàn trực tiếp ở cartridge; envelope J1 cần E/engineer review. Cáp/housing/terminal theo ICD 08/11, không nằm trong BOM linh kiện điện 41 vị trí. Không đưa header qua khe 7 mm hay nhầm thứ tự khi nhìn hai mặt phích.
+J1 là đầu fixture có header trên cartridge và dây nối circuit 1:1 tới main. ICD còn cho phép dây hàn trực tiếp ở cartridge. Envelope J1 cần kỹ sư review. BOM 42 vị trí bao gồm linh kiện điện và điểm đo. Cáp/housing/terminal tra theo ICD 08/11. Không đưa header qua khe 7 mm hay nhầm thứ tự khi nhìn hai mặt phích.
 
-[BOM source hiện hành](bom_analog.csv) có 41 vị trí, gồm R7–R9; generator ghi BOM cạnh source trong mọi output-dir. BOM chung ngoài phạm vi do Codex-E đồng bộ. Ba IC có lead từ sourcing; MPN thụ động/TP chưa chốt, JST chưa có dòng sourcing. C2/C7 cần hiệu dụng ≥1,1 µF, không phân cực; C3 phân cực (+) VMID. C10/C12/C14 là điện phân 10 µF theo SLES177B tr.19/21, cực (+) về VCC/VDD/VREF. Nguồn 5 V/sequence, tín hiệu cáp, noise, VINR AC-ground và fit vẫn **PENDING_HARDWARE**. Chỉ thay cartridge khi tắt nguồn, dùng một DOUT.
+Theo D-V2-21, C2/C7 dùng TDK C2012X7R1E225K125AB 2,2 µF / 25 V X7R 0805, Ceff ≥1,1 µF và pad/stencil chờ kỹ sư duyệt. C10/C12/C14 dùng Nichicon UWT1C100MCL1GB 10 µF / 16 V Ø4 × 5,4 mm, pad 1 (+) lần lượt về 5V_ANA/3V3_CART/ADC_VREF và pad 2 (−) về GND theo SLES177B tr. 19/21. Cả năm vị trí giữ `PENDING_PROCUREMENT`, LCSC là ngoại lệ chờ duyệt. [BOM KiCad](bom_analog.csv) · [BOM handoff](../../handoff/07_bom.csv) · [Chọn tụ A1](../../../docs/v2/afe/cap_selection.md)
+
+Nguồn 5 V/sequence, tín hiệu cáp, noise, VINR AC-ground và fit vẫn **PENDING_HARDWARE**. Chỉ thay cartridge khi tắt nguồn, dùng một DOUT.
 
 [Tự kiểm từng dòng](../../../docs/v2/afe/schematic_review.md) · [Handoff sửa trình bày/header](../../../reports/handoff/v2_w2-sch-analog-fix.md) · [Handoff ban đầu](../../../reports/handoff/v2_w2-sch-analog.md)

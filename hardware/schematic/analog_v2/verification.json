@@ -1,13 +1,13 @@
 {
-  "task_id": "V2-W4-SERIES-R",
+  "task_id": "V2-W4-CAP-APPLY",
   "status": "CONDITIONAL",
   "evidence_level": "DESIGN_ASSUMPTION",
   "outcome": "PASS",
-  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T202132Z_V2-W2C_schematic",
-  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T202002Z_V2-W2C_schematic",
-  "run_manifest_sha256": "36cefad7843ac471bfea75876f5f55d7bbd5299322f3fb8d15e4ba0a4c498ccf",
-  "review_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T202142Z_V2-W4-SERIES-R_netdiff_replay",
-  "visual_review": "?? xem ?? c?c trang; trang 4 thay ??i.",
+  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220735Z_V2-W2C_schematic",
+  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220608Z_V2-W2C_schematic",
+  "run_manifest_sha256": "8b103727f337c0c14ef6ebcbdfec648c38eef6534a7d01f47f3ee69091c2598b",
+  "review_run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261128T220916Z_V2-W4-CAP-APPLY_audit",
+  "visual_review": "Đã xem đủ 4 trang A3 ở 150 dpi, 5 vùng tụ ở 225 dpi và ảnh footprint mic.",
   "metrics": [
     {
       "metric": "erc_errors",
@@ -66,9 +66,9 @@
     {
       "metric": "negative_controls",
       "case": "A1",
-      "value": "6",
+      "value": "9",
       "unit": "case",
-      "limit": "6",
+      "limit": "9",
       "status": "PASS",
       "source_file": "erc.rpt / check.log / pin_audit.json"
     },

@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pymupdf
 
-from check_netlist import EXPECTED, VALUES, read_netlist
+from check_netlist import CAP_SYMBOLS, EXPECTED, VALUES, read_netlist
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -41,7 +41,7 @@ def run(repeat_of):
     manifest = dict(run_id=directory.name, test_id='V2-W2C', evidence_level='DESIGN_ASSUMPTION',
                     started_utc=started.isoformat(), command=[], tools={'Python':sys.version}, inputs={},
                     parameters={'render_dpi':150,'pages':4,'gain_v_v':10,'MCLK_hz':4096000},
-                    assumptions=['A1/D-V2-08/09/20; strap 000 qua 3 x 10k; ICD08',
+                    assumptions=['A1/D-V2-08/09/20/21; strap 000 qua 3 x 10k; ICD08',
                                  'Footprint và J1 fixture cartridge PROVISIONAL'],
                     limitations=['ERC/netlist là kiểm CAD, không đo điện/noise/fit',
                                  'Nguồn 5 V, procurement và VINR termination cần bench'],outcome='FAIL')
@@ -64,6 +64,7 @@ def run(repeat_of):
         paths=[*(HERE/p for p in ['generate.py','check_netlist.py','verify.py','pin_audit.json','analog_v2.net','bom_analog.csv']),
                HERE.parent/'stethoscope_v1/generate.py', REPO/'docs/v2/sourcing/sourcing_v2.csv',
                REPO/'docs/v2/afe/sources.json', REPO/'docs/v2/afe/reference_netlist.md', REPO/'decisions/DECISIONS.md',
+               REPO/'docs/v2/afe/bom_analog.csv', REPO/'docs/v2/afe/cap_selection.md', REPO/'hardware/handoff/07_bom.csv',
                REPO/'hardware/handoff/08_pin_map_icd.md',REPO/'hardware/handoff/11_connector_mechanical.md']
         for path in paths:
             target=inputs/path.relative_to(REPO); target.parent.mkdir(parents=True,exist_ok=True)
@@ -88,8 +89,25 @@ def run(repeat_of):
         assert re.search(r'Errors\s+0\s+Warnings\s+0',(directory/'erc.rpt').read_text(encoding='utf-8'))
         command('netlist.log',KICAD,'sch','export','netlist','--format','kicadxml',sch,'-o',net)
         command('check.log',sys.executable,scripts/'check_netlist.py',net,'--bom',source/'bom_analog.csv')
+        command('check_versioned.log',sys.executable,scripts/'check_netlist.py',scripts/'analog_v2.net')
         assert (source/'bom_analog.csv').read_text(encoding='utf-8') == (scripts/'bom_analog.csv').read_text(encoding='utf-8'), 'BOM lưu trong repo khác BOM sinh lại'
         assert read_netlist(net)==read_netlist(scripts/'analog_v2.net'),'Netlist sinh lại khác bản lưu trong repo'
+        cap_rows = {row['ref']: row for row in csv.DictReader((source/'bom_analog.csv').read_text(encoding='utf-8').splitlines())
+                    if row['ref'] in CAP_SYMBOLS}
+        afe_rows = csv.DictReader((inputs/'docs/v2/afe/bom_analog.csv').read_text(encoding='utf-8-sig').splitlines())
+        assert {row['ref']: row for row in afe_rows if row['ref'] in CAP_SYMBOLS} == cap_rows
+        handoff = csv.DictReader((inputs/'hardware/handoff/07_bom.csv').read_text(encoding='utf-8-sig').splitlines())
+        handoff_caps = {}
+        for row in handoff:
+            if row['branch'] != 'ANALOG_ICS40730':
+                continue
+            refs = [ref.removeprefix('A1.') for ref in row['reference'].split('/')]
+            for ref in refs:
+                if ref in cap_rows:
+                    assert ref not in handoff_caps and int(row['qty_per_set']) == len(refs), ref
+                    handoff_caps[ref] = (row['mpn'], row['status'], row['supplier_url'])
+        assert handoff_caps == {ref: (row['mpn'], row['procurement_status'], row['source_url'])
+                                for ref, row in cap_rows.items()}
         reference=(inputs/'docs/v2/afe/reference_netlist.md').read_text(encoding='utf-8')
         icd=(inputs/'hardware/handoff/08_pin_map_icd.md').read_text(encoding='utf-8')
         header=dict(re.findall(r'^\| ([1-8]) \| `([A-Z0-9_]+)` \|',reference,re.M))
@@ -124,8 +142,9 @@ def run(repeat_of):
             path=(source/'AnalogV2.pretty' if lib=='AnalogV2' else LIBROOT/'footprints'/f'{lib}.pretty')/(name+'.kicad_mod')
             assert path.is_file(), path
             manifest['inputs'][str(path)]=digest(path)
-        for case in ['swap_connector_1_8','swap_connector_3_8','wrong_gain','ground_out_minus',
-                     'hard_strap_md0','wrong_strap_value']:
+        negative_cases = ['swap_connector_1_8','swap_connector_3_8','wrong_gain','ground_out_minus',
+                          'hard_strap_md0','wrong_strap_value','reverse_c10','wrong_c2_mpn','wrong_c14_footprint']
+        for case in negative_cases:
             tree=ET.parse(net)
             if case.startswith('swap_connector_'):
                 first=case.split('_')[-2]
@@ -136,6 +155,13 @@ def run(repeat_of):
                 next(c for c in tree.findall('components/comp') if c.attrib['ref']=='R2').find('value').text='19k 0.1%'
             elif case=='wrong_strap_value':
                 next(c for c in tree.findall('components/comp') if c.attrib['ref']=='R7').find('value').text='0R'
+            elif case=='reverse_c10':
+                for node in tree.findall('nets/net/node[@ref="C10"]'):
+                    node.set('pin', {'1': '2', '2': '1'}[node.attrib['pin']])
+            elif case=='wrong_c2_mpn':
+                tree.find('components/comp[@ref="C2"]/fields/field[@name="MPN"]').text = 'UWT1C100MCL1GB'
+            elif case=='wrong_c14_footprint':
+                tree.find('components/comp[@ref="C14"]/footprint').text = 'Capacitor_SMD:CP_Elec_5x5.4'
             elif case=='hard_strap_md0':
                 nets=tree.find('nets')
                 md0=next(n for n in nets if n.attrib['name'].rsplit('/',1)[-1]=='MD0')
@@ -166,7 +192,7 @@ def run(repeat_of):
             manifest['repeat_of']=str(repeat_of)
         for name,value,unit in [('erc_errors',0,'lỗi'),('erc_warnings',0,'cảnh báo'),('nets',len(EXPECTED),'net'),
                                 ('parts_bom_footprints',len(VALUES),'linh kiện'),('NC',1,'chân'),('pin_audit',34,'chân'),
-                                ('negative_controls',6,'case'),('header_icd_schematic',8,'chân'),
+                                ('negative_controls',len(negative_cases),'case'),('header_icd_schematic',8,'chân'),
                                 ('versioned_nets_match',len(EXPECTED),'net'),('pdf_pages',4,'trang'),('render_dpi',150,'dpi')]:
             metrics.append([name,'A1',value,unit,value,'PASS','erc.rpt / check.log / pin_audit.json'])
         manifest['outcome']='PASS'

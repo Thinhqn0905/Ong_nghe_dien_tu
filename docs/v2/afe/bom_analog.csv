@@ -1,18 +1,18 @@
 ref,value,mpn,package,footprint,footprint_status,source_file,source_url,procurement_status,note
 C1,100nF,PENDING_PROCUREMENT: chưa chốt MPN,C_0603_1608Metric,Capacitor_SMD:C_0603_1608Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
-C2,2.2uF >=10V,PENDING_PROCUREMENT: chưa chốt MPN,C_0805_2012Metric,Capacitor_SMD:C_0805_2012Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
+C2,2.2uF 25V,C2012X7R1E225K125AB,C_0805_2012Metric,Capacitor_SMD:C_0805_2012Metric,PROVISIONAL,docs/v2/afe/cap_selection.md,https://www.lcsc.com/zh-TW/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_tdk-c2012x7r1e225k125ab_C2170308.html,PENDING_PROCUREMENT,D-V2-21. LCSC ngoại lệ chờ owner duyệt. Pad 0805 và stencil chờ kỹ sư duyệt.
 C3,47uF 10V,PENDING_PROCUREMENT: chưa chốt MPN,CP_Elec_5x5.4,Capacitor_SMD:CP_Elec_5x5.4,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
 C4,100nF,PENDING_PROCUREMENT: chưa chốt MPN,C_0603_1608Metric,Capacitor_SMD:C_0603_1608Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
 C5,1uF 10V,PENDING_PROCUREMENT: chưa chốt MPN,C_0805_2012Metric,Capacitor_SMD:C_0805_2012Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
 C6,10nF C0G,PENDING_PROCUREMENT: chưa chốt MPN,C_0603_1608Metric,Capacitor_SMD:C_0603_1608Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
-C7,2.2uF >=10V,PENDING_PROCUREMENT: chưa chốt MPN,C_0805_2012Metric,Capacitor_SMD:C_0805_2012Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
+C7,2.2uF 25V,C2012X7R1E225K125AB,C_0805_2012Metric,Capacitor_SMD:C_0805_2012Metric,PROVISIONAL,docs/v2/afe/cap_selection.md,https://www.lcsc.com/zh-TW/product-detail/multilayer-ceramic-capacitors-mlcc-smd-smt_tdk-c2012x7r1e225k125ab_C2170308.html,PENDING_PROCUREMENT,D-V2-21. LCSC ngoại lệ chờ owner duyệt. Pad 0805 và stencil chờ kỹ sư duyệt.
 C8,2.2uF >=10V,PENDING_PROCUREMENT: chưa chốt MPN,C_0805_2012Metric,Capacitor_SMD:C_0805_2012Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
 C9,100nF,PENDING_PROCUREMENT: chưa chốt MPN,C_0603_1608Metric,Capacitor_SMD:C_0603_1608Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
-C10,10uF 10V,PENDING_PROCUREMENT: chưa chốt MPN,CP_Elec_4x5.4,Capacitor_SMD:CP_Elec_4x5.4,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
+C10,10uF 16V,UWT1C100MCL1GB,CP_Elec_4x5.4,Capacitor_SMD:CP_Elec_4x5.4,PROVISIONAL,docs/v2/afe/cap_selection.md,https://www.lcsc.com/fr/product-detail/C445074.html,PENDING_PROCUREMENT,"D-V2-21. LCSC ngoại lệ chờ owner duyệt. Pad 1 (+) về nút dương, pad 2 (−) về GND."
 C11,100nF,PENDING_PROCUREMENT: chưa chốt MPN,C_0603_1608Metric,Capacitor_SMD:C_0603_1608Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
-C12,10uF 10V,PENDING_PROCUREMENT: chưa chốt MPN,CP_Elec_4x5.4,Capacitor_SMD:CP_Elec_4x5.4,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
+C12,10uF 16V,UWT1C100MCL1GB,CP_Elec_4x5.4,Capacitor_SMD:CP_Elec_4x5.4,PROVISIONAL,docs/v2/afe/cap_selection.md,https://www.lcsc.com/fr/product-detail/C445074.html,PENDING_PROCUREMENT,"D-V2-21. LCSC ngoại lệ chờ owner duyệt. Pad 1 (+) về nút dương, pad 2 (−) về GND."
 C13,100nF,PENDING_PROCUREMENT: chưa chốt MPN,C_0603_1608Metric,Capacitor_SMD:C_0603_1608Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
-C14,10uF 10V,PENDING_PROCUREMENT: chưa chốt MPN,CP_Elec_4x5.4,Capacitor_SMD:CP_Elec_4x5.4,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
+C14,10uF 16V,UWT1C100MCL1GB,CP_Elec_4x5.4,Capacitor_SMD:CP_Elec_4x5.4,PROVISIONAL,docs/v2/afe/cap_selection.md,https://www.lcsc.com/fr/product-detail/C445074.html,PENDING_PROCUREMENT,"D-V2-21. LCSC ngoại lệ chờ owner duyệt. Pad 1 (+) về nút dương, pad 2 (−) về GND."
 J1,B8B-XH-A(LF)(SN),B8B-XH-A(LF)(SN),JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
 R1,100k 1%,PENDING_PROCUREMENT: chưa chốt MPN,R_0603_1608Metric,Resistor_SMD:R_0603_1608Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá
 R2,9k 0.1%,PENDING_PROCUREMENT: chưa chốt MPN,R_0603_1608Metric,Resistor_SMD:R_0603_1608Metric,PROVISIONAL,,,PENDING_PROCUREMENT,Chưa có dòng sourcing; không suy đoán nguồn/giá

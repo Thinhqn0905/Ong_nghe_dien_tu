@@ -1,4 +1,4 @@
-"""Kỳ vọng độc lập theo D-V2-08/09/20 và ICD 08."""
+"""Kỳ vọng độc lập theo D-V2-08/09/20/21 và ICD 08."""
 from __future__ import annotations
 
 import argparse
@@ -39,9 +39,9 @@ VALUES = {
     "R7": "10k 1%", "R8": "10k 1%", "R9": "10k 1%",
     "R28": "0Ω",
     **{f"C{i}": value for i, value in enumerate([
-        "100nF", "2.2uF >=10V", "47uF 10V", "100nF", "1uF 10V", "10nF C0G",
-        "2.2uF >=10V", "2.2uF >=10V", "100nF", "10uF 10V", "100nF",
-        "10uF 10V", "100nF", "10uF 10V"], 1)},
+        "100nF", "2.2uF 25V", "47uF 10V", "100nF", "1uF 10V", "10nF C0G",
+        "2.2uF 25V", "2.2uF >=10V", "100nF", "10uF 16V", "100nF",
+        "10uF 16V", "100nF", "10uF 16V"], 1)},
 }
 FOOTPRINTS = {
     "U1": "AnalogV2:ICS-40730_DS000139",
@@ -50,8 +50,14 @@ FOOTPRINTS = {
     "J1": "Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical",
     "C3": "Capacitor_SMD:CP_Elec_5x5.4",
     "R28": "Resistor_SMD:R_0603_1608Metric",
+    **dict.fromkeys(("C2", "C7"), "Capacitor_SMD:C_0805_2012Metric"),
     **{ref:"Capacitor_SMD:CP_Elec_4x5.4" for ref in ["C10","C12","C14"]},
 }
+CAP_SYMBOLS = {
+    **dict.fromkeys(("C2", "C7"), ("C2012X7R1E225K125AB", "C")),
+    **dict.fromkeys(("C10", "C12", "C14"), ("UWT1C100MCL1GB", "C_Polarized")),
+}
+MPNS = {"R28": "0603WAF0000T5E", **{ref: mpn for ref, (mpn, _) in CAP_SYMBOLS.items()}}
 VALUES.update({f"TP{i}": net for i, net in enumerate([
     "VBIAS", "AMP_OUT", "ADC_VREF", "MCLK", "BCLK", "WS", "ADC_DOUT",
     "5V_ANA", "3V3_CART", "GND", "MIC_P", "AFE_IN", "VMID", "ADC_L"], 1)})
@@ -94,8 +100,11 @@ def check(path: Path, bom: Path) -> None:
         assert row["footprint_status"] == "PROVISIONAL", ref
         if ref in FOOTPRINTS:
             assert row["footprint"] == FOOTPRINTS[ref], ref
-        if ref == "R28":
-            assert row["mpn"] == parts[ref].findtext("fields/field[@name='MPN']") == "0603WAF0000T5E", ref
+        if ref in MPNS:
+            assert row["mpn"] == parts[ref].findtext("fields/field[@name='MPN']") == MPNS[ref], ref
+        if ref in CAP_SYMBOLS:
+            assert parts[ref].find("libsource").attrib["part"] == CAP_SYMBOLS[ref][1], ref
+            assert row["procurement_status"] == "PENDING_PROCUREMENT", ref
         assert not any(p.attrib.get("name") == "dnp" for p in parts[ref].findall("property")), ref
     print(f"PASS: {len(nets)} net, {sum(map(len, nets.values()))} chân nối, 1 NC; "
           f"{len(rows)}/{len(parts)} BOM/footprint; gain 10x; strap 000 qua 3 x 10k")
