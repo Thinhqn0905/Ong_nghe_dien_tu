@@ -1,6 +1,6 @@
-# FT-801 V3 · Top A và đối chiếu B1/B2
+# FT-801 · Top A và đối chiếu B1/B2
 
-**M-W3 · PROVISIONAL.** Chọn B2 làm cấu hình B mặc định theo D-V3M-04 và kết quả MODEL_SIM M-W2. B2 tái dùng hai gá, carrier và đúng 01 INMP441 + 01 ICS-40730. A-D và A-A dùng top một cổng. B1 giữ top và miền khí để đối chứng.
+**M-W3 · PROVISIONAL.** Chọn B2 làm cấu hình B mặc định theo D-V3M-11, dựa trên MODEL_SIM M-W2. B2 tái dùng hai gá, carrier và đúng 01 INMP441 + 01 ICS-40730. A-D và A-A dùng top một cổng. B1 giữ top và miền khí để đối chứng.
 
 ![Hai mặt ghép và các coupon từ B-rep](drawings/parts_coupons.png)
 

@@ -14,6 +14,6 @@
 | FT801-08 | OD đỉnh/chân gờ shaft, ID lỗ âm, độ dài hữu dụng, độ ngập tới vai, hình học và góc đầu ra | mm, ° | UNVERIFIED · PROVISIONAL | PDF tr. 1 có ảnh và sơ đồ lắp, thiếu kích thước giao diện. Đo trực tiếp ở đầu tháo ống và ghi mặt đang mở. |
 | FT801-09 | Bề dày màng, dung tích đầu nghe, biên dung sai cơ khí | mm, mm³ | UNVERIFIED · PROVISIONAL | Chưa có số công bố trong hai nguồn đã đọc. Đo khi thiết kế cần các giá trị này. |
 
-Chiều dài 600 mm mô tả ống Y theo bộ FT-801. Khi dùng đoạn ống âm ngắn cho adapter, ghi riêng chiều dài tự do, chiều dài cắt và độ ngập mỗi đầu. Đo ID bằng chốt trơn và OD bằng thước cặp lực nhẹ trên mẫu rời. Với shaft, đo hai phương, ghi đỉnh gờ, chân gờ và vai. Đối chiếu quy trình đo và thử ba chiều dài trong [hồ sơ adapter](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/ft801_inmp441.md).
+Chiều dài 600 mm mô tả ống Y theo bộ FT-801. Khi dùng đoạn ống âm ngắn cho adapter, ghi riêng chiều dài tự do, chiều dài cắt và độ ngập mỗi đầu. Đo ID bằng chốt trơn và OD bằng thước cặp lực nhẹ trên mẫu rời. Với shaft, đo hai phương, ghi đỉnh gờ, chân gờ và vai. Đối chiếu quy trình đo và thử ba chiều dài trong [checklist G0](../measurement_checklist.md) và [protocol adapter](../acoustic_test_protocol.md).
 
 Tệp `references/datasheets/FT-801_Matsuyoshi_att_00115788.pdf` ở repo chính. Bản tải trực tiếp bắt đầu bằng `%PDF` và có SHA256 `eda449ac27c9562fb37bcb915497241fe5795bc273d8201bfefc9d687dc3f194`, trùng bản đã lưu. PNG tr. 1 đã đọc nằm ở `runs/20261128T160043Z_CAD_REUSE_sources/FT801-1.png`.
