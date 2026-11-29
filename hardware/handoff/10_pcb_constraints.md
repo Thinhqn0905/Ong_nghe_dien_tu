@@ -2,7 +2,7 @@
 
 ## Fan-out clock V3 và hai DIN
 
-**Source hiện hành V3 dual · CONDITIONAL_ELECTRICAL**, D-V3M-06/07. GPIO9/pad17 PROVISIONAL, codex-D chốt M-W3. Các mục V2 bên dưới giữ cho legacy; dòng DIN chung GPIO6 chỉ áp dụng main V2.
+**Source hiện hành V3 dual · CONDITIONAL_ELECTRICAL**, D-V3M-06/07. GPIO21/pad23 chốt D-V3M-10 (codex-D). Các mục V2 bên dưới giữ cho legacy; dòng DIN chung GPIO6 chỉ áp dụng main V2.
 
 | Tuyến V3 | Kết nối / placement cần review |
 |---|---|
@@ -10,13 +10,13 @@
 | WS | U1.5 → R3 0 Ω → J2.4 + J7.4 + TP6; R3 sát nguồn trước điểm fan-out |
 | MCLK | U1.12 GPIO8 → R27 0 Ω → J7.7 + TP8; không tới J2 |
 | DIN_DIG | J2.5 → U1.6 + R4 100 kΩ + TP7; không nối J7.6 |
-| DIN_ANA | J7.6 → R28.2 / R28.1 → U1.17 GPIO9 + TP10; R28 0 Ω sát MCU để cách ly. Damping tại nguồn DOUT vẫn A1.R28 sát A1.U3.9 |
+| DIN_ANA | J7.6 → R28.2 / R28.1 → U1.23 GPIO21 + TP10; R28 0 Ω sát MCU để cách ly. Damping tại nguồn DOUT vẫn A1.R28 sát A1.U3.9 |
 
 Hai tải clock dùng hai harness riêng, mẫu 50 mm/nhánh và thử 100 mm (`DESIGN_ASSUMPTION`), hồi GND liên tục, không nhánh cụt dài khi chỉ gắn A. Chưa có trace/stackup/C tải thật: giữ R2/R3 chung là delta tối thiểu; **R riêng mỗi nhánh/buffer PENDING_HARDWARE**, kỹ sư xét nếu ringing/setup/hold fail rõ trên trace. Không lấy RC sweep làm mô hình ringing. Không nối hai clock output; I²S0 master là nguồn duy nhất, I²S1 RX slave đọc lại clock trong MCU.
 
 Đo đồng thời tại cả SCK mic và BCK ADC, WS/LRCK, SCKI ADC, GPIO6/9. Tại Fs16 kHz: 64 BCLK/WS, 256 MCLK/WS, MCLK/BCLK=4. INMP441 tr.5/11–12: SCK high/low ≥50 ns, WS hold ≥20 ns. TI SLES177B tr.7/16–18: slave BCK high/low ≥1,5 tSCKI (366,211 ns danh định), LRCK setup/hold ≥50/10 ns, rise/fall ≤20 ns; DOUT delay tới40 ns tại tải20 pF. Kiểm abs max và VIH/VIL tại rail thực, overshoot/undershoot, duty và skew; không suy timing từ tần số 1 MHz. [Nguồn/hash và giới hạn](../../docs/v3m/electrical/dual_icd.md#clock-topology-phần-điện).
 
-Không routing/Gerber trong gói này. Giữ FT-2R, rail/backfeed/nhiệt/inrush/ripple chưa qua bench; không tắt riêng rail một nhánh khi clock còn chạy. USB19/20 và UART giữ nguyên; firmware analog V2 không tương thích DIN GPIO9 trên V3. [ICD V3/legacy](08_pin_map_icd.md).
+Không routing/Gerber trong gói này. Giữ FT-2R, rail/backfeed/nhiệt/inrush/ripple chưa qua bench; không tắt riêng rail một nhánh khi clock còn chạy. USB19/20 và UART giữ nguyên; firmware analog V2 không tương thích DIN GPIO21 trên V3. [ICD V3/legacy](08_pin_map_icd.md).
 
 ## Ràng buộc kế thừa V2
 
@@ -37,11 +37,11 @@ Mức DESIGN_ASSUMPTION và PROVISIONAL cho footprint. CAD cơ khí và source s
 | Tín hiệu | Schematic hiện tại | Đề xuất cho kỹ sư |
 |---|---|---|
 | MCLK | GPIO8 (MAIN.U1 pad 12) → MAIN.R27 → MAIN.J7.7 → A1.J1.7 → SCKI (A1.U3.6). | Đặt MAIN.R27 sát GPIO8, trước nhánh rẽ TP8 và đường tới J7. Giữ nhánh rẽ MAIN.TP8 ngắn. |
-| DIN_ANA (V3) | DOUT (A1.U3.9) → A1.R28 → A1.J1.6 → MAIN.J7.6 → MAIN.R28 → GPIO9 (MAIN.U1 pad 17, PROVISIONAL) + MAIN.TP10. | Đặt A1.R28 sát U3.9, trước nhánh rẽ A1.TP7 và J1.6. MAIN.R28 sát MCU để cách ly. |
+| DIN_ANA (V3) | DOUT (A1.U3.9) → A1.R28 → A1.J1.6 → MAIN.J7.6 → MAIN.R28 → GPIO21 (MAIN.U1 pad 23) + MAIN.TP10. | Đặt A1.R28 sát U3.9, trước nhánh rẽ A1.TP7 và J1.6. MAIN.R28 sát MCU để cách ly. |
 | DIN_DIG (V3) | INMP441 SD → MAIN.J2.5 → GPIO6 (MAIN.U1 pad 6) + R4 100 kΩ + TP7. Không nối J7.6. | Damping (nếu cần) sát chân SD của INMP441 nếu carrier cho phép. |
 | DIN (legacy V2) | DOUT → A1.R28 → A1.J1.6 → MAIN.J7.6 → GPIO6, MAIN.J2.5 dùng chung net. Chỉ áp dụng main V2, cấm gắn J2 + J7 đồng thời. | Như V2. |
 
-D-V2-20 quy định lắp **0 Ω** mặc định cho R27/A1.R28 (V3 thêm MAIN.R28), footprint 0603. Có thể để trống (DNP) khi cần cách ly tín hiệu. Dải thử **22–33 Ω** là `DESIGN_ASSUMPTION`, cùng dải với R2/R3 trên main (BCLK/WS). BCLK/WS fan-out tới cả J2 và J7: giữ hai nhánh ngắn, cân đối. Giữ mặt hồi GND liên tục dưới các tuyến số và tách MCLK khỏi MIC_P/AFE_IN. Đo cạnh tại chân nhận SCKI, GPIO6 và GPIO9 với bó dây 50 mm rồi 100 mm theo ICD. So ringing, mức logic và timing trước khi chọn điện trở. TI lưu ý giảm tải điện dung DOUT, cân nhắc buffer sát ADC khi đường DOUT dài và kiểm timing SCKI so với BCK/LRCK ở slave. [Schematic main tr. 4, 5, 9](../schematic/stethoscope_v1/stethoscope_v1.pdf) · [Schematic A1 tr. 4](../schematic/analog_v2/analog_v2.pdf) · [ICD 08](08_pin_map_icd.md) · [TI SLES177B tr. 7, 21 §10.1.5–6](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
+D-V2-20 quy định lắp **0 Ω** mặc định cho R27/A1.R28 (V3 thêm MAIN.R28), footprint 0603. Có thể để trống (DNP) khi cần cách ly tín hiệu. Dải thử **22–33 Ω** là `DESIGN_ASSUMPTION`, cùng dải với R2/R3 trên main (BCLK/WS). BCLK/WS fan-out tới cả J2 và J7: giữ hai nhánh ngắn, cân đối. Giữ mặt hồi GND liên tục dưới các tuyến số và tách MCLK khỏi MIC_P/AFE_IN. Đo cạnh tại chân nhận SCKI, GPIO6 và GPIO21 với bó dây 50 mm rồi 100 mm theo ICD. So ringing, mức logic và timing trước khi chọn điện trở. TI lưu ý giảm tải điện dung DOUT, cân nhắc buffer sát ADC khi đường DOUT dài và kiểm timing SCKI so với BCK/LRCK ở slave. [Schematic main tr. 4, 5, 9](../schematic/stethoscope_v1/stethoscope_v1.pdf) · [Schematic A1 tr. 4](../schematic/analog_v2/analog_v2.pdf) · [ICD 08](08_pin_map_icd.md) · [TI SLES177B tr. 7, 21 §10.1.5–6](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
 
 ## Điểm nối mass và tụ bypass trên A1
 

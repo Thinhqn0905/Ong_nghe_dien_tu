@@ -24,8 +24,8 @@ from check_netlist import check as check_main, components, read_netlist
 def validate(ref):
     assert ref["sensor_count"] == {"INMP441": 1, "ICS-40730": 1}, "sensor_count"
     assert ref["status"] == "CONDITIONAL_ELECTRICAL"
-    assert ref["din_ana_status"] == "PROVISIONAL"
-    assert ref["gpio_pad"] == {"4": 4, "5": 5, "6": 6, "8": 12, "9": 17}
+    assert ref["din_ana_status"] == "LOCKED_D-V3M-10"
+    assert ref["gpio_pad"] == {"4": 4, "5": 5, "6": 6, "8": 12, "21": 23}
     expected = {
         "J_DIG": ["3V3_MIC", "GND", "BCLK", "WS", "DIN_DIG", "GND_LR"],
         "J_ANA": ["3V3_MIC", "GND_PWR", "BCLK", "WS", "GND_IO", "DIN_ANA", "MCLK", "5V_ANA"],
@@ -76,15 +76,15 @@ def main():
     check_main(MAIN / "stethoscope_v1.net", "v3_dual")
     check("V3_DIN_DIG", nets["I2S_SD"], {"J2:5", "U1:6", "R4:1", "TP7:1"})
     check("V3_DIN_ANA", nets["DIN_ANA"], {"J7:6", "R28:2"})
-    check("V3_DIN_ANA_MCU", nets["DIN_ANA_MCU"], {"U1:17", "R28:1", "TP10:1"})
+    check("V3_DIN_ANA_MCU", nets["DIN_ANA_MCU"], {"U1:23", "R28:1", "TP10:1"})
     check("V3_BCLK_fanout", nets["I2S_SCK"], {"R2:2", "J2:3", "J7:3", "TP5:1"})
     check("V3_WS_fanout", nets["I2S_WS"], {"R3:2", "J2:4", "J7:4", "TP6:1"})
     candidates = {9: 17, 2: 38, 21: 23, 10: 18, 11: 19, 12: 20, 13: 21, 14: 22,
                   38: 31, 15: 8, 16: 9, 18: 11, 39: 32, 40: 33, 41: 34, 42: 35, 47: 24, 48: 25}
     reserved = {0, 3, 45, 46, 35, 36, 37, 19, 20, 43, 44, 17, 1, 7, 4, 5, 6, 8}
     check("candidate_resource_conflicts", sorted(set(candidates) & reserved), [])
-    check("remaining_candidate_pads_NC", all(f"U1:{pad}" in nc for gpio, pad in candidates.items() if gpio != 9), True)
-    check("GPIO9_assigned", "U1:17" not in nc, True)
+    check("remaining_candidate_pads_NC", all(f"U1:{pad}" in nc for gpio, pad in candidates.items() if gpio != 21), True)
+    check("GPIO21_assigned", "U1:23" not in nc, True)
     a1_path = ROOT / "hardware/schematic/analog_v2/analog_v2.net"
     a1 = ET.parse(a1_path).getroot()
     anets = {n.attrib["name"].rsplit("/", 1)[-1]: {f'{p.attrib["ref"]}:{p.attrib["pin"]}'
@@ -191,7 +191,7 @@ def main():
                                     theta_ja_c_w=184, vin_v=4.95, ambient_c=45),
                     assumptions=["Budget DC/peak/inrush chưa đo", "RC sweep bỏ qua Rdriver/inductance, không chứng minh ringing"],
                     outputs={"results.json": hashlib.sha256((run / "results.json").read_bytes()).hexdigest()},
-                    outcome=result["status"], limitations=["ERC V3 ở verify.py; checker này không build firmware, scope hoặc bench", "GPIO9 PROVISIONAL"])
+                    outcome=result["status"], limitations=["ERC V3 ở verify.py; checker này không build firmware, scope hoặc bench", "GPIO21 chốt D-V3M-10, chờ kỹ sư duyệt"])
     (run / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f'{result["status"]}: {len(rows)} checks; {len(negatives)} expected FAIL controls; {run}')
     return 0 if result["status"] == "PASS" else 1

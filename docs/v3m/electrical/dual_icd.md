@@ -1,6 +1,6 @@
 # Dual ICD main V3 — hai harness độc lập
 
-**M-W2: source main hiện hành đã sửa cho dual; GPIO6 DIN_DIG; GPIO9/pad17 DIN_ANA — PROVISIONAL đến M-W3 codex-D.** `CONDITIONAL_ELECTRICAL`; main V2 legacy chưa hỗ trợ B. Căn cứ [spec §6.1–3/5–7/10](../MASTER_PROMPT_MECH_V3.md), D-V3M-06/07 và [pin/resource](pin_resource.md). [Source/PDF main](../../../hardware/schematic/stethoscope_v1/) giữ cùng project, A1 không đổi; ERC/netlist và run trong [handoff M-W2](../../../reports/handoff/v3_m2-sch-dual.md).
+**M-W2: source main hiện hành đã sửa cho dual; GPIO6 DIN_DIG; GPIO21/pad23 DIN_ANA — chốt D-V3M-10 (codex-D), chờ kỹ sư duyệt.** `CONDITIONAL_ELECTRICAL`; main V2 legacy chưa hỗ trợ B. Căn cứ [spec §6.1–3/5–7/10](../MASTER_PROMPT_MECH_V3.md), D-V3M-06/07 và [pin/resource](pin_resource.md). [Source/PDF main](../../../hardware/schematic/stethoscope_v1/) giữ cùng project, A1 không đổi; ERC/netlist và run trong [handoff M-W2](../../../reports/handoff/v3_m2-sch-dual.md).
 
 ## Hai cổng và pinout
 
@@ -21,7 +21,7 @@ J_DIG reuse **reference/chức năng J2**; đổi header trần V2 bước 2,54 
 | J_ANA | 3 | BCLK | 4/4 | OUT | 3,3 V; 1,024 MHz | A1.J1.3 → PCM1808 BCK chân 8; vàng |
 | J_ANA | 4 | WS | 5/5 | OUT | 3,3 V; 16 kHz | A1.J1.4 → LRCK chân 7; xanh lá |
 | J_ANA | 5 | GND_IO | — | Hồi tín hiệu | 0 V | A1.J1.5; xám |
-| J_ANA | 6 | DIN_ANA | 9/17 | IN | Logic 3,3 V | A1.J1.6 ← R28 ← DOUT chân 9; xanh dương |
+| J_ANA | 6 | DIN_ANA | 21/23 | IN | Logic 3,3 V | A1.J1.6 ← R28 ← DOUT chân 9; xanh dương |
 | J_ANA | 7 | MCLK | 8/12 | OUT | 3,3 V; 4,096 MHz | A1.J1.7 → SCKI chân 6; trắng |
 | J_ANA | 8 | 5V_ANA | — | OUT nguồn | 5,00 V | A1.J1.8 → VCC PCM1808 / MCP6022; cam |
 
@@ -48,7 +48,7 @@ Rà ngày 29/11/2026: [IC Đây Rồi 6P](https://icdayroi.com/6p-xh2-54 mm-conn
 | WS | Cùng master GPIO5 | INMP441 WS + PCM1808 LRCK; RX slave qua matrix | MAIN.R3 0 Ω sát nguồn; thử 22/33 Ω |
 | MCLK | Cùng master GPIO8 | Chỉ PCM1808 SCKI | MAIN.R27 0 Ω sát nguồn; thử 22/33 Ω |
 | DIN_DIG | Chỉ INMP441 SD | GPIO6 input, R4 100 kΩ xuống GND | Giữ pull-down riêng digital; đo tải breakout |
-| DIN_ANA | Chỉ PCM1808 DOUT | GPIO9 input | A1.R28 0 Ω sát PCM1808 để damping; MAIN.R28 0 Ω tại MCU để cách ly; TP10 phía GPIO9 |
+| DIN_ANA | Chỉ PCM1808 DOUT | GPIO21 input | A1.R28 0 Ω sát PCM1808 để damping; MAIN.R28 0 Ω tại MCU để cách ly; TP10 phía GPIO21 |
 
 `Fs=16000 Hz`, 2×32-bit slot → `BCLK=64Fs=1,024 MHz`; `MCLK=256Fs=4,096 MHz`, MCLK/BCLK=4. MD1/MD0/FMT=000 qua ba điện trở 10 kΩ A1, **PCM1808 slave**. INMP441 slave. Controller thứ hai của ESP chỉ RX slave; cấm bật output clock thứ hai lên cùng net. Fan-out thực hiện trên main, hai harness riêng, **không harness Y, không nối chung SD/DOUT**, kể cả chọn trái/phải. PCM1808 có dữ liệu cả hai slot nên không dùng tính tri-state của mic để ghép SD.
 
@@ -65,7 +65,7 @@ Kiểm mức tĩnh ở rail danh định 3,3 V: WROOM v1.8 tr.27 Bảng6-3 có V
 | Lắp cơ khí | Cổng lắp | Stream phần mềm | Nguồn/clock |
 |---|---|---|---|
 | A-D | J_DIG, J_ANA rỗng | DIGITAL_ONLY | 3V3 mic; MCLK unused, CH2 tắt |
-| A-A | J_ANA, J_DIG rỗng | ANALOG_ONLY V3/GPIO9 | 3V3 + 5V_ANA; cả ba clock đúng tỷ lệ |
+| A-A | J_ANA, J_DIG rỗng | ANALOG_ONLY V3/GPIO21 | 3V3 + 5V_ANA; cả ba clock đúng tỷ lệ |
 | B | Cả hai, cùng 02 mic của bộ A | DIGITAL_ONLY / ANALOG_ONLY / DUAL_CAPTURE | **Cả hai nhánh vẫn có nguồn**; giữ master và clock chung khi đổi stream |
 | Legacy V2 | J2 **hoặc** J7 cũ | Preset V2/GPIO6 | Giữ cấm cắm đồng thời J2+J7 |
 

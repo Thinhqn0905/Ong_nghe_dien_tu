@@ -103,7 +103,7 @@
     }
   ],
   "limitations": [
-    "GPIO9/pad17 PROVISIONAL đến M-W3 codex-D",
+    "GPIO21/pad23 chốt D-V3M-10 (codex-D), chờ kỹ sư duyệt",
     "G0, rail, ringing/timing, alignment và fit PENDING_HARDWARE",
     "Không layout/routing/Gerber; A1 và firmware không sửa"
   ]

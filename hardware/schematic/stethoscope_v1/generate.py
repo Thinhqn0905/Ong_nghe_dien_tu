@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = str(uuid.uuid5(uuid.NAMESPACE_URL, "stethoscope_v1/root"))
 PROJECT = "stethoscope_v1"
-DIN_ANA_GPIO = 9  # PROVISIONAL: codex-D chốt tại M-W3.
+DIN_ANA_GPIO = 21  # Chốt D-V3M-10 (codex-D M-W2): GPIO21/GPIO2 có glitch thấp ~60 µs lúc cấp nguồn.
 FONT = '(effects (font (size 1.27 1.27)))'
 STANDARD_PINS: dict[str, list[tuple]] = {}
 
@@ -543,13 +543,16 @@ def mcu(s, v2=False, dual=False):
         r = s.symbol("Device:R", "R28", "0Ω", 91,146, angle=270,
                      mpn=SERIES_JUMPER_MPN,
                      note="V3: cách ly DIN analog tại main; damping nguồn phát vẫn ở A1.R28")
-        s.wire(p, (122,p[1]), (122,146), (110,146), r[1])
+        if p[0] > 140:  # chân cột phải (GPIO21): vòng ra phải rồi xuống dưới U1, tránh dây USB/GND
+            s.wire(p, (168,p[1]), (168,150), (122,150), (122,146), (110,146), r[1])
+        else:
+            s.wire(p, (122,p[1]), (122,146), (110,146), r[1])
         s.label("DIN_ANA_MCU", (111,146))
         s.port("DIN_ANA", r[2], (71,146), left=True)
         tp = probe(s, "TP10", "TP_DIN_ANA", 110,139)
         s.wire(tp, (110,146))
         s.junction((110,146))
-        s.note(f"DIN analog GPIO{DIN_ANA_GPIO} / pad {din_pad}: PROVISIONAL", 64,155)
+        s.note(f"DIN analog GPIO{DIN_ANA_GPIO} / pad {din_pad}: chốt D-V3M-10, chờ kỹ sư duyệt", 64,155)
 
     for pad, ref, y, bend, target, source in [
         (13,"R9",105,180,"USB_DM","USB_DM_MCU"),
@@ -990,7 +993,7 @@ def main():
             text = text.replace("INMP441 hoặc ICS-40730 + AFE/ADC", "01 INMP441 + 01 ICS-40730 / A1")
             text = text.replace("J2 fixture", "J2 XH6P").replace("V2 / ICD08:", "V3 / ICD08:")
             text = text.replace("6=DIN,", "6=DIN_ANA,")
-            text = text.replace("I²S GPIO4/5/6;", f"I²S GPIO4/5/6; DIN analog GPIO{DIN_ANA_GPIO} PROVISIONAL;")
+            text = text.replace("I²S GPIO4/5/6;", f"I²S GPIO4/5/6; DIN analog GPIO{DIN_ANA_GPIO};")
             text = text.replace("digital bỏ cos chân 7/8, tắt nguồn J6. Analog:", "A-D chỉ J2, tắt J6; B giữ hai rail. Analog:")
             if s.page == 1:
                 text = text.replace("Ống nghe điện tử V3 dual – Hệ thống và đấu nối giữa các khối", "V3 dual – Hệ thống và đấu nối")

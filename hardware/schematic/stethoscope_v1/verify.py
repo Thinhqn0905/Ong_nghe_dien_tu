@@ -66,7 +66,7 @@ def run(kicad: Path, main_repo: Path, repeat_of: Path | None, case: str) -> Path
         manifest["assumptions"].append("D-V2-16: CH2 5,00 V / 30 mA, F1 MF-NSMF020X-2")
         manifest["assumptions"].append("D-V2-20: R27 0 Ω trên MCLK")
     if dual:
-        manifest["assumptions"].append("D-V3M-06/07: GPIO9 PROVISIONAL, R28 0 Ω, J2 XH6P; hai DIN riêng")
+        manifest["assumptions"].append("D-V3M-06/07: GPIO21 (D-V3M-10), R28 0 Ω, J2 XH6P; hai DIN riêng")
         manifest["electrical_status"] = "CONDITIONAL_ELECTRICAL"
 
     def command(log: str, *args: object) -> str:

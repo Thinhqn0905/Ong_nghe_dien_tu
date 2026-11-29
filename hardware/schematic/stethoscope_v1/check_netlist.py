@@ -67,9 +67,9 @@ V2_NC = NC - {"U1:12"}
 DUAL_EXPECTED = V2_EXPECTED | {
     "I2S_SD": EXPECTED["I2S_SD"],
     "DIN_ANA": "J7:6 R28:2",
-    "DIN_ANA_MCU": "R28:1 U1:17 TP10:1",
+    "DIN_ANA_MCU": "R28:1 U1:23 TP10:1",
 }
-DUAL_NC = V2_NC - {"U1:17"}
+DUAL_NC = V2_NC - {"U1:23"}
 
 
 VALUES = {

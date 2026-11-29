@@ -410,8 +410,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at -15.24 -5.08 0)
-				(length 2.54)
+				(at -19.0500 -5.08 0)
+				(length 6.3500)
 				(name "IO9"
 					(effects
 						(font
@@ -518,8 +518,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at 19.0500 7.62 180)
-				(length 6.3500)
+				(at 15.24 7.62 180)
+				(length 2.54)
 				(name "IO21"
 					(effects
 						(font
@@ -1776,8 +1776,10 @@
 (wire (pts (xy 111.7600 151.1300) (xy 90.1700 151.1300)) (stroke (width 0) (type default)) (uuid "bf709b46-ca9a-5b22-a1af-26bbdcaae7de"))
 (hierarchical_label "MCLK" (shape output) (at 90.1700 151.1300 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0ed7853b-1e59-587c-866c-0040cdda4653"))
 (symbol (lib_id "Device:R") (at 115.5700 185.4200 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R28" (at 115.5700 179.0700 90) (effects (font (size 1.27 1.27)))) (property "Value" "0Ω" (at 115.5700 181.6100 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 115.5700 185.4200 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 115.5700 185.4200 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "0603WAF0000T5E" (at 115.5700 185.4200 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "V3: cách ly DIN analog tại main; damping nguồn phát vẫn ở A1.R28" (at 115.5700 185.4200 90) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "f01dddb6-f5c9-5edb-a3a1-ef9bad448d57") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/7bec816d-2ccc-52c7-a7e9-396a18617d02" (reference "R28") (unit 1)))))
-(wire (pts (xy 168.9100 134.6200) (xy 154.9400 134.6200)) (stroke (width 0) (type default)) (uuid "9bebddb8-36b8-5804-9611-e9bffc7d0cd6"))
-(wire (pts (xy 154.9400 134.6200) (xy 154.9400 185.4200)) (stroke (width 0) (type default)) (uuid "1269ac3f-9cec-5a39-bb3a-65349a37d751"))
+(wire (pts (xy 199.3900 121.9200) (xy 213.3600 121.9200)) (stroke (width 0) (type default)) (uuid "8eb3de78-3e9a-5297-9f2e-b08d38918e5a"))
+(wire (pts (xy 213.3600 121.9200) (xy 213.3600 190.5000)) (stroke (width 0) (type default)) (uuid "84e39adc-afa9-5963-9f98-b32403048d97"))
+(wire (pts (xy 213.3600 190.5000) (xy 154.9400 190.5000)) (stroke (width 0) (type default)) (uuid "713a1f9a-2a36-5c89-a3bd-0b5593122d26"))
+(wire (pts (xy 154.9400 190.5000) (xy 154.9400 185.4200)) (stroke (width 0) (type default)) (uuid "5fb0e955-a213-55a3-a34f-2215d3b76f57"))
 (wire (pts (xy 154.9400 185.4200) (xy 139.7000 185.4200)) (stroke (width 0) (type default)) (uuid "7a765dd7-4265-591e-a671-f1d135f45a1b"))
 (wire (pts (xy 139.7000 185.4200) (xy 119.3800 185.4200)) (stroke (width 0) (type default)) (uuid "e8ff66bb-9464-5c55-b99a-5e2ebd7d0b01"))
 (label "DIN_ANA_MCU" (at 140.9700 185.4200 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9fb94d36-911b-53fe-b2a2-cafbd26124fc"))
@@ -1786,7 +1788,7 @@
 (symbol (lib_id "Connector:TestPoint") (at 139.7000 176.5300 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "TP10" (at 139.7000 162.5600 0) (effects (font (size 1.27 1.27)))) (property "Value" "TP_DIN_ANA" (at 139.7000 166.3700 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 139.7000 176.5300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 139.7000 176.5300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 139.7000 176.5300 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL: chọn footprint và vị trí probe" (at 139.7000 176.5300 0) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "fba79957-93e0-51db-95fd-2e9d7c6072bb") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/7bec816d-2ccc-52c7-a7e9-396a18617d02" (reference "TP10") (unit 1)))))
 (wire (pts (xy 139.7000 176.5300) (xy 139.7000 185.4200)) (stroke (width 0) (type default)) (uuid "dba2a452-b137-5b3a-a419-8e3862f16f38"))
 (junction (at 139.7000 185.4200) (diameter 0) (color 0 0 0 0) (uuid "f5062f0f-82f7-5840-b849-e91813f6b48b"))
-(text "DIN analog GPIO9 / pad 17: PROVISIONAL" (at 81.2800 196.8500 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "9141d4b7-b125-5150-8f84-a00e9c4b1703"))
+(text "DIN analog GPIO21 / pad 23: chốt D-V3M-10, chờ kỹ sư duyệt" (at 81.2800 196.8500 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "9141d4b7-b125-5150-8f84-a00e9c4b1703"))
 (symbol (lib_id "Device:R") (at 279.4000 133.3500 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (property "Reference" "R9" (at 279.4000 127.0000 90) (effects (font (size 1.27 1.27)))) (property "Value" "0Ω" (at 279.4000 129.5400 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 279.4000 133.3500 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 279.4000 133.3500 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "" (at 279.4000 133.3500 90) (effects (font (size 1.27 1.27)) (hide yes))) (property "Note" "PROVISIONAL: 0/22/33 Ω" (at 279.4000 133.3500 90) (effects (font (size 1.27 1.27)) (hide yes))) (uuid "091af3fa-70b8-51d0-9cbc-c3c6f2935b89") (instances (project "stethoscope_v1" (path "/0401f475-e36f-5b97-886e-89eaf5673979/7bec816d-2ccc-52c7-a7e9-396a18617d02" (reference "R9") (unit 1)))))
 (wire (pts (xy 199.3900 116.8400) (xy 228.6000 116.8400)) (stroke (width 0) (type default)) (uuid "8c13dd0b-7c46-5565-bc34-c2c7cb217472"))
 (wire (pts (xy 228.6000 116.8400) (xy 228.6000 133.3500)) (stroke (width 0) (type default)) (uuid "362327fd-88af-5bc3-912e-e55f13a49978"))
@@ -1830,12 +1832,12 @@
 (no_connect (at 203.2000 114.3000) (uuid "36f9a4a3-8d43-5795-9db7-f2a4d5d30ff7"))
 (no_connect (at 165.1000 119.3800) (uuid "ffc97f16-d59a-5c36-bd66-c2699f1934ce"))
 (no_connect (at 203.2000 147.3200) (uuid "f167cc23-78a4-5b30-a04d-9d562dcd606a"))
+(no_connect (at 165.1000 134.6200) (uuid "7ba830dc-dc9e-5fdf-b1b6-31990b1ddf19"))
 (no_connect (at 165.1000 137.1600) (uuid "f5d72c2b-2b9d-5b36-abb3-159728a4e743"))
 (no_connect (at 165.1000 139.7000) (uuid "86edea52-083f-591c-8ff5-27b627006b2b"))
 (no_connect (at 165.1000 142.2400) (uuid "eebea331-528c-55f4-b6d9-ed28ac8ef2f7"))
 (no_connect (at 165.1000 144.7800) (uuid "8fec64f6-791d-5cef-b135-5303e2d4f7e3"))
 (no_connect (at 165.1000 147.3200) (uuid "790aee01-746e-589d-8f8c-1817c1f1cb55"))
-(no_connect (at 203.2000 121.9200) (uuid "ece5d7d5-24ce-546e-81fd-a785e5e73f8b"))
 (no_connect (at 203.2000 149.8600) (uuid "909807a3-9c68-5e3c-8a50-ae7e812b1954"))
 (no_connect (at 203.2000 152.4000) (uuid "0e16d994-6ae4-55af-a05a-0c30edc907a5"))
 (no_connect (at 203.2000 144.7800) (uuid "5350ba78-fb1a-5fda-a272-4489778e0448"))
@@ -1849,6 +1851,6 @@
 (no_connect (at 203.2000 142.2400) (uuid "2e2d27ad-2921-5d53-b70d-4d25f136d1a3"))
 (no_connect (at 165.1000 116.8400) (uuid "71b17576-ff61-5510-91bc-b089b9d26013"))
 (polyline (pts (xy 44.4500 209.5500) (xy 358.1400 209.5500) (xy 358.1400 236.2200) (xy 44.4500 236.2200) (xy 44.4500 209.5500)) (stroke (width 0.254) (type default)) (fill (type none)) (uuid "fa8df054-8f54-56ef-8989-b3c19eb335d6"))
-(text "ESP32-S3-WROOM-1-N8R8 | Datasheet v1.8 tr. 11–13, sơ đồ module và hướng dẫn layout\nI²S GPIO4/5/6; DIN analog GPIO9 PROVISIONAL; USB D−/D+ GPIO19/20; UART0 TX/RX GPIO43/44; UART1 TX GPIO17.\nBOOT GPIO0: giữ BOOT, nhấn rồi thả RESET, sau đó thả BOOT. J4 chỉ GND/TX/RX mức 3,3 V, không nối VCC của USB-TTL.\nPROVISIONAL: R nối tiếp, tụ bias hiệu dụng, keep-out anten và footprint. GPIO35–37 dành cho PSRAM." (at 49.5300 214.6300 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "6c753173-4edb-57f9-b663-b5f206e19669"))
+(text "ESP32-S3-WROOM-1-N8R8 | Datasheet v1.8 tr. 11–13, sơ đồ module và hướng dẫn layout\nI²S GPIO4/5/6; DIN analog GPIO21; USB D−/D+ GPIO19/20; UART0 TX/RX GPIO43/44; UART1 TX GPIO17.\nBOOT GPIO0: giữ BOOT, nhấn rồi thả RESET, sau đó thả BOOT. J4 chỉ GND/TX/RX mức 3,3 V, không nối VCC của USB-TTL.\nPROVISIONAL: R nối tiếp, tụ bias hiệu dụng, keep-out anten và footprint. GPIO35–37 dành cho PSRAM." (at 49.5300 214.6300 0) (effects (font (size 1.6 1.6)) (justify left top)) (uuid "6c753173-4edb-57f9-b663-b5f206e19669"))
   (embedded_fonts no)
 )

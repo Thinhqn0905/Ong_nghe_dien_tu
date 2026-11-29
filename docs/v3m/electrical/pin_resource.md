@@ -1,6 +1,6 @@
 # Tài nguyên chân main V3 — M-W1
 
-**Đề xuất cho codex-D/W3: DIN_DIG = GPIO6 / pad 6; DIN_ANA = GPIO9 / pad 17, PROVISIONAL, chờ kỹ sư duyệt.** BCLK GPIO4, WS GPIO5 và MCLK GPIO8 giữ nguyên. Trạng thái chung `CONDITIONAL_ELECTRICAL`; đây chưa phải pin map đã freeze.
+**Kết luận cuối (D-V3M-10, codex-D M-W2): DIN_ANA = GPIO21 / pad 23; DIN_DIG = GPIO6 / pad 6.** GPIO9 và GPIO2 bị loại vì có glitch mức thấp ~60 µs khi cấp nguồn (SoC v2.2 Bảng 2-1/2-2), xem [dual_gpio_clock](../fw/dual_gpio_clock.md). Phần phân tích ứng viên bên dưới (đề xuất ban đầu GPIO9) giữ làm căn cứ; chờ kỹ sư duyệt. BCLK GPIO4, WS GPIO5 và MCLK GPIO8 giữ nguyên. Trạng thái chung `CONDITIONAL_ELECTRICAL`; đây chưa phải pin map đã freeze.
 
 ## Căn cứ và phạm vi
 
