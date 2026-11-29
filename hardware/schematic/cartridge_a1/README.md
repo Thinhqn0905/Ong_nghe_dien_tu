@@ -13,6 +13,8 @@ Linh kiện trong từng cụm nối bằng dây: C1 sát U1, C2/R1 trên đư�
 
 J1.3 là BCLK logic 3,3 V, **5 V chỉ ở J1.8**. J1 nối 1:1 với J7/J_ANA. J1.6 đưa DOUT qua MAIN.R28 tới GPIO21/pad 23 và MAIN.TP10. Kiểm continuity và điện áp từng hốc theo [ICD hiện hành](../../handoff/08_pin_map_icd.md#j_ana--mainj7-nối-11-với-a1j1) trước khi cấp nguồn.
 
+Chú thích GPIO6 trong PDF A1 tr. 4 áp dụng khi thu trên fixture một nhánh. Đấu A1 với main theo J7/J_ANA trong ICD. [Wiring fixture](../../breadboard/wiring.md)
+
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
 py -3.10 hardware/schematic/cartridge_a1/generate.py

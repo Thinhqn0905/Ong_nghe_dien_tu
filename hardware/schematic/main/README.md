@@ -20,7 +20,7 @@ py -3.10 hardware/schematic/main/verify.py --case v3_dual
 py -3.10 hardware/schematic/main/verify.py --case v3_dual --repeat-of <duong-dan-run-truoc>
 ```
 
-Verifier tạo run mới với source, ERC, netlist, PDF và PNG 150 dpi. Kỳ vọng ERC 0/0, 33 net, 27 NC và sáu ca lỗi cố ý, gồm nối chung DIN, sai pad analog và mất TP10. `--repeat-of` so source, net và PNG. Case generator `v1` và `v2_main` dùng cho hồi quy generator. [Kết quả kiểm lưu trong repo](verification.json) · [Handoff kiểm schematic](../../../reports/handoff/v3_m2-sch-dual.md)
+Verifier tạo run mới với source, ERC, netlist, PDF và PNG 150 dpi. Kỳ vọng ERC 0/0, 33 net, 27 NC và sáu ca lỗi cố ý, gồm nối chung DIN, lỗi danh sách NC và mất TP10. `--repeat-of` so source, net và PNG. Case generator `v1` và `v2_main` dùng cho hồi quy generator. [Kết quả kiểm lưu trong repo](verification.json) · [Handoff kiểm schematic](../../../reports/handoff/v3_m2-sch-dual.md)
 
 ## Các mục cần duyệt trước PCB
 
