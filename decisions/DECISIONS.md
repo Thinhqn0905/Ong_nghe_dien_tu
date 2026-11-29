@@ -76,3 +76,9 @@ Các quyết định D01–D08 nằm trong mục 13 của đề bài. Mốc 16 k
 | D-V3M-01 | Supersede một phần D-V2-02/14 chỉ cho cấu hình B trên main revision mới: lắp đồng thời 01 INMP441 + 01 ICS-40730 trên hai cổng điện độc lập (hai DIN). Giữ: không nối chung SD/DOUT, không harness Y, không hot-swap. Legacy V2 giữ nguyên quy trình một cartridge | DESIGN_ASSUMPTION · CONDITIONAL_ELECTRICAL |
 | D-V3M-02 | BOM lắp máy đúng 01 INMP441 + 01 ICS-40730; A-D/A-A/B là cấu hình lắp thay thế, dự phòng ghi riêng | Owner |
 | D-V3M-03 | Artifact V3 ở `mechanical/v3/`, CAD V2 giữ đường dẫn làm legacy. Spec `docs/v3m/MASTER_PROMPT_MECH_V3.md` | DESIGN_ASSUMPTION |
+| D-V3M-04 | Owner 29/11: ưu tiên **B2** manifold T/Y hai đường âm ngắn, ít thể tích khí thừa; chuyển B1 chỉ khi kiểm âm học hoặc khả năng in tốt hơn rõ | Owner |
+| D-V3M-05 | Owner: tái dùng hai gá cảm biến cho cả A và B nếu khả thi; đúng 1 INMP441 + 1 ICS-40730 | Owner |
+| D-V3M-06 | Owner: sửa **duy nhất main schematic hiện tại** (`hardware/schematic/stethoscope_v1/`) cho dual, không tạo main PCB thứ hai | Owner |
+| D-V3M-07 | Owner: ưu tiên BCLK/WS chung, hai DIN riêng, giữ MCLK GPIO8 cho PCM1808; **codex-D tự kiểm GPIO và kiến trúc clock trước khi chốt** chân DIN2 | Owner |
+| D-V3M-08 | Owner: USB cho dual raw capture; giữ UART cho hồi quy single capture; không BLE/APP | Owner |
+| D-V3M-09 | Owner: chỉ hỏi owner khi phát sinh chi phí, đổi linh kiện chính hoặc đổi phạm vi đồ án; quyết định nhỏ worker tự giải bằng tài liệu/mô phỏng/kiểm chứng. Giữ G0 và PENDING_HARDWARE, không PRINT_READY khi chưa đo mẫu thật | Owner |
