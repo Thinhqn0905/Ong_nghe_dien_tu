@@ -196,7 +196,7 @@ def adc(s):
     s.junction((255,174)); s.junction((280,174))
     s.note("FMT/MD0/MD1 = 0/0/0 qua R9/R7/R8, mỗi chân 10 kΩ xuống DGND (SLES177B tr.20 §8.2.2.1).\n"
            "Slave, Philips I2S 24 bit / slot 32. MCLK GPIO8 =4,096 MHz; BCK GPIO4 =1,024 MHz; LRCK GPIO5 =16 kHz.\n"
-           "DOUT -> R28 (0 Ω) -> GPIO6, slot trái. 64 BCK/frame; SLES177B tr.14/16/17.\n"
+           "DOUT -> A1.R28 (0 Ω) -> J1.6 -> MAIN.J7.6 -> GPIO21 (D-V3M-10), slot trái. 64 BCK/frame; SLES177B tr.14/16/17.\n"
            "VREF chỉ decouple C13/C14; không tải làm VBIAS. VCC 5 V, VDD 3,3 V (tr.19 Fig26).\n"
            "AGND/DGND cùng GND, nối dưới IC; tụ sát chân theo tr.21 §10.1.2.\n"
            "VINR ghép AC xuống GND bằng C8: DESIGN_ASSUMPTION, cần test A-B01; không short DC.",34,190,size=1.35)

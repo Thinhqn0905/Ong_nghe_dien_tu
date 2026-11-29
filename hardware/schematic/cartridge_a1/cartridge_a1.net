@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>E:\PROJECTS\ong_nghe_wt\w4-cap-apply\hardware\schematic\analog_v2\analog_v2.kicad_sch</source>
-    <date>2026-11-29T05:04:22</date>
+    <source>E:\PROJECTS\ong_nghe_dien_tu\runs\20261129T033304Z_V2-W2C_schematic\source\cartridge_a1.kicad_sch</source>
+    <date>2026-11-29T10:33:11</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -10,7 +10,7 @@
         <company/>
         <rev>PROVISIONAL</rev>
         <date/>
-        <source>analog_v2.kicad_sch</source>
+        <source>cartridge_a1.kicad_sch</source>
         <comment number="1" value="Schematic tham chiếu | Chuẩn bị review phần cứng"/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -93,7 +93,7 @@
       <property name="MPN" value="B8B-XH-A(LF)(SN)"/>
       <property name="Note" value="PROVISIONAL fixture cartridge; câble XHP-8 1:1 vers J_CART main; ICD08"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>c633281f-7f2e-5a90-8733-4cd97d479f50</tstamps>
       <units>
@@ -125,7 +125,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -152,7 +152,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -179,7 +179,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -206,7 +206,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -233,7 +233,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -260,7 +260,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -287,7 +287,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -314,7 +314,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -341,7 +341,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -368,7 +368,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -395,7 +395,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -422,7 +422,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -449,7 +449,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
@@ -476,7 +476,7 @@
       <property name="MPN" value=""/>
       <property name="Note" value="PROVISIONAL, probe điện dung thấp"/>
       <property name="Sheetname" value="Root"/>
-      <property name="Sheetfile" value="analog_v2.kicad_sch"/>
+      <property name="Sheetfile" value="cartridge_a1.kicad_sch"/>
       <property name="ki_keywords" value="test point tp"/>
       <property name="ki_fp_filters" value="Pin* Test*"/>
       <sheetpath names="/" tstamps="/"/>
