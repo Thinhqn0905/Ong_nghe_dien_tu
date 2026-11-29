@@ -68,3 +68,11 @@ Các quyết định D01–D08 nằm trong mục 13 của đề bài. Mốc 16 k
 | D-V2-25 | Rủi ro cắm ngược J6 khi tụ 5V_ANA còn điện: mô hình nguồn lý tưởng cho Q2 dẫn ngược ~1,67 A (FAIL chặn ngược). Biện pháp bench: chỉ dùng nguồn lab CC 30 mA (FT-2R), dây J6 có khóa XH + nhãn/màu (D-V2-18), tắt nguồn và chờ xả rail trước khi rút/cắm lại J6; thiết kế cuối (ideal-diode/Schottky nối tiếp/khóa cơ khí) để kỹ sư quyết trong 14_OPEN_ISSUES | MODEL_SIM (PWR_SIM05V_04); OPEN cho kỹ sư |
 | D-V2-23 | Mã thay thế duyệt cho A1.C2/C7 khi TDK C2012X7R1E225K125AB hết hàng: Samsung CL21B225KAFNNNE (Ceff ≈ 1,515 µF; JLC VN 1.300 đ, LCSC tồn lớn) hoặc Yageo CC0805KKX7R8BB225 (Ceff ≈ 1,599 µF); cùng 0805 X7R 25 V. MPN chính giữ TDK; alternates ghi trong BOM | DERIVED (`docs/v2/afe/cap_selection.md`); CONDITIONAL (nguồn mua, land, Ceff thực PENDING) |
 | D-V2-26 | Cắm ngược J6 khi tụ còn điện (bổ sung D-V2-25): CC 30 mA không đủ vì tụ ra 100 µF của nguồn lab xả qua Q2 (~1,59 A mô hình); Schottky nối tiếp làm 5V_ANA còn 4,373 V (< 4,50 V, loại); Zener + bleeder không sửa được. Ứng viên thiết kế cuối: ideal-diode **TI LM66100** (CONDITIONAL, chờ kỹ sư + mua được). Đến khi đó giữ quy trình bench D-V2-25 | MODEL_SIM (PWR_SIM05V_05, 47 ca × 2); OPEN cho kỹ sư |
+
+## Mechanical V3 (adapter A/B, một main PCB)
+
+| ID | Quyết định | Mức |
+|---|---|---|
+| D-V3M-01 | Supersede một phần D-V2-02/14 chỉ cho cấu hình B trên main revision mới: lắp đồng thời 01 INMP441 + 01 ICS-40730 trên hai cổng điện độc lập (hai DIN). Giữ: không nối chung SD/DOUT, không harness Y, không hot-swap. Legacy V2 giữ nguyên quy trình một cartridge | DESIGN_ASSUMPTION · CONDITIONAL_ELECTRICAL |
+| D-V3M-02 | BOM lắp máy đúng 01 INMP441 + 01 ICS-40730; A-D/A-A/B là cấu hình lắp thay thế, dự phòng ghi riêng | Owner |
+| D-V3M-03 | Artifact V3 ở `mechanical/v3/`, CAD V2 giữ đường dẫn làm legacy. Spec `docs/v3m/MASTER_PROMPT_MECH_V3.md` | DESIGN_ASSUMPTION |

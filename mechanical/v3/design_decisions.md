@@ -1,0 +1,9 @@
+# Quyết định Mechanical V3
+
+Bản chính ghi ở `decisions/DECISIONS.md`. Worker đề xuất trong handoff, coordinator cấp số.
+
+| ID | Quyết định | Mức |
+|---|---|---|
+| D-V3M-01 | Supersede một phần D-V2-02/14 **chỉ cho cấu hình B trên main revision mới**: được lắp đồng thời 01 INMP441 + 01 ICS-40730 trên hai cổng điện độc lập (hai DIN riêng). Vẫn giữ: không nối chung SD/DOUT, không harness Y, không hot-swap. Legacy V2 (một cartridge, J7 dùng chung, cấm J2 + J7 đồng thời) giữ nguyên quy trình cho main V2 hiện tại | DESIGN_ASSUMPTION · CONDITIONAL_ELECTRICAL |
+| D-V3M-02 | BOM lắp máy đúng **01 INMP441 + 01 ICS-40730**. A-D, A-A, B là cấu hình lắp thay thế của cùng bộ linh kiện; dự phòng ghi riêng | Owner (prompt §1) |
+| D-V3M-03 | Artifact V3 nằm ở `mechanical/v3/`; CAD/hình V2 giữ nguyên đường dẫn làm legacy | DESIGN_ASSUMPTION |
