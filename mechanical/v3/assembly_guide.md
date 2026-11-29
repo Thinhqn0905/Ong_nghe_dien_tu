@@ -13,7 +13,7 @@ Mỗi bộ có 01 INMP441 + 01 ICS-40730. A-D và A-A thay phiên dùng từng m
 ## Trình tự lắp
 
 1. Giữ màng, shaft và cơ chế xoay FT-801. Giữ PVC Y-05 trên shaft. Tại G0, đo hai chiều ngập và đoạn tự do trước khi quyết định chiều dài cắt ống. Lắp barb đúng chiều, giữ lỗ sạch, đỡ riêng thân và dây.
-2. Chọn vòng kín mặt ghép. Dùng vòng tròn cho A và obround cho B1/B2. Lau mặt ghép, soi rãnh, bỏ ba via, đặt gom gioăng vào rãnh rồi ráp top đúng góc thiếu lỗ M3. Siết đều ba điểm tới mặt cữ cứng, giữ ê-cu dưới đế. Hành trình/vít thực, mép vặn và tool access chờ coupon.
+2. Chọn vòng kín mặt ghép. Dùng vòng tròn cho A và obround cho B1/B2. Lau mặt ghép, soi rãnh, bỏ ba via, đặt gioăng vào rãnh rồi ráp top đúng góc thiếu lỗ M3. Siết đều ba điểm tới mặt cữ cứng, giữ ê-cu dưới đế. Hành trình vít, mép vặn và chỗ đưa dụng cụ chờ coupon.
 3. Đặt vòng silicone đúng hốc từng port và hướng bottom-port xuống lỗ. Căn từ tâm lỗ carrier, kiểm vòng tỳ 360° không có via, thiếc hay linh kiện. Cữ kê chạm mặt dưới PCB, hai tai giữ mép trên. Bắt vít M2.5 vào pilot mù đến khi kẹp tỳ cữ, kiểm PCB phẳng. Kiểm căn dịch ≤ 0,20 mm tại từng mối. Dùng jig căn hoặc dấu quang học sau khi biết footprint thật, vì CAD chưa có chốt định tâm riêng cho carrier.
 4. Luồn dây theo +Y cho D và −Y cho A, dùng hai tai riêng trong B. Chừa độ chùng ở PCB và không siết dây đến biến dạng. Đầu cắm XH nằm ngoài top. Giữ bao thao tác ít nhất đến cao độ 9,8 + 12 mm tính từ mặt main ở vùng giả định, thêm khoảng uốn và thao tác tay theo mẫu thực. Dây, phích, A1 và hộp main thật chờ G0.
 5. Khi tháo, tắt nguồn và chờ xả, mở dây rút nếu cản chuyển động, giữ trực tiếp housing và rút thẳng theo trục header. Nới hai kẹp, nhấc carrier theo +Z. Khi thay top, tháo ba vít M3 và làm sạch rãnh trước khi lắp lại.

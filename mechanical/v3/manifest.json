@@ -1,0 +1,359 @@
+{
+  "MG2": "CAD_PREVIEW_READY",
+  "MG4": "PENDING_HARDWARE",
+  "MG5": "PENDING_COUPON",
+  "branch": "m3w/m2-cad",
+  "commands": [
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\FreeCAD 1.1\\bin\\python.exe",
+      "mechanical/v3/adapter_v3_build.py",
+      "--run",
+      "E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T022008Z_M2_CAD_nominal"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "mechanical/v3/adapter_v3_build.py",
+      "--render",
+      "E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T022008Z_M2_CAD_nominal"
+    ]
+  ],
+  "comparison": {
+    "FCStd_byte_match": false,
+    "STEP_STL_byte_matches": {
+      "coupons\\coupon_B2_channel_PROVISIONAL_PREVIEW.step": true,
+      "coupons\\coupon_B2_channel_PROVISIONAL_PREVIEW.stl": true,
+      "coupons\\coupon_barb_v2_PROVISIONAL_PREVIEW.step": true,
+      "coupons\\coupon_barb_v2_PROVISIONAL_PREVIEW.stl": true,
+      "coupons\\coupon_barb_v3_PROVISIONAL_PREVIEW.step": true,
+      "coupons\\coupon_barb_v3_PROVISIONAL_PREVIEW.stl": true,
+      "coupons\\coupon_seat_clamp_PROVISIONAL_PREVIEW.step": false,
+      "coupons\\coupon_seat_clamp_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\B1_PROVISIONAL_PREVIEW.step": false,
+      "exports\\preview\\B1_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\B2_PROVISIONAL_PREVIEW.step": true,
+      "exports\\preview\\B2_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\analog_mount_PROVISIONAL_PREVIEW.step": false,
+      "exports\\preview\\analog_mount_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\blank_insert_PROVISIONAL_PREVIEW.step": false,
+      "exports\\preview\\blank_insert_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\common_inlet_PROVISIONAL_PREVIEW.step": true,
+      "exports\\preview\\common_inlet_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\digital_mount_PROVISIONAL_PREVIEW.step": false,
+      "exports\\preview\\digital_mount_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\dual_manifold_B1_PROVISIONAL_PREVIEW.step": false,
+      "exports\\preview\\dual_manifold_B1_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\dual_manifold_B2_PROVISIONAL_PREVIEW.step": false,
+      "exports\\preview\\dual_manifold_B2_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\face_seal_template_PROVISIONAL_PREVIEW.step": false,
+      "exports\\preview\\face_seal_template_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\seal_template_PROVISIONAL_PREVIEW.step": false,
+      "exports\\preview\\seal_template_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\single_A_PROVISIONAL_PREVIEW.step": true,
+      "exports\\preview\\single_A_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\single_D_PROVISIONAL_PREVIEW.step": false,
+      "exports\\preview\\single_D_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\single_face_seal_template_PROVISIONAL_PREVIEW.step": false,
+      "exports\\preview\\single_face_seal_template_PROVISIONAL_PREVIEW.stl": true,
+      "exports\\preview\\single_top_PROVISIONAL_PREVIEW.step": false,
+      "exports\\preview\\single_top_PROVISIONAL_PREVIEW.stl": true
+    },
+    "render_and_results": {
+      "air_domain.png": {
+        "match": true,
+        "nominal_sha256": "de346d45a84e702a106dc41584fd058a0c8608ecaf996d3b5a7f441f8da8a248",
+        "repeat_sha256": "de346d45a84e702a106dc41584fd058a0c8608ecaf996d3b5a7f441f8da8a248"
+      },
+      "modular_preview.png": {
+        "match": true,
+        "nominal_sha256": "03ed020ad50c011cd624645212d8214f45ba76190d153da83c0aed5e6b170437",
+        "repeat_sha256": "03ed020ad50c011cd624645212d8214f45ba76190d153da83c0aed5e6b170437"
+      },
+      "orthographic.png": {
+        "match": true,
+        "nominal_sha256": "3d6e340b4d41364ee5376ac7e5e00e8f8d4bb7e2c2d898319c323eddd9dcf4f2",
+        "repeat_sha256": "3d6e340b4d41364ee5376ac7e5e00e8f8d4bb7e2c2d898319c323eddd9dcf4f2"
+      },
+      "parts_coupons.png": {
+        "match": true,
+        "nominal_sha256": "bc4d15213b3b8f2511e3b1b24b914296d790da3345eda450581bea06a52ec455",
+        "repeat_sha256": "bc4d15213b3b8f2511e3b1b24b914296d790da3345eda450581bea06a52ec455"
+      },
+      "plenum_section.png": {
+        "match": true,
+        "nominal_sha256": "c7c43d0d37edcf05804ed79dd36e55adfde80968e330a0e0d9ab5fcda9f44885",
+        "repeat_sha256": "c7c43d0d37edcf05804ed79dd36e55adfde80968e330a0e0d9ab5fcda9f44885"
+      },
+      "render_data.json": {
+        "match": true,
+        "nominal_sha256": "1a09302ac8a14e9a256cf41b793deac0627d9329aaa05a5da45ab9e42c4e016c",
+        "repeat_sha256": "1a09302ac8a14e9a256cf41b793deac0627d9329aaa05a5da45ab9e42c4e016c"
+      },
+      "results.json": {
+        "match": true,
+        "nominal_sha256": "a3ccc121abc63ca3a3c7c6a41a59f884be41dfb6d491edab0c06431161568e7e",
+        "repeat_sha256": "a3ccc121abc63ca3a3c7c6a41a59f884be41dfb6d491edab0c06431161568e7e"
+      },
+      "verification_matrix.csv": {
+        "match": true,
+        "nominal_sha256": "74753fd08321c0a1e8c8d2d980e4598b052d4536663f316f2b3be9dabca08a6e",
+        "repeat_sha256": "74753fd08321c0a1e8c8d2d980e4598b052d4536663f316f2b3be9dabca08a6e"
+      }
+    }
+  },
+  "crosscheck_sha256": "dfa8b0fa9463352c56a7804ebdbda4800170257f4eb1040735b7e1155470cdb1",
+  "evidence": "TOOL_CHECK",
+  "files_relative_to_mechanical_v3": {
+    "adapter_v3.FCStd": {
+      "bytes": 152071,
+      "sha256": "497177038bd601cf841b4f25e6e3ac42974b7f821246e92fc238106ce1a282ce"
+    },
+    "coupons/coupon_B2_channel_PROVISIONAL_PREVIEW.step": {
+      "bytes": 33105,
+      "sha256": "8403f2784b437fec2345d19ad4414992491b7e2d297790bda23ff051bb9a0f25"
+    },
+    "coupons/coupon_B2_channel_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 64284,
+      "sha256": "2859d9e47486d1dd34cf90a7d301f0b0361d4c221356ab294c0bb2aa285becf5"
+    },
+    "coupons/coupon_barb_v2_PROVISIONAL_PREVIEW.step": {
+      "bytes": 11084,
+      "sha256": "64fc4087c33806ff07ee4496da9532f6be359ad760acfcc5b2529711a1070a60"
+    },
+    "coupons/coupon_barb_v2_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 83184,
+      "sha256": "8e44257b9f4266fb3c7fb5d6e81918d96dbe653561f6312af9cb526f31404764"
+    },
+    "coupons/coupon_barb_v3_PROVISIONAL_PREVIEW.step": {
+      "bytes": 11096,
+      "sha256": "1bc398fb49b3fb995f8ac403eb4a56a70df2245d861dac4bd7ab4d51947cfa20"
+    },
+    "coupons/coupon_barb_v3_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 83184,
+      "sha256": "53d83fb2cb89fd9ae8daa4b0ab1a5e40c315be54cd18d012dec7812b5387aedf"
+    },
+    "coupons/coupon_seat_clamp_PROVISIONAL_PREVIEW.step": {
+      "bytes": 23785,
+      "sha256": "1c90e61f2cc2f1532828624968b6f9f581fea174d3515163fd6e0c84e29082dd"
+    },
+    "coupons/coupon_seat_clamp_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 55284,
+      "sha256": "1e2f87d9d13bc8c6596c6b791704702cda4ef68fd87836dd6e3a70b372f7cd9e"
+    },
+    "drawings/air_domain.png": {
+      "bytes": 74668,
+      "sha256": "de346d45a84e702a106dc41584fd058a0c8608ecaf996d3b5a7f441f8da8a248"
+    },
+    "drawings/modular_preview.png": {
+      "bytes": 98681,
+      "sha256": "03ed020ad50c011cd624645212d8214f45ba76190d153da83c0aed5e6b170437"
+    },
+    "drawings/orthographic.png": {
+      "bytes": 92309,
+      "sha256": "3d6e340b4d41364ee5376ac7e5e00e8f8d4bb7e2c2d898319c323eddd9dcf4f2"
+    },
+    "drawings/parts_coupons.png": {
+      "bytes": 78440,
+      "sha256": "bc4d15213b3b8f2511e3b1b24b914296d790da3345eda450581bea06a52ec455"
+    },
+    "drawings/plenum_section.png": {
+      "bytes": 79348,
+      "sha256": "c7c43d0d37edcf05804ed79dd36e55adfde80968e330a0e0d9ab5fcda9f44885"
+    },
+    "exports/preview/B1_PROVISIONAL_PREVIEW.step": {
+      "bytes": 23174,
+      "sha256": "89883dc40527dc6408c957962cddfc1cc44176971580c0313b9b1f1786fc09db"
+    },
+    "exports/preview/B1_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 126484,
+      "sha256": "9a66593399f4c2aae59550ffc87ab3ca2aa0886fabf797d4344b208996d0d593"
+    },
+    "exports/preview/B2_PROVISIONAL_PREVIEW.step": {
+      "bytes": 27218,
+      "sha256": "b0b5b6414325f549977976bd6bc7fb221ba03d63d9a8d648012d20692d56b403"
+    },
+    "exports/preview/B2_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 119084,
+      "sha256": "2741a695ccc4320017c7bc753b1c146811eb0403b3677255a0f51d7f6c624e36"
+    },
+    "exports/preview/analog_mount_PROVISIONAL_PREVIEW.step": {
+      "bytes": 25175,
+      "sha256": "dbe3867ed786faf2667847f1ca72912b9da59306b227298792c201ca984e363a"
+    },
+    "exports/preview/analog_mount_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 28484,
+      "sha256": "d5daa446baabaf9ef182161d9a5326094c67fab81f2e1c06c229a9fd103093e7"
+    },
+    "exports/preview/blank_insert_PROVISIONAL_PREVIEW.step": {
+      "bytes": 24968,
+      "sha256": "9ce1ec6fe4df45c5d665f6860f4e2766edca429c4d1c7483a6e0a2ae4c450cc0"
+    },
+    "exports/preview/blank_insert_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 39084,
+      "sha256": "5d76919eb80b0bfd9f3b1070891b3aaba98bbe08791c2802c3604335fbcef190"
+    },
+    "exports/preview/common_inlet_PROVISIONAL_PREVIEW.step": {
+      "bytes": 15547,
+      "sha256": "203daad85569f18d2d79b375c08acc8d8e60b653cc2ccfac3c362b8b1fb561e2"
+    },
+    "exports/preview/common_inlet_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 121584,
+      "sha256": "5f142b5e37911bcf235b0c57240e59aa8509d15e0f02353cbfe87ef5a214a640"
+    },
+    "exports/preview/digital_mount_PROVISIONAL_PREVIEW.step": {
+      "bytes": 25175,
+      "sha256": "190fd6b05ae1765ada93c77a4c4148dfea9058bd2791e822696c4dc7b2c8c3da"
+    },
+    "exports/preview/digital_mount_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 28484,
+      "sha256": "d5daa446baabaf9ef182161d9a5326094c67fab81f2e1c06c229a9fd103093e7"
+    },
+    "exports/preview/dual_manifold_B1_PROVISIONAL_PREVIEW.step": {
+      "bytes": 81872,
+      "sha256": "854103a6ac68a030e5c943ab53efe8e9bfdd2be9ba353d27c8064393a74cac62"
+    },
+    "exports/preview/dual_manifold_B1_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 246884,
+      "sha256": "a00c75cc80ac51c3367215074f639eff795710659053878700a7486bf58e3f1d"
+    },
+    "exports/preview/dual_manifold_B2_PROVISIONAL_PREVIEW.step": {
+      "bytes": 86144,
+      "sha256": "fda9df23afed764e4f582a7b73774d095e9e5b9312891fca6f43ea767bcd4d45"
+    },
+    "exports/preview/dual_manifold_B2_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 239484,
+      "sha256": "f7cc7f0417ab077bed0a3d841172f46a04cfb2b8cac253e416663781cf115f25"
+    },
+    "exports/preview/face_seal_template_PROVISIONAL_PREVIEW.step": {
+      "bytes": 14080,
+      "sha256": "856aa98081747f5eb2cf54d593651821c68736e8ded1071d91a666b1d20d6c09"
+    },
+    "exports/preview/face_seal_template_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 32684,
+      "sha256": "4b0884706eb2e00fbd1ca1d83855fdc7c6af8bffd638f9b610d803a51117db8b"
+    },
+    "exports/preview/seal_template_PROVISIONAL_PREVIEW.step": {
+      "bytes": 4879,
+      "sha256": "40ccfc215e0dc249fc887374dc17a6a5a0ae63a6d5313090d60c73650399d93e"
+    },
+    "exports/preview/seal_template_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 27284,
+      "sha256": "5a2bfede1a68057a4654a12c3d2d62f25e6acb9760a4a497db4278d9ededf183"
+    },
+    "exports/preview/single_A_PROVISIONAL_PREVIEW.step": {
+      "bytes": 10111,
+      "sha256": "d92880a0286f84ce9b384e26e45dfb4519865106cde867b7746911e7ed00d669"
+    },
+    "exports/preview/single_A_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 62884,
+      "sha256": "a1c83a71462e1a3bb4ae0924db6db94787033e945d7eec7d2fa798da05f0d22c"
+    },
+    "exports/preview/single_D_PROVISIONAL_PREVIEW.step": {
+      "bytes": 10103,
+      "sha256": "d4c1c3ba2d75074a56861b62552eec696c8a275a8f5942b18028005c4232fb3b"
+    },
+    "exports/preview/single_D_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 62884,
+      "sha256": "643ae6eb7762bda949db5bce3744e6f95eab38a6cbf43256a1ee16f0141268b5"
+    },
+    "exports/preview/single_face_seal_template_PROVISIONAL_PREVIEW.step": {
+      "bytes": 4900,
+      "sha256": "228cfaca86d19f8860fa6f93c5c4b40cff85ffb1f7c9515af2080c75c3e24ec6"
+    },
+    "exports/preview/single_face_seal_template_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 31484,
+      "sha256": "8171f039a75291ffc3f7fb1463ee2b3b4df68a31ff9e36a86f822172b2cad29a"
+    },
+    "exports/preview/single_top_PROVISIONAL_PREVIEW.step": {
+      "bytes": 47476,
+      "sha256": "c53c10c88e9ba1874f762304ff31f680c72c85cdea065c7b8daf3d2fc5618e46"
+    },
+    "exports/preview/single_top_PROVISIONAL_PREVIEW.stl": {
+      "bytes": 177884,
+      "sha256": "0e3ac0be5394f5c06a99a76738e78ae8e86024363b65eac7aecd059b0d9ae94b"
+    },
+    "results.json": {
+      "bytes": 161092,
+      "sha256": "a3ccc121abc63ca3a3c7c6a41a59f884be41dfb6d491edab0c06431161568e7e"
+    },
+    "verification_matrix.csv": {
+      "bytes": 44910,
+      "sha256": "e9e19e2fa149abe5084f7f5ad97e8e93d1946a867edd60f00662a0d66c1bf5cb"
+    }
+  },
+  "input_files": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m2-cad\\mechanical\\v3\\adapter_v3_build.py",
+      "sha256": "bee158a6273bb237f773b9bfb9c490f44999b3e6bcc75e215e0496d34d49d521"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m2-cad\\mechanical\\v3\\parameters.csv",
+      "sha256": "d96ba4c20a3af1c39c1b13379f30187b1a494d5f9cf3c31851bfab31e0a37067"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m2-cad\\mechanical\\adapter_v2_build.py",
+      "sha256": "0c63f384ee91b579c50c9ad2fa45e8b36291322a05b032b93689eeb591d2410a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m2-cad\\mechanical\\v3\\preview_checks.py",
+      "sha256": "eed1c1ad7825654eb9cad8c7e67beaf791ce957dd0a7372904a195947bb98827"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m2-cad\\mechanical\\v3\\preview_drawings.py",
+      "sha256": "2aec06e9e300e4cdbffa2102f7dd58823021610f84e11c888b5fbb830175c6fb"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m2-cad\\docs\\v3m\\MASTER_PROMPT_MECH_V3.md",
+      "sha256": "d0b3ee6710f69a08bfba7d4f572322a29e3b195dfc6b7c403cb130629886219e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m2-cad\\mechanical\\v3\\design_decisions.md",
+      "sha256": "1b32470f57d15efc28b6169ea9025b87a6f66f303961473ae36ee51c644d39d3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m2-cad\\decisions\\DECISIONS.md",
+      "sha256": "b76ecf82380b4f0897eac3adc5bf90ab01267f64b3fb72e906b6890dc2ac5ca4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m2-cad\\docs\\v3m\\electrical\\dual_icd.md",
+      "sha256": "b67041f67fb72ab228c445a277253dc916680291b0169c2e6a057a640855503d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\FT-801_Matsuyoshi_att_00115788.pdf",
+      "sha256": "eda449ac27c9562fb37bcb915497241fe5795bc273d8201bfefc9d687dc3f194"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\INMP441.pdf",
+      "sha256": "ddcc8ac55f9ff15e93760b5d01814bccbef0cebbb3857e0fb3954b2b4973d150"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ICS-40730_DS-000139_Rev1.1.pdf",
+      "sha256": "184cb0761955eb8d676e963d21ebd7a20c1078461f04607d67f4c6924145b901"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\JST_XH_eXH.pdf",
+      "sha256": "9426b136902f11900825077535e5c65032b7fbc31ffb59c5e9e1f463bb20fb90"
+    }
+  ],
+  "outline_integration": "BLOCKED",
+  "pdf_review": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T021130Z_M2_CAD_source_review\\manifest.json",
+  "runs": {
+    "crosscheck": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T022114Z_M2_CAD_crosscheck",
+    "nominal": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T022008Z_M2_CAD_nominal",
+    "repeat": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T022008Z_M2_CAD_repeat"
+  },
+  "source_commit": "b5b77d9463a8a2cfbbe9052cf8b8c9d8429133b1",
+  "task": "M-W2 / M2_CAD / m2-cad",
+  "versions": {
+    "freecad_version": [
+      "1",
+      "1",
+      "4",
+      "20260928 (Git shallow)",
+      "Unknown",
+      "2026/09/28 13:46:34",
+      "(HEAD detached at 4fd3bf320)",
+      "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+    ],
+    "python_version": "3.11.14 | packaged by conda-forge | (main, Oct 13 2025, 14:00:26) [MSC v.1944 64 bit (AMD64)]"
+  }
+}
