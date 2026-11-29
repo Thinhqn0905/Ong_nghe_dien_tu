@@ -1,4 +1,4 @@
-# Sourcing vật tư cơ khí VN · M-W1
+# Sourcing vật tư cơ khí VN · M-W1 / M-W3 sớm
 
 **Tra 29/11/2026, VND.** Ưu tiên Hshop → Thế Giới IC/IC Đây Rồi → Shopee Việt Nam cho phụ kiện. Dùng shop y tế cho FT-801, nhà cung cấp gioăng và xưởng FDM trong nước cho vật tư chuyên dụng. Giá và tồn bên dưới là thông tin công khai của trang, kho thực và ngày nhận cần người bán xác nhận. Giá vận chuyển phụ thuộc địa chỉ. Bản nháp số lượng ở [BOM](mechanical_bom.csv).
 
@@ -20,6 +20,14 @@
 Ảnh owner ghi tùy chọn ICS-40730, **81.210 đ sau voucher**, “Còn hàng” và 03–06/12 trong [phương án E](../../docs/v2/sourcing/procurement_decision.md). Các số thuộc lần hiển thị của owner. Khi xác nhận thủ công, chọn đúng biến thể và lưu ảnh giá/tồn/ETA/kho xuất sau khi chọn. Cần ảnh lô thực, mặt trên và đáy, tem reel/nguồn hàng nếu có, MPN đầy đủ, điều kiện đổi trả và ngày giao. Hình 11 DS-000139 ghi marking `730`, date/lot và pin 1. Marking ảnh chỉ hỗ trợ sàng lọc. Kỹ sư kiểm package/port, carrier sau hàn và bài test điện V2 khi có mẫu. ICS-40730 thuộc PCN EOL. [Nguồn S04/S10](references_v3.md#nguồn-kỹ-thuật-3)
 
 Nguồn JLC/TME/LCSC thuộc ngoại lệ chờ owner duyệt theo quy tắc sourcing. Lead quốc tế hoặc nhãn tồn trên trang cần xác nhận kho xuất, tồn, lô và thời hạn giao. Bản nháp giữ một ICS-40730 lắp máy và 0 dự phòng cho tới khi owner duyệt số dư.
+
+## Dịch vụ địa phương · tra 29/11/2026
+
+| Mục | Phương án tra được | Điều kiện còn mở |
+|---|---|---|
+| P02 · Silicone | Tâm Thiên Phú tại TP.HCM công bố tấm 1,0/1,5 mm và cắt lẻ. Khonhua.net công bố tấm đặc 1,0 mm cắt theo kích thước. Có thêm lead Shopee và nhà cung cấp O-ring theo bản vẽ. Ưu tiên tấm đặc cắt vòng phẳng theo seed, có thể đột thử bằng punch đồng tâm. | Giá cắt lẻ, tồn dày gần 1,25 mm, Shore A, độ đồng tâm và hồi phục sau ép **MANUAL_CHECK** · PENDING_COUPON. [Nguồn và đối chiếu phương án](local_services.md#gioăng-silicone) |
+| P05 · In FDM | Sáu ứng viên PLA/PETG ở TP.HCM và Hà Nội. Ưu tiên đọc Good Gearz và CT3D để hỏi coupon sau G0. URL Nhựa Studio của M-W1 chuyển sang gian Shopee trong lần mở lại, giá 1.200 đ/g và tối thiểu 50.000 đ chỉ giữ làm mốc M-W1. | Giá/lịch theo file, nozzle Ø0,4, layer 0,12–0,16 mm, khả năng in lỗ và thành thực tế **MANUAL_CHECK** · PENDING_COUPON. [Bảng người nhận RFQ](print_shop_rfq.md#người-nhận-dự-kiến--m-w3-sớm) |
+| P08 · Hàn LGA | EPARTS và Linh Kiện 1993 tại TP.HCM, Meka và DeviceLab tại Hà Nội có dịch vụ SMT mẫu công khai. Nếu lô một carrier không được nhận, chuyển kỹ sư hàn với stencil và quy trình nhiệt có kiểm soát. | MPN/lô, carrier, khả năng hàn một ICS-40730 bottom-port, phí stencil/rework và ETA **MANUAL_CHECK** · PENDING_PROCUREMENT · PENDING_HARDWARE. [Nhà cung cấp và tiêu chí nhận mẫu](local_services.md#hàn-ics-40730-lga-bottom-port) |
 
 ## Ước tính so với ngân sách đồ án
 
