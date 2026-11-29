@@ -20,7 +20,7 @@
 
 ## Ứng viên DIN thứ hai
 
-Tất cả chân dưới đây là I/O/T trong Bảng 3-1 và đang NC trên main baseline. Chức năng phụ không có nghĩa đang được dùng; phải kiểm lại khi kỹ sư thay main/variant hoặc bật peripheral mới.
+Tất cả chân dưới đây là I/O/T trong Bảng 3-1 và NC trên main **baseline V2**. M-W2 đã dùng GPIO9/pad17 cho DIN_ANA/R28/TP10 trên source main V3, không còn NC; các ứng viên khác vẫn NC. GPIO9 còn PROVISIONAL đến M-W3. Chức năng phụ không có nghĩa đang được dùng; kiểm lại khi đổi main/variant/peripheral.
 
 | Nhóm ưu tiên | GPIO / pad module | Lý do và điều kiện |
 |---|---|---|
@@ -31,7 +31,7 @@ Tất cả chân dưới đây là I/O/T trong Bảng 3-1 và đang NC trên mai
 | 5 — debug | 39/32; 40/33; 41/34; 42/35 | Có MTCK/MTDO/MTDI/MTMS; giữ JTAG thuận tiện cho kỹ sư |
 | 6 — phụ thuộc variant | 47/24; 48/25 | N8R8 có thể xét; không chọn mặc định vì chú thích c quy định 1,8 V trên variant S3R16 V |
 
-Không có GPIO22–34 trên header module WROOM này; không suy từ pin map devkit. Việc pad 17 đang NC được kiểm từ netlist thực, không từ bảng kỳ vọng trong checker V1.
+Không có GPIO22–34 trên header module WROOM này; không suy từ pin map devkit. Baseline V2 pad17 NC; netlist V3 phải có U1.17/MAIN.R28.1/TP10 trên DIN_ANA_MCU. Checker dùng pad17 độc lập với generator; sai chân bị từ chối.
 
 ## Delta và hợp đồng với firmware
 

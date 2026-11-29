@@ -1,4 +1,4 @@
-"""Tạo main V2 hoặc baseline V1; không tạo PCB."""
+"""Tạo main V3 dual hoặc baseline V1/V2; không tạo PCB."""
 from __future__ import annotations
 
 import argparse
@@ -11,6 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = str(uuid.uuid5(uuid.NAMESPACE_URL, "stethoscope_v1/root"))
 PROJECT = "stethoscope_v1"
+DIN_ANA_GPIO = 9  # PROVISIONAL: codex-D chốt tại M-W3.
 FONT = '(effects (font (size 1.27 1.27)))'
 STANDARD_PINS: dict[str, list[tuple]] = {}
 
@@ -480,9 +481,13 @@ def extend_nc_pins(lib, used):
     return local
 
 
-def mcu(s, v2=False):
+def mcu(s, v2=False, dual=False):
     used = {1,2,3,4,5,6,10,13,14,27,36,37,39,40,41}
     lib = "RF_Module:ESP32-S3-WROOM-1"
+    if dual:
+        din_pad, = [p[1] for p in PINS[lib] if p[0] == f"IO{DIN_ANA_GPIO}"]
+        assert din_pad not in used | {12, 7, 15, 16, 26, 28, 29, 30}
+        used.add(din_pad)
     if v2:
         used.add(12)
         lib = extend_nc_pins(lib, used)
@@ -533,6 +538,18 @@ def mcu(s, v2=False):
         s.wire(p, (124,p[1]), (124,119), r[1])
         s.label("MCLK_MCU", (106,119))
         s.port("MCLK", r[2], (71,119), left=True)
+    if dual:
+        p = u[din_pad]
+        r = s.symbol("Device:R", "R28", "0Ω", 91,146, angle=270,
+                     mpn=SERIES_JUMPER_MPN,
+                     note="V3: cách ly DIN analog tại main; damping nguồn phát vẫn ở A1.R28")
+        s.wire(p, (122,p[1]), (122,146), (110,146), r[1])
+        s.label("DIN_ANA_MCU", (111,146))
+        s.port("DIN_ANA", r[2], (71,146), left=True)
+        tp = probe(s, "TP10", "TP_DIN_ANA", 110,139)
+        s.wire(tp, (110,146))
+        s.junction((110,146))
+        s.note(f"DIN analog GPIO{DIN_ANA_GPIO} / pad {din_pad}: PROVISIONAL", 64,155)
 
     for pad, ref, y, bend, target, source in [
         (13,"R9",105,180,"USB_DM","USB_DM_MCU"),
@@ -574,9 +591,11 @@ def mcu(s, v2=False):
             "PROVISIONAL: R nối tiếp, tụ bias hiệu dụng, keep-out anten và footprint. GPIO35–37 dành cho PSRAM.")
 
 
-def microphone(s, v2=False):
+def microphone(s, v2=False, dual=False):
     j = s.symbol("Stetho:Breakout_6", "J2", "INMP441 HS1271V", 185,85, fields=((0,-23),(0,-20)),
-                 datasheet=MIC, note="PROVISIONAL: thứ tự chân chờ đo mẫu thật")
+                 datasheet=MIC, note="PROVISIONAL: thứ tự chân chờ đo mẫu thật",
+                 mpn="B6B-XH-A(LF)(SN)" if dual else "",
+                 footprint="Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical" if dual else "")
     filt = resistance(s, "R5", "0Ω", 91,71, angle=90)
     s.port("3V3_SYS", filt[1], (59,71), left=True)
     s.wire(filt[2], (115,71), (140,71), j[1])
@@ -602,9 +621,12 @@ def microphone(s, v2=False):
     ground(s, (222,106), (222,116))
     s.junction((222,106))
     s.panel(35, 155, 252, 21, "Mic số INMP441 | DS-INMP441-00 Rev. 1.1 tr. 8 và hình 7 | Hshop HS1271V\n"
-            "J2 dùng cho breakout 6 chân, L/R = GND chọn slot trái. PROVISIONAL: thứ tự pad 1–6, đo mẫu thật.\n"
+            + ("J2: JST B6B-XH-A(LF)(SN), XHP-6, pitch 2,50 mm; L/R = GND. Pin breakout thật: PENDING_HARDWARE.\n" if dual else
+               "J2 dùng cho breakout 6 chân, L/R = GND chọn slot trái. PROVISIONAL: thứ tự pad 1–6, đo mẫu thật.\n") +
             "C9/C11 đặt sát đầu cắm VDD. Xác minh tụ trên breakout và R4 kéo SD thấp lúc tri-state.\n"
             "I²S Philips 16 kHz, hai slot 32 bit, BCLK 1,024 MHz. Kiểm T02/T03 bằng logic analyzer.")
+    if dual:
+        s.note("J_DIG V3: B6B-XH-A(LF)(SN), XH6P 2,50 mm", 158,124)
 
 
 def usb_programming(s, v2=False):
@@ -731,13 +753,13 @@ TITLES = [
 ]
 
 
-def cartridge(s):
+def cartridge(s, dual=False):
     j = s.symbol("Stetho:J_CART_8", "J7", "J_CART", 236,72,
                  fields=((0,-36),(0,-33)), mpn="B8B-XH-A(LF)(SN)",
                  datasheet="https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
                  footprint="Connector_JST:JST_XH_B8B-XH-A_1x08_P2.50mm_Vertical")
     for pin, net in enumerate(["3V3_MIC", "GND", "I2S_SCK", "I2S_WS", "GND",
-                               "I2S_SD", "MCLK", "5V_ANA"], 1):
+                               "DIN_ANA" if dual else "I2S_SD", "MCLK", "5V_ANA"], 1):
         x, y = j[pin]
         if net == "5V_ANA":
             s.wire(j[pin], (292,y), (292,125), (195,125))
@@ -772,7 +794,8 @@ def cartridge(s):
     s.port("MCLK", tp, (245,157), (269,157))
     s.panel(24, 175, 282, 20,
             "V2 / ICD08: J_CART 1=3V3_MIC (3V3_CART), 2=GND, 3=BCLK, 4=WS, 5=GND, 6=DIN, 7=MCLK GPIO8, 8=5V_ANA.\n"
-            "Giữ J2 cho fixture V1. Chỉ gắn MỘT cartridge: J2 hoặc J_CART; cấm dây Y, cấm hot-swap.\n"
+            + ("V3: J2 digital + J7 analog được lắp đồng thời; hai DIN riêng; cấm dây Y, cấm hot-swap.\n" if dual else
+               "Giữ J2 cho fixture V1. Chỉ gắn MỘT cartridge: J2 hoặc J_CART; cấm dây Y, cấm hot-swap.\n") +
             "J6: lab 5,00 V -> F1 -> Q2 chống đảo cực -> 5V_ANA; chung GND, không nối VBAT/USB_VBUS/3V3/GPIO.\n"
             "D-V2-16: F1 Bourns PTC 1206, Ihold 200 mA (23 °C); CH2 giới hạn 30 mA.\n"
             "Q2 không bảo vệ quá áp hoặc backfeed phía cartridge.\n"
@@ -780,7 +803,7 @@ def cartridge(s):
             "D-V2-10: bench riêng; boost/pin analog chưa duyệt. Rail, trình tự nguồn, ripple và cáp: PENDING_HARDWARE.")
 
 
-def root_sheet(children):
+def root_sheet(children, dual=False):
     v2 = len(children) == 8
     top = Sheet("Hệ thống và đấu nối giữa các khối", 1)
     endpoints = {}
@@ -805,6 +828,9 @@ def root_sheet(children):
                                       204:"I2S_SCK",208:"I2S_WS",212:"I2S_SD"})
         maps.append((241,92,65,43, {106:"GND",112:"I2S_SCK",118:"I2S_WS",124:"I2S_SD",130:"MCLK"},
                      {100:"3V3_MIC"}))
+        if dual:
+            maps[2][5][142] = "DIN_ANA"
+            maps[7][4][124] = "DIN_ANA"
     for i, (s, (x,y,w,h,left,right)) in enumerate(zip(children, maps)):
         pins = []
         for px, angle, justify, edge in [(x,180,"left",left), (x+w,0,"right",right)]:
@@ -886,7 +912,7 @@ def root_sheet(children):
             top.wire((xl,y), (xr,y))
             top.label(name, (136,y))
     for net, x in [("I2S_SCK",203), ("I2S_WS",209), ("I2S_SD",215)]:
-        track(net,x,[2,3,6,7] if v2 else [2,3,6])
+        track(net,x,[2,3,6,7] if v2 and not (dual and net == "I2S_SD") else [2,3,6])
         top.label(net, (192, endpoints[2,net][1]))
     for net in ("USB_DP", "USB_DM"):
         top.wire(endpoints[2,net], endpoints[4,net])
@@ -897,12 +923,18 @@ def root_sheet(children):
         a, b = endpoints[2,"MCLK"], endpoints[7,"MCLK"]
         top.wire(a, (223,a[1]), (223,b[1]), b)
         top.label("MCLK", (192,a[1]))
+        if dual:
+            a, b = endpoints[2,"DIN_ANA"], endpoints[7,"DIN_ANA"]
+            top.wire(a, (219,a[1]), (219,b[1]), b)
+            top.label("DIN_ANA", (192,a[1]))
     a, b = endpoints[5,"VBAT_ADC"], endpoints[2,"VBAT_ADC"]
     top.wire(a, (122,a[1]), (122,b[1]), b)
     top.label("VBAT_ADC", (94,a[1]))
     if v2:
         top.panel(127, 47, 65, 20, "ỐNG NGHE ĐIỆN TỬ V2\nNguồn → ESP32-S3 ↔ cartridge\nUSB bench | Pin 3 × AA")
-        top.panel(127, 183, 70, 19, "DESIGN_ASSUMPTION\nChỉ gắn J2 HOẶC J_CART; lắp nguội.\n5V_ANA: chỉ J6, xem trang 9.\n3V3_MIC: sau R5 ở trang 5.\nVBAT = VIN sau SW1.\nChấm = nối; giao không chấm = rời.")
+        top.panel(127, 183, 70, 19, ("CONDITIONAL_ELECTRICAL\nJ2 + J7: hai DIN riêng; lắp nguội.\n" if dual else
+                  "DESIGN_ASSUMPTION\nChỉ gắn J2 HOẶC J_CART; lắp nguội.\n") +
+                  "5V_ANA: chỉ J6, xem trang 9.\n3V3_MIC: sau R5 ở trang 5.\nVBAT = VIN sau SW1.\nChấm = nối; giao không chấm = rời.")
         top.panel(241, 184, 65, 12, "INMP441 hoặc ICS-40730 + AFE/ADC\nNguồn analog: CONDITIONAL\nPhép đo: PENDING_HARDWARE")
     else:
         top.panel(130, 47, 56, 20, "ỐNG NGHE ĐIỆN TỬ V1\nNguồn → ESP32-S3 ↔ mic I²S\nUSB bench | Pin 3 × AA")
@@ -913,10 +945,11 @@ def root_sheet(children):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=HERE)
-    parser.add_argument("--case", choices=("v1", "v2_main"), default="v2_main")
+    parser.add_argument("--case", choices=("v1", "v2_main", "v3_dual"), default="v3_dual")
     options = parser.parse_args()
     output = options.output_dir.resolve()
-    v2 = options.case == "v2_main"
+    dual = options.case == "v3_dual"
+    v2 = options.case != "v1"
     output.mkdir(parents=True, exist_ok=True)
     (output / "lib").mkdir(exist_ok=True)
     load_libraries(v2)
@@ -934,21 +967,34 @@ def main():
     sheets = [Sheet(title, i, ports) for i, (title, ports) in enumerate(zip(TITLES, port_sets), 2)]
     if v2:
         sheets[2].ports["MCLK"] = "output"
+        if dual:
+            sheets[2].ports["DIN_ANA"] = "input"
         sheets[3].ports["3V3_MIC"] = "passive"
         sheets.append(Sheet("08_Cartridge_V2", 9, dict.fromkeys(
-            ["3V3_MIC", "GND", "I2S_SCK", "I2S_WS", "I2S_SD", "MCLK"], "passive")))
-        cartridge(sheets[7])
+            ["3V3_MIC", "GND", "I2S_SCK", "I2S_WS", "DIN_ANA" if dual else "I2S_SD", "MCLK"], "passive")))
+        cartridge(sheets[7], dual)
     power_input(sheets[0])
     reset(sheets[1])
-    mcu(sheets[2], v2)
-    microphone(sheets[3], v2)
+    mcu(sheets[2], v2, dual)
+    microphone(sheets[3], v2, dual)
     usb_programming(sheets[4], v2)
     battery_monitor(sheets[5])
     testpoints(sheets[6])
 
-    for s in [*sheets, root_sheet(sheets)]:
+    for s in [*sheets, root_sheet(sheets, dual)]:
         filename = PROJECT if s.page == 1 else s.name
         text = s.render().replace("Ống nghe điện tử V1", "Ống nghe điện tử V2") if v2 else s.render()
+        if dual:
+            text = text.replace("Ống nghe điện tử V2", "Ống nghe điện tử V3 dual")
+            text = text.replace("ỐNG NGHE ĐIỆN TỬ V2", "ỐNG NGHE ĐIỆN TỬ V3")
+            text = text.replace("INMP441 hoặc ICS-40730 + AFE/ADC", "01 INMP441 + 01 ICS-40730 / A1")
+            text = text.replace("J2 fixture", "J2 XH6P").replace("V2 / ICD08:", "V3 / ICD08:")
+            text = text.replace("6=DIN,", "6=DIN_ANA,")
+            text = text.replace("I²S GPIO4/5/6;", f"I²S GPIO4/5/6; DIN analog GPIO{DIN_ANA_GPIO} PROVISIONAL;")
+            text = text.replace("digital bỏ cos chân 7/8, tắt nguồn J6. Analog:", "A-D chỉ J2, tắt J6; B giữ hai rail. Analog:")
+            if s.page == 1:
+                text = text.replace("Ống nghe điện tử V3 dual – Hệ thống và đấu nối giữa các khối", "V3 dual – Hệ thống và đấu nối")
+        text = text.replace(" – Hệ thống và đấu nối giữa các khối", " – Hệ thống và đấu nối")
         (output / f"{filename}.kicad_sch").write_text(text, encoding="utf-8")
 
     project_libs = [symbol.replace(q(key), q(key.split(":")[1]), 1)

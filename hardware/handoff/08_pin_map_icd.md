@@ -1,4 +1,43 @@
-# 08 · ICD pin map và cartridge V2
+# 08 · ICD pin map main V3 dual và V2 legacy
+
+## V3 dual — source hiện hành, CONDITIONAL_ELECTRICAL
+
+D-V3M-06/07 sửa cùng project `stethoscope_v1`; không có main PCB thứ hai. **GPIO9/pad17 PROVISIONAL đến M-W3 codex-D**; hằng số `DIN_ANA_GPIO` trong `generate.py`. Main V2 bên dưới là legacy, không dùng bảng GPIO6 analog hoặc preset analog V2 cho main V3. Xem [dual ICD](../../docs/v3m/electrical/dual_icd.md) và [khả thi firmware](../../docs/v3m/fw/dual_capture_feasibility.md).
+
+| Cổng V3 | Pin | Net main | GPIO / pad module | Đích |
+|---|---:|---|---|---|
+| J2 J_DIG | 1 | 3V3_MIC | — | INMP441 VDD |
+| J2 J_DIG | 2 | GND | — | GND mic |
+| J2 J_DIG | 3 | I2S_SCK | 4 / 4 qua R2 | INMP441 SCK |
+| J2 J_DIG | 4 | I2S_WS | 5 / 5 qua R3 | INMP441 WS |
+| J2 J_DIG | 5 | I2S_SD (DIN_DIG) | 6 / 6 | INMP441 SD; R4 100 kΩ, TP7 |
+| J2 J_DIG | 6 | GND | — | L/R = GND, slot trái |
+| J7 J_ANA | 1 | 3V3_MIC | — | A1.J1.1 3V3_CART |
+| J7 J_ANA | 2 | GND | — | A1.J1.2 GND_PWR |
+| J7 J_ANA | 3 | I2S_SCK | 4 / 4 qua R2 | A1.J1.3 BCLK |
+| J7 J_ANA | 4 | I2S_WS | 5 / 5 qua R3 | A1.J1.4 WS |
+| J7 J_ANA | 5 | GND | — | A1.J1.5 GND_IO |
+| J7 J_ANA | 6 | DIN_ANA | 9 / 17 qua MAIN.R28 | A1.J1.6 ADC_DOUT |
+| J7 J_ANA | 7 | MCLK | 8 / 12 qua R27 | A1.J1.7 → SCKI |
+| J7 J_ANA | 8 | 5V_ANA | — | A1.J1.8; chỉ nguồn J6/F1/Q2 |
+
+J2 đổi sang **B6B-XH-A(LF)(SN)**, footprint XH6P 2,50 mm; housing XHP-6 + 6 terminal SXH-001T-P0.6 phía main. Không drop-in header 2,54 mm V2. J7 giữ B8B-XH-A(LF)(SN), XHP-8 + 8 terminal; **8P 1:1 với A1.J1**, A1 không đổi. Pin header ghi theo số circuit JST, không theo ảnh nhìn phích. [JST eXH tr.1,3–5](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf).
+
+Đường analog: A1.U3.9 → A1.R28 → A1.J1.6 → MAIN.J7.6 → MAIN.R28.2 → MAIN.R28.1 → U1.17 / **TP10** (`DIN_ANA_MCU`). MAIN.R28 khác **A1.R28**, cùng MPN 0603WAF0000T5E/0603/0 Ω như R2/R3/R27. R28 main dùng cách ly tại MCU; damping nguồn phát vẫn là A1.R28. R4 chỉ tải digital, giữ lắp trên main cố định kể cả A-A. TP7 đo digital, TP10 đo analog phía MCU; không nối chúng.
+
+Một master GPIO4/5 fan-out BCLK/WS tới **cả J2 và J7**, MCLK GPIO8 chỉ tới J7.7 (ngoài TP8). Giữ R2/R3 trước điểm rẽ; R riêng từng nhánh chỉ xét khi trace chứng minh cần, chưa thêm buffer. Xem [ràng buộc clock](10_pcb_constraints.md#fan-out-clock-v3-và-hai-din).
+
+| Cấu hình trên main V3 | Cổng / mode | Điều kiện |
+|---|---|---|
+| A-D | J2; DIGITAL_ONLY | J7 rỗng, nguồn J6 tắt |
+| A-A | J7; ANALOG_ONLY V3/GPIO9 | J2 rỗng; hai rail ổn định trước clock |
+| B | J2 + J7; DIGITAL_ONLY / ANALOG_ONLY / DUAL_CAPTURE | Đúng 01 INMP441 + 01 ICS-40730 của bộ A, giữ nguồn cả hai nhánh; chọn stream bằng phần mềm |
+
+Bỏ cấm lắp J2+J7 **chỉ cho main V3 đã tách DIN**. Giữ cấm nối SD/DOUT, harness Y và hot-swap. Hai harness/strain relief riêng; không gom 14 dây vào khe V2 7 mm. Native USB J3 dùng cho dual raw; J4/J5 UART giữ hồi quy single. Không sửa firmware trong gói schematic; analog V2 vẫn GPIO6 trên main V2. Giữ FT-2R, CH2 5,00 V/30 mA, không power gating; tắt/ngắt/xả mọi nguồn trước thay dây, TP9 <0,5 V trước thao tác J6. Reverse-current D-V2-25/26 còn FAIL, G0 và phép đo nguồn/clock/DIN/alignment **PENDING_HARDWARE**.
+
+## V2 legacy — chỉ áp dụng main trước revision dual
+
+Toàn bộ các bảng và quy trình từ đây xuống mô tả V2 draft 6, giữ để hồi quy. Cấm J2+J7 đồng thời trên main V2 vì chung DIN. Không dùng source/PDF hiện hành để lắp theo bảng V2; tái tạo V2 bằng `generate.py --case v2_main --output-dir <run>`.
 
 **Phiên bản** V2 draft 6 · **Owner** w2-icd / Codex-E · **Đầu vào** D28–D36, D-V2-16, main sheet 08 và KiCad A1 `6f008fa`, review D, datasheet hãng và ESP-IDF 6.1.1 · **Điểm mở** review lại, nguồn pin 5 V, mẫu connector/carrier và trace I²S · **Ngày** 2026-11-29
 

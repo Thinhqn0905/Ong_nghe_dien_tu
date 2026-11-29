@@ -1,5 +1,25 @@
 # Ràng buộc giao kỹ sư PCB
 
+## Fan-out clock V3 và hai DIN
+
+**Source hiện hành V3 dual · CONDITIONAL_ELECTRICAL**, D-V3M-06/07. GPIO9/pad17 PROVISIONAL, codex-D chốt M-W3. Các mục V2 bên dưới giữ cho legacy; dòng DIN chung GPIO6 chỉ áp dụng main V2.
+
+| Tuyến V3 | Kết nối / placement cần review |
+|---|---|
+| BCLK | U1.4 → R2 0 Ω → J2.3 + J7.3 + TP5; R2 sát nguồn trước điểm fan-out trên main |
+| WS | U1.5 → R3 0 Ω → J2.4 + J7.4 + TP6; R3 sát nguồn trước điểm fan-out |
+| MCLK | U1.12 GPIO8 → R27 0 Ω → J7.7 + TP8; không tới J2 |
+| DIN_DIG | J2.5 → U1.6 + R4 100 kΩ + TP7; không nối J7.6 |
+| DIN_ANA | J7.6 → R28.2 / R28.1 → U1.17 GPIO9 + TP10; R28 0 Ω sát MCU để cách ly. Damping tại nguồn DOUT vẫn A1.R28 sát A1.U3.9 |
+
+Hai tải clock dùng hai harness riêng, mẫu 50 mm/nhánh và thử 100 mm (`DESIGN_ASSUMPTION`), hồi GND liên tục, không nhánh cụt dài khi chỉ gắn A. Chưa có trace/stackup/C tải thật: giữ R2/R3 chung là delta tối thiểu; **R riêng mỗi nhánh/buffer PENDING_HARDWARE**, kỹ sư xét nếu ringing/setup/hold fail rõ trên trace. Không lấy RC sweep làm mô hình ringing. Không nối hai clock output; I²S0 master là nguồn duy nhất, I²S1 RX slave đọc lại clock trong MCU.
+
+Đo đồng thời tại cả SCK mic và BCK ADC, WS/LRCK, SCKI ADC, GPIO6/9. Tại Fs16 kHz: 64 BCLK/WS, 256 MCLK/WS, MCLK/BCLK=4. INMP441 tr.5/11–12: SCK high/low ≥50 ns, WS hold ≥20 ns. TI SLES177B tr.7/16–18: slave BCK high/low ≥1,5 tSCKI (366,211 ns danh định), LRCK setup/hold ≥50/10 ns, rise/fall ≤20 ns; DOUT delay tới40 ns tại tải20 pF. Kiểm abs max và VIH/VIL tại rail thực, overshoot/undershoot, duty và skew; không suy timing từ tần số 1 MHz. [Nguồn/hash và giới hạn](../../docs/v3m/electrical/dual_icd.md#clock-topology-phần-điện).
+
+Không routing/Gerber trong gói này. Giữ FT-2R, rail/backfeed/nhiệt/inrush/ripple chưa qua bench; không tắt riêng rail một nhánh khi clock còn chạy. USB19/20 và UART giữ nguyên; firmware analog V2 không tương thích DIN GPIO9 trên V3. [ICD V3/legacy](08_pin_map_icd.md).
+
+## Ràng buộc kế thừa V2
+
 **Phiên bản** V2 draft 4 · **Owner** Kỹ sư / C / E · **Đầu vào** D21/D33–D35, D-V2-09/12/15, schematic main/A1, ICD 08 và datasheet · **Điểm mở** review điện/cơ, chốt footprint và đo trên mẫu · **Ngày** 2026-11-29
 
 | Khối | Ràng buộc và điểm review |

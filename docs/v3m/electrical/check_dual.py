@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import csv
 import hashlib
 import json
 import re
@@ -17,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 MAIN = ROOT / "hardware/schematic/stethoscope_v1"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(MAIN))
-from check_netlist import components, read_netlist
+from check_netlist import check as check_main, components, read_netlist
 
 
 def validate(ref):
@@ -57,6 +58,7 @@ def main():
     rows = []
 
     def check(name, actual, expected, unit="", tolerance=0):
+        actual, expected = (sorted(v) if isinstance(v, set) else v for v in (actual, expected))
         ok = abs(actual - expected) <= tolerance if isinstance(actual, (int, float)) else actual == expected
         rows.append(dict(id=name, actual=actual, expected=expected, unit=unit,
                          status="PASS" if ok else "FAIL", evidence="TOOL_CHECK"))
@@ -71,18 +73,37 @@ def main():
     for port, config in ref["ports"].items():
         check(port + "_markdown", pins[port], list(enumerate(config["pins"], 1)))
     nets, nc = read_netlist(MAIN / "stethoscope_v1.net")
-    check("V2_shared_DIN", {"J2:5", "J7:6", "U1:6"} <= nets["I2S_SD"], True)
+    check_main(MAIN / "stethoscope_v1.net", "v3_dual")
+    check("V3_DIN_DIG", nets["I2S_SD"], {"J2:5", "U1:6", "R4:1", "TP7:1"})
+    check("V3_DIN_ANA", nets["DIN_ANA"], {"J7:6", "R28:2"})
+    check("V3_DIN_ANA_MCU", nets["DIN_ANA_MCU"], {"U1:17", "R28:1", "TP10:1"})
+    check("V3_BCLK_fanout", nets["I2S_SCK"], {"R2:2", "J2:3", "J7:3", "TP5:1"})
+    check("V3_WS_fanout", nets["I2S_WS"], {"R3:2", "J2:4", "J7:4", "TP6:1"})
     candidates = {9: 17, 2: 38, 21: 23, 10: 18, 11: 19, 12: 20, 13: 21, 14: 22,
                   38: 31, 15: 8, 16: 9, 18: 11, 39: 32, 40: 33, 41: 34, 42: 35, 47: 24, 48: 25}
     reserved = {0, 3, 45, 46, 35, 36, 37, 19, 20, 43, 44, 17, 1, 7, 4, 5, 6, 8}
     check("candidate_resource_conflicts", sorted(set(candidates) & reserved), [])
-    check("candidate_pads_NC", all(f"U1:{pad}" in nc for pad in candidates.values()), True)
+    check("remaining_candidate_pads_NC", all(f"U1:{pad}" in nc for gpio, pad in candidates.items() if gpio != 9), True)
+    check("GPIO9_assigned", "U1:17" not in nc, True)
     a1_path = ROOT / "hardware/schematic/analog_v2/analog_v2.net"
     a1 = ET.parse(a1_path).getroot()
     anets = {n.attrib["name"].rsplit("/", 1)[-1]: {f'{p.attrib["ref"]}:{p.attrib["pin"]}'
              for p in n.findall("node")} for n in a1.findall("nets/net")}
     check("A1_pin8_5V", {"J1:8", "U3:3", "U2:8"} <= anets["5V_ANA"], True)
     check("A1_pin3_BCLK", {"J1:3", "U3:8"} <= anets["BCLK"], True)
+    for pin, main_net, a1_net in [
+        (1, "3V3_MIC", "3V3_CART"), (2, "GND", "GND"),
+        (3, "I2S_SCK", "BCLK"), (4, "I2S_WS", "WS"), (5, "GND", "GND"),
+        (6, "DIN_ANA", "ADC_DOUT"), (7, "MCLK", "MCLK"), (8, "5V_ANA", "5V_ANA"),
+    ]:
+        check(f"J7_A1_1to1_pin{pin}", f"J7:{pin}" in nets[main_net] and f"J1:{pin}" in anets[a1_net], True)
+    bom_path = ROOT / "hardware/handoff/07_bom.csv"
+    bom = {r["id"]: r for r in csv.DictReader(bom_path.open(encoding="utf-8-sig"))}
+    check("BOM_02_mics", {k: int(bom[k]["qty_per_set"]) for k in ("MIC_HS1271V", "ANA_MIC")},
+          {"MIC_HS1271V": 1, "ANA_MIC": 1})
+    check("BOM_J2", (bom["J2"]["mpn"], int(bom["J2"]["qty_per_set"])), ("B6B-XH-A(LF)(SN)", 1))
+    check("BOM_R28", (bom["MAIN_R28"]["mpn"], int(bom["MAIN_R28"]["qty_per_set"])), ("0603WAF0000T5E", 1))
+    check("BOM_TP10", (bom["MAIN_TP10"]["reference"], int(bom["MAIN_TP10"]["qty_per_set"])), ("MAIN.TP10", 0))
 
     # Chỉ tổng tụ nối trực tiếp rail–GND; không giả đó là toàn bộ inrush.
     def cap_uf(value):
@@ -153,7 +174,7 @@ def main():
                   baseline_main_net_count=len(nets), baseline_a1_net_count=len(anets))
     (run / "results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     inputs = list(HERE.glob("*.*")) + [MAIN / f for f in ("stethoscope_v1.net", "check_netlist.py", "generate.py")]
-    inputs += [a1_path, ROOT / "docs/v3m/MASTER_PROMPT_MECH_V3.md", ROOT / "decisions/DECISIONS.md"]
+    inputs += [a1_path, bom_path, ROOT / "docs/v3m/MASTER_PROMPT_MECH_V3.md", ROOT / "decisions/DECISIONS.md"]
     inputs += [ROOT / p for p in (
         "hardware/handoff/08_pin_map_icd.md", "hardware/handoff/09_power_budget.md",
         "hardware/handoff/11_connector_mechanical.md", "hardware/breadboard/fixture_two_rail.md",
@@ -170,7 +191,7 @@ def main():
                                     theta_ja_c_w=184, vin_v=4.95, ambient_c=45),
                     assumptions=["Budget DC/peak/inrush chưa đo", "RC sweep bỏ qua Rdriver/inductance, không chứng minh ringing"],
                     outputs={"results.json": hashlib.sha256((run / "results.json").read_bytes()).hexdigest()},
-                    outcome=result["status"], limitations=["Không ERC V3, build firmware, scope hoặc bench", "GPIO9 PROVISIONAL"])
+                    outcome=result["status"], limitations=["ERC V3 ở verify.py; checker này không build firmware, scope hoặc bench", "GPIO9 PROVISIONAL"])
     (run / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f'{result["status"]}: {len(rows)} checks; {len(negatives)} expected FAIL controls; {run}')
     return 0 if result["status"] == "PASS" else 1

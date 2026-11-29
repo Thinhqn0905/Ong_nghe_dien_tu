@@ -43,7 +43,7 @@ def check(path: Path) -> None:
         assert terminals <= points, f"{name}: chân chưa có dây"
         occupied.update(reached)
     assert occupied == points, "Đoạn dây rời khỏi chân phân cấp"
-    assert len(sheets) in (7, 8) and len(pins) == (13 if len(sheets) == 8 else 11)
+    assert len(sheets) in (7, 8) and len(pins) == (14 if "DIN_ANA" in pins else 13 if len(sheets) == 8 else 11)
     print(f"PASS: {len(sheets)} khung, {sum(map(len, pins.values()))} chân / {len(pins)} net nối bằng dây; không dùng nhãn")
 
 
