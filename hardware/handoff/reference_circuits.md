@@ -1,18 +1,14 @@
 # Mạch kết nối tham khảo
 
-**Phiên bản** V2 draft 5 · **Owner** C / kỹ sư · **Đầu vào** KiCad main V2/A1, D32/D35/D36, D-V2-16/20/22, review D · **Điểm mở** review F02/F04, fixture hai rail, kiểm mẫu · **Ngày** 2026-11-29
+**CONDITIONAL_ELECTRICAL.** Đối chiếu [source KiCad main](../schematic/main/README.md), [PDF 9 trang](../schematic/main/main.pdf), [netlist](../schematic/main/main.net) và [kết quả kiểm](../schematic/main/verification.json). ERC 0/0 và 33 net thuộc TOOL_CHECK. [Run và review schematic V3](../../reports/handoff/v3_m2-sch-dual.md)
 
-[KiCad main và lệnh tái tạo V1](../schematic/main/README.md) · [Schematic PDF theo revision source](../schematic/main/main.pdf) · [Đối chiếu netlist](../schematic/main/check_netlist.py) · [Review độc lập V1](../../reports/handoff/wave3_sch-review.md) · [Đóng điểm review theo D35](../../reports/handoff/wave3_hw-handoff.md)
+**Cartridge A1 · CONDITIONAL.** Schematic dùng ba strap 10 kΩ theo D-V2-12. Bản hiện hành gồm R28 và tụ đã áp MPN theo D-V2-20/22. Run `20261128T220735Z_V2-W2C_schematic` ghi ERC 0/0 và đối chiếu 21 net. J1 nối 1:1 theo số circuit của MAIN.J7/J_ANA, với chân 3 là BCLK và 5 V chỉ ở chân 8. Kiểm continuity và đo từng hốc theo ICD trước khi cấp điện. Fit, rail và timing trên mẫu còn `PENDING_HARDWARE`. [Source KiCad A1](../schematic/cartridge_a1/README.md) · [PDF 4 trang](../schematic/cartridge_a1/cartridge_a1.pdf) · [Netlist XML](../schematic/cartridge_a1/cartridge_a1.net) · [Kết quả kiểm](../schematic/cartridge_a1/verification.json) · [ICD](08_pin_map_icd.md)
 
-Snapshot digital V1 ghi ERC 0, 25 net đối chiếu và 62/62 footprint (TOOL_CHECK). [Source KiCad digital](../schematic/main/README.md) · [Review độc lập V1](../../reports/handoff/wave3_sch-review.md)
-
-**Cartridge A1 · CONDITIONAL.** Schematic dùng ba strap 10 kΩ theo D-V2-12. Bản hiện hành gồm R28 và tụ đã áp MPN theo D-V2-20/22. Run `20261128T220735Z_V2-W2C_schematic` ghi ERC 0/0 và đối chiếu 21 net. J1 nối 1:1 theo số circuit của J_CART, với chân 3 là BCLK và 5 V chỉ ở chân 8. Kiểm continuity và đo từng hốc theo ICD trước khi cấp điện. Fit, rail và timing trên mẫu còn `PENDING_HARDWARE`. [Source KiCad A1](../schematic/cartridge_a1/) · [PDF 4 trang](../schematic/cartridge_a1/cartridge_a1.pdf) · [Netlist XML](../schematic/cartridge_a1/cartridge_a1.net) · [Kết quả kiểm](../schematic/cartridge_a1/verification.json) · [ICD](08_pin_map_icd.md)
-
-**Main V2 · CONDITIONAL.** [PDF 9 trang](../schematic/main/main.pdf) và [kết quả kiểm hiện hành](../schematic/main/verification.json) theo D-V2-16/20. J6 nhận CH2 5,00 V / 30 mA. J6.1 đi qua F1 Bourns MF-NSMF020X-2 (PTC 1206, giữ 200 mA tại 23 °C) và Q2 AO3401A đến J_CART.8/TP9. J6.2 về GND, R26 10 kΩ kéo gate Q2 xuống GND. Theo D-V2-20, GPIO8 WROOM pad 12 → MAIN.R27 → `MCLK` tại MAIN.TP8/J7.7. A1.U3.9 → A1.R28 → `ADC_DOUT` tại A1.TP7/J1.6 → `I2S_SD` tại MAIN.J7.6/GPIO6. Cả hai vị trí 0603 lắp 0 Ω mặc định. DNP mở đường tín hiệu. Thử 22–33 Ω sau khi đo ringing tại chân nhận. Rail 3V3 cartridge đến từ AP2112 qua R5, hoặc từ TP2 khi cấp trực tiếp 3,30 V và đã cách ly LDO. Kiểm trình tự cấp rail, inrush, backfeed và timing trên mẫu. [Nguồn lab và nguồn pin](09_power_budget.md) · [Điểm mở](14_OPEN_ISSUES.md) · [Review độc lập](../../reports/review/v2_prerelease_by_D.md)
+**Main V3 · CONDITIONAL_ELECTRICAL.** [PDF 9 trang](../schematic/main/main.pdf) và [kết quả kiểm hiện hành](../schematic/main/verification.json) theo D-V2-16/20. J6 nhận CH2 5,00 V / 30 mA. J6.1 đi qua F1 Bourns MF-NSMF020X-2 (PTC 1206, giữ 200 mA tại 23 °C) và Q2 AO3401A đến J7.8/TP9. J6.2 về GND, R26 10 kΩ kéo gate Q2 xuống GND. Theo D-V2-20, GPIO8 WROOM pad 12 → MAIN.R27 → `MCLK` tại MAIN.TP8/J7.7. A1.U3.9 → A1.R28 → `ADC_DOUT` tại A1.TP7/J1.6 → MAIN.J7.6 → MAIN.R28 → GPIO21/pad 23 + MAIN.TP10. INMP441 SD chỉ đi tới J2.5/GPIO6/TP7. R27, MAIN.R28 và A1.R28 (0603) lắp 0 Ω mặc định. DNP mở đường tín hiệu. Thử 22–33 Ω sau khi đo ringing tại chân nhận. Rail 3V3 cartridge đến từ AP2112 qua R5, hoặc từ TP2 khi cấp trực tiếp 3,30 V và đã cách ly LDO. Kiểm trình tự cấp rail, inrush, backfeed và timing trên mẫu. [Nguồn lab và nguồn pin](09_power_budget.md) · [Điểm mở](14_OPEN_ISSUES.md) · [ICD](08_pin_map_icd.md)
 
 Sheet 06 ghi chờ **30 ms theo D36** (đã đồng bộ firmware và script C07). [Điểm mở Q11](14_OPEN_ISSUES.md)
 
-Tên net theo [requirements](requirements.md) và [pin map](pinmap.md). Giá trị dưới đây phục vụ schematic review và thử mẫu. Kỹ sư phần cứng chọn linh kiện, footprint, giá trị lắp và bố trí theo mẫu thực tế.
+Tên net theo [ICD](08_pin_map_icd.md). Giá trị dưới đây phục vụ schematic review và thử mẫu. Kỹ sư phần cứng chọn linh kiện, footprint, giá trị lắp và bố trí theo mẫu thực tế. [Yêu cầu](requirements.md)
 
 ## Nguồn, tách USB và pin · PWR-01–06
 
@@ -33,7 +29,7 @@ AA−, USB GND, WROOM GND ──────────────────
 - Tại 600 mA, dùng 0,400 V dropout max trong bảng để rà sơ bộ. `3,3×1,015 + 0,400 = 3,7495 V`, cách mốc VIN 3,8 V khoảng 50,5 mV. Bảng ±1,5% ở 1–30 mA, nên phép cộng này chỉ là screening. Cần thêm sai lệch line/load/nhiệt, ripple và dynamic sag. Không ngoại suy đặc tính dropout 500 mA từ đường điển hình để bảo đảm.
 - `P≈(VIN−VOUT)×IOUT`. Với VIN 5,0 V và VOUT 3,3 V, 100/500 mA liên tục tương ứng 0,17/0,85 W. Theo θJA tham chiếu 184 °C/W, tăng nhiệt ước lượng lần lượt 31/156 °C ở steady-state. Con số này minh họa rủi ro 500 mA liên tục và chưa dự đoán junction của board. Kỹ sư chốt copper area, nhiệt độ vỏ/môi trường, duty của xung và derating đo được. S1 case025 ghi xung 500 mA dài 1 ms.
 - SW1 MTS-103 ON-OFF-ON nối dây ba pad. Xác nhận chân chung, break-before-make và khả năng đóng cắt DC trên mẫu. Ở OFF cả hai đường hở. Chuyển nguồn sau khi kết thúc thu, ghi lại power cycle. Chỉ dùng USB để nạp/đo ở vị trí USB. Khi có cả pin và USB tại fixture, đo đường dương chưa chọn với tải/SMU phù hợp để phân biệt điện áp do rò và năng lượng cấp ngược. Kiểm backfeed khi board OFF qua ADC, USB D±, UART và I²S. Chốt việc khóa/che cổng USB khi chạy pin hoặc cách ngăn kết nối dữ liệu ngoài chế độ USB trong review.
-- S5 Wave 1 mô phỏng gián đoạn selector 100 µs, rail xuống 1,52227 V. Nếu khảo sát tụ giữ áp, giới hạn lý tưởng `C ≥ I×Δt/ΔV`; ví dụ 500 mA, 100 µs, 0,165 V cho khoảng 303 µF trước khi tính ESR, DC bias, sai số và inrush. 100 µs là stimulus mô phỏng, thời gian ngắt cơ khí thực có thể dài hơn. V1 dự kiến cho phép reset khi chuyển nguồn. SIM05 Rev.B ghi 117 PASS_IN_ENVELOPE, 7 FAIL_IN_ENVELOPE do nhiệt và 168 OUT_OF_ENVELOPE. AP2112 behavioral áp dụng cho DC/dropout/nhiệt theo D31. Đo quá độ tải, ổn định vòng, nhiệt và backfeed tại T01. [SIM05 Rev.B](../../reports/handoff/wave3_power-reset.md)
+- S5 Wave 1 mô phỏng gián đoạn selector 100 µs, rail xuống 1,52227 V. Nếu khảo sát tụ giữ áp, giới hạn lý tưởng `C ≥ I×Δt/ΔV`; ví dụ 500 mA, 100 µs, 0,165 V cho khoảng 303 µF trước khi tính ESR, DC bias, sai số và inrush. 100 µs là stimulus mô phỏng, thời gian ngắt cơ khí thực có thể dài hơn. Thiết kế dự kiến cho phép reset khi chuyển nguồn. SIM05 Rev.B ghi 117 PASS_IN_ENVELOPE, 7 FAIL_IN_ENVELOPE do nhiệt và 168 OUT_OF_ENVELOPE. AP2112 behavioral áp dụng cho DC/dropout/nhiệt theo D31. Đo quá độ tải, ổn định vòng, nhiệt và backfeed tại T01. [SIM05 Rev.B](../../reports/handoff/wave3_power-reset.md)
 
 ## Reset và nạp · RST-01–03, MCU-01
 
@@ -52,11 +48,14 @@ AA−, USB GND, WROOM GND ──────────────────
 
 ```text
 3V3_SYS ────────── WROOM VDD (pad 2), 22 µF || 100 nF → GND sát module
-    └── 0 Ω ───── 3V3_MIC, 4,7 µF || 100 nF → GND sát connector
-                   └── INMP441 VDD / CHIPEN, 100 nF tại cảm biến
-GPIO4 ── R_BCLK ── SCK            R_BCLK/R_WS tại WROOM, 0 Ω khởi đầu
-GPIO5 ── R_WS ──── WS             L/R → GND ở breakout, SD Hi-Z ngoài slot
-GPIO6 ◀─────────── SD ──100 kΩ── GND (nếu breakout thiếu pulldown)
+    └── R5 0 Ω ── 3V3_MIC, 4,7 µF || 100 nF → GND sát connector
+                   ├── J2.1 → INMP441 VDD / CHIPEN, 100 nF tại cảm biến
+                   └── J7.1 → A1 3V3_CART
+GPIO4 ── R2 ──── J2.3 SCK và J7.3 BCK            R2/R3 sát WROOM, 0 Ω khởi đầu
+GPIO5 ── R3 ──── J2.4 WS và J7.4 LRCK             L/R → GND ở breakout, SD Hi-Z ngoài slot
+GPIO6 ◀──┬── J2.5 SD
+         └── R4 100 kΩ ── GND                    TP7 cùng net GPIO6
+GPIO21 ◀──── MAIN.R28 ◀─ J7.6 DOUT               TP10 cùng net GPIO21
 ```
 
 S3 có tụ cho `|Z|_max≈0,1363 Ω` so với `62,8319 Ω` không tụ tại 100 MHz trong mô hình, giúp định hướng bố trí tụ. Đo rail tại mỗi tải với đường mass ngắn và kiểm sụt trên dây. Nhánh 0 Ω dành cho đo dòng và khảo sát. Đối chiếu 3V3_MIC, rail peak và mức GPIO với MIC-01 trước khi chốt nguồn mic. Thay đổi topology chỉ lập đề xuất nếu rail/logic margin thiếu.
