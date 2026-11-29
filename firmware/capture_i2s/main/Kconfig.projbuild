@@ -11,11 +11,11 @@ config CAPTURE_BACKEND_ICS40730
     bool "ICS40730_ADC_I2S (PCM1808)"
 
 config CAPTURE_BACKEND_DUAL
-    bool "DUAL_CAPTURE (build only)"
+    bool "DUAL_CAPTURE (V3 / USB Serial-JTAG)"
     depends on IDF_TARGET_ESP32S3
     help
-        Compile the dual RX backend. The app entry point keeps the pins
-        untouched until the V3 electrical interface and sink are ready.
+        Capture only on the V3 main with separate DIN nets and
+        qualified power rails. USB commands start and stop each epoch.
 
 endchoice
 
@@ -53,11 +53,11 @@ endif
 if CAPTURE_BACKEND_DUAL
 
 config CAPTURE_DUAL_DIN2_GPIO
-    int "PCM1808 DOUT input GPIO (PROVISIONAL)"
-    range 0 48
-    default 9
+    int "V3 PCM1808 DOUT input GPIO (D-V3M-07)"
+    range 21 21
+    default 21
     help
-        Build-time placeholder. Reconcile with the V3 electrical ICD in M-W3.
+        WROOM-1 pad 23. Requires the V3 schematic delta.
 
 config CAPTURE_DUAL_ANALOG_CALIBRATION_ID
     int "ICS-40730/A1 calibration ID (0 = uncalibrated)"
