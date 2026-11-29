@@ -1,0 +1,6282 @@
+{
+  "acoustic_geometry": {
+    "A-A": {
+      "air_volume_mm3": 73.67191852300745,
+      "branches": {
+        "A": [
+          {
+            "area_mm2": 5.309291584566751,
+            "length_mm": 4.8,
+            "name": "single_bore",
+            "volume_mm3": 25.484599605920405
+          },
+          {
+            "area_mm2": 6.157521601035993,
+            "length_mm": 1.0,
+            "name": "seal",
+            "volume_mm3": 6.157521601035993
+          },
+          {
+            "area_mm2": 3.3006357816777756,
+            "length_mm": 1.6000000000000005,
+            "name": "carrier",
+            "volume_mm3": 5.281017250684442
+          },
+          {
+            "area_mm2": 1.7671458676442584,
+            "length_mm": 0.25,
+            "name": "package_entry_proxy",
+            "volume_mm3": 0.4417864669110646
+          }
+        ]
+      },
+      "segment_sum_mm3": 73.67191852300745,
+      "shared_segments": [
+        {
+          "area_mm2": 3.3006357816777765,
+          "length_mm": 11.0,
+          "name": "inlet",
+          "volume_mm3": 36.30699359845554
+        }
+      ]
+    },
+    "A-D": {
+      "air_volume_mm3": 68.76563437103401,
+      "branches": {
+        "D": [
+          {
+            "area_mm2": 5.309291584566751,
+            "length_mm": 4.8,
+            "name": "single_bore",
+            "volume_mm3": 25.484599605920405
+          },
+          {
+            "area_mm2": 6.157521601035993,
+            "length_mm": 1.0,
+            "name": "seal",
+            "volume_mm3": 6.157521601035993
+          },
+          {
+            "area_mm2": 0.5026548245743668,
+            "length_mm": 1.6000000000000005,
+            "name": "carrier",
+            "volume_mm3": 0.8042477193189872
+          },
+          {
+            "area_mm2": 0.04908738521234057,
+            "length_mm": 0.25,
+            "name": "package_entry_proxy",
+            "volume_mm3": 0.012271846303085143
+          }
+        ]
+      },
+      "segment_sum_mm3": 68.76563437103401,
+      "shared_segments": [
+        {
+          "area_mm2": 3.3006357816777765,
+          "length_mm": 11.0,
+          "name": "inlet",
+          "volume_mm3": 36.30699359845554
+        }
+      ]
+    },
+    "B1": {
+      "air_volume_mm3": 227.4487897340761,
+      "branches": {
+        "A": [
+          {
+            "area_mm2": 5.120000000000002,
+            "length_mm": 9.924999999999999,
+            "name": "lateral",
+            "volume_mm3": 50.81600000000001
+          },
+          {
+            "area_mm2": 6.233324645024711,
+            "length_mm": 2.1,
+            "name": "elbow",
+            "volume_mm3": 13.089981754551893
+          },
+          {
+            "area_mm2": 5.3092915845667505,
+            "length_mm": 3.1999999999999997,
+            "name": "vertical",
+            "volume_mm3": 16.9897330706136
+          },
+          {
+            "area_mm2": 6.157521601035993,
+            "length_mm": 1.0,
+            "name": "seal",
+            "volume_mm3": 6.157521601035993
+          },
+          {
+            "area_mm2": 3.3006357816777756,
+            "length_mm": 1.6000000000000005,
+            "name": "carrier",
+            "volume_mm3": 5.281017250684442
+          },
+          {
+            "area_mm2": 1.7671458676442584,
+            "length_mm": 0.25,
+            "name": "package_entry_proxy",
+            "volume_mm3": 0.4417864669110646
+          }
+        ],
+        "D": [
+          {
+            "area_mm2": 5.120000000000001,
+            "length_mm": 9.924999999999999,
+            "name": "lateral",
+            "volume_mm3": 50.816
+          },
+          {
+            "area_mm2": 6.233324645024714,
+            "length_mm": 2.1,
+            "name": "elbow",
+            "volume_mm3": 13.0899817545519
+          },
+          {
+            "area_mm2": 5.3092915845667505,
+            "length_mm": 3.1999999999999997,
+            "name": "vertical",
+            "volume_mm3": 16.9897330706136
+          },
+          {
+            "area_mm2": 6.157521601035993,
+            "length_mm": 1.0,
+            "name": "seal",
+            "volume_mm3": 6.157521601035993
+          },
+          {
+            "area_mm2": 0.5026548245743668,
+            "length_mm": 1.6000000000000005,
+            "name": "carrier",
+            "volume_mm3": 0.8042477193189872
+          },
+          {
+            "area_mm2": 0.04908738521234057,
+            "length_mm": 0.25,
+            "name": "package_entry_proxy",
+            "volume_mm3": 0.012271846303085143
+          }
+        ]
+      },
+      "lower_channel_volume_mm3": 138.30796350910379,
+      "manifold_volume_mm3": 172.287429650331,
+      "segment_sum_mm3": 227.44878973407612,
+      "shared_segments": [
+        {
+          "area_mm2": 3.3006357816777765,
+          "length_mm": 11.0,
+          "name": "inlet",
+          "volume_mm3": 36.30699359845554
+        },
+        {
+          "area_mm2": 6.560000000000002,
+          "length_mm": 1.6,
+          "name": "junction",
+          "volume_mm3": 10.496000000000004
+        }
+      ]
+    },
+    "B2": {
+      "air_volume_mm3": 176.10657710083575,
+      "branches": {
+        "A": [
+          {
+            "area_mm2": 3.117499999999998,
+            "length_mm": 9.649999999999999,
+            "name": "lateral",
+            "volume_mm3": 30.083874999999978
+          },
+          {
+            "area_mm2": 4.062183481248819,
+            "length_mm": 2.025,
+            "name": "elbow",
+            "volume_mm3": 8.225921549528858
+          },
+          {
+            "area_mm2": 5.3092915845667505,
+            "length_mm": 3.3499999999999996,
+            "name": "vertical",
+            "volume_mm3": 17.78612680829861
+          },
+          {
+            "area_mm2": 6.157521601035993,
+            "length_mm": 1.0,
+            "name": "seal",
+            "volume_mm3": 6.157521601035993
+          },
+          {
+            "area_mm2": 3.3006357816777756,
+            "length_mm": 1.6000000000000005,
+            "name": "carrier",
+            "volume_mm3": 5.281017250684442
+          },
+          {
+            "area_mm2": 1.7671458676442584,
+            "length_mm": 0.25,
+            "name": "package_entry_proxy",
+            "volume_mm3": 0.4417864669110646
+          }
+        ],
+        "D": [
+          {
+            "area_mm2": 3.117499999999998,
+            "length_mm": 9.649999999999999,
+            "name": "lateral",
+            "volume_mm3": 30.083874999999978
+          },
+          {
+            "area_mm2": 4.062183481248805,
+            "length_mm": 2.025,
+            "name": "elbow",
+            "volume_mm3": 8.225921549528831
+          },
+          {
+            "area_mm2": 5.3092915845667505,
+            "length_mm": 3.3499999999999996,
+            "name": "vertical",
+            "volume_mm3": 17.78612680829861
+          },
+          {
+            "area_mm2": 6.157521601035993,
+            "length_mm": 1.0,
+            "name": "seal",
+            "volume_mm3": 6.157521601035993
+          },
+          {
+            "area_mm2": 0.5026548245743668,
+            "length_mm": 1.6000000000000005,
+            "name": "carrier",
+            "volume_mm3": 0.8042477193189872
+          },
+          {
+            "area_mm2": 0.04908738521234057,
+            "length_mm": 0.25,
+            "name": "package_entry_proxy",
+            "volume_mm3": 0.012271846303085143
+          }
+        ]
+      },
+      "lower_channel_volume_mm3": 85.37296340049407,
+      "manifold_volume_mm3": 120.94521701709117,
+      "segment_sum_mm3": 176.10657710083595,
+      "shared_segments": [
+        {
+          "area_mm2": 3.3006357816777765,
+          "length_mm": 11.0,
+          "name": "inlet",
+          "volume_mm3": 36.30699359845554
+        },
+        {
+          "area_mm2": 6.036807104438611,
+          "length_mm": 1.45,
+          "name": "junction",
+          "volume_mm3": 8.753370301435986
+        }
+      ]
+    }
+  },
+  "assemblies": {
+    "A-A": {
+      "base": {
+        "reference": "common_inlet",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      },
+      "carrier_A": {
+        "reference": "carrier_A",
+        "translation_mm": [
+          -12.25,
+          0,
+          0
+        ]
+      },
+      "face_seal": {
+        "reference": "seal_interface_single",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mount_A": {
+        "reference": "analog_mount",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      },
+      "package_A": {
+        "reference": "package_A",
+        "translation_mm": [
+          -12.25,
+          0,
+          0
+        ]
+      },
+      "seal_A": {
+        "reference": "seal_A",
+        "translation_mm": [
+          -12.25,
+          0,
+          0
+        ]
+      },
+      "top": {
+        "reference": "single_top",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "A-D": {
+      "base": {
+        "reference": "common_inlet",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      },
+      "carrier_D": {
+        "reference": "carrier_D",
+        "translation_mm": [
+          12.25,
+          0,
+          0
+        ]
+      },
+      "face_seal": {
+        "reference": "seal_interface_single",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mount_D": {
+        "reference": "digital_mount",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      },
+      "package_D": {
+        "reference": "package_D",
+        "translation_mm": [
+          12.25,
+          0,
+          0
+        ]
+      },
+      "seal_D": {
+        "reference": "seal_D",
+        "translation_mm": [
+          12.25,
+          0,
+          0
+        ]
+      },
+      "top": {
+        "reference": "single_top",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "B": {
+      "base": {
+        "reference": "common_inlet",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      },
+      "carrier_A": {
+        "reference": "carrier_A",
+        "translation_mm": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      "carrier_D": {
+        "reference": "carrier_D",
+        "translation_mm": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      "face_seal": {
+        "reference": "seal_interface",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mount_A": {
+        "reference": "analog_mount",
+        "translation_mm": [
+          12.25,
+          0,
+          0
+        ]
+      },
+      "mount_D": {
+        "reference": "digital_mount",
+        "translation_mm": [
+          -12.25,
+          0,
+          0
+        ]
+      },
+      "package_A": {
+        "reference": "package_A",
+        "translation_mm": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      "package_D": {
+        "reference": "package_D",
+        "translation_mm": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      "seal_A": {
+        "reference": "seal_A",
+        "translation_mm": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      "seal_D": {
+        "reference": "seal_D",
+        "translation_mm": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      "top": {
+        "reference": "dual_manifold_B2",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "B1": {
+      "base": {
+        "reference": "common_inlet",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      },
+      "carrier_A": {
+        "reference": "carrier_A",
+        "translation_mm": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      "carrier_D": {
+        "reference": "carrier_D",
+        "translation_mm": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      "face_seal": {
+        "reference": "seal_interface",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      },
+      "mount_A": {
+        "reference": "analog_mount",
+        "translation_mm": [
+          12.25,
+          0,
+          0
+        ]
+      },
+      "mount_D": {
+        "reference": "digital_mount",
+        "translation_mm": [
+          -12.25,
+          0,
+          0
+        ]
+      },
+      "package_A": {
+        "reference": "package_A",
+        "translation_mm": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      "package_D": {
+        "reference": "package_D",
+        "translation_mm": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      "seal_A": {
+        "reference": "seal_A",
+        "translation_mm": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      "seal_D": {
+        "reference": "seal_D",
+        "translation_mm": [
+          0.0,
+          0,
+          0
+        ]
+      },
+      "top": {
+        "reference": "dual_manifold_B1",
+        "translation_mm": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "checks": {
+    "barb_wall_mm": 0.9000000000000001,
+    "face_land_A_B2_mm": 1.05,
+    "face_land_B1_mm": 0.75,
+    "interface_compression_pct": 19.999999999999996,
+    "mic_compression_pct": 19.999999999999996
+  },
+  "geometry": {
+    "A1_allocation_TBD": {
+      "bounds_mm": [
+        -1.75,
+        -76.2,
+        5.0,
+        26.25,
+        -44.2,
+        15.0
+      ],
+      "solids": 1,
+      "volume_mm3": 8960.0
+    },
+    "A_A_A_A1_proxy": {
+      "bounds_mm": [
+        -14.0,
+        -76.2,
+        5.0,
+        14.0,
+        -44.2,
+        15.0
+      ],
+      "solids": 1,
+      "volume_mm3": 8960.0
+    },
+    "A_A_A_bend": {
+      "bounds_mm": [
+        -3.0,
+        -34.5,
+        7.4,
+        3.0,
+        -24.5,
+        20.4
+      ],
+      "solids": 1,
+      "volume_mm3": 780.0
+    },
+    "A_A_A_extraction": {
+      "bounds_mm": [
+        -13.15,
+        -42.2,
+        2.0500000000000007,
+        13.15,
+        -32.5,
+        17.8
+      ],
+      "solids": 1,
+      "volume_mm3": 4017.982500000002
+    },
+    "A_A_A_header": {
+      "bounds_mm": [
+        -11.2,
+        -40.225,
+        0.0,
+        11.2,
+        -34.475,
+        7.0
+      ],
+      "solids": 1,
+      "volume_mm3": 901.5999999999999
+    },
+    "A_A_A_housing": {
+      "bounds_mm": [
+        -11.15,
+        -40.2,
+        2.0500000000000007,
+        11.15,
+        -34.5,
+        9.8
+      ],
+      "solids": 1,
+      "volume_mm3": 985.1025000000006
+    },
+    "A_A_A_wire": {
+      "bounds_mm": [
+        -3.0,
+        -34.5,
+        7.4,
+        3.0,
+        -5.0,
+        10.4
+      ],
+      "solids": 1,
+      "volume_mm3": 531.0
+    },
+    "A_A_base": {
+      "bounds_mm": [
+        -25.0,
+        -15.5,
+        -11.0,
+        25.0,
+        15.5,
+        0.0
+      ],
+      "solids": 1,
+      "volume_mm3": 6170.57473055908
+    },
+    "A_A_carrier_A": {
+      "bounds_mm": [
+        -7.0,
+        -8.0,
+        5.8,
+        7.0,
+        8.0,
+        7.4
+      ],
+      "solids": 1,
+      "volume_mm3": 353.11898274931565
+    },
+    "A_A_clamp_screw_A_left": {
+      "bounds_mm": [
+        -11.95,
+        -7.0,
+        2.0,
+        -7.449999999999999,
+        -2.5,
+        10.8
+      ],
+      "solids": 1,
+      "volume_mm3": 65.18804756198823
+    },
+    "A_A_clamp_screw_A_right": {
+      "bounds_mm": [
+        7.449999999999999,
+        2.5,
+        2.0,
+        11.95,
+        7.0,
+        10.8
+      ],
+      "solids": 1,
+      "volume_mm3": 65.18804756198821
+    },
+    "A_A_face_seal": {
+      "bounds_mm": [
+        -3.75,
+        -3.75,
+        0.0,
+        3.75,
+        3.75,
+        1.0
+      ],
+      "solids": 1,
+      "volume_mm3": 25.32123678793372
+    },
+    "A_A_interface_screw_0": {
+      "bounds_mm": [
+        -24.9,
+        -15.05,
+        -7.0,
+        -17.1,
+        -7.25,
+        6.0
+      ],
+      "solids": 1,
+      "volume_mm3": 245.4526340249705
+    },
+    "A_A_interface_screw_1": {
+      "bounds_mm": [
+        17.1,
+        -15.05,
+        -7.0,
+        24.9,
+        -7.25,
+        6.0
+      ],
+      "solids": 1,
+      "volume_mm3": 245.45263402497056
+    },
+    "A_A_interface_screw_2": {
+      "bounds_mm": [
+        -24.9,
+        7.25,
+        -7.0,
+        -17.1,
+        15.05,
+        6.0
+      ],
+      "solids": 1,
+      "volume_mm3": 245.4526340249705
+    },
+    "A_A_mount_A": {
+      "bounds_mm": [
+        -12.024999999999999,
+        -7.35,
+        5.0,
+        12.024999999999999,
+        7.35,
+        8.8
+      ],
+      "solids": 2,
+      "volume_mm3": 483.9568358321264
+    },
+    "A_A_package_A": {
+      "bounds_mm": [
+        -3.0199999999999996,
+        -1.88,
+        7.4,
+        1.6999999999999993,
+        1.88,
+        10.9
+      ],
+      "solids": 1,
+      "volume_mm3": 61.67341353308891
+    },
+    "A_A_seal_A": {
+      "bounds_mm": [
+        -2.7,
+        -2.7,
+        4.8,
+        2.7,
+        2.7,
+        5.8
+      ],
+      "solids": 1,
+      "volume_mm3": 16.744688843633597
+    },
+    "A_A_top": {
+      "bounds_mm": [
+        -25.0,
+        -24.5,
+        0.0,
+        25.0,
+        24.5,
+        5.8
+      ],
+      "solids": 1,
+      "volume_mm3": 8754.148476628856
+    },
+    "A_D_D_bend": {
+      "bounds_mm": [
+        -2.25,
+        24.5,
+        7.4,
+        2.25,
+        34.5,
+        20.4
+      ],
+      "solids": 1,
+      "volume_mm3": 584.9999999999999
+    },
+    "A_D_D_extraction": {
+      "bounds_mm": [
+        -10.65,
+        32.5,
+        2.0500000000000007,
+        10.65,
+        42.2,
+        17.8
+      ],
+      "solids": 1,
+      "volume_mm3": 3254.107500000001
+    },
+    "A_D_D_header": {
+      "bounds_mm": [
+        -8.7,
+        34.475,
+        0.0,
+        8.7,
+        40.225,
+        7.0
+      ],
+      "solids": 1,
+      "volume_mm3": 700.35
+    },
+    "A_D_D_housing": {
+      "bounds_mm": [
+        -8.65,
+        34.5,
+        2.0500000000000007,
+        8.65,
+        40.2,
+        9.8
+      ],
+      "solids": 1,
+      "volume_mm3": 764.2275000000004
+    },
+    "A_D_D_wire": {
+      "bounds_mm": [
+        -2.25,
+        5.0,
+        7.4,
+        2.25,
+        34.5,
+        10.4
+      ],
+      "solids": 1,
+      "volume_mm3": 398.24999999999994
+    },
+    "A_D_base": {
+      "bounds_mm": [
+        -25.0,
+        -15.5,
+        -11.0,
+        25.0,
+        15.5,
+        0.0
+      ],
+      "solids": 1,
+      "volume_mm3": 6170.57473055908
+    },
+    "A_D_carrier_D": {
+      "bounds_mm": [
+        -7.0,
+        -7.0,
+        5.8,
+        7.0,
+        7.0,
+        7.4
+      ],
+      "solids": 1,
+      "volume_mm3": 245.49661632212087
+    },
+    "A_D_clamp_screw_D_left": {
+      "bounds_mm": [
+        -11.95,
+        -7.0,
+        2.0,
+        -7.449999999999999,
+        -2.5,
+        10.8
+      ],
+      "solids": 1,
+      "volume_mm3": 65.18804756198823
+    },
+    "A_D_clamp_screw_D_right": {
+      "bounds_mm": [
+        7.449999999999999,
+        2.5,
+        2.0,
+        11.95,
+        7.0,
+        10.8
+      ],
+      "solids": 1,
+      "volume_mm3": 65.18804756198821
+    },
+    "A_D_face_seal": {
+      "bounds_mm": [
+        -3.75,
+        -3.75,
+        0.0,
+        3.75,
+        3.75,
+        1.0
+      ],
+      "solids": 1,
+      "volume_mm3": 25.32123678793372
+    },
+    "A_D_interface_screw_0": {
+      "bounds_mm": [
+        -24.9,
+        -15.05,
+        -7.0,
+        -17.1,
+        -7.25,
+        6.0
+      ],
+      "solids": 1,
+      "volume_mm3": 245.4526340249705
+    },
+    "A_D_interface_screw_1": {
+      "bounds_mm": [
+        17.1,
+        -15.05,
+        -7.0,
+        24.9,
+        -7.25,
+        6.0
+      ],
+      "solids": 1,
+      "volume_mm3": 245.45263402497056
+    },
+    "A_D_interface_screw_2": {
+      "bounds_mm": [
+        -24.9,
+        7.25,
+        -7.0,
+        -17.1,
+        15.05,
+        6.0
+      ],
+      "solids": 1,
+      "volume_mm3": 245.4526340249705
+    },
+    "A_D_mount_D": {
+      "bounds_mm": [
+        -12.024999999999999,
+        -7.35,
+        5.0,
+        12.024999999999999,
+        7.35,
+        8.8
+      ],
+      "solids": 2,
+      "volume_mm3": 483.9568358321264
+    },
+    "A_D_package_D": {
+      "bounds_mm": [
+        -3.6500000000000004,
+        -1.88,
+        7.4,
+        1.0700000000000003,
+        1.88,
+        8.38
+      ],
+      "solids": 1,
+      "volume_mm3": 17.379984153696928
+    },
+    "A_D_seal_D": {
+      "bounds_mm": [
+        -2.7,
+        -2.7,
+        4.8,
+        2.7,
+        2.7,
+        5.8
+      ],
+      "solids": 1,
+      "volume_mm3": 16.744688843633597
+    },
+    "A_D_top": {
+      "bounds_mm": [
+        -25.0,
+        -24.5,
+        0.0,
+        25.0,
+        24.5,
+        5.8
+      ],
+      "solids": 1,
+      "volume_mm3": 8754.148476628856
+    },
+    "B1": {
+      "bounds_mm": [
+        -13.85,
+        -1.6,
+        -11.0,
+        13.85,
+        1.6,
+        7.65
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 3.8146972691777137e-07,
+        "bounds_mm": [
+          -13.850000381469727,
+          -1.600000023841858,
+          -11.0,
+          13.850000381469727,
+          1.600000023841858,
+          7.650000095367432
+        ],
+        "components": 1,
+        "facets": 2528,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 0.0007464659463202637,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 227.2790069580078,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 227.4487897340761
+    },
+    "B1_A_A1_proxy": {
+      "bounds_mm": [
+        -1.75,
+        -76.2,
+        5.0,
+        26.25,
+        -44.2,
+        15.0
+      ],
+      "solids": 1,
+      "volume_mm3": 8960.0
+    },
+    "B1_A_bend": {
+      "bounds_mm": [
+        9.25,
+        -34.5,
+        7.4,
+        15.25,
+        -24.5,
+        20.4
+      ],
+      "solids": 1,
+      "volume_mm3": 780.0
+    },
+    "B1_A_extraction": {
+      "bounds_mm": [
+        -0.9000000000000004,
+        -42.2,
+        2.0500000000000007,
+        25.4,
+        -32.5,
+        17.8
+      ],
+      "solids": 1,
+      "volume_mm3": 4017.982500000001
+    },
+    "B1_A_header": {
+      "bounds_mm": [
+        1.0500000000000007,
+        -40.225,
+        0.0,
+        23.45,
+        -34.475,
+        7.0
+      ],
+      "solids": 1,
+      "volume_mm3": 901.5999999999999
+    },
+    "B1_A_housing": {
+      "bounds_mm": [
+        1.0999999999999996,
+        -40.2,
+        2.0500000000000007,
+        23.4,
+        -34.5,
+        9.8
+      ],
+      "solids": 1,
+      "volume_mm3": 985.1025000000004
+    },
+    "B1_A_wire": {
+      "bounds_mm": [
+        9.25,
+        -34.5,
+        7.4,
+        15.25,
+        -5.0,
+        10.4
+      ],
+      "solids": 1,
+      "volume_mm3": 531.0
+    },
+    "B1_D_bend": {
+      "bounds_mm": [
+        -14.5,
+        24.5,
+        7.4,
+        -10.0,
+        34.5,
+        20.4
+      ],
+      "solids": 1,
+      "volume_mm3": 584.9999999999999
+    },
+    "B1_D_extraction": {
+      "bounds_mm": [
+        -22.9,
+        32.5,
+        2.0500000000000007,
+        -1.5999999999999979,
+        42.2,
+        17.8
+      ],
+      "solids": 1,
+      "volume_mm3": 3254.107500000001
+    },
+    "B1_D_header": {
+      "bounds_mm": [
+        -20.95,
+        34.475,
+        0.0,
+        -3.5500000000000007,
+        40.225,
+        7.0
+      ],
+      "solids": 1,
+      "volume_mm3": 700.35
+    },
+    "B1_D_housing": {
+      "bounds_mm": [
+        -20.9,
+        34.5,
+        2.0500000000000007,
+        -3.599999999999998,
+        40.2,
+        9.8
+      ],
+      "solids": 1,
+      "volume_mm3": 764.2275000000004
+    },
+    "B1_D_wire": {
+      "bounds_mm": [
+        -14.5,
+        5.0,
+        7.4,
+        -10.0,
+        34.5,
+        10.4
+      ],
+      "solids": 1,
+      "volume_mm3": 398.24999999999994
+    },
+    "B1_base": {
+      "bounds_mm": [
+        -25.0,
+        -15.5,
+        -11.0,
+        25.0,
+        15.5,
+        0.0
+      ],
+      "solids": 1,
+      "volume_mm3": 6170.57473055908
+    },
+    "B1_carrier_A": {
+      "bounds_mm": [
+        5.25,
+        -8.0,
+        5.8,
+        19.25,
+        8.0,
+        7.4
+      ],
+      "solids": 1,
+      "volume_mm3": 353.11898274931565
+    },
+    "B1_carrier_D": {
+      "bounds_mm": [
+        -19.25,
+        -7.0,
+        5.8,
+        -5.25,
+        7.0,
+        7.4
+      ],
+      "solids": 1,
+      "volume_mm3": 245.49661632212087
+    },
+    "B1_clamp_screw_A_left": {
+      "bounds_mm": [
+        0.3000000000000007,
+        -7.0,
+        2.0,
+        4.800000000000001,
+        -2.5,
+        10.8
+      ],
+      "solids": 1,
+      "volume_mm3": 65.18804756198821
+    },
+    "B1_clamp_screw_A_right": {
+      "bounds_mm": [
+        19.7,
+        2.5,
+        2.0,
+        24.2,
+        7.0,
+        10.8
+      ],
+      "solids": 1,
+      "volume_mm3": 65.18804756198823
+    },
+    "B1_clamp_screw_D_left": {
+      "bounds_mm": [
+        -24.2,
+        -7.0,
+        2.0,
+        -19.7,
+        -2.5,
+        10.8
+      ],
+      "solids": 1,
+      "volume_mm3": 65.18804756198823
+    },
+    "B1_clamp_screw_D_right": {
+      "bounds_mm": [
+        -4.800000000000001,
+        2.5,
+        2.0,
+        -0.3000000000000007,
+        7.0,
+        10.8
+      ],
+      "solids": 1,
+      "volume_mm3": 65.18804756198821
+    },
+    "B1_face_seal": {
+      "bounds_mm": [
+        -16.0,
+        -3.75,
+        0.0,
+        16.0,
+        3.75,
+        1.0
+      ],
+      "solids": 1,
+      "volume_mm3": 89.02123678793379
+    },
+    "B1_interface_screw_0": {
+      "bounds_mm": [
+        -24.9,
+        -15.05,
+        -7.0,
+        -17.1,
+        -7.25,
+        6.0
+      ],
+      "solids": 1,
+      "volume_mm3": 245.4526340249705
+    },
+    "B1_interface_screw_1": {
+      "bounds_mm": [
+        17.1,
+        -15.05,
+        -7.0,
+        24.9,
+        -7.25,
+        6.0
+      ],
+      "solids": 1,
+      "volume_mm3": 245.45263402497056
+    },
+    "B1_interface_screw_2": {
+      "bounds_mm": [
+        -24.9,
+        7.25,
+        -7.0,
+        -17.1,
+        15.05,
+        6.0
+      ],
+      "solids": 1,
+      "volume_mm3": 245.4526340249705
+    },
+    "B1_mount_A": {
+      "bounds_mm": [
+        0.22500000000000142,
+        -7.35,
+        5.0,
+        24.275,
+        7.35,
+        8.8
+      ],
+      "solids": 2,
+      "volume_mm3": 483.9568358321264
+    },
+    "B1_mount_D": {
+      "bounds_mm": [
+        -24.275,
+        -7.35,
+        5.0,
+        -0.22500000000000142,
+        7.35,
+        8.8
+      ],
+      "solids": 2,
+      "volume_mm3": 483.9568358321264
+    },
+    "B1_package_A": {
+      "bounds_mm": [
+        9.23,
+        -1.88,
+        7.4,
+        13.95,
+        1.88,
+        10.9
+      ],
+      "solids": 1,
+      "volume_mm3": 61.67341353308891
+    },
+    "B1_package_D": {
+      "bounds_mm": [
+        -15.9,
+        -1.88,
+        7.4,
+        -11.18,
+        1.88,
+        8.38
+      ],
+      "solids": 1,
+      "volume_mm3": 17.379984153696928
+    },
+    "B1_seal_A": {
+      "bounds_mm": [
+        9.55,
+        -2.7,
+        4.8,
+        14.95,
+        2.7,
+        5.8
+      ],
+      "solids": 1,
+      "volume_mm3": 16.744688843633597
+    },
+    "B1_seal_D": {
+      "bounds_mm": [
+        -14.95,
+        -2.7,
+        4.8,
+        -9.55,
+        2.7,
+        5.8
+      ],
+      "solids": 1,
+      "volume_mm3": 16.744688843633597
+    },
+    "B1_top": {
+      "bounds_mm": [
+        -25.0,
+        -24.5,
+        0.0,
+        25.0,
+        24.5,
+        5.8
+      ],
+      "solids": 1,
+      "volume_mm3": 8512.361993900124
+    },
+    "B2": {
+      "bounds_mm": [
+        -13.65,
+        -1.4,
+        -11.0,
+        13.65,
+        1.4,
+        7.65
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 0.0017398834228519178,
+        "bounds_mm": [
+          -13.648260116577148,
+          -1.3995648622512817,
+          -11.0,
+          13.649999618530273,
+          1.3995648622512817,
+          7.650000095367432
+        ],
+        "components": 1,
+        "facets": 2380,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 0.0009055841348968397,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 175.9470977783203,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 176.10657710083575
+    },
+    "B_A_A1_proxy": {
+      "bounds_mm": [
+        -1.75,
+        -76.2,
+        5.0,
+        26.25,
+        -44.2,
+        15.0
+      ],
+      "solids": 1,
+      "volume_mm3": 8960.0
+    },
+    "B_A_bend": {
+      "bounds_mm": [
+        9.25,
+        -34.5,
+        7.4,
+        15.25,
+        -24.5,
+        20.4
+      ],
+      "solids": 1,
+      "volume_mm3": 780.0
+    },
+    "B_A_extraction": {
+      "bounds_mm": [
+        -0.9000000000000004,
+        -42.2,
+        2.0500000000000007,
+        25.4,
+        -32.5,
+        17.8
+      ],
+      "solids": 1,
+      "volume_mm3": 4017.982500000001
+    },
+    "B_A_header": {
+      "bounds_mm": [
+        1.0500000000000007,
+        -40.225,
+        0.0,
+        23.45,
+        -34.475,
+        7.0
+      ],
+      "solids": 1,
+      "volume_mm3": 901.5999999999999
+    },
+    "B_A_housing": {
+      "bounds_mm": [
+        1.0999999999999996,
+        -40.2,
+        2.0500000000000007,
+        23.4,
+        -34.5,
+        9.8
+      ],
+      "solids": 1,
+      "volume_mm3": 985.1025000000004
+    },
+    "B_A_wire": {
+      "bounds_mm": [
+        9.25,
+        -34.5,
+        7.4,
+        15.25,
+        -5.0,
+        10.4
+      ],
+      "solids": 1,
+      "volume_mm3": 531.0
+    },
+    "B_D_bend": {
+      "bounds_mm": [
+        -14.5,
+        24.5,
+        7.4,
+        -10.0,
+        34.5,
+        20.4
+      ],
+      "solids": 1,
+      "volume_mm3": 584.9999999999999
+    },
+    "B_D_extraction": {
+      "bounds_mm": [
+        -22.9,
+        32.5,
+        2.0500000000000007,
+        -1.5999999999999979,
+        42.2,
+        17.8
+      ],
+      "solids": 1,
+      "volume_mm3": 3254.107500000001
+    },
+    "B_D_header": {
+      "bounds_mm": [
+        -20.95,
+        34.475,
+        0.0,
+        -3.5500000000000007,
+        40.225,
+        7.0
+      ],
+      "solids": 1,
+      "volume_mm3": 700.35
+    },
+    "B_D_housing": {
+      "bounds_mm": [
+        -20.9,
+        34.5,
+        2.0500000000000007,
+        -3.599999999999998,
+        40.2,
+        9.8
+      ],
+      "solids": 1,
+      "volume_mm3": 764.2275000000004
+    },
+    "B_D_wire": {
+      "bounds_mm": [
+        -14.5,
+        5.0,
+        7.4,
+        -10.0,
+        34.5,
+        10.4
+      ],
+      "solids": 1,
+      "volume_mm3": 398.24999999999994
+    },
+    "B_base": {
+      "bounds_mm": [
+        -25.0,
+        -15.5,
+        -11.0,
+        25.0,
+        15.5,
+        0.0
+      ],
+      "solids": 1,
+      "volume_mm3": 6170.57473055908
+    },
+    "B_carrier_A": {
+      "bounds_mm": [
+        5.25,
+        -8.0,
+        5.8,
+        19.25,
+        8.0,
+        7.4
+      ],
+      "solids": 1,
+      "volume_mm3": 353.11898274931565
+    },
+    "B_carrier_D": {
+      "bounds_mm": [
+        -19.25,
+        -7.0,
+        5.8,
+        -5.25,
+        7.0,
+        7.4
+      ],
+      "solids": 1,
+      "volume_mm3": 245.49661632212087
+    },
+    "B_clamp_screw_A_left": {
+      "bounds_mm": [
+        0.3000000000000007,
+        -7.0,
+        2.0,
+        4.800000000000001,
+        -2.5,
+        10.8
+      ],
+      "solids": 1,
+      "volume_mm3": 65.18804756198821
+    },
+    "B_clamp_screw_A_right": {
+      "bounds_mm": [
+        19.7,
+        2.5,
+        2.0,
+        24.2,
+        7.0,
+        10.8
+      ],
+      "solids": 1,
+      "volume_mm3": 65.18804756198823
+    },
+    "B_clamp_screw_D_left": {
+      "bounds_mm": [
+        -24.2,
+        -7.0,
+        2.0,
+        -19.7,
+        -2.5,
+        10.8
+      ],
+      "solids": 1,
+      "volume_mm3": 65.18804756198823
+    },
+    "B_clamp_screw_D_right": {
+      "bounds_mm": [
+        -4.800000000000001,
+        2.5,
+        2.0,
+        -0.3000000000000007,
+        7.0,
+        10.8
+      ],
+      "solids": 1,
+      "volume_mm3": 65.18804756198821
+    },
+    "B_face_seal": {
+      "bounds_mm": [
+        -16.0,
+        -3.75,
+        0.0,
+        16.0,
+        3.75,
+        1.0
+      ],
+      "solids": 1,
+      "volume_mm3": 89.02123678793379
+    },
+    "B_interface_screw_0": {
+      "bounds_mm": [
+        -24.9,
+        -15.05,
+        -7.0,
+        -17.1,
+        -7.25,
+        6.0
+      ],
+      "solids": 1,
+      "volume_mm3": 245.4526340249705
+    },
+    "B_interface_screw_1": {
+      "bounds_mm": [
+        17.1,
+        -15.05,
+        -7.0,
+        24.9,
+        -7.25,
+        6.0
+      ],
+      "solids": 1,
+      "volume_mm3": 245.45263402497056
+    },
+    "B_interface_screw_2": {
+      "bounds_mm": [
+        -24.9,
+        7.25,
+        -7.0,
+        -17.1,
+        15.05,
+        6.0
+      ],
+      "solids": 1,
+      "volume_mm3": 245.4526340249705
+    },
+    "B_mount_A": {
+      "bounds_mm": [
+        0.22500000000000142,
+        -7.35,
+        5.0,
+        24.275,
+        7.35,
+        8.8
+      ],
+      "solids": 2,
+      "volume_mm3": 483.9568358321264
+    },
+    "B_mount_D": {
+      "bounds_mm": [
+        -24.275,
+        -7.35,
+        5.0,
+        -0.22500000000000142,
+        7.35,
+        8.8
+      ],
+      "solids": 2,
+      "volume_mm3": 483.9568358321264
+    },
+    "B_package_A": {
+      "bounds_mm": [
+        9.23,
+        -1.88,
+        7.4,
+        13.95,
+        1.88,
+        10.9
+      ],
+      "solids": 1,
+      "volume_mm3": 61.67341353308891
+    },
+    "B_package_D": {
+      "bounds_mm": [
+        -15.9,
+        -1.88,
+        7.4,
+        -11.18,
+        1.88,
+        8.38
+      ],
+      "solids": 1,
+      "volume_mm3": 17.379984153696928
+    },
+    "B_seal_A": {
+      "bounds_mm": [
+        9.55,
+        -2.7,
+        4.8,
+        14.95,
+        2.7,
+        5.8
+      ],
+      "solids": 1,
+      "volume_mm3": 16.744688843633597
+    },
+    "B_seal_D": {
+      "bounds_mm": [
+        -14.95,
+        -2.7,
+        4.8,
+        -9.55,
+        2.7,
+        5.8
+      ],
+      "solids": 1,
+      "volume_mm3": 16.744688843633597
+    },
+    "B_top": {
+      "bounds_mm": [
+        -25.0,
+        -24.5,
+        0.0,
+        25.0,
+        24.5,
+        5.8
+      ],
+      "solids": 1,
+      "volume_mm3": 8563.70420653336
+    },
+    "analog_mount": {
+      "bounds_mm": [
+        -12.024999999999999,
+        -7.35,
+        5.0,
+        12.024999999999999,
+        7.35,
+        8.8
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 3.8146972514141453e-07,
+        "bounds_mm": [
+          -12.024999618530273,
+          -7.349999904632568,
+          5.0,
+          12.024999618530273,
+          7.349999904632568,
+          8.800000190734863
+        ],
+        "components": 2,
+        "facets": 568,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 0.00016000478219246528,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 484.0342712402344,
+        "watertight": true
+      },
+      "solids": 2,
+      "step_reimport": "PASS",
+      "volume_mm3": 483.9568358321264
+    },
+    "blank_insert": {
+      "bounds_mm": [
+        -12.024999999999999,
+        -7.35,
+        5.0,
+        12.024999999999999,
+        7.35,
+        7.2
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 3.8146972514141453e-07,
+        "bounds_mm": [
+          -12.024999618530273,
+          -7.349999904632568,
+          5.0,
+          12.024999618530273,
+          7.349999904632568,
+          7.199999809265137
+        ],
+        "components": 1,
+        "facets": 780,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 4.880237628954141e-05,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 339.5046081542969,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 339.4880403312062
+    },
+    "carrier_A": {
+      "bounds_mm": [
+        5.25,
+        -8.0,
+        5.8,
+        19.25,
+        8.0,
+        7.4
+      ],
+      "solids": 1,
+      "volume_mm3": 353.11898274931565
+    },
+    "carrier_D": {
+      "bounds_mm": [
+        -19.25,
+        -7.0,
+        5.8,
+        -5.25,
+        7.0,
+        7.4
+      ],
+      "solids": 1,
+      "volume_mm3": 245.49661632212087
+    },
+    "common_inlet": {
+      "bounds_mm": [
+        -25.0,
+        -15.5,
+        -11.0,
+        25.0,
+        15.5,
+        0.0
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 0.0,
+        "bounds_mm": [
+          -25.0,
+          -15.5,
+          -11.0,
+          25.0,
+          15.5,
+          0.0
+        ],
+        "components": 1,
+        "facets": 2430,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 1.5671670709803095e-05,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 6170.47802734375,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 6170.57473055908
+    },
+    "coupon_B2_channel": {
+      "bounds_mm": [
+        -16.84,
+        -7.5,
+        0.0,
+        16.84,
+        7.5,
+        5.0
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 1.5258789076710855e-07,
+        "bounds_mm": [
+          -16.84000015258789,
+          -7.5,
+          0.0,
+          16.84000015258789,
+          7.5,
+          5.0
+        ],
+        "components": 1,
+        "facets": 1284,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 3.866966955327527e-05,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 2302.427001953125,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 2302.337971304522
+    },
+    "coupon_barb_v2": {
+      "bounds_mm": [
+        -7.5,
+        -7.5,
+        -11.0,
+        7.5,
+        7.5,
+        0.0
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 0.0,
+        "bounds_mm": [
+          -7.5,
+          -7.5,
+          -11.0,
+          7.5,
+          7.5,
+          0.0
+        ],
+        "components": 1,
+        "facets": 1662,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 0.00016703209199717188,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 950.9564819335938,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 951.1153487200797
+    },
+    "coupon_barb_v3": {
+      "bounds_mm": [
+        -7.5,
+        -7.5,
+        -11.0,
+        7.5,
+        7.5,
+        0.0
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 0.0,
+        "bounds_mm": [
+          -7.5,
+          -7.5,
+          -11.0,
+          7.5,
+          7.5,
+          0.0
+        ],
+        "components": 1,
+        "facets": 1662,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 0.00020337661968753524,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 973.0126342773438,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 973.2105625518584
+    },
+    "coupon_seat_clamp": {
+      "bounds_mm": [
+        -12.25,
+        -15.5,
+        0.0,
+        12.25,
+        15.5,
+        5.8
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 1.9073486345888568e-07,
+        "bounds_mm": [
+          -12.25,
+          -15.5,
+          0.0,
+          12.25,
+          15.5,
+          5.800000190734863
+        ],
+        "components": 1,
+        "facets": 1104,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 1.9395777089534434e-05,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 3750.6044921875,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 3750.531747709754
+    },
+    "digital_mount": {
+      "bounds_mm": [
+        -12.024999999999999,
+        -7.35,
+        5.0,
+        12.024999999999999,
+        7.35,
+        8.8
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 3.8146972514141453e-07,
+        "bounds_mm": [
+          -12.024999618530273,
+          -7.349999904632568,
+          5.0,
+          12.024999618530273,
+          7.349999904632568,
+          8.800000190734863
+        ],
+        "components": 2,
+        "facets": 568,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 0.00016000478219246528,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 484.0342712402344,
+        "watertight": true
+      },
+      "solids": 2,
+      "step_reimport": "PASS",
+      "volume_mm3": 483.9568358321264
+    },
+    "dual_manifold_B1": {
+      "bounds_mm": [
+        -25.0,
+        -24.5,
+        0.0,
+        25.0,
+        24.5,
+        5.8
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 1.9073486345888568e-07,
+        "bounds_mm": [
+          -25.0,
+          -24.5,
+          0.0,
+          25.0,
+          24.5,
+          5.800000190734863
+        ],
+        "components": 1,
+        "facets": 4936,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 7.839222243537995e-05,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 8513.029296875,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 8512.361993900124
+    },
+    "dual_manifold_B2": {
+      "bounds_mm": [
+        -25.0,
+        -24.5,
+        0.0,
+        25.0,
+        24.5,
+        5.8
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 1.9073486345888568e-07,
+        "bounds_mm": [
+          -25.0,
+          -24.5,
+          0.0,
+          25.0,
+          24.5,
+          5.800000190734863
+        ],
+        "components": 1,
+        "facets": 4788,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 7.79877215238577e-05,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 8564.3720703125,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 8563.70420653336
+    },
+    "face_seal_template": {
+      "bounds_mm": [
+        -16.0,
+        -3.75,
+        0.0,
+        16.0,
+        3.75,
+        1.25
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 0.0,
+        "bounds_mm": [
+          -16.0,
+          -3.75,
+          0.0,
+          16.0,
+          3.75,
+          1.25
+        ],
+        "components": 1,
+        "facets": 652,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 0.00014394246624282976,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 111.26052856445312,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 111.27654598491718
+    },
+    "package_A": {
+      "bounds_mm": [
+        9.23,
+        -1.88,
+        7.4,
+        13.95,
+        1.88,
+        10.9
+      ],
+      "solids": 1,
+      "volume_mm3": 61.67341353308891
+    },
+    "package_D": {
+      "bounds_mm": [
+        -15.9,
+        -1.88,
+        7.4,
+        -11.18,
+        1.88,
+        8.38
+      ],
+      "solids": 1,
+      "volume_mm3": 17.379984153696928
+    },
+    "seal_A": {
+      "bounds_mm": [
+        9.55,
+        -2.7,
+        4.8,
+        14.95,
+        2.7,
+        5.8
+      ],
+      "solids": 1,
+      "volume_mm3": 16.744688843633597
+    },
+    "seal_D": {
+      "bounds_mm": [
+        -14.95,
+        -2.7,
+        4.8,
+        -9.55,
+        2.7,
+        5.8
+      ],
+      "solids": 1,
+      "volume_mm3": 16.744688843633597
+    },
+    "seal_interface": {
+      "bounds_mm": [
+        -16.0,
+        -3.75,
+        0.0,
+        16.0,
+        3.75,
+        1.0
+      ],
+      "solids": 1,
+      "volume_mm3": 89.02123678793379
+    },
+    "seal_interface_single": {
+      "bounds_mm": [
+        -3.75,
+        -3.75,
+        0.0,
+        3.75,
+        3.75,
+        1.0
+      ],
+      "solids": 1,
+      "volume_mm3": 25.32123678793372
+    },
+    "seal_template": {
+      "bounds_mm": [
+        -2.7,
+        -2.7,
+        0.0,
+        2.7,
+        2.7,
+        1.25
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 0.00249977111816424,
+        "bounds_mm": [
+          -2.697500228881836,
+          -2.6993749141693115,
+          0.0,
+          2.700000047683716,
+          2.6993749141693115,
+          1.25
+        ],
+        "components": 1,
+        "facets": 544,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 0.001078867970975991,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 20.908279418945312,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 20.930861054542007
+    },
+    "single_A": {
+      "bounds_mm": [
+        -1.4,
+        -1.4,
+        -11.0,
+        1.4,
+        1.4,
+        7.65
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 0.0017403602600096768,
+        "bounds_mm": [
+          -1.3982596397399902,
+          -1.3995648622512817,
+          -11.0,
+          1.399999976158142,
+          1.3995648622512817,
+          7.650000095367432
+        ],
+        "components": 1,
+        "facets": 1256,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 0.0016510114856584655,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 73.55028533935547,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 73.67191852300745
+    },
+    "single_D": {
+      "bounds_mm": [
+        -1.4,
+        -1.4,
+        -11.0,
+        1.4,
+        1.4,
+        7.65
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 0.0017403602600096768,
+        "bounds_mm": [
+          -1.3982596397399902,
+          -1.3995648622512817,
+          -11.0,
+          1.399999976158142,
+          1.3995648622512817,
+          7.650000095367432
+        ],
+        "components": 1,
+        "facets": 1256,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 0.0016490421937445927,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 68.65223693847656,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 68.76563437103401
+    },
+    "single_face_seal_template": {
+      "bounds_mm": [
+        -3.75,
+        -3.75,
+        0.0,
+        3.75,
+        3.75,
+        1.25
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 0.002444744110107422,
+        "bounds_mm": [
+          -3.7475552558898926,
+          -3.7493886947631836,
+          0.0,
+          3.75,
+          3.7493886947631836,
+          1.25
+        ],
+        "components": 1,
+        "facets": 628,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 0.0005161787371185364,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 31.635208129882812,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 31.651545984917156
+    },
+    "single_top": {
+      "bounds_mm": [
+        -25.0,
+        -24.5,
+        0.0,
+        25.0,
+        24.5,
+        5.8
+      ],
+      "mesh": {
+        "angular_deflection_rad": 0.2,
+        "bbox_error_mm": 1.9073486345888568e-07,
+        "bounds_mm": [
+          -25.0,
+          -24.5,
+          0.0,
+          25.0,
+          24.5,
+          5.800000190734863
+        ],
+        "components": 1,
+        "facets": 3556,
+        "linear_deflection_mm": 0.005,
+        "nonmanifold": false,
+        "relative_volume_error": 5.956550172027052e-05,
+        "result": "PASS",
+        "self_intersections": false,
+        "volume_mm3": 8754.669921875,
+        "watertight": true
+      },
+      "solids": 1,
+      "step_reimport": "PASS",
+      "volume_mm3": 8754.148476628856
+    }
+  },
+  "parameters": {
+    "A1Clear": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.0
+    },
+    "A1RefX": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 28.0
+    },
+    "A1RefY": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 32.0
+    },
+    "A1RefZ": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 10.0
+    },
+    "AlignMargin": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.15
+    },
+    "B2Depth": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.45
+    },
+    "B2Inlet": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.6
+    },
+    "B2Width": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.15
+    },
+    "BarbHeel": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.5
+    },
+    "BarbPeak": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 5.0
+    },
+    "BarbRamp": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.5
+    },
+    "BarbRoot": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.0
+    },
+    "BarbTip": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.85
+    },
+    "BaseT": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.0
+    },
+    "BoardGap": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.8
+    },
+    "Bore": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.05
+    },
+    "BranchBore_A": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.6
+    },
+    "BranchBore_D": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.6
+    },
+    "BranchL_A": {
+      "type": "DERIVED",
+      "unit": "mm",
+      "value": 3.3499999999999996
+    },
+    "BranchL_D": {
+      "type": "DERIVED",
+      "unit": "mm",
+      "value": 3.3499999999999996
+    },
+    "CarrierD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 14.0
+    },
+    "CarrierHole_A": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.05
+    },
+    "CarrierHole_D": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.8
+    },
+    "CarrierT_A": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.6
+    },
+    "CarrierT_D": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.6
+    },
+    "CarrierX_A": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 14.0
+    },
+    "CarrierY_A": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 16.0
+    },
+    "ClampFootW": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.65
+    },
+    "ClampHeadH": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.0
+    },
+    "ClampHeadOD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.5
+    },
+    "ClampHole": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.8
+    },
+    "ClampL": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 14.7
+    },
+    "ClampLipT": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.4
+    },
+    "ClampX": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 9.7
+    },
+    "ClampY": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.75
+    },
+    "CompressionMax": {
+      "type": "DESIGN_ASSUMPTION",
+      "unit": "percent",
+      "value": 25.0
+    },
+    "CompressionMin": {
+      "type": "DESIGN_ASSUMPTION",
+      "unit": "percent",
+      "value": 15.0
+    },
+    "DeckL": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 31.0
+    },
+    "DeckW": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 50.0
+    },
+    "FaceSealClear": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.1
+    },
+    "FaceSealDepth": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.0
+    },
+    "FaceSealID": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.9
+    },
+    "FaceSealOD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 7.5
+    },
+    "FingerClear": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.0
+    },
+    "GasketFree": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.25
+    },
+    "GasketID": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.8
+    },
+    "GasketOD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 5.4
+    },
+    "HousingDepth": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 5.7
+    },
+    "HousingHeight": {
+      "type": "DERIVED",
+      "unit": "mm",
+      "value": 7.75
+    },
+    "InterfaceHole": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.3
+    },
+    "InterfaceScrew": {
+      "type": "DESIGN_ASSUMPTION",
+      "unit": "mm",
+      "value": 3.0
+    },
+    "InterfaceWasherOD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 7.0
+    },
+    "InterfaceX": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 21.0
+    },
+    "InterfaceY": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 11.15
+    },
+    "LegacyCouponBore": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.6
+    },
+    "LineWidth": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.42
+    },
+    "MicPort_A": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 1.5
+    },
+    "MicPort_D": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 0.25
+    },
+    "ModelTolerance": {
+      "type": "DESIGN_ASSUMPTION",
+      "unit": "mm",
+      "value": 0.0001
+    },
+    "Nozzle": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.4
+    },
+    "NutH": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.0
+    },
+    "NutOD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 7.8
+    },
+    "PackageT_A": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 3.5
+    },
+    "PackageT_D": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 0.98
+    },
+    "PackageX": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 4.72
+    },
+    "PackageY": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 3.76
+    },
+    "PilotDepth": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.0
+    },
+    "PilotDia": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.1
+    },
+    "PlenumH": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.6
+    },
+    "PlenumVolume": {
+      "type": "DERIVED",
+      "unit": "mm3",
+      "value": 138.30796350910379
+    },
+    "PlenumW": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.2
+    },
+    "PortEntry": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.25
+    },
+    "PortFromLeft_A": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 3.02
+    },
+    "PortFromLeft_D": {
+      "type": "DERIVED",
+      "unit": "mm",
+      "value": 3.65
+    },
+    "PortSpacing": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 24.5
+    },
+    "SeatDepth": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.2
+    },
+    "SeatDia": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 5.6
+    },
+    "SingleBore": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.6
+    },
+    "SupportContactMin": {
+      "type": "DESIGN_ASSUMPTION",
+      "unit": "mm2",
+      "value": 1.0
+    },
+    "SupportL": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.4
+    },
+    "SupportW": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.1
+    },
+    "SupportX": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 6.25
+    },
+    "TabReach": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 9.0
+    },
+    "TabW": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 15.0
+    },
+    "TieHole": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.0
+    },
+    "TieX": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 5.0
+    },
+    "TopT": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 5.0
+    },
+    "TubeFit": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 4.0
+    },
+    "UnplugTravel": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 8.0
+    },
+    "WasherH": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.0
+    },
+    "WireA": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 6.0
+    },
+    "WireBend": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 10.0
+    },
+    "WireD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.5
+    },
+    "WireH": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.0
+    },
+    "WireStart": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 5.0
+    },
+    "XH6Width": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 17.4
+    },
+    "XH8Width": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 22.4
+    },
+    "XHDepth": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 5.75
+    },
+    "XHHeight": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 7.0
+    },
+    "XHMated": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 9.8
+    },
+    "XHP6Width": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 17.3
+    },
+    "XHP8Width": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 22.3
+    }
+  },
+  "schema": "ft801.v3.cad/2",
+  "sweep": [
+    {
+      "actual": "Lỗ PCB che port package ở biên lệch",
+      "case": "W1_port_A",
+      "detected": true,
+      "outcome": "FAIL",
+      "overrides": {
+        "AlignMargin": 0.2,
+        "CarrierHole_A": 1.9,
+        "MicPort_A": 1.55
+      }
+    },
+    {
+      "actual": "Lỗ PCB che port package ở biên lệch",
+      "case": "W1_port_A_datasheet",
+      "detected": true,
+      "outcome": "FAIL",
+      "overrides": {
+        "AlignMargin": 0.2,
+        "CarrierHole_A": 1.9,
+        "MicPort_A": 1.6
+      }
+    },
+    {
+      "actual": "Nén gioăng ngoài biên coupon",
+      "case": "W1_low_compression",
+      "detected": true,
+      "outcome": "FAIL",
+      "overrides": {
+        "BoardGap": 0.85,
+        "GasketFree": 1.2,
+        "SeatDepth": 0.25
+      }
+    },
+    {
+      "actual": "Nén gioăng ngoài biên coupon",
+      "case": "gasket_overcompression",
+      "detected": true,
+      "outcome": "FAIL",
+      "overrides": {
+        "GasketFree": 1.4
+      }
+    },
+    {
+      "actual": "Thành barb dưới hai đường đùn",
+      "case": "thin_wall",
+      "detected": true,
+      "outcome": "FAIL",
+      "overrides": {
+        "Bore": 2.6
+      }
+    },
+    {
+      "case": "acoustics_min",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.012499999999999956,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.7500000000000002,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.1,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.557347694459095,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.9999999999999999,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.019999999999999962,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.08000000000000024,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.1,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.012499999999999956,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.08000000000000024,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.557347694459095,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.09266949929347,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.09266949929347,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "offset_mm": [
+        0.2,
+        0
+      ],
+      "outcome": "PASS",
+      "overrides": {
+        "AlignMargin": 0.2,
+        "B2Depth": 1.35,
+        "B2Inlet": 2.5,
+        "B2Width": 2.05,
+        "BarbTip": 3.8,
+        "Bore": 1.95,
+        "BranchBore_A": 2.5,
+        "BranchBore_D": 2.5,
+        "CarrierHole_A": 2.04,
+        "CarrierHole_D": 0.7,
+        "MicPort_A": 1.6,
+        "MicPort_D": 0.275,
+        "PortEntry": 0.2,
+        "SingleBore": 2.5
+      },
+      "scalar": {
+        "barb_wall_mm": 0.9249999999999999,
+        "face_land_A_B2_mm": 1.1,
+        "face_land_B1_mm": 0.75,
+        "interface_compression_pct": 19.999999999999996,
+        "mic_compression_pct": 19.999999999999996
+      }
+    },
+    {
+      "case": "acoustics_max",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.1375,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.6500000000000004,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.9249999999999999,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6238135126088187,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0749999999999999,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.05000000000000021,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.9249999999999999,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0749999999999999,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.05000000000000021,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.9249999999999999,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6238135126088187,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 24.08276205902638,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 24.08276205902638,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "offset_mm": [
+        0.1414213562373095,
+        0.1414213562373095
+      ],
+      "outcome": "PASS",
+      "overrides": {
+        "AlignMargin": 0.2,
+        "B2Depth": 1.55,
+        "B2Inlet": 2.65,
+        "B2Width": 2.25,
+        "BarbTip": 3.8,
+        "Bore": 2.1,
+        "BranchBore_A": 2.65,
+        "BranchBore_D": 2.65,
+        "CarrierHole_A": 2.1,
+        "CarrierHole_D": 0.9,
+        "FaceSealClear": 0.15,
+        "FaceSealID": 4.8,
+        "GasketID": 2.8,
+        "GasketOD": 5.4,
+        "MicPort_A": 1.4,
+        "MicPort_D": 0.225,
+        "PortEntry": 0.3,
+        "SeatDia": 5.6,
+        "SingleBore": 2.65
+      },
+      "scalar": {
+        "barb_wall_mm": 0.8499999999999999,
+        "face_land_A_B2_mm": 0.925,
+        "face_land_B1_mm": 0.6499999999999999,
+        "interface_compression_pct": 19.999999999999996,
+        "mic_compression_pct": 19.999999999999996
+      }
+    },
+    {
+      "case": "registration_tight",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.125,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.6500000000000004,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.1,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6238135126088187,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": -5.551115123125783e-17,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.05000000000000021,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.1,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0000000000000002,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": -5.551115123125783e-17,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.05000000000000021,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6238135126088187,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 22.601795647170064,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 22.601795647170064,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "offset_mm": [
+        0.1414213562373095,
+        0.1414213562373095
+      ],
+      "outcome": "PASS",
+      "overrides": {
+        "AlignMargin": 0.2,
+        "B2Inlet": 2.5,
+        "Bore": 2.1,
+        "BranchBore_A": 2.5,
+        "BranchBore_D": 2.5,
+        "CarrierHole_A": 2.1,
+        "CarrierHole_D": 0.9,
+        "GasketID": 2.8,
+        "GasketOD": 5.4,
+        "InterfaceHole": 3.2,
+        "SeatDia": 5.6,
+        "SingleBore": 2.5
+      },
+      "scalar": {
+        "barb_wall_mm": 0.875,
+        "face_land_A_B2_mm": 1.1,
+        "face_land_B1_mm": 0.75,
+        "interface_compression_pct": 19.999999999999996,
+        "mic_compression_pct": 19.999999999999996
+      }
+    },
+    {
+      "case": "compression_min",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.12500000000000003,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.7500000000000002,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.621630158953025,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.12499999999999992,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.12500000000000036,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.639999999993848,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.12499999999999992,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.12500000000000036,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6216301589530318,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 24.02218822567436,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 24.02218822567436,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "offset_mm": [
+        0.15,
+        0
+      ],
+      "outcome": "PASS",
+      "overrides": {
+        "BoardGap": 0.81,
+        "FaceSealDepth": 1.04,
+        "GasketFree": 1.23,
+        "SeatDepth": 0.22
+      },
+      "scalar": {
+        "barb_wall_mm": 0.9000000000000001,
+        "face_land_A_B2_mm": 1.05,
+        "face_land_B1_mm": 0.75,
+        "interface_compression_pct": 15.44715447154471,
+        "mic_compression_pct": 16.260162601626014
+      }
+    },
+    {
+      "case": "compression_max",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.12500000000000006,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.7500000000000002,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6376893816466005,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.9999999999999999,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.12499999999999994,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.1250000000000004,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.12499999999999994,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.1250000000000004,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6376893816466027,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.86510859299487,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.865108592994865,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "offset_mm": [
+        0.10606601717798211,
+        0.10606601717798211
+      ],
+      "outcome": "PASS",
+      "overrides": {
+        "BoardGap": 0.79,
+        "FaceSealDepth": 0.96,
+        "GasketFree": 1.27,
+        "SeatDepth": 0.18
+      },
+      "scalar": {
+        "barb_wall_mm": 0.9000000000000001,
+        "face_land_A_B2_mm": 1.05,
+        "face_land_B1_mm": 0.75,
+        "interface_compression_pct": 24.409448818897637,
+        "mic_compression_pct": 23.62204724409449
+      }
+    },
+    {
+      "case": "packaging_min_clearance",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 1.1546319456101628e-14,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.12500000000000006,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.7500000000000002,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.695246098711196,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 1.1546319456101628e-14,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.12499999999999994,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.1250000000000004,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.749999999993592,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 1.1546319456101628e-14,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.12499999999999994,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.1250000000000004,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6952460987111904,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334614,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334614,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "offset_mm": [
+        0.10606601717798211,
+        0.10606601717798211
+      ],
+      "outcome": "PASS",
+      "overrides": {
+        "CarrierD": 13.9,
+        "CarrierX_A": 13.9,
+        "ClampFootW": 4.7,
+        "ClampHole": 2.75,
+        "ClampL": 14.8,
+        "ClampX": 9.75,
+        "DeckL": 30.9,
+        "DeckW": 50.0,
+        "InterfaceHole": 3.2,
+        "InterfaceX": 21.2,
+        "InterfaceY": 11.05,
+        "PackageT_A": 3.6,
+        "PackageT_D": 1.05,
+        "PackageX": 4.82,
+        "PackageY": 3.86,
+        "PortSpacing": 24.4,
+        "SupportL": 2.5,
+        "SupportX": 6.27,
+        "TabReach": 8.8,
+        "TieHole": 3.1,
+        "TieX": 4.9,
+        "UnplugTravel": 12.0,
+        "WireA": 6.5,
+        "WireBend": 15.0,
+        "WireD": 5.0,
+        "WireH": 3.5
+      },
+      "scalar": {
+        "barb_wall_mm": 0.9000000000000001,
+        "face_land_A_B2_mm": 1.05,
+        "face_land_B1_mm": 0.75,
+        "interface_compression_pct": 19.999999999999996,
+        "mic_compression_pct": 19.999999999999996
+      }
+    },
+    {
+      "case": "packaging_structure",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 3.1086244689504383e-15,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.12500000000000006,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.7500000000000002,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.9999999999999999,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-D",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 3.1086244689504383e-15,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.12499999999999994,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.1250000000000004,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "A-A",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 1.1102230246251565e-14,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.12499999999999994,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.1250000000000004,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0000000000000002,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.412719250877934,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.412719250877934,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "offset_mm": [
+        0.10606601717798211,
+        0.10606601717798211
+      ],
+      "outcome": "PASS",
+      "overrides": {
+        "BaseT": 3.8,
+        "CarrierD": 14.2,
+        "CarrierT_A": 1.55,
+        "CarrierT_D": 1.65,
+        "CarrierX_A": 14.2,
+        "CarrierY_A": 16.2,
+        "ClampFootW": 4.6,
+        "ClampHole": 2.85,
+        "ClampL": 14.6,
+        "ClampX": 9.66,
+        "ClampY": 4.9,
+        "DeckL": 30.9,
+        "DeckW": 50.0,
+        "InterfaceY": 11.3,
+        "PilotDepth": 3.1,
+        "PilotDia": 2.2,
+        "PortSpacing": 25.0,
+        "TopT": 4.9
+      },
+      "scalar": {
+        "barb_wall_mm": 0.9000000000000001,
+        "face_land_A_B2_mm": 1.05,
+        "face_land_B1_mm": 0.75,
+        "interface_compression_pct": 19.999999999999996,
+        "mic_compression_pct": 19.999999999999996
+      }
+    },
+    {
+      "case": "port_offset",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": -0.1250000000000001,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "FAIL",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.375,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.9999999999999999,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334614,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334607,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "detected": true,
+      "expected_guard": "port_alignment",
+      "outcome": "FAIL"
+    },
+    {
+      "case": "gasket_obstruction",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.2749999999999999,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": -0.12499999999999989,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "FAIL",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334614,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334607,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "detected": true,
+      "expected_guard": "gasket_open",
+      "outcome": "FAIL"
+    },
+    {
+      "case": "harness_collision",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.2749999999999999,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.375,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 764.2275000000004,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "FAIL",
+          "unit": "mm³"
+        },
+        {
+          "actual": 940.9275000000004,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "FAIL",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334614,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334607,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "detected": true,
+      "expected_guard": "harness",
+      "outcome": "FAIL"
+    },
+    {
+      "case": "blocked_branch",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.2749999999999999,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.375,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 2,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "FAIL",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "FAIL",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334614,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334607,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "detected": true,
+      "expected_guard": "inlet_to_A",
+      "outcome": "FAIL"
+    },
+    {
+      "case": "plug_leak",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.2749999999999999,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.375,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 1.0995574287564276,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "FAIL",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334614,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 1.0995574287564276,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "FAIL",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334607,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "detected": true,
+      "expected_guard": "blank_A",
+      "outcome": "FAIL"
+    },
+    {
+      "case": "unplug_blocked",
+      "checks": [
+        {
+          "actual": "0",
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ 0.0001 ngoài vùng ren pilot",
+          "id": "collision",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 7.993605777301127e-15,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≤ tol; ren M2.5 intentional; M3 hở",
+          "id": "fasteners",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.2749999999999999,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính ≥ 0",
+          "id": "port_alignment",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 0.375,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Dư bán kính > 0",
+          "id": "gasket_open",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 1.05,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Vòng tỳ liên tục; bề rộng > 0",
+          "id": "seal_land_360",
+          "outcome": "PASS",
+          "unit": "mm"
+        },
+        {
+          "actual": 2.6399999999938477,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "≥ 1.0 trên từng cữ và gờ",
+          "id": "pcb_pad_contact",
+          "outcome": "PASS",
+          "unit": "mm²"
+        },
+        {
+          "actual": 1,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Một solid nối inlet",
+          "id": "air_domain",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_D",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 1.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "1 solid tới port; toàn thể tích cửa proxy",
+          "id": "inlet_to_A",
+          "outcome": "PASS",
+          "unit": ""
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao ≤ 0.0001; hở tai > 0",
+          "id": "harness",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 206.61000000000007,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Giao hành trình ≤ 0.0001",
+          "id": "unplug",
+          "outcome": "FAIL",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334614,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_D",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 0.0,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Rò hình học và giao ≤ tol; vòng phủ > 0",
+          "id": "blank_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        },
+        {
+          "actual": 23.943648409334607,
+          "configuration": "B",
+          "evidence": "TOOL_CHECK",
+          "expected": "Thể tích đứng + gioăng > 0",
+          "id": "blank_stub_A",
+          "outcome": "PASS",
+          "unit": "mm³"
+        }
+      ],
+      "detected": true,
+      "expected_guard": "unplug",
+      "outcome": "FAIL"
+    }
+  ]
+}

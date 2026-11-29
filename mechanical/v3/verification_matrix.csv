@@ -1,0 +1,471 @@
+case,configuration,id,expected,actual,unit,outcome,evidence
+nominal,A-D,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+nominal,A-D,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+nominal,A-D,port_alignment,Dư bán kính ≥ 0,0.275,mm,PASS,TOOL_CHECK
+nominal,A-D,gasket_open,Dư bán kính > 0,0.9999999999999999,mm,PASS,TOOL_CHECK
+nominal,A-D,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+nominal,A-D,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+nominal,A-D,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+nominal,A-D,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+nominal,A-D,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+nominal,A-D,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+nominal,A-A,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+nominal,A-A,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+nominal,A-A,port_alignment,Dư bán kính ≥ 0,0.2749999999999999,mm,PASS,TOOL_CHECK
+nominal,A-A,gasket_open,Dư bán kính > 0,0.375,mm,PASS,TOOL_CHECK
+nominal,A-A,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+nominal,A-A,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+nominal,A-A,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+nominal,A-A,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0000000000000002,,PASS,TOOL_CHECK
+nominal,A-A,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+nominal,A-A,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+nominal,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+nominal,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+nominal,B,port_alignment,Dư bán kính ≥ 0,0.2749999999999999,mm,PASS,TOOL_CHECK
+nominal,B,gasket_open,Dư bán kính > 0,0.375,mm,PASS,TOOL_CHECK
+nominal,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+nominal,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+nominal,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+nominal,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+nominal,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+nominal,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+nominal,B,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+nominal,B1,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+nominal,B1,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+nominal,B1,port_alignment,Dư bán kính ≥ 0,0.2749999999999999,mm,PASS,TOOL_CHECK
+nominal,B1,gasket_open,Dư bán kính > 0,0.375,mm,PASS,TOOL_CHECK
+nominal,B1,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,0.7500000000000001,mm,PASS,TOOL_CHECK
+nominal,B1,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+nominal,B1,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+nominal,B1,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+nominal,B1,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+nominal,B1,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+nominal,B1,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+nominal,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+nominal,B,blank_stub_D,Thể tích đứng + gioăng > 0,23.943648409334614,mm³,PASS,TOOL_CHECK
+nominal,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+nominal,B,blank_stub_A,Thể tích đứng + gioăng > 0,23.943648409334607,mm³,PASS,TOOL_CHECK
+W1_port_A,B,case_summary,Xem guard và ca chi tiết,Lỗ PCB che port package ở biên lệch,,FAIL,TOOL_CHECK
+W1_port_A_datasheet,B,case_summary,Xem guard và ca chi tiết,Lỗ PCB che port package ở biên lệch,,FAIL,TOOL_CHECK
+W1_low_compression,B,case_summary,Xem guard và ca chi tiết,Nén gioăng ngoài biên coupon,,FAIL,TOOL_CHECK
+gasket_overcompression,B,case_summary,Xem guard và ca chi tiết,Nén gioăng ngoài biên coupon,,FAIL,TOOL_CHECK
+thin_wall,B,case_summary,Xem guard và ca chi tiết,Thành barb dưới hai đường đùn,,FAIL,TOOL_CHECK
+acoustics_min,A-D,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+acoustics_min,A-D,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+acoustics_min,A-D,port_alignment,Dư bán kính ≥ 0,0.012499999999999956,mm,PASS,TOOL_CHECK
+acoustics_min,A-D,gasket_open,Dư bán kính > 0,0.7500000000000002,mm,PASS,TOOL_CHECK
+acoustics_min,A-D,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.1,mm,PASS,TOOL_CHECK
+acoustics_min,A-D,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.557347694459095,mm²,PASS,TOOL_CHECK
+acoustics_min,A-D,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+acoustics_min,A-D,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,0.9999999999999999,,PASS,TOOL_CHECK
+acoustics_min,A-D,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+acoustics_min,A-D,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+acoustics_min,A-A,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+acoustics_min,A-A,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+acoustics_min,A-A,port_alignment,Dư bán kính ≥ 0,0.019999999999999962,mm,PASS,TOOL_CHECK
+acoustics_min,A-A,gasket_open,Dư bán kính > 0,0.08000000000000024,mm,PASS,TOOL_CHECK
+acoustics_min,A-A,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.1,mm,PASS,TOOL_CHECK
+acoustics_min,A-A,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+acoustics_min,A-A,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+acoustics_min,A-A,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+acoustics_min,A-A,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+acoustics_min,A-A,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+acoustics_min,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+acoustics_min,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+acoustics_min,B,port_alignment,Dư bán kính ≥ 0,0.012499999999999956,mm,PASS,TOOL_CHECK
+acoustics_min,B,gasket_open,Dư bán kính > 0,0.08000000000000024,mm,PASS,TOOL_CHECK
+acoustics_min,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.1,mm,PASS,TOOL_CHECK
+acoustics_min,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.557347694459095,mm²,PASS,TOOL_CHECK
+acoustics_min,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+acoustics_min,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+acoustics_min,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+acoustics_min,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+acoustics_min,B,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+acoustics_min,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+acoustics_min,B,blank_stub_D,Thể tích đứng + gioăng > 0,23.09266949929347,mm³,PASS,TOOL_CHECK
+acoustics_min,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+acoustics_min,B,blank_stub_A,Thể tích đứng + gioăng > 0,23.09266949929347,mm³,PASS,TOOL_CHECK
+acoustics_max,A-D,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+acoustics_max,A-D,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+acoustics_max,A-D,port_alignment,Dư bán kính ≥ 0,0.1375,mm,PASS,TOOL_CHECK
+acoustics_max,A-D,gasket_open,Dư bán kính > 0,0.6500000000000004,mm,PASS,TOOL_CHECK
+acoustics_max,A-D,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,0.9249999999999999,mm,PASS,TOOL_CHECK
+acoustics_max,A-D,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6238135126088187,mm²,PASS,TOOL_CHECK
+acoustics_max,A-D,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+acoustics_max,A-D,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+acoustics_max,A-D,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+acoustics_max,A-D,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+acoustics_max,A-A,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+acoustics_max,A-A,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+acoustics_max,A-A,port_alignment,Dư bán kính ≥ 0,0.0749999999999999,mm,PASS,TOOL_CHECK
+acoustics_max,A-A,gasket_open,Dư bán kính > 0,0.05000000000000021,mm,PASS,TOOL_CHECK
+acoustics_max,A-A,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,0.9249999999999999,mm,PASS,TOOL_CHECK
+acoustics_max,A-A,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+acoustics_max,A-A,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+acoustics_max,A-A,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+acoustics_max,A-A,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+acoustics_max,A-A,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+acoustics_max,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+acoustics_max,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+acoustics_max,B,port_alignment,Dư bán kính ≥ 0,0.0749999999999999,mm,PASS,TOOL_CHECK
+acoustics_max,B,gasket_open,Dư bán kính > 0,0.05000000000000021,mm,PASS,TOOL_CHECK
+acoustics_max,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,0.9249999999999999,mm,PASS,TOOL_CHECK
+acoustics_max,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6238135126088187,mm²,PASS,TOOL_CHECK
+acoustics_max,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+acoustics_max,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+acoustics_max,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+acoustics_max,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+acoustics_max,B,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+acoustics_max,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+acoustics_max,B,blank_stub_D,Thể tích đứng + gioăng > 0,24.08276205902638,mm³,PASS,TOOL_CHECK
+acoustics_max,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+acoustics_max,B,blank_stub_A,Thể tích đứng + gioăng > 0,24.08276205902638,mm³,PASS,TOOL_CHECK
+registration_tight,A-D,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+registration_tight,A-D,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+registration_tight,A-D,port_alignment,Dư bán kính ≥ 0,0.125,mm,PASS,TOOL_CHECK
+registration_tight,A-D,gasket_open,Dư bán kính > 0,0.6500000000000004,mm,PASS,TOOL_CHECK
+registration_tight,A-D,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.1,mm,PASS,TOOL_CHECK
+registration_tight,A-D,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6238135126088187,mm²,PASS,TOOL_CHECK
+registration_tight,A-D,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+registration_tight,A-D,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+registration_tight,A-D,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+registration_tight,A-D,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+registration_tight,A-A,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+registration_tight,A-A,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+registration_tight,A-A,port_alignment,Dư bán kính ≥ 0,-5.551115123125783e-17,mm,PASS,TOOL_CHECK
+registration_tight,A-A,gasket_open,Dư bán kính > 0,0.05000000000000021,mm,PASS,TOOL_CHECK
+registration_tight,A-A,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.1,mm,PASS,TOOL_CHECK
+registration_tight,A-A,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+registration_tight,A-A,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+registration_tight,A-A,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0000000000000002,,PASS,TOOL_CHECK
+registration_tight,A-A,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+registration_tight,A-A,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+registration_tight,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+registration_tight,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+registration_tight,B,port_alignment,Dư bán kính ≥ 0,-5.551115123125783e-17,mm,PASS,TOOL_CHECK
+registration_tight,B,gasket_open,Dư bán kính > 0,0.05000000000000021,mm,PASS,TOOL_CHECK
+registration_tight,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.1,mm,PASS,TOOL_CHECK
+registration_tight,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6238135126088187,mm²,PASS,TOOL_CHECK
+registration_tight,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+registration_tight,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+registration_tight,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+registration_tight,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+registration_tight,B,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+registration_tight,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+registration_tight,B,blank_stub_D,Thể tích đứng + gioăng > 0,22.601795647170064,mm³,PASS,TOOL_CHECK
+registration_tight,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+registration_tight,B,blank_stub_A,Thể tích đứng + gioăng > 0,22.601795647170064,mm³,PASS,TOOL_CHECK
+compression_min,A-D,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+compression_min,A-D,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+compression_min,A-D,port_alignment,Dư bán kính ≥ 0,0.12500000000000003,mm,PASS,TOOL_CHECK
+compression_min,A-D,gasket_open,Dư bán kính > 0,0.7500000000000002,mm,PASS,TOOL_CHECK
+compression_min,A-D,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+compression_min,A-D,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.621630158953025,mm²,PASS,TOOL_CHECK
+compression_min,A-D,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+compression_min,A-D,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+compression_min,A-D,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+compression_min,A-D,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+compression_min,A-A,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+compression_min,A-A,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+compression_min,A-A,port_alignment,Dư bán kính ≥ 0,0.12499999999999992,mm,PASS,TOOL_CHECK
+compression_min,A-A,gasket_open,Dư bán kính > 0,0.12500000000000036,mm,PASS,TOOL_CHECK
+compression_min,A-A,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+compression_min,A-A,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.639999999993848,mm²,PASS,TOOL_CHECK
+compression_min,A-A,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+compression_min,A-A,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+compression_min,A-A,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+compression_min,A-A,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+compression_min,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+compression_min,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+compression_min,B,port_alignment,Dư bán kính ≥ 0,0.12499999999999992,mm,PASS,TOOL_CHECK
+compression_min,B,gasket_open,Dư bán kính > 0,0.12500000000000036,mm,PASS,TOOL_CHECK
+compression_min,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+compression_min,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6216301589530318,mm²,PASS,TOOL_CHECK
+compression_min,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+compression_min,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+compression_min,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+compression_min,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+compression_min,B,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+compression_min,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+compression_min,B,blank_stub_D,Thể tích đứng + gioăng > 0,24.02218822567436,mm³,PASS,TOOL_CHECK
+compression_min,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+compression_min,B,blank_stub_A,Thể tích đứng + gioăng > 0,24.02218822567436,mm³,PASS,TOOL_CHECK
+compression_max,A-D,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+compression_max,A-D,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+compression_max,A-D,port_alignment,Dư bán kính ≥ 0,0.12500000000000006,mm,PASS,TOOL_CHECK
+compression_max,A-D,gasket_open,Dư bán kính > 0,0.7500000000000002,mm,PASS,TOOL_CHECK
+compression_max,A-D,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+compression_max,A-D,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6376893816466005,mm²,PASS,TOOL_CHECK
+compression_max,A-D,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+compression_max,A-D,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,0.9999999999999999,,PASS,TOOL_CHECK
+compression_max,A-D,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+compression_max,A-D,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+compression_max,A-A,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+compression_max,A-A,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+compression_max,A-A,port_alignment,Dư bán kính ≥ 0,0.12499999999999994,mm,PASS,TOOL_CHECK
+compression_max,A-A,gasket_open,Dư bán kính > 0,0.1250000000000004,mm,PASS,TOOL_CHECK
+compression_max,A-A,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+compression_max,A-A,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+compression_max,A-A,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+compression_max,A-A,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+compression_max,A-A,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+compression_max,A-A,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+compression_max,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+compression_max,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+compression_max,B,port_alignment,Dư bán kính ≥ 0,0.12499999999999994,mm,PASS,TOOL_CHECK
+compression_max,B,gasket_open,Dư bán kính > 0,0.1250000000000004,mm,PASS,TOOL_CHECK
+compression_max,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+compression_max,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6376893816466027,mm²,PASS,TOOL_CHECK
+compression_max,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+compression_max,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+compression_max,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+compression_max,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+compression_max,B,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+compression_max,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+compression_max,B,blank_stub_D,Thể tích đứng + gioăng > 0,23.86510859299487,mm³,PASS,TOOL_CHECK
+compression_max,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+compression_max,B,blank_stub_A,Thể tích đứng + gioăng > 0,23.865108592994865,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,A-D,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,A-D,fasteners,≤ tol; ren M2.5 intentional; M3 hở,1.1546319456101628e-14,,PASS,TOOL_CHECK
+packaging_min_clearance,A-D,port_alignment,Dư bán kính ≥ 0,0.12500000000000006,mm,PASS,TOOL_CHECK
+packaging_min_clearance,A-D,gasket_open,Dư bán kính > 0,0.7500000000000002,mm,PASS,TOOL_CHECK
+packaging_min_clearance,A-D,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+packaging_min_clearance,A-D,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.695246098711196,mm²,PASS,TOOL_CHECK
+packaging_min_clearance,A-D,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+packaging_min_clearance,A-D,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+packaging_min_clearance,A-D,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,A-D,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,A-A,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,A-A,fasteners,≤ tol; ren M2.5 intentional; M3 hở,1.1546319456101628e-14,,PASS,TOOL_CHECK
+packaging_min_clearance,A-A,port_alignment,Dư bán kính ≥ 0,0.12499999999999994,mm,PASS,TOOL_CHECK
+packaging_min_clearance,A-A,gasket_open,Dư bán kính > 0,0.1250000000000004,mm,PASS,TOOL_CHECK
+packaging_min_clearance,A-A,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+packaging_min_clearance,A-A,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.749999999993592,mm²,PASS,TOOL_CHECK
+packaging_min_clearance,A-A,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+packaging_min_clearance,A-A,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+packaging_min_clearance,A-A,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,A-A,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,1.1546319456101628e-14,,PASS,TOOL_CHECK
+packaging_min_clearance,B,port_alignment,Dư bán kính ≥ 0,0.12499999999999994,mm,PASS,TOOL_CHECK
+packaging_min_clearance,B,gasket_open,Dư bán kính > 0,0.1250000000000004,mm,PASS,TOOL_CHECK
+packaging_min_clearance,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+packaging_min_clearance,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6952460987111904,mm²,PASS,TOOL_CHECK
+packaging_min_clearance,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+packaging_min_clearance,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+packaging_min_clearance,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+packaging_min_clearance,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,B,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,B,blank_stub_D,Thể tích đứng + gioăng > 0,23.943648409334614,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+packaging_min_clearance,B,blank_stub_A,Thể tích đứng + gioăng > 0,23.943648409334614,mm³,PASS,TOOL_CHECK
+packaging_structure,A-D,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+packaging_structure,A-D,fasteners,≤ tol; ren M2.5 intentional; M3 hở,3.1086244689504383e-15,,PASS,TOOL_CHECK
+packaging_structure,A-D,port_alignment,Dư bán kính ≥ 0,0.12500000000000006,mm,PASS,TOOL_CHECK
+packaging_structure,A-D,gasket_open,Dư bán kính > 0,0.7500000000000002,mm,PASS,TOOL_CHECK
+packaging_structure,A-D,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+packaging_structure,A-D,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+packaging_structure,A-D,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+packaging_structure,A-D,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,0.9999999999999999,,PASS,TOOL_CHECK
+packaging_structure,A-D,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+packaging_structure,A-D,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+packaging_structure,A-A,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+packaging_structure,A-A,fasteners,≤ tol; ren M2.5 intentional; M3 hở,3.1086244689504383e-15,,PASS,TOOL_CHECK
+packaging_structure,A-A,port_alignment,Dư bán kính ≥ 0,0.12499999999999994,mm,PASS,TOOL_CHECK
+packaging_structure,A-A,gasket_open,Dư bán kính > 0,0.1250000000000004,mm,PASS,TOOL_CHECK
+packaging_structure,A-A,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+packaging_structure,A-A,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+packaging_structure,A-A,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+packaging_structure,A-A,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+packaging_structure,A-A,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+packaging_structure,A-A,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+packaging_structure,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+packaging_structure,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,1.1102230246251565e-14,,PASS,TOOL_CHECK
+packaging_structure,B,port_alignment,Dư bán kính ≥ 0,0.12499999999999994,mm,PASS,TOOL_CHECK
+packaging_structure,B,gasket_open,Dư bán kính > 0,0.1250000000000004,mm,PASS,TOOL_CHECK
+packaging_structure,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+packaging_structure,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+packaging_structure,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+packaging_structure,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0000000000000002,,PASS,TOOL_CHECK
+packaging_structure,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+packaging_structure,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+packaging_structure,B,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+packaging_structure,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+packaging_structure,B,blank_stub_D,Thể tích đứng + gioăng > 0,23.412719250877934,mm³,PASS,TOOL_CHECK
+packaging_structure,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+packaging_structure,B,blank_stub_A,Thể tích đứng + gioăng > 0,23.412719250877934,mm³,PASS,TOOL_CHECK
+port_offset,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+port_offset,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+port_offset,B,port_alignment,Dư bán kính ≥ 0,-0.1250000000000001,mm,FAIL,TOOL_CHECK
+port_offset,B,gasket_open,Dư bán kính > 0,0.375,mm,PASS,TOOL_CHECK
+port_offset,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+port_offset,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+port_offset,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+port_offset,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+port_offset,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,0.9999999999999999,,PASS,TOOL_CHECK
+port_offset,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+port_offset,B,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+port_offset,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+port_offset,B,blank_stub_D,Thể tích đứng + gioăng > 0,23.943648409334614,mm³,PASS,TOOL_CHECK
+port_offset,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+port_offset,B,blank_stub_A,Thể tích đứng + gioăng > 0,23.943648409334607,mm³,PASS,TOOL_CHECK
+port_offset,B,case_summary,port_alignment,True,,FAIL,TOOL_CHECK
+gasket_obstruction,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+gasket_obstruction,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+gasket_obstruction,B,port_alignment,Dư bán kính ≥ 0,0.2749999999999999,mm,PASS,TOOL_CHECK
+gasket_obstruction,B,gasket_open,Dư bán kính > 0,-0.12499999999999989,mm,FAIL,TOOL_CHECK
+gasket_obstruction,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+gasket_obstruction,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+gasket_obstruction,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+gasket_obstruction,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+gasket_obstruction,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+gasket_obstruction,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+gasket_obstruction,B,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+gasket_obstruction,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+gasket_obstruction,B,blank_stub_D,Thể tích đứng + gioăng > 0,23.943648409334614,mm³,PASS,TOOL_CHECK
+gasket_obstruction,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+gasket_obstruction,B,blank_stub_A,Thể tích đứng + gioăng > 0,23.943648409334607,mm³,PASS,TOOL_CHECK
+gasket_obstruction,B,case_summary,gasket_open,True,,FAIL,TOOL_CHECK
+harness_collision,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+harness_collision,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+harness_collision,B,port_alignment,Dư bán kính ≥ 0,0.2749999999999999,mm,PASS,TOOL_CHECK
+harness_collision,B,gasket_open,Dư bán kính > 0,0.375,mm,PASS,TOOL_CHECK
+harness_collision,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+harness_collision,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+harness_collision,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+harness_collision,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+harness_collision,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+harness_collision,B,harness,Giao ≤ 0.0001; hở tai > 0,764.2275000000004,mm³,FAIL,TOOL_CHECK
+harness_collision,B,unplug,Giao hành trình ≤ 0.0001,940.9275000000004,mm³,FAIL,TOOL_CHECK
+harness_collision,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+harness_collision,B,blank_stub_D,Thể tích đứng + gioăng > 0,23.943648409334614,mm³,PASS,TOOL_CHECK
+harness_collision,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+harness_collision,B,blank_stub_A,Thể tích đứng + gioăng > 0,23.943648409334607,mm³,PASS,TOOL_CHECK
+harness_collision,B,case_summary,harness,True,,FAIL,TOOL_CHECK
+blocked_branch,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+blocked_branch,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+blocked_branch,B,port_alignment,Dư bán kính ≥ 0,0.2749999999999999,mm,PASS,TOOL_CHECK
+blocked_branch,B,gasket_open,Dư bán kính > 0,0.375,mm,PASS,TOOL_CHECK
+blocked_branch,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+blocked_branch,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+blocked_branch,B,air_domain,Một solid nối inlet,2,,FAIL,TOOL_CHECK
+blocked_branch,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+blocked_branch,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,0.0,,FAIL,TOOL_CHECK
+blocked_branch,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+blocked_branch,B,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+blocked_branch,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+blocked_branch,B,blank_stub_D,Thể tích đứng + gioăng > 0,23.943648409334614,mm³,PASS,TOOL_CHECK
+blocked_branch,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+blocked_branch,B,blank_stub_A,Thể tích đứng + gioăng > 0,23.943648409334607,mm³,PASS,TOOL_CHECK
+blocked_branch,B,case_summary,inlet_to_A,True,,FAIL,TOOL_CHECK
+plug_leak,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+plug_leak,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+plug_leak,B,port_alignment,Dư bán kính ≥ 0,0.2749999999999999,mm,PASS,TOOL_CHECK
+plug_leak,B,gasket_open,Dư bán kính > 0,0.375,mm,PASS,TOOL_CHECK
+plug_leak,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+plug_leak,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+plug_leak,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+plug_leak,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+plug_leak,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+plug_leak,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+plug_leak,B,unplug,Giao hành trình ≤ 0.0001,0.0,mm³,PASS,TOOL_CHECK
+plug_leak,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,1.0995574287564276,mm³,FAIL,TOOL_CHECK
+plug_leak,B,blank_stub_D,Thể tích đứng + gioăng > 0,23.943648409334614,mm³,PASS,TOOL_CHECK
+plug_leak,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,1.0995574287564276,mm³,FAIL,TOOL_CHECK
+plug_leak,B,blank_stub_A,Thể tích đứng + gioăng > 0,23.943648409334607,mm³,PASS,TOOL_CHECK
+plug_leak,B,case_summary,blank_A,True,,FAIL,TOOL_CHECK
+unplug_blocked,B,collision,≤ 0.0001 ngoài vùng ren pilot,0,mm³,PASS,TOOL_CHECK
+unplug_blocked,B,fasteners,≤ tol; ren M2.5 intentional; M3 hở,7.993605777301127e-15,,PASS,TOOL_CHECK
+unplug_blocked,B,port_alignment,Dư bán kính ≥ 0,0.2749999999999999,mm,PASS,TOOL_CHECK
+unplug_blocked,B,gasket_open,Dư bán kính > 0,0.375,mm,PASS,TOOL_CHECK
+unplug_blocked,B,seal_land_360,Vòng tỳ liên tục; bề rộng > 0,1.05,mm,PASS,TOOL_CHECK
+unplug_blocked,B,pcb_pad_contact,≥ 1.0 trên từng cữ và gờ,2.6399999999938477,mm²,PASS,TOOL_CHECK
+unplug_blocked,B,air_domain,Một solid nối inlet,1,,PASS,TOOL_CHECK
+unplug_blocked,B,inlet_to_D,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+unplug_blocked,B,inlet_to_A,1 solid tới port; toàn thể tích cửa proxy,1.0,,PASS,TOOL_CHECK
+unplug_blocked,B,harness,Giao ≤ 0.0001; hở tai > 0,0.0,mm³,PASS,TOOL_CHECK
+unplug_blocked,B,unplug,Giao hành trình ≤ 0.0001,206.61000000000007,mm³,FAIL,TOOL_CHECK
+unplug_blocked,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+unplug_blocked,B,blank_stub_D,Thể tích đứng + gioăng > 0,23.943648409334614,mm³,PASS,TOOL_CHECK
+unplug_blocked,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
+unplug_blocked,B,blank_stub_A,Thể tích đứng + gioăng > 0,23.943648409334607,mm³,PASS,TOOL_CHECK
+unplug_blocked,B,case_summary,unplug,True,,FAIL,TOOL_CHECK
+G0,,outline_main_A1,Outline và tọa độ thật,Chờ main/A1,,BLOCKED,PENDING_HARDWARE
+G0,,gasket_print_fit,"Fit, nén và kín thực","Chờ G0, slicer và coupon",,PENDING_COUPON,PENDING_COUPON
+export,common_inlet,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,common_inlet,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.0015671670709803095,%,PASS,TOOL_CHECK
+export,seal_template,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,seal_template,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.1078867970975991,%,PASS,TOOL_CHECK
+export,face_seal_template,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,face_seal_template,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.014394246624282975,%,PASS,TOOL_CHECK
+export,single_face_seal_template,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,single_face_seal_template,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.05161787371185364,%,PASS,TOOL_CHECK
+export,single_top,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,single_top,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.005956550172027052,%,PASS,TOOL_CHECK
+export,dual_manifold_B1,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,dual_manifold_B1,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.007839222243537995,%,PASS,TOOL_CHECK
+export,dual_manifold_B2,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,dual_manifold_B2,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.00779877215238577,%,PASS,TOOL_CHECK
+export,digital_mount,STEP,"Solid, bbox và thể tích khớp B-rep",2,,PASS,TOOL_CHECK
+export,digital_mount,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.01600047821924653,%,PASS,TOOL_CHECK
+export,analog_mount,STEP,"Solid, bbox và thể tích khớp B-rep",2,,PASS,TOOL_CHECK
+export,analog_mount,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.01600047821924653,%,PASS,TOOL_CHECK
+export,blank_insert,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,blank_insert,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.0048802376289541404,%,PASS,TOOL_CHECK
+export,coupon_barb_v3,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,coupon_barb_v3,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.020337661968753525,%,PASS,TOOL_CHECK
+export,coupon_barb_v2,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,coupon_barb_v2,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.016703209199717187,%,PASS,TOOL_CHECK
+export,coupon_seat_clamp,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,coupon_seat_clamp,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.0019395777089534433,%,PASS,TOOL_CHECK
+export,coupon_B2_channel,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,coupon_B2_channel,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.003866966955327527,%,PASS,TOOL_CHECK
+export,single_D,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,single_D,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.16490421937445926,%,PASS,TOOL_CHECK
+export,single_A,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,single_A,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.16510114856584654,%,PASS,TOOL_CHECK
+export,B1,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,B1,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.07464659463202637,%,PASS,TOOL_CHECK
+export,B2,STEP,"Solid, bbox và thể tích khớp B-rep",1,,PASS,TOOL_CHECK
+export,B2,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",0.09055841348968396,%,PASS,TOOL_CHECK
+nominal,A/B,barb_wall_mm,2 x LineWidth,0.9000000000000001,mm,PASS,DERIVED
+nominal,A/B,face_land_A_B2_mm,2 x LineWidth,1.05,mm,PASS,DERIVED
+nominal,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
+nominal,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+nominal,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+acoustics_min,A/B,barb_wall_mm,2 x LineWidth,0.9249999999999999,mm,PASS,DERIVED
+acoustics_min,A/B,face_land_A_B2_mm,2 x LineWidth,1.1,mm,PASS,DERIVED
+acoustics_min,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
+acoustics_min,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+acoustics_min,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+acoustics_max,A/B,barb_wall_mm,2 x LineWidth,0.8499999999999999,mm,PASS,DERIVED
+acoustics_max,A/B,face_land_A_B2_mm,2 x LineWidth,0.925,mm,PASS,DERIVED
+acoustics_max,A/B,face_land_B1_mm,LineWidth,0.6499999999999999,mm,PASS,DERIVED
+acoustics_max,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+acoustics_max,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+registration_tight,A/B,barb_wall_mm,2 x LineWidth,0.875,mm,PASS,DERIVED
+registration_tight,A/B,face_land_A_B2_mm,2 x LineWidth,1.1,mm,PASS,DERIVED
+registration_tight,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
+registration_tight,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+registration_tight,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+compression_min,A/B,barb_wall_mm,2 x LineWidth,0.9000000000000001,mm,PASS,DERIVED
+compression_min,A/B,face_land_A_B2_mm,2 x LineWidth,1.05,mm,PASS,DERIVED
+compression_min,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
+compression_min,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",16.260162601626014,%,PASS,DERIVED
+compression_min,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",15.44715447154471,%,PASS,DERIVED
+compression_max,A/B,barb_wall_mm,2 x LineWidth,0.9000000000000001,mm,PASS,DERIVED
+compression_max,A/B,face_land_A_B2_mm,2 x LineWidth,1.05,mm,PASS,DERIVED
+compression_max,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
+compression_max,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",23.62204724409449,%,PASS,DERIVED
+compression_max,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",24.409448818897637,%,PASS,DERIVED
+packaging_min_clearance,A/B,barb_wall_mm,2 x LineWidth,0.9000000000000001,mm,PASS,DERIVED
+packaging_min_clearance,A/B,face_land_A_B2_mm,2 x LineWidth,1.05,mm,PASS,DERIVED
+packaging_min_clearance,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
+packaging_min_clearance,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+packaging_min_clearance,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+packaging_structure,A/B,barb_wall_mm,2 x LineWidth,0.9000000000000001,mm,PASS,DERIVED
+packaging_structure,A/B,face_land_A_B2_mm,2 x LineWidth,1.05,mm,PASS,DERIVED
+packaging_structure,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
+packaging_structure,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+packaging_structure,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED

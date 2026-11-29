@@ -1,0 +1,6 @@
+# Giữ byte của tệp đã ghi SHA-256.
+*.step -text -whitespace
+*.stl -text
+*.FCStd -text
+results.json -text whitespace=cr-at-eol
+verification_matrix.csv -text whitespace=cr-at-eol
