@@ -6278,5 +6278,67 @@
       "expected_guard": "unplug",
       "outcome": "FAIL"
     }
+  ],
+  "tolerance_limits": [
+    {
+      "actual": 0.0125,
+      "case": "csv_extrema",
+      "configuration": "A-D/B2",
+      "evidence": "DERIVED",
+      "expected": "≥ 0",
+      "id": "package_to_carrier_D",
+      "outcome": "PASS",
+      "unit": "mm"
+    },
+    {
+      "actual": 0.02,
+      "case": "csv_extrema",
+      "configuration": "A-A/B2",
+      "evidence": "DERIVED",
+      "expected": "≥ 0",
+      "id": "package_to_carrier_A",
+      "outcome": "PASS",
+      "unit": "mm"
+    },
+    {
+      "actual": 16.260162602,
+      "case": "csv_extrema",
+      "configuration": "A-D/A-A/B2",
+      "evidence": "DERIVED",
+      "expected": "15–25",
+      "id": "mic_compression_min",
+      "outcome": "PASS",
+      "unit": "%"
+    },
+    {
+      "actual": 23.622047244,
+      "case": "csv_extrema",
+      "configuration": "A-D/A-A/B2",
+      "evidence": "DERIVED",
+      "expected": "15–25",
+      "id": "mic_compression_max",
+      "outcome": "PASS",
+      "unit": "%"
+    },
+    {
+      "actual": 15.447154472,
+      "case": "csv_extrema",
+      "configuration": "A-D/A-A/B2",
+      "evidence": "DERIVED",
+      "expected": "15–25",
+      "id": "interface_compression_min",
+      "outcome": "PASS",
+      "unit": "%"
+    },
+    {
+      "actual": 24.409448819,
+      "case": "csv_extrema",
+      "configuration": "A-D/A-A/B2",
+      "evidence": "DERIVED",
+      "expected": "15–25",
+      "id": "interface_compression_max",
+      "outcome": "PASS",
+      "unit": "%"
+    }
   ]
 }

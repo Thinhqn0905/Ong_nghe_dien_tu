@@ -6,7 +6,7 @@
 |---|---|---|---|
 | A-D | `single_top` | Một `digital_mount` và INMP441 | 6P, +Y |
 | A-A | Cùng `single_top` | Một `analog_mount` và ICS-40730, một A1 | 8P, −Y |
-| B | `dual_manifold_B2` | Chính hai gá và hai mic ở trên, một A1 | 6P +Y và 8P −Y |
+| B2 (B mặc định) | `dual_manifold_B2` | Chính hai gá và hai mic ở trên, một A1 | 6P +Y và 8P −Y |
 
 Mỗi bộ có 01 INMP441 + 01 ICS-40730. A-D và A-A thay phiên dùng từng mic trong bộ. B giữ cả hai mic khi đổi stream. Dùng B1 để đối chứng khi đo. Main revision dùng [dual ICD](../../docs/v3m/electrical/dual_icd.md) và hai DIN riêng. Legacy V2 dùng gá và wiring V2.
 
@@ -24,6 +24,7 @@ Mỗi bộ có 01 INMP441 + 01 ICS-40730. A-D và A-A thay phiên dùng từng m
 
 - Đế và coupon barb đặt mặt rộng Z=0 xuống, barb hướng lên theo trục in. Dùng hai coupon Ø2,05 và Ø2,60 để so lỗ, thành, lực lắp, rút và rò. Coupon Ø2,60 giữ đối chứng thành mỏng của V2.
 - Top B2 đặt mặt ghép Z=0 xuống, cữ PCB hướng lên. Slicer để trống rãnh, seat, bore, pilot. B2 có rãnh thông ra cả mặt ghép. Độ rộng mái cần bắc ngang tối đa 2,65 mm ở vùng tròn. Dùng [coupon B2](coupons/) để soi mặt cầu, sụp sợi, lỗ đứng, rãnh kín và biến dạng mặt ghép. Có thể làm sạch từ mặt ghép trước khi gắn đế.
-- Kiểm cữ và độ sâu hốc bằng coupon seat/clamp, kết hợp cặp kẹp tương ứng. Thử độ sâu/mô-men pilot M2.5, độ phẳng và số chu kỳ tháo lắp. PETG là vật liệu thử; PLA là lựa chọn cho coupon, silicone tấm dùng cho gioăng.
+- Tại G0, đo lỗ carrier analog sau hàn, kiểm Ø2,04–2,10 mm và dịch tâm tương đối giữa port package và lỗ carrier ≤ 0,20 mm. Kiểm riêng dịch tâm carrier với hốc/bore ≤ 0,20 mm. Với package Ø1,60 mm max, biên bao phủ là +0,020 mm trong cửa sổ này. Dùng ảnh có thước hoặc jig quang học để xác nhận; nếu vượt cửa sổ, giữ BLOCKED và cập nhật theo footprint thật.
+- Đo độ sâu hốc 0,18–0,22 mm, cữ PCB 0,79–0,81 mm, rãnh mặt ghép 0,96–1,04 mm và gioăng tự do 1,23–1,27 mm theo lô. Dùng coupon seat/clamp và cặp kẹp tương ứng để kiểm nén 15–25% với stack thực, khẩu độ sau ép, mặt tỳ, rò và hồi phục qua ≥3 lượt ép–nhả. Nếu nén thiếu, đo khe khi chạm cữ rồi hiệu chỉnh chiều cao cữ, độ sâu hốc hoặc dải gioăng theo mẫu đo và kiểm lại coupon. Thử thêm mô-men pilot M2.5, độ phẳng và lực lên PCB. PETG là vật liệu thử. PLA dùng để khảo sát hình. Gioăng dùng silicone tấm.
 
 G0, lực nén/giữ, rò, in thử và lắp main thật vẫn PENDING_HARDWARE hoặc PENDING_COUPON. Xem [ma trận kiểm](verification_matrix.csv) và [hình chiếu](drawings/orthographic.png) để phân biệt kích thước danh định và giới hạn khảo sát.
