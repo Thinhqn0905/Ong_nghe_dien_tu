@@ -1,3 +1,23 @@
+# G0 Mechanical V3 · PENDING_HARDWARE
+
+Dùng [phiếu CSV](v3/measurements_template.csv) và [hướng dẫn đo/chụp](v3/measurement_guide.md). Mỗi mục cần số đọc theo mẫu và cấu hình, dụng cụ/độ phân giải, ảnh/raw có SHA256, revision và người đo. Điền nhận xét và số đọc của từng lượt. Chuyển dữ liệu G0 cho người phụ trách tham số CAD trước khi chốt kích thước. Các trị số tham chiếu dưới đây thuộc [nguồn và seed](v3/references_v3.md).
+
+| ID | Đo / kiểm trên mẫu | Tham chiếu và điều kiện để đóng dòng |
+|---|---|---|
+| M0-01 | FT-801/No.801C: ID và OD đỉnh/chân gờ shaft theo hai phương, vị trí vai, chiều dài hữu dụng, góc/hướng khóa từng mặt. Ảnh đầu trục, cạnh và hai vị trí khóa. | S01–S02, IFU tr. 1. Đánh dấu xác nhận mặt diaphragm thông khi lắp; giữ nguyên cơ cấu xoay. Shaft chờ số đo. |
+| M0-02 | Y-05 đoạn thẳng: ID bằng chốt không nong ống, OD/ID hai phương, thành và ôvan, độ ngập tại shaft và barb. Đo lực cắm/rút bằng lực kế, bán kính uốn, gập và trượt qua 3 lần. Ghi Shore A khi có mẫu phẳng hợp lệ hoặc tải/độ bóp và hồi phục trên ống cong. | S02 tr. 1, ID danh nghĩa 4 mm và chiều dài toàn ống 600 mm. Barb tip/peak/root 3,85/5/4 mm là PROVISIONAL. Chiều dài cắt = tự do + độ ngập hai đầu. Ghi riêng từng ca 15/30/60 mm tự do nếu thực hiện theo protocol V2. |
+| M0-03 | HS1271V: outline và khuyết, chiều dày, tâm/Ø lỗ xuyên, vùng phẳng 360°, pad/thiếc/linh kiện và đầu cắm ở hai mặt, hướng phích và dây. Xác nhận pin map/continuity, C/R và hướng L/R. | S03 tr. 17 Hình 14–15, tr. 19 hình outline package. Bao breakout Ø14 × 1,6 mm, lỗ PCB Ø0,8 mm là PROVISIONAL. Đủ bản đồ mặt ghép, gối và hở phích để sửa mount digital. |
+| M0-04 | ICS-40730: mã đặt hàng, marking/date code/lot code, pin 1 và port đáy. Kỹ sư xác nhận land/stencil, định hướng, ảnh trước và sau reflow, kiểm continuity theo test map. Theo A1 V2, OUTPUT− để hở, ghi quan sát theo sơ đồ đúng revision. | S04 tr. 6 Hình 2/Bảng 4, tr. 11 Hình 8–9, tr. 12 và tr. 13 Hình 10–11. IC LGA cần carrier và hàn phù hợp. Soi thông cổng, kiểm thiếc/keo/bụi ngoài port, tránh thổi khí hoặc chạm vào lỗ. |
+| M0-05 | Carrier ICS-40730 sau hàn: outline/dày, lỗ xuyên theo hai trục, tâm theo mốc, lệch tâm package–lỗ PCB, vùng phẳng, bản đồ nhô linh kiện/thiếc hai mặt, phích và vùng gối/kẹp. Ghi mặt quan sát và phương pháp xác định lệch. | S04 tr. 11, lỗ PCB khuyến nghị Ø2 mm. Bao 14 × 16 × 1,6 mm là PROVISIONAL. Trường che khuất cần ảnh trước hàn theo mốc chung hoặc phương pháp đo được kỹ sư xác nhận. Đóng dòng khi lỗ thông và có vùng tựa quanh cổng. |
+| M0-06 | Mỗi gioăng và giao diện: vật liệu/lô, ID/OD, dày ở ≥3 điểm khi tự do, ID/OD và dày khi ép, kích thước hồi phục sau nhả. Lặp ép/nhả ≥3 lượt, ghi tải hoặc cữ và thời gian hồi phục. Soi vết ép vòng, lệch tâm và cong PCB. | Seed V2 khi ép ID/OD 2,8/5,4 mm, dày tự do/ép 1,25/1,00 mm (20%), PROVISIONAL. Xác nhận đường âm còn thông, không cấn và độ kín thô có đối chứng theo protocol. |
+| M0-07 | A1 board thật: outline, dày, cao linh kiện và thiếc hai mặt, tâm/Ø lỗ mounting, vùng cấm cơ khí, hướng và bao connector. Ghi revision bản vẽ đối chiếu với mẫu. | Kỹ sư xác nhận dữ liệu A1 và quan hệ hình học với carrier. Dùng một A1 cho A-A/B. Baseline A1 có U1 ICS-40730. Nếu vùng carrier nằm ngay trên A1 thật, đo M0-05 tại vùng gắn U1 và M0-07 trên toàn board đó, dùng cùng mã mẫu. Thiếu board thật → PENDING_HARDWARE. |
+| M0-08 | Lắp khô ≥3 lượt cho từng A-D, A-A, B khả dụng. Kiểm đường âm thông, chọn đúng mặt nghe, rò thô có đối chứng, ống giữ chắc, hở nhỏ nhất tại gối/vít/khe và đường dây. Ghi cấu hình, chiều dài ống và ca đối chứng. | Dùng [quy trình lắp V2](assembly_guide.md) và [protocol](acoustic_test_protocol.md) cho phương pháp kế thừa. B chỉ được dùng về điện theo D-V3M-01 trên main revision mới. Giữ mọi ca FAIL. |
+| M0-09 | Main envelope do kỹ sư xác nhận: outline/dày, trục/mốc, bao linh kiện hai mặt, mounting và keep-out, tọa độ và hướng J_DIG/J_ANA, pin 1, MPN, bao phích ghép và hành trình rút/cắm. | XH S05 tr. 1–5 chỉ là dữ kiện danh mục. Yêu cầu revision và dữ liệu chính thức từ kỹ sư, xác nhận lại trên mẫu. Main dùng chung cho A-D/A-A/B. Thiếu outline hoặc vị trí hai cổng → BLOCKED cho freeze interface. |
+| M0-10 | Lắp hai harness cùng lúc cho B khi tắt nguồn. Đo OD dây, bao X/Z từng bó và cả hai tại tiết diện hẹp, bán kính uốn, chiều dài/độ chùng, hành trình từng phích khi bó còn lại đang lắp, hở tới vít và gioăng. Thử tải kéo đã thống nhất qua ≥3 lượt, đo trượt ở tai giảm căng, kiểm continuity trước/sau. | S05 tr. 3 cho giới hạn cách điện của contact XH tương ứng. Khe +Y 7 mm của V2 dành cho một bó. Điều kiện đóng: hai đường dây độc lập, không cấn, có khoảng thao tác và có strain relief cho từng bó. |
+
+---
+
+
 # Checklist G0 adapter V2 · PENDING_HARDWARE
 
 Mỗi dòng ghi ID mẫu/lô, nguồn hoặc người đo, dụng cụ và độ phân giải, ảnh có thước, min/max qua ít nhất ba lần đo hoặc ba mẫu nếu có, số thực tế và trạng thái. Đánh dấu +Y về phía tai giữ dây, X qua hai gối, Z dọc đường âm. Lấy tâm lỗ âm tại mặt dưới PCB làm gốc X/Y. Chụp hai mặt PCB có nhãn, ảnh cạnh có chiều dày và ảnh đối diện thẳng trục lỗ. Giữ phiếu nguồn mẫu/MPN và bản vẽ có revision.
@@ -19,7 +39,7 @@ Mỗi dòng ghi ID mẫu/lô, nguồn hoặc người đo, dụng cụ và độ
 
 ---
 
-﻿# Đo đầu ống Y‑05 và breakout trước khi chỉnh adapter V1
+# Đo đầu ống Y‑05 và breakout trước khi chỉnh adapter V1
 
 Ghi ngày, người đo, mã FT‑801, lô ống, serial/ảnh hai mặt PCB HS1271V, dụng cụ, độ phân giải, ảnh mốc và nhiệt độ. Với mỗi kích thước, lưu từng số đọc, min–max và độ bất định. Các kích thước dựng thử trong [Spreadsheet FreeCAD](adapter_v1.FCStd) ở trạng thái **PROVISIONAL**. Ô thiếu số đo ghi **BLOCKED**.
 
