@@ -39,6 +39,53 @@
 | **VBAT**. D32 dùng 160 kΩ/51 kΩ + 100 nF. D36 chờ 30 ms. D31 dừng thu digital khi dưới 4,0 V. Ngưỡng analog còn mở. [Ngân sách nguồn](09_power_budget.md) | ☐ | ☐ | ☐ | ............ |
 | **Reset**. D35 dùng RC EN 10 kΩ/1 µF và brownout nội danh định 2,98 V. Supervisor rời thuộc lịch sử thiết kế. Giữ ca ramp 50 ms `FAIL` và xác nhận trên mẫu ở T01. [Ngân sách nguồn](09_power_budget.md) · [Mô phỏng](06_simulation_summary.md) | ☐ | ☐ | ☐ | ............ |
 
+## Tổng hợp việc giao kỹ sư (V2)
+
+Bảng dưới gom mọi việc còn mở theo mức ảnh hưởng để giao việc. Main board V2 giữ nguyên lõi V1, nên 17 điểm của [checklist V1](../REVIEW_CHECKLIST.md) (reset RC, AP2112, dropout, Q1, SW1, USB, VBAT, I²S, anten, footprint, strap ESP32, decoupling, TP, UART, cơ khí INMP441) vẫn áp dụng và không lặp lại ở đây. Ghi người nhận, hạn và kết quả `OK` / `NG` / `N/A` vào hai cột cuối.
+
+### Mức 1 — có thể làm board không chạy hoặc hỏng
+
+| # | Điểm review | Vì sao quan trọng | Cách kiểm | Tham chiếu | Người nhận / hạn | KQ |
+|---|---|---|---|---|---|---|
+| 1 | **Cắm ngược J6 khi tụ 5V_ANA còn điện** | Q2 AO3401A có gate về GND nên vẫn dẫn khi phía board còn ~5 V. Mô hình cho dòng xả ngược ~1,6 A qua Q2/F1 vào tụ ra nguồn lab. Giới hạn 30 mA của nguồn không chặn được. Schottky nối tiếp làm 5V_ANA còn 4,373 V (< 4,5 V, loại) | Chọn bảo vệ cuối: ideal-diode TI LM66100 (ứng viên) hoặc phương án khác; mô phỏng lại ca PWR_SIM05V_05. Trước khi có thiết kế cuối: tắt nguồn, đo MAIN.TP9 < 0,5 V rồi mới rút/cắm J6 | D-V2-25, D-V2-26 | | |
+| 2 | **Nguồn 5 V chạy pin cho analog** (`BLOCKING_MANUFACTURING`) | Hiện 5V_ANA chỉ có từ nguồn lab qua J6. Bộ boost MT3608 thử nghiệm FAIL ripple 2 kHz trong mô hình lọc. Không có rail này thì A1 không chạy độc lập | Chọn topology (boost + LDO, bộ lọc…), mô phỏng ripple trong dải 20–2000 Hz, đo trên mẫu | 09_power_budget, PWR_SIM01–03 | | |
+| 3 | **Harness MAIN.J7 ↔ A1.J1** | Nối 1:1 tám chân, 5 V chỉ ở chân 8. Hai mặt phích phản chiếu nhau, bấm sai hốc là đưa 5 V vào chân I²S 3,3 V | Continuity và cách ly từng hốc khi tắt nguồn, đo điện áp từng hốc khi rời cartridge, rồi mới cắm A1 | D-V2-15, [ICD](08_pin_map_icd.md) | | |
+| 4 | **Chống cắm nhầm MAIN.J1 (pin) / J6 (5 V lab)** | Cùng JST XH 2P. Cắm 5 V lab vào J1 hoặc pin vào J6 là sai rail | Hiện dùng nhãn `AA` / `5 V LAB` + màu dây. Kết luận có cần giắc khác loại/khác số chân | D-V2-18, CR15 | | |
+| 5 | **F1 MF-NSMF020X-2 và VCC PCM1808** | Đáy 4,628 V chỉ là mô hình góc nóng. R F1 thực cao hơn là PCM1808 xuống dưới 4,5 V | Đo R F1 ở 25/60 °C, VCC tại chân PCM1808 dưới tải và inrush trước A-B01 | D-V2-16, D-V2-24 | | |
+| 6 | **FT-2R: cách ly AP2112 trước khi cấp 3,30 V vào TP2** | Cấp ngược vào ngõ ra LDO đang nối có thể làm hỏng AP2112 | Tháo/cắt VOUT AP2112 theo hướng dẫn, đo cách ly, dùng preset `bench_ft2r` | D-V2-17, [FT-2R](../breadboard/fixture_two_rail.md) | | |
+
+### Mức 2 — ảnh hưởng chức năng hoặc độ bền
+
+| # | Điểm review | Cách kiểm | Tham chiếu | Người nhận / hạn | KQ |
+|---|---|---|---|---|---|
+| 7 | **Nhiễu AFE**: mô hình cho nhiễu điện tử ≈ 0,67 × nhiễu mic, chưa đạt mục tiêu 0,4× | A-B01 (ADC ngắn mạch/terminated) và A-B02 (AFE) đo PSD 20–60 / 20–500 / 50–2000 Hz; quyết có đổi op-amp/giá trị R | design.md §Noise, Gate C1 | | |
+| 8 | **Ổn định MCP6022** (tải C, phase margin): model hãng không hội tụ, chỉ dùng model giả định | Đo bước/xung trên A-B02, quan sát dao động trên A1.TP2 (AMP_OUT) | ANA_SIM vendor_recheck BLOCKED | | |
+| 9 | **Headroom gain**: G10 dư +2,5 dB ở 110 dB SPL (+0,5 dB nếu mic +2 dB); G20/G40 clip | Giữ G10, chỉ tăng gain sau khi đo handling/offset thực | Gate C1 headroom | | |
+| 10 | **Strap PCM1808** MD0/MD1/FMT = 000 qua R7/R8/R9 10 kΩ | Đo mức chân khi cấp nguồn; xác nhận slave + I²S Philips bằng LA | D-V2-12 | | |
+| 11 | **MCLK 4,096 MHz** từ GPIO8 qua MAIN.R27 → A1.U3 SCKI; DOUT qua A1.R28 | Đường ngắn, GND liên tục; chừa thay R27/R28 22–33 Ω nếu ringing; đo LA/scope | D-V2-20 | | |
+| 12 | **AGND/DGND PCM1808** chân 2/5 | Nối trở kháng thấp dưới IC, hồi clock không đi qua vùng mic/VBIAS | 10_pcb_constraints | | |
+| 13 | **Tụ coupling C2/C7**: cần Ceff ≥ 1,1 µF tại bias | Chỉ dùng X7R đúng MPN (TDK / Samsung / Yageo); không dùng tụ Y5V/không rõ mã. Đo C tại 2,5 V DC | D-V2-21, D-V2-23 | | |
+| 14 | **Ổn định VBIAS sau bật nguồn** (τ ≈ 0,235 s, đề xuất bỏ 3,5 s đầu) | Đo thời gian settle trên A1.TP1 và offset ADC | design.md | | |
+| 15 | **Ngưỡng pin cho nhánh analog**, UVLO/latch | Chốt sau T01 và sau khi có rail 5 V pin (mục 2) | V2-03, V2-04 | | |
+
+### Mức 3 — chốt trước layout
+
+| # | Điểm review | Cách kiểm | Tham chiếu | Người nhận / hạn | KQ |
+|---|---|---|---|---|---|
+| 16 | **MPN passive A1 còn `PENDING_PROCUREMENT`** (R1–R9, C1/C3–C6/C8/C9/C11/C13) | Giá trị đã chốt; chọn MPN theo nguồn mua, R2/R3 0,1 %, C6 C0G | [bom_analog.csv](../../docs/v2/afe/bom_analog.csv) | | |
+| 17 | **Footprint/carrier ICS-40730** (LGA bottom-port) | Lỗ âm PCB, gioăng, stencil, hướng pin 1, cách hàn (reflow/hot air) | CR11, mic-footprint | | |
+| 18 | **A1.J1**: header hay hàn dây | Theo G0 và gá | CR11 | | |
+| 19 | **14 TP trên A1** chạm được bằng probe | Đặt TP cạnh mép, ghi nhãn silkscreen | CR12 | | |
+| 20 | **ESD U5 USBLC6-2SC6**: marking, pin 1 | Đối chiếu PDF ST với mẫu | Q10 | | |
+
+### Mua và đo (chủ dự án / kỹ sư)
+
+| # | Việc | Ghi chú | Người nhận / hạn | KQ |
+|---|---|---|---|---|
+| 21 | Mua ICS-40730 | Lead Shopee VN (robotbit.vn, ~81.000 đ, 29/11/2026) rẻ hơn nhiều các nguồn đã tra; kiểm marking/lô khi nhận, mua dư 2–3 con vì hàn LGA dễ hỏng. [Tờ trình](../../docs/v2/sourcing/procurement_decision.md) | | |
+| 22 | Mua F1, C2/C7, C10/C12/C14, PCM1808, MCP6022 | Nội địa hoặc ngoại lệ LCSC. [OWNER_DECISIONS](../../docs/v2/OWNER_DECISIONS.md) | | |
+| 23 | Chạy A-B01 → A-B02 → A-B03, rồi G0–G4 | A-B01/A-B02 không cần mic. [Bench/phantom](13_bench_phantom_test.md) · [Phiếu đo](../breadboard/phieu_do.md) | | |
+
 ## Câu hỏi mở cho kỹ sư
 
 Ghi phản hồi, người xử lý và đầu vào hoặc phép đo cần để đóng từng điểm. ID và trạng thái gốc nằm trong [mục 14](14_OPEN_ISSUES.md).
