@@ -19,36 +19,15 @@ B2 là cấu hình B theo D-V3M-11. `dual_manifold_B1` giữ để đối chứn
 
 ## Dựng, render và kiểm
 
-Chạy PowerShell từ gốc worktree, với HEAD chứa phiên bản tài liệu này. Builder còn đọc hồ sơ quyết định tại đường dẫn cũ khi lập manifest. Khối lệnh lấy snapshot từ HEAD và đặt bản sao hồ sơ tại đường dẫn builder cần trong thư mục run. FreeCAD Python dùng cho B-rep và checker. Python 3.10 với Matplotlib dùng để render.
+Chạy PowerShell từ gốc repo. FreeCAD Python dùng cho B-rep và kiểm độc lập; Python 3.10 với Matplotlib dùng để render. Hồi quy toàn bộ (`scripts/regress.ps1`, bước `adapter`) chạy đúng chuỗi lệnh này.
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
-$env:PYTHONDONTWRITEBYTECODE = '1'
 $fc = 'C:/Users/ADMIN/AppData/Local/Programs/FreeCAD 1.1/bin/python.exe'
-$runs = 'E:/PROJECTS/ong_nghe_dien_tu/runs'
-$stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')
-$run = Join-Path $runs "${stamp}_M4_CAD_nominal"
-$sourceRun = Join-Path $runs "${stamp}_M4_CAD_source"
-$snapshot = Join-Path $sourceRun 'source'
-$archive = Join-Path $sourceRun 'source.zip'
-New-Item -ItemType Directory -Path $sourceRun -ErrorAction Stop | Out-Null
-git archive --format=zip -o $archive HEAD mechanical/adapter docs/design/MASTER_PROMPT_MECH_V3.md docs/design/electrical/dual_icd.md decisions/DECISIONS.md reports/handoff/v3_process/design_decisions.md
-if ($LASTEXITCODE -ne 0) { throw 'Không tạo được snapshot CAD' }
-Expand-Archive -LiteralPath $archive -DestinationPath $snapshot
-Copy-Item (Join-Path $snapshot 'reports/handoff/v3_process/design_decisions.md') (Join-Path $snapshot 'mechanical/adapter/design_decisions.md')
-$builder = Join-Path $snapshot 'mechanical/adapter/adapter_build.py'
-$previousGitDir = $env:GIT_DIR
-$env:GIT_DIR = git rev-parse --absolute-git-dir
-try {
-    & $fc $builder --run $run
-    if ($LASTEXITCODE -ne 0) { throw "Lỗi dựng CAD tại $run" }
-} finally {
-    $env:GIT_DIR = $previousGitDir
-}
-py -3.10 $builder --render $run
-if ($LASTEXITCODE -ne 0) { throw "Lỗi render tại $run" }
+$run = 'E:/PROJECTS/ong_nghe_dien_tu/runs/' + (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ') + '_ADAPTER_CAD'
+& $fc mechanical/adapter/adapter_build.py --run $run
+py -3.10 mechanical/adapter/adapter_build.py --render $run
 & $fc mechanical/adapter/tools/independent_check.py --run $run
-if ($LASTEXITCODE -ne 0) { throw "Xem run kiểm độc lập cạnh $run" }
 ```
 
 Dùng tên run mới cho mỗi lượt. `--set NAME=VALUE` chỉ nhận tham số PROVISIONAL trong dải CSV. `--nominal-only` bỏ quét B-rep và giữ kết quả CONDITIONAL. So SHA-256 của `results.json`, `verification_matrix.csv`, `render_data.json` và các PNG qua hai lượt. Khi metadata đổi, đối chiếu phần DATA của STEP và hình học đọc lại từ FCStd.

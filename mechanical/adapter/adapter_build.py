@@ -22,7 +22,7 @@ REFERENCES = Path("E:/PROJECTS/ong_nghe_dien_tu/references/datasheets")
 INPUTS = (
     SOURCE, TABLE, BASELINE, SOURCE.with_name("preview_checks.py"),
     SOURCE.with_name("preview_drawings.py"), ROOT / "docs/design/MASTER_PROMPT_MECH_V3.md",
-    ROOT / "mechanical/adapter/design_decisions.md", ROOT / "decisions/DECISIONS.md",
+    ROOT / "decisions/DECISIONS.md",
     ROOT / "docs/design/electrical/dual_icd.md",
     *(REFERENCES / name for name in (
         "FT-801_Matsuyoshi_att_00115788.pdf", "INMP441.pdf",
