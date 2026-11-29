@@ -1,4 +1,6 @@
-# Phiếu đo V2
+# Phiếu đo bench
+
+Ghi board và preset cho mỗi ca. Fixture DevKit một nhánh nhận DIN GPIO6. Main V3 dùng GPIO6 digital và GPIO21 analog, thu bằng preset dual/USB I2S5. [Firmware](../handoff/12_firmware_handoff.md)
 
 Mẫu phiếu trống cho mỗi ca. Điền actual từ file gốc và thực hiện trong thứ tự [README](README.md). Dùng PASS/FAIL cho ca có tiêu chí và file đo, PENDING_HARDWARE khi chưa chạy, PENDING_PROCUREMENT khi thiếu mẫu, BLOCKED khi thiếu đầu vào cụ thể.
 

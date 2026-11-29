@@ -1,17 +1,13 @@
-# Phần cứng V1
+# Phần cứng
 
-| Tệp hoặc thư mục | Vai trò |
+**HANDOFF_DRAFT · CONDITIONAL_ELECTRICAL · PENDING_HARDWARE.** Một main ESP32-S3-WROOM-1-N8R8 hỗ trợ A-D (INMP441), A-A (ICS-40730/A1) và B (hai mic dùng chung manifold B2 của adapter FT-801). Cả ba cấu hình dùng chung bộ đúng 01 INMP441 và 01 ICS-40730.
+
+| Cần tra | Tài liệu |
 |---|---|
-| [`handoff/`](handoff/README.md) | Điểm vào cho kỹ sư phần cứng. Gồm [yêu cầu](handoff/requirements.md), [pin map](handoff/pinmap.md), [mạch tham khảo](handoff/reference_circuits.md), [BOM ứng viên](handoff/bom_candidates.csv), [test point](handoff/test_points_bringup.md) và [điểm cần duyệt](handoff/open_questions.md). |
-| [`schematic/stethoscope_v1/`](schematic/main/README.md) | Dự án KiCad 10, PDF tham chiếu, generator và kiểm ERC/netlist |
-| [`schematic/reset_power_notes/`](schematic/reset_power_notes) | Tài liệu reset, giám sát pin, sai số ADC và giới hạn nhiệt AP2112 |
+| Thứ tự đọc, điều kiện tiếp nhận và việc giao kỹ sư | [Bàn giao phần cứng](HANDOFF.md) |
+| Kiến trúc, yêu cầu, pin map, nguồn và bằng chứng | [Chỉ mục hồ sơ](handoff/README.md) |
+| Schematic, PDF và kiểm ERC/netlist | [Main](schematic/main/README.md), [cartridge A1](schematic/cartridge_a1/README.md) |
+| Đấu dây thử từng khối | [Bench](breadboard/README.md) |
+| Manifold B2, gá, hai bó dây và G0 | [Adapter FT-801](../mechanical/adapter/README.md) |
 
-Mở [project KiCad](schematic/main/main.kicad_pro) bằng KiCad 10 hoặc đọc [PDF](schematic/main/main.pdf). Lệnh tái lập trong [README schematic](schematic/main/README.md) cần Python 3.10, KiCad CLI và `pdftoppm`. Đầu vào là source KiCad, thư viện symbol và quy tắc đối chiếu. Đầu ra gồm ERC, netlist, PDF, ảnh trang và manifest. Gói phần cứng cũng có trên branch `hardware`.
-
-Schematic hiện hành: ERC 0, netlist 25 net PASS (`TOOL_CHECK`). Reset = RC 10k/1 µF + brownout 2,98 V (D35, thay supervisor rời D30 đã FAIL mô phỏng). Đọc D25/D28/D31–D35 để đối chiếu tải/nhiệt, pin map, ngưỡng pin, cầu chia, bảo vệ đầu vào và reset. Mô phỏng reset/nguồn có phạm vi model riêng. T01–T03, C07 và review PCB còn mở. [Handoff schematic](../reports/handoff/wave3_sch-redraw.md) · [Handoff nguồn/reset](../reports/handoff/wave3_power-reset.md) · [Quyết định](../decisions/DECISIONS.md)
-
-## V2 dual-path
-
-- Main V2 giữ tên project KiCad `stethoscope_v1/` và thêm sheet `08_Cartridge_V2` cho đầu nối `J_CART`. [Project main](schematic/main/main.kicad_pro) · [Sheet cartridge](schematic/main/08_Cartridge_V2.kicad_sch)
-- Cartridge analog A1 dùng ICS-40730 qua AFE MCP6022 và ADC PCM1808. Nhánh số dùng INMP441 I²S. [Project analog_v2](schematic/cartridge_a1/cartridge_a1.kicad_pro)
-- Hồ sơ ở trạng thái `HANDOFF_DRAFT`. Dùng fixture FT-2R để chuẩn bị bench hai rail và thử từng nhánh khi thay cartridge lúc đã tắt nguồn. [HANDOFF_V2.md](HANDOFF.md) · [Breadboard](breadboard/README.md) · [Fixture FT-2R](breadboard/fixture_two_rail.md)
+Hồ sơ trước V3 có tại [tag v2-handoff](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/README.md).

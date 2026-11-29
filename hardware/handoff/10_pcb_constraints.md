@@ -2,7 +2,7 @@
 
 ## Fan-out clock V3 và hai DIN
 
-**Source hiện hành V3 dual · CONDITIONAL_ELECTRICAL**, D-V3M-06/07. GPIO21/pad23 chốt D-V3M-10 (codex-D). Các mục V2 bên dưới giữ cho legacy; dòng DIN chung GPIO6 chỉ áp dụng main V2.
+**CONDITIONAL_ELECTRICAL.** D-V3M-06/07/10 chốt hai DIN trên cùng main. DIN_ANA dùng GPIO21/pad 23.
 
 | Tuyến V3 | Kết nối / placement cần review |
 |---|---|
@@ -14,21 +14,19 @@
 
 Hai tải clock dùng hai harness riêng, mẫu 50 mm/nhánh và thử 100 mm (`DESIGN_ASSUMPTION`), hồi GND liên tục, không nhánh cụt dài khi chỉ gắn A. Chưa có trace/stackup/C tải thật: giữ R2/R3 chung là delta tối thiểu; **R riêng mỗi nhánh/buffer PENDING_HARDWARE**, kỹ sư xét nếu ringing/setup/hold fail rõ trên trace. Không lấy RC sweep làm mô hình ringing. Không nối hai clock output; I²S0 master là nguồn duy nhất, I²S1 RX slave đọc lại clock trong MCU.
 
-Đo đồng thời tại cả SCK mic và BCK ADC, WS/LRCK, SCKI ADC, GPIO6/9. Tại Fs16 kHz: 64 BCLK/WS, 256 MCLK/WS, MCLK/BCLK=4. INMP441 tr.5/11–12: SCK high/low ≥50 ns, WS hold ≥20 ns. TI SLES177B tr.7/16–18: slave BCK high/low ≥1,5 tSCKI (366,211 ns danh định), LRCK setup/hold ≥50/10 ns, rise/fall ≤20 ns; DOUT delay tới40 ns tại tải20 pF. Kiểm abs max và VIH/VIL tại rail thực, overshoot/undershoot, duty và skew; không suy timing từ tần số 1 MHz. [Nguồn/hash và giới hạn](../../docs/design/electrical/dual_icd.md#clock-topology-phần-điện).
+Đo đồng thời tại cả SCK mic và BCK ADC, WS/LRCK, SCKI ADC, GPIO6/21. Tại Fs16 kHz: 64 BCLK/WS, 256 MCLK/WS, MCLK/BCLK=4. INMP441 tr.5/11–12: SCK high/low ≥50 ns, WS hold ≥20 ns. TI SLES177B tr.7/16–18: slave BCK high/low ≥1,5 tSCKI (366,211 ns danh định), LRCK setup/hold ≥50/10 ns, rise/fall ≤20 ns; DOUT delay tới40 ns tại tải20 pF. Kiểm abs max và VIH/VIL tại rail thực, overshoot/undershoot, duty và skew; không suy timing từ tần số 1 MHz. [Nguồn/hash và giới hạn](../../docs/design/electrical/dual_icd.md#clock-topology-phần-điện).
 
-Không routing/Gerber trong gói này. Giữ FT-2R, rail/backfeed/nhiệt/inrush/ripple chưa qua bench; không tắt riêng rail một nhánh khi clock còn chạy. USB19/20 và UART giữ nguyên; firmware analog V2 không tương thích DIN GPIO21 trên V3. [ICD V3/legacy](08_pin_map_icd.md).
+Không routing/Gerber trong gói này. Giữ FT-2R, rail/backfeed/nhiệt/inrush/ripple chưa qua bench; không tắt riêng rail một nhánh khi clock còn chạy. USB19/20 và UART giữ nguyên; preset main dùng DIN GPIO21 cho analog. [ICD](08_pin_map_icd.md).
 
-## Ràng buộc kế thừa V2
-
-**Phiên bản** V2 draft 4 · **Owner** Kỹ sư / C / E · **Đầu vào** D21/D33–D35, D-V2-09/12/15, schematic main/A1, ICD 08 và datasheet · **Điểm mở** review điện/cơ, chốt footprint và đo trên mẫu · **Ngày** 2026-11-29
+## Ràng buộc bố trí
 
 | Khối | Ràng buộc và điểm review |
 |---|---|
 | MCU/RF | Dùng footprint ESP32-S3-WROOM-1 cho N8R8. Kiểm vùng anten theo mục bên dưới. Giữ EN/strap xa nguồn nhiễu. |
 | USB và nguồn | U5 sát J3, đường hồi ESD ngắn, shield GND, cặp USB 90 Ω theo stackup kỹ sư. Kiểm chân/footprint U5 và J3, DC rating selector, switching/backfeed, nhiệt AP2112 theo copper/vỏ và tụ hiệu dụng. |
 | Digital mic | Xác nhận HS1271V G0, port trùng gioăng và đường âm. Tụ local sát nguồn mic; chừa footprint damping tại driver, đo cạnh tại đầu nhận, GND hồi liên tục dưới clock. |
-| Analog mic/AFE/ADC | DS-000139 Rev.1.1 tr. 11 H. 8–9 đề xuất lỗ PCB Ø2 mm cho port package Ø1,5 mm. Kiểm đồng tâm, solder mask/paste, dấu pin 1 và vùng gioăng theo carrier thật. Footprint mic tham chiếu đã có trong source A1. Land pattern, lỗ và keep-out cuối chờ kỹ sư đối chiếu mẫu (`PENDING_HARDWARE`). Giữ đường mic/AFE ngắn, xa RF, clock và boost. [Source KiCad A1](../schematic/cartridge_a1/) · [Netlist](../../docs/design/afe/reference_netlist.md) |
-| Handoff | Kỹ sư review ERC/netlist, sample fit, test point truy cập được và cách cách ly bench. [Checklist V1](../REVIEW_CHECKLIST.md) · [G0 cơ khí](../../mechanical/measurement_checklist.md) |
+| Analog mic/AFE/ADC | DS-000139 Rev.1.1 tr. 11 H. 8–9 đề xuất lỗ PCB Ø2 mm cho port package Ø1,5 mm. Kiểm đồng tâm, solder mask/paste, dấu pin 1 và vùng gioăng theo carrier thật. Footprint mic tham chiếu đã có trong source A1. Land pattern, lỗ và keep-out cuối chờ kỹ sư đối chiếu mẫu (`PENDING_HARDWARE`). Giữ đường mic/AFE ngắn, xa RF, clock và boost. [Source KiCad A1](../schematic/cartridge_a1/README.md) · [Netlist](../../docs/design/afe/reference_netlist.md) |
+| Handoff | Kỹ sư review ERC/netlist, sample fit, test point truy cập được và cách cách ly bench. [Phiếu review](16_engineer_acceptance.md) · [G0 cơ khí](../../mechanical/adapter/measurement_guide.md) |
 
 Mức DESIGN_ASSUMPTION và PROVISIONAL cho footprint. CAD cơ khí và source schematic là đầu vào để kỹ sư thực hiện layout/routing/DFM sau review.
 
@@ -39,9 +37,8 @@ Mức DESIGN_ASSUMPTION và PROVISIONAL cho footprint. CAD cơ khí và source s
 | MCLK | GPIO8 (MAIN.U1 pad 12) → MAIN.R27 → MAIN.J7.7 → A1.J1.7 → SCKI (A1.U3.6). | Đặt MAIN.R27 sát GPIO8, trước nhánh rẽ TP8 và đường tới J7. Giữ nhánh rẽ MAIN.TP8 ngắn. |
 | DIN_ANA (V3) | DOUT (A1.U3.9) → A1.R28 → A1.J1.6 → MAIN.J7.6 → MAIN.R28 → GPIO21 (MAIN.U1 pad 23) + MAIN.TP10. | Đặt A1.R28 sát U3.9, trước nhánh rẽ A1.TP7 và J1.6. MAIN.R28 sát MCU để cách ly. |
 | DIN_DIG (V3) | INMP441 SD → MAIN.J2.5 → GPIO6 (MAIN.U1 pad 6) + R4 100 kΩ + TP7. Không nối J7.6. | Damping (nếu cần) sát chân SD của INMP441 nếu carrier cho phép. |
-| DIN (legacy V2) | DOUT → A1.R28 → A1.J1.6 → MAIN.J7.6 → GPIO6, MAIN.J2.5 dùng chung net. Chỉ áp dụng main V2, cấm gắn J2 + J7 đồng thời. | Như V2. |
 
-D-V2-20 quy định lắp **0 Ω** mặc định cho R27/A1.R28 (V3 thêm MAIN.R28), footprint 0603. Có thể để trống (DNP) khi cần cách ly tín hiệu. Dải thử **22–33 Ω** là `DESIGN_ASSUMPTION`, cùng dải với R2/R3 trên main (BCLK/WS). BCLK/WS fan-out tới cả J2 và J7: giữ hai nhánh ngắn, cân đối. Giữ mặt hồi GND liên tục dưới các tuyến số và tách MCLK khỏi MIC_P/AFE_IN. Đo cạnh tại chân nhận SCKI, GPIO6 và GPIO21 với bó dây 50 mm rồi 100 mm theo ICD. So ringing, mức logic và timing trước khi chọn điện trở. TI lưu ý giảm tải điện dung DOUT, cân nhắc buffer sát ADC khi đường DOUT dài và kiểm timing SCKI so với BCK/LRCK ở slave. [Schematic main tr. 4, 5, 9](../schematic/main/main.pdf) · [Schematic A1 tr. 4](../schematic/cartridge_a1/cartridge_a1.pdf) · [ICD 08](08_pin_map_icd.md) · [TI SLES177B tr. 7, 21 §10.1.5–6](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
+D-V2-20 và D-V3M-10 áp dụng **0 Ω** mặc định cho R27/A1.R28 và MAIN.R28, footprint 0603. Có thể để trống (DNP) khi cần cách ly tín hiệu. Dải thử **22–33 Ω** là DESIGN_ASSUMPTION, cùng dải với R2/R3 trên main (BCLK/WS). Giữ hai nhánh clock ngắn, cân đối và mặt hồi GND liên tục dưới các tuyến số. Tách MCLK khỏi MIC_P/AFE_IN. Đo cạnh tại chân nhận SCKI, GPIO6 và GPIO21 với bó dây 50 mm rồi 100 mm theo ICD. So ringing, mức logic và timing trước khi chọn điện trở. TI lưu ý giảm tải điện dung DOUT, cân nhắc buffer sát ADC khi đường DOUT dài và kiểm timing SCKI so với BCK/LRCK ở slave. [Schematic main tr. 4, 5, 9](../schematic/main/main.pdf) · [Schematic A1 tr. 4](../schematic/cartridge_a1/cartridge_a1.pdf) · [ICD 08](08_pin_map_icd.md) · [TI SLES177B tr. 7, 21 §10.1.5–6](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
 
 ## Điểm nối mass và tụ bypass trên A1
 
@@ -75,4 +72,4 @@ Nhìn từ trên, phác vị trí ưu tiên
         phía trong PCB chính        J7 và bó dây ở xa anten
 ```
 
-Khi ráp vào vỏ, dùng khuyến nghị **≥ 15 mm theo mọi hướng** quanh anten để rà khoảng hở với chi tiết vỏ, khay pin, vít kim loại, J7 và bó dây qua các vị trí lắp. Kiểm throughput và tầm liên lạc trên cụm lắp hoàn chỉnh (`PENDING_HARDWARE`). [Hướng dẫn Espressif](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html#general-principles-of-pcb-layout-for-modules-positioning-a-module-on-a-base-board)
+Khi ráp vào vỏ, dùng khuyến nghị **≥ 15 mm theo mọi hướng** quanh anten để rà khoảng hở với chi tiết vỏ, khay pin, vít kim loại, J7 và bó dây qua các vị trí lắp. Kiểm khoảng hở trên cụm lắp hoàn chỉnh (`PENDING_HARDWARE`). [Hướng dẫn Espressif](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html#general-principles-of-pcb-layout-for-modules-positioning-a-module-on-a-base-board)

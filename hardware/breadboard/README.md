@@ -1,4 +1,6 @@
-# Bench V2 · thử từng khối
+# Bench · thử từng khối
+
+Fixture DevKit thu **một nhánh mỗi ca** với DIN GPIO6 (INMP441 hoặc PCM1808). Trên main V3, J2 digital dùng GPIO6 và J7 analog dùng GPIO21 qua MAIN.R28. Với main, dùng preset `dual`, USB I2S5 và VBAT sense hợp lệ. Các lệnh UART dưới đây dành cho fixture một nhánh. [ICD main](../handoff/08_pin_map_icd.md) · [Thu trên main](../handoff/12_firmware_handoff.md)
 
 Chuẩn bị [sơ đồ đấu dây](wiring.md), [BOM thử](bom_thu.md) và [phiếu đo](phieu_do.md). Dùng nhãn in và continuity trên mẫu thật. Tên pad IC và tên header phải được đối chiếu riêng. Lắp DevKit ESP32-S3 chỉ khi giảng viên cho phép. Phương án kế tiếp là WROOM-1-N8R8 trên fixture 2,54 mm đã hàn, có nguồn và tụ, EN/BOOT và đường nạp đã kiểm. Dùng carrier đã hàn cho mọi IC SMD. AFE, PCM1808 và dây analog ưu tiên fixture hàn gọn thay vì dây nhảy dài.
 
@@ -6,7 +8,7 @@ Chuẩn bị [sơ đồ đấu dây](wiring.md), [BOM thử](bom_thu.md) và [ph
 
 1. G0 ghi MPN/lô, ảnh hai mặt có thước, nhãn/continuity, rail và kích thước theo [checklist cơ khí](../../mechanical/measurement_checklist.md). Chụp pin map thật của DevKit/fixture, HS1271V, PCM1808 và carrier trước khi đấu. Nếu nhãn khác sơ đồ, dừng hàng đó để truy mạch.
 2. Trải thảm/vòng ESD, tắt nguồn trước khi đổi dây hoặc cartridge. Rút nhánh đối diện. Đặt giới hạn dòng theo tải và khả năng fixture. Soi package/pin 1, đo short giữa rail và GND, xác nhận rail riêng trước khi nối module. Dùng DMM, scope và logic analyzer mức 3,3 V. Đầu probe mass ngắn. Kiểm mass nối đất của scope, generator và nguồn trước khi nối, dùng điểm GND đã định, tránh tạo vòng mass hoặc kẹp mass vào rail.
-3. Dùng [fixture hai rail](fixture_two_rail.md) cho main V2 analog, gồm cách ly LDO, giới hạn dòng và đo đủ tám hốc khi cartridge rời theo D-V2-15. USB–UART chỉ nối tín hiệu và GND. **5V_ANA chỉ vào VCC PCM1808 và VDD MCP6022.** Giữ I²S không drive khi ADC chưa có đủ nguồn. Với INMP441 cấp riêng, chỉ phát WS/SCK khi VDD mic hợp lệ và dừng clock trước khi cắt VDD mic. Giữ dây clock ngắn và dây analog sát đường hồi mass.
+3. Dùng [fixture hai rail](fixture_two_rail.md) để đối chiếu rail và đường nguồn J7/J6 trên main V3, gồm cách ly LDO, giới hạn dòng và đo đủ tám hốc khi cartridge rời theo D-V2-15. USB–UART chỉ nối tín hiệu và GND. **5V_ANA chỉ vào VCC PCM1808 và VDD MCP6022.** Giữ I²S không drive khi ADC chưa có đủ nguồn. Với INMP441 cấp riêng, chỉ phát WS/SCK khi VDD mic hợp lệ và dừng clock trước khi cắt VDD mic. Giữ dây clock ngắn và dây analog sát đường hồi mass.
 4. Chỉ đặt đầu nghe lên phantom khi có USB, generator, scope hoặc nguồn lab nối mạch. Thử người nằm ngoài protocol này. Nếu làm sau, cần pin độc lập không dây nối thiết bị lưới, cách ly được đánh giá và quy trình giảng viên/lab phê duyệt.
 
 ## Trình tự và điều kiện
@@ -33,7 +35,7 @@ Chuẩn bị [sơ đồ đấu dây](wiring.md), [BOM thử](bom_thu.md) và [ph
 
 Chạy tại gốc worktree bằng PowerShell. Đặt `$flashPort` theo cổng nạp của fixture. UART1 GPIO17 → RX USB–UART 3,3 V dùng cổng thu riêng ở 921600 baud 8N1, lấy GND chung và để hở dây VCC. Giữ log console UART0 riêng.
 
-- **FT-2R cấp thẳng TP2.** Dùng `bench_ft2r` theo D-V2-17 với CH1 giới hạn dòng, pin và VOUT U2 đã cách ly. Cấp CH2 qua J6 cho 5V_ANA. Kiểm cách ly và trình tự cấp rail theo fixture trước khi thu. [FT-2R](fixture_two_rail.md) · [D-V2-17](../../decisions/DECISIONS.md)
+- **Fixture một nhánh cấp thẳng rail MCU đã cách ly.** Dùng `bench_ft2r` theo D-V2-17 với CH1 giới hạn dòng và VOUT LDO đã cách ly. Kiểm đường cấp CH2 5V_ANA của fixture; MAIN.J6 là đầu 5 V của main V3. Kiểm cách ly và trình tự cấp rail theo fixture trước khi thu. [FT-2R](fixture_two_rail.md) · [D-V2-17](../../decisions/DECISIONS.md)
 - **PCM1808 với sense trước LDO.** Đổi dòng chọn preset bên dưới thành `$preset = 'pcm1808'` cho cấu hình có nguồn MCU trước LDO đã kiểm. Sense GPIO1 dùng cầu 160 kΩ/51 kΩ 1% và 100 nF, chờ 30 ms theo D32/D36. Xác minh số đọc >4,1 V trước ca thu. Preset chuẩn áp dụng lockout dưới 4,0 V theo D31. Ngưỡng vận hành pin analog vẫn theo D-V2-10.
 
 ```powershell
@@ -96,7 +98,7 @@ py -3.10 experiments/tools/bench_v2.py --test-id A-B03 --case mic_check --plan $
 
 ## Thu và giữ dữ liệu
 
-Dùng [hướng dẫn build firmware](../../firmware/README.md) và [hợp đồng capture V2](../../docs/design/fw/capture_contract.md). Với lượt thu digital bên dưới, nạp preset `inmp441` và đấu mạch sense theo [sơ đồ D-B01](wiring.md#d-b01d-b02--inmp441). Giữ log, commit và tùy chọn capture. Nối GPIO17 TX → RX của USB–UART mức 3,3 V và GND chung. Ghi console riêng. Cổng capture đặt 921600 baud 8N1. Chọn COM và metadata thực.
+Dùng [hướng dẫn build firmware](../../firmware/README.md) và [hợp đồng capture một nhánh](../../docs/design/fw/capture_contract.md). Với lượt thu digital bên dưới, nạp preset `inmp441` và đấu mạch sense theo [sơ đồ D-B01](wiring.md#d-b01d-b02--inmp441). Giữ log, commit và tùy chọn capture. Nối GPIO17 TX → RX của USB–UART mức 3,3 V và GND chung. Ghi console riêng. Cổng capture đặt 921600 baud 8N1. Chọn COM và metadata thực.
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
@@ -104,6 +106,6 @@ py -3.10 experiments/tools/bench.py capture --test-id T03 --case v2_DB02 --port 
 py -3.10 experiments/tools/bench.py inspect --test-id T03 --case v2_DB02_packing --metadata $captureMetadata --packing-shift $verifiedShift --packing-proof $packingProof
 ```
 
-`T03` là ID dùng cho lượt thu digital trên. Ghi `D-B02` hoặc `D-B01` trong sổ bench và dẫn về run đó. Lấy shift từ LA đối chiếu mẫu âm/dương của cùng capture. Dùng [pipeline V2](../../experiments/README.md#bench-v2) cho A-B01–03 và G2/G3. Khi mới có trace scope/LA, giữ phần PCM hoặc WAV ở `BLOCKED` theo đầu vào còn thiếu.
+`T03` là ID dùng cho lượt thu digital trên. Ghi `D-B02` hoặc `D-B01` trong sổ bench và dẫn về run đó. Lấy shift từ LA đối chiếu mẫu âm/dương của cùng capture. Dùng [pipeline bench](../../experiments/README.md#bench-v2) cho A-B01–03 và G2/G3. Khi mới có trace scope/LA, giữ phần PCM hoặc WAV ở `BLOCKED` theo đầu vào còn thiếu.
 
 Mỗi ca lưu file gốc scope/LA, PNG trace, log, raw/WAV nếu có, ảnh setup, phiếu và SHA256 vào run mới dưới repo chính, theo [output contract](../../docs/02_output_contract.md). Ghi tempo/drive, nominal và measured Fs, channel, scale int24/int32, điều kiện drop/clipping, revision capture và nhật ký lỗi. Kết quả bench thật còn `PENDING_HARDWARE`. A-B03 còn `PENDING_PROCUREMENT` cho ICS-40730/carrier và phụ thuộc kết quả thử riêng ADC/AFE. [Danh sách G0](../../docs/design/sourcing/g0_shopping_list.md)

@@ -18,14 +18,14 @@ ICD = ROOT / "hardware/handoff/08_pin_map_icd.md"
 REF = ROOT / "docs/design/afe/reference_netlist.md"
 KICAD = Path("C:/Users/ADMIN/AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe")
 
-# D-V2-12/15: thứ tự circuit, tên ICD, net main và net A1.
+# Thứ tự circuit, tên ICD, net main V3 và net A1.
 EXPECTED = {
     1: ("3V3_CART", "3V3_MIC", "3V3_CART"),
     2: ("GND_PWR", "GND", "GND"),
     3: ("BCLK", "I2S_SCK", "BCLK"),
     4: ("WS", "I2S_WS", "WS"),
     5: ("GND_IO", "GND", "GND"),
-    6: ("DIN", "I2S_SD", "ADC_DOUT"),
+    6: ("DIN", "DIN_ANA", "ADC_DOUT"),
     7: ("MCLK", "MCLK", "MCLK"),
     8: ("5V_ANA", "5V_ANA", "5V_ANA"),
 }
@@ -68,16 +68,16 @@ def sha256(path):
 
 def run(kicad, main_repo):
     now = datetime.now(timezone.utc)
-    output = main_repo / "runs" / f"{now:%Y%m%dT%H%M%SZ}_V2_W5_FIXTURE_netlist"
+    output = main_repo / "runs" / f"{now:%Y%m%dT%H%M%SZ}_M4_FIXTURE_netlist"
     output.mkdir()
     commands = []
     manifest = {
-        "run_id": output.name, "test_id": "V2_W5_FIXTURE", "started_utc": now.isoformat(),
-        "evidence_level": "DESIGN_ASSUMPTION", "outcome": "FAIL",
+        "run_id": output.name, "test_id": "M4_FIXTURE", "started_utc": now.isoformat(),
+        "evidence_level": "TOOL_CHECK", "outcome": "FAIL",
         "entry_point": [sys.executable, *sys.argv], "command": commands,
         "tools": {"Python": sys.version.split()[0]},
         "parameters": {"connector_circuits": 8, "harness": "1:1", "strap_ohm": 10000},
-        "assumptions": ["D-V2-12/15, ICD 08 V2 draft 5"],
+        "assumptions": ["D-V3M-10, ICD 08 và fixture DevKit một nhánh"],
         "limitations": ["Chỉ kiểm tài liệu và netlist KiCad; số đo bench PENDING_HARDWARE"],
         "inputs": {},
     }
@@ -130,7 +130,6 @@ def run(kicad, main_repo):
             result.check_returncode()
         main, analog = [json.loads((output / f"{folder.name}-nets.json").read_text(encoding="utf-8"))
                         for folder in (MAIN, A1)]
-        # Checker main đã kiểm Value J_CART của J7.
         main_pins = header(main, "J7")
         analog_pins = header(analog, "J1")
         compare("MAIN.J7", main_pins, {p: row[1] for p, row in EXPECTED.items()})
@@ -138,12 +137,15 @@ def run(kicad, main_repo):
         icd_pins = document_rows(ICD, r"^\| ([1-8]) \| ([A-Z0-9_]+)")
         compare("ICD", icd_pins, {p: (row[0],) for p, row in EXPECTED.items()})
         pattern = r"^\| ([1-8]) \| `([A-Z0-9_]+)` \| `([A-Z0-9_]+)` \| `([A-Z0-9_]+)` \|"
-        for path in (BENCH / "wiring.md", REF):
-            compare(path.name, document_rows(path, pattern), EXPECTED)
+        compare("wiring.md", document_rows(BENCH / "wiring.md", pattern), EXPECTED)
+        # Nguồn tham chiếu A1 gồm tên tín hiệu và net ở phía cartridge.
+        reference_pins = document_rows(REF, pattern)
+        compare(REF.name, {p: (names[0], names[2]) for p, names in reference_pins.items()},
+                {p: (row[0], row[2]) for p, row in EXPECTED.items()})
         actual = {p: (icd_pins[p][0], main_pins[p], analog_pins[p]) for p in sorted(main_pins)}
         (output / "connector.json").write_text(json.dumps(actual, indent=2) + "\n", encoding="utf-8")
         manifest["outcome"] = "PASS"
-        print("PASS: MAIN.J7 (J_CART) ↔ A1.J1, 8/8 circuit, wiring và reference netlist khớp ICD 08.")
+        print("PASS: MAIN.J7 (J_ANA) ↔ A1.J1, 8/8 circuit khớp ICD 08 và wiring.")
     finally:
         manifest["outputs"] = {p.name: sha256(p) for p in sorted(output.iterdir()) if p.is_file()}
         (output / "manifest.json").write_text(
