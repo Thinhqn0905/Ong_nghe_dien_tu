@@ -282,6 +282,31 @@ def verify_exports(step, stl, expected, mesh_module, mesher):
     }
 
 
+def verify_tolerance_limits(rows):
+    def bound(name, edge):
+        return float(rows[name][edge])
+
+    def result(configurations, name, expected, actual, unit, passed):
+        return {"case": "csv_extrema", "configuration": configurations, "id": name,
+                "expected": expected, "actual": round(actual, 9), "unit": unit,
+                "outcome": "PASS" if passed else "FAIL", "evidence": "DERIVED"}
+
+    drift = bound("AlignMargin", "max")
+    checks = []
+    for key in ("D", "A"):
+        margin = (bound(f"CarrierHole_{key}", "min") - bound(f"MicPort_{key}", "max"))/2 - drift
+        checks.append(result(f"A-{key}/B2", f"package_to_carrier_{key}", "≥ 0", margin, "mm",
+                             margin >= -1e-10))
+    for seal, names in (("mic", ("SeatDepth", "BoardGap")), ("interface", ("FaceSealDepth",))):
+        for edge, gap_edge in (("min", "max"), ("max", "min")):
+            gap = sum(bound(name, gap_edge) for name in names)
+            compression = 100 * (1 - gap/bound("GasketFree", edge))
+            low, high = bound("CompressionMin", "min"), bound("CompressionMax", "max")
+            checks.append(result("A-D/A-A/B2", f"{seal}_compression_{edge}", f"{low:g}–{high:g}",
+                                 compression, "%", low <= compression <= high))
+    return checks
+
+
 def verify_sweep(rows, p, check, evaluate, nominal_only=False):
     bundles = {
         "acoustics_min": ("Bore-", "BarbTip-", "BranchBore_A-", "BranchBore_D-", "B2Width-",

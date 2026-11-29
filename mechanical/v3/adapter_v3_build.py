@@ -14,7 +14,7 @@ ROOT = SOURCE.parents[2]
 BASELINE = SOURCE.parents[1] / "adapter_v2_build.py"
 sys.path.insert(0, str(BASELINE.parent))
 from adapter_v2_build import record, require, write_json
-from preview_checks import verify_assemblies, verify_exports, verify_sweep, write_matrix
+from preview_checks import verify_assemblies, verify_exports, verify_sweep, verify_tolerance_limits, write_matrix
 from preview_drawings import render
 
 TABLE = SOURCE.with_name("parameters.csv")
@@ -350,7 +350,7 @@ def build(run, overrides, nominal_only=False):
 
     run.mkdir(parents=True, exist_ok=False)
     manifest = {
-        "run_id": run.name, "test_id": "M2_CAD", "evidence_level": "TOOL_CHECK",
+        "run_id": run.name, "test_id": "M3_CAD_FIX", "evidence_level": "TOOL_CHECK",
         "started_utc": datetime.now(timezone.utc).isoformat(),
         "command": [sys.executable, *sys.argv],
         "freecad_version": app.Version(), "python_version": sys.version,
@@ -378,7 +378,9 @@ def build(run, overrides, nominal_only=False):
             return cases
 
         sweep = verify_sweep(rows, p, check, evaluate, nominal_only)
+        limits = verify_tolerance_limits(rows)
         matrix = [{"case": "nominal", **item} for item in nominal]
+        matrix.extend(limits)
         for trial in sweep:
             matrix.extend({"case": trial["case"], **item} for item in trial.get("checks", ()))
             if "detected" in trial or trial["outcome"] == "FAIL":
@@ -432,7 +434,8 @@ def build(run, overrides, nominal_only=False):
         for case, assembly in assemblies.items():
             code = case.replace("-", "_")
             group = doc.addObject("App::DocumentObjectGroup", f"Assembly_{code}")
-            group.Label = f"{case} · cấu hình thay thế" if case != "B1" else "B1 · đối chứng"
+            label = "B2" if case == "B" else case
+            group.Label = f"{label} · cấu hình thay thế" if case != "B1" else "B1 · đối chứng"
             assembly_root.addObject(group)
             assembly_index[case] = {}
             for name, (shape, origin, xyz) in assembly["items"].items():
@@ -505,8 +508,10 @@ def build(run, overrides, nominal_only=False):
         })
         write_json(run / "results.json", {"schema": "ft801.v3.cad/2", "parameters": manifest["parameters"],
                                           "checks": checks, "acoustic_geometry": metrics,
-                                          "geometry": results, "assemblies": assembly_index, "sweep": sweep})
+                                          "geometry": results, "assemblies": assembly_index,
+                                          "tolerance_limits": limits, "sweep": sweep})
         passed = (all(item["outcome"] == "PASS" for item in nominal)
+                  and all(item["outcome"] == "PASS" for item in limits)
                   and all(trial.get("detected", trial["outcome"] == "PASS") for trial in sweep)
                   and all(item.get("mesh", {}).get("result", "PASS") == "PASS" for item in results.values()))
         manifest["outcome"] = "PASS" if passed else "FAIL"
