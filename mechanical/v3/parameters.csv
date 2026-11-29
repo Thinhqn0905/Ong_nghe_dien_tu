@@ -1,0 +1,89 @@
+name,value,unit,min,max,type,source,guard
+TubeFit,4,mm,4,4,DATASHEET,IFU FT-801 tr.1 PVC Y-05 ID danh nghĩa,Chỉ tham chiếu; dung sai thật G0
+BarbTip,3.85,mm,3.8,3.9,PROVISIONAL,V2 BarbTip,Thành nhỏ nhất ≥ hai đường đùn
+BarbPeak,5,mm,4.8,5.1,PROVISIONAL,V2 BarbPeak; thử lực cắm G0,Peak > Tip và Root
+BarbRoot,4,mm,3.9,4.1,PROVISIONAL,V2 BarbRoot,Thành nhỏ nhất ≥ hai đường đùn
+BarbRamp,4.5,mm,4.4,4.6,PROVISIONAL,V2 BarbRamp,Chiều dài côn dẫn
+BarbHeel,2.5,mm,2.4,2.6,PROVISIONAL,V2 BarbHeel,Chiều dài côn hồi
+Bore,2.05,mm,1.95,2.1,PROVISIONAL,Ứng viên thành hai đường đùn,Giữ thành tối thiểu
+LegacyCouponBore,2.6,mm,2.6,2.6,PROVISIONAL,V2 Bore,Coupon đối chứng mỏng
+Nozzle,0.4,mm,0.4,0.4,PROVISIONAL,Spec §7,Xác nhận với xưởng
+LineWidth,0.42,mm,0.4,0.42,PROVISIONAL,Ứng viên slicer,Hai line width dưới min wall
+BaseT,4,mm,3.8,4.2,PROVISIONAL,V2 DeckT,Đế chung
+DeckW,50,mm,49,52,PROVISIONAL,Bao hai gá V3,Chừa vật liệu quanh vít
+DeckL,29,mm,28.5,30,PROVISIONAL,Bao mặt ghép V3,Chừa mép mặt kín và vòng đệm
+TopT,5,mm,4.9,5.2,PROVISIONAL,Chiều dày top tài liệu M-W1,Tạo cữ và đáy pilot kín
+PortSpacing,24,mm,23.5,25,PROVISIONAL,Khoảng cách hai carrier,Rộng hơn bao một gá
+PlenumW,3.2,mm,3,3.4,PROVISIONAL,B1 rãnh obround,Cầu in ngang rãnh
+PlenumH,1.6,mm,1.5,1.7,PROVISIONAL,B1 rãnh mặt dưới top,Nhỏ hơn TopT trừ SeatDepth
+PlenumVolume,NA,mm3,,,DERIVED,Tích thể tích B-rep rãnh mở,Xuất results.json
+BranchL_D,NA,mm,,,DERIVED,TopT trừ PlenumH và SeatDepth,Xuất results.json
+BranchL_A,NA,mm,,,DERIVED,TopT trừ PlenumH và SeatDepth,Xuất results.json
+BranchBore_D,2.6,mm,2.5,2.65,PROVISIONAL,V2 Bore,Không che lỗ carrier
+BranchBore_A,2.6,mm,2.5,2.65,PROVISIONAL,V2 Bore,Không che lỗ carrier
+SingleBore,2.6,mm,2.5,2.65,PROVISIONAL,V2 Bore,Không che lỗ carrier
+GasketID,2.8,mm,2.7,2.9,PROVISIONAL,V2 ID dự kiến sau nén,Dư biên radially sau lệch tâm
+GasketOD,5.4,mm,5.3,5.5,PROVISIONAL,V2 OD proxy sau nén,Vừa SeatDia
+GasketFree,1.25,mm,1.2,1.3,PROVISIONAL,V2 silicone tấm,Guard nén
+SeatDia,5.6,mm,5.55,5.75,PROVISIONAL,V2 hốc vòng kín,Vừa gasket
+SeatDepth,0.2,mm,0.15,0.25,PROVISIONAL,V2 hốc vòng kín,Guard nén và pilot
+BoardGap,0.8,mm,0.75,0.85,PROVISIONAL,V2 cao cữ dưới PCB,Guard nén
+CompressionMin,15,percent,15,15,DESIGN_ASSUMPTION,Cửa sổ coupon đề xuất,Mỗi bộ kích thước phải đạt
+CompressionMax,25,percent,25,25,DESIGN_ASSUMPTION,Cửa sổ coupon đề xuất,Mỗi bộ kích thước phải đạt
+FaceSealID,4,mm,3.9,4.1,PROVISIONAL,Bề rộng trong seal obround,Bao rãnh B
+FaceSealOD,6.6,mm,6.5,6.7,PROVISIONAL,Bề rộng ngoài seal obround,Bao bề mặt kín
+FaceSealDepth,1,mm,0.95,1.05,PROVISIONAL,Độ sâu rãnh đóng kín bởi đế,Guard nén
+FaceSealClear,0.1,mm,0.08,0.15,PROVISIONAL,Khe lắp mỗi mép seal obround,Khe ngoài mô hình khí lý tưởng
+InterfaceX,21,mm,20.8,21.2,PROVISIONAL,Cụm chốt vít V3,Giữ mép ngoài
+InterfaceY,10.75,mm,10.6,10.9,PROVISIONAL,Cụm chốt vít V3,Giữ mép ngoài
+InterfaceHole,3.3,mm,3.2,3.4,PROVISIONAL,Lỗ suốt M3 V2,Ba điểm bất đối xứng
+InterfaceScrew,3,mm,3,3,DESIGN_ASSUMPTION,Vít M3 danh nghĩa,Đối chiếu hở với lỗ ghép
+InterfaceWasherOD,7,mm,6.5,7,PROVISIONAL,Bao vòng đệm M3 ứng viên,Chừa chỗ thao tác
+CarrierD,14,mm,13.9,14.2,PROVISIONAL,V2 HS1271V proxy,G0 outline
+CarrierX_A,14,mm,13.9,14.2,PROVISIONAL,V2 carrier riêng,A1 outline độc lập
+CarrierY_A,16,mm,15.9,16.2,PROVISIONAL,V2 carrier riêng,A1 outline độc lập
+CarrierT_D,1.6,mm,1.55,1.65,PROVISIONAL,V2 proxy PCB,"G0, lực kẹp chờ"
+CarrierT_A,1.6,mm,1.55,1.65,PROVISIONAL,V2 proxy PCB,"G0, lực kẹp chờ"
+CarrierHole_D,0.8,mm,0.7,0.9,PROVISIONAL,V2 proxy; TDK INMP441 tr.17 Ø0.5–1 đề nghị,So port với lệch tâm
+CarrierHole_A,2,mm,1.9,2.1,PROVISIONAL,V2 proxy; TDK ICS-40730 tr.11 Ø2 đề nghị,So port với lệch tâm
+MicPort_D,0.25,mm,0.225,0.275,DATASHEET,DS-INMP441-00 Rev.1.1 tr.19 Hình 16,Chỉ đường kính package
+MicPort_A,1.5,mm,1.45,1.55,DATASHEET,DS-000139 Rev.1.1 tr.11; tr.13 Hình 10,Ø danh nghĩa và dung sai chung ±0.05
+PackageX,4.72,mm,4.72,4.72,DATASHEET,INMP441 Hình 16 và ICS-40730 Hình 10; nominal,Chỉ envelope nominal
+PackageY,3.76,mm,3.76,3.76,DATASHEET,INMP441 Hình 16 và ICS-40730 Hình 10; nominal,Chỉ envelope nominal
+PackageT_D,1,mm,1,1,DATASHEET,INMP441 Hình 16 caption; bao mô tả,Dùng số bao; thân theo side view
+PackageT_A,3.5,mm,3.5,3.5,DATASHEET,ICS-40730 Hình 10; nominal,Chỉ envelope nominal
+PortEntry,0.25,mm,0.2,0.3,PROVISIONAL,V2 độ sâu cổng proxy,Dừng trước khoang trong package
+AlignMargin,0.15,mm,0.1,0.2,PROVISIONAL,Ngân sách lệch tâm theo bán kính mỗi mối,Kiểm các khẩu độ theo cặp
+ClampX,9.5,mm,9.45,9.6,PROVISIONAL,Tâm vít theo X tương đối port,Không cấn PCB
+ClampY,4.75,mm,4.65,4.9,PROVISIONAL,Tâm hai vít đối xứng theo Y,Tránh vùng âm
+ClampL,14,mm,13.8,14.2,PROVISIONAL,Chiều dài tai kẹp theo Y,Chừa mép vít
+ClampFootW,4.4,mm,4.3,4.5,PROVISIONAL,Rộng mỗi tai kẹp,Kiểm hai gá cạnh nhau
+ClampLipT,1.4,mm,1.3,1.5,PROVISIONAL,Chiều dày gờ ép,Không dùng package chịu tải
+SupportX,6.25,mm,6.15,6.35,PROVISIONAL,V2 tham chiếu cữ tại mép PCB,Nằm trên mép carrier
+SupportW,1.1,mm,1,1.2,PROVISIONAL,V2 tham chiếu bề rộng cữ,Vùng trống PCB chờ G0
+SupportL,2.4,mm,2.3,2.5,PROVISIONAL,V2 tham chiếu chiều dài cữ,Vùng trống PCB chờ G0
+PilotDia,2.1,mm,2,2.2,PROVISIONAL,Ứng viên vít tạo ren M2.5,Coupon đo; lỗ mù
+PilotDepth,3,mm,2.8,3.1,PROVISIONAL,M2.5 ứng viên,Không thông đường âm
+ClampHole,2.8,mm,2.75,2.85,PROVISIONAL,Lỗ hở M2.5 ứng viên,Chừa thành tai kẹp
+TabW,15,mm,14.8,15.2,PROVISIONAL,Tai riêng theo V2,Tách bó D và A
+TabReach,9,mm,8.8,9.2,PROVISIONAL,Tai ngoài top V3,Vít và dây rút thao tác được
+TieX,5,mm,4.9,5.1,PROVISIONAL,Tâm lỗ dây rút mỗi phía,Chừa mặt cắt dây
+TieHole,3,mm,2.9,3.1,PROVISIONAL,Lỗ dây rút V2,Kiểm mẫu thật
+WireD,4.5,mm,4.2,5,PROVISIONAL,Bao 6 dây V2,Bó +Y
+WireA,6,mm,5.5,6.5,PROVISIONAL,Bao 8 dây V2,Bó −Y
+WireH,3,mm,2.8,3.5,PROVISIONAL,Bao cao 2 lớp V2,Chờ đo bó co nhiệt
+WireBend,10,mm,10,15,PROVISIONAL,Bán kính dự trù,G0 xác nhận
+UnplugTravel,8,mm,8,12,PROVISIONAL,ICD V2 mốc thử rút XH,G0 xác nhận
+XHP6Width,17.3,mm,17.3,17.3,DATASHEET,JST eXH tr.4 cột B; ứng viên D,MPN V3 chưa chốt
+XHP8Width,22.3,mm,22.3,22.3,DATASHEET,JST eXH tr.4 cột B; ứng viên A,MPN V3 chưa chốt
+XH6Width,17.4,mm,17.4,17.4,DATASHEET,JST eXH tr.5 cột B; top entry,MPN V3 chưa chốt
+XH8Width,22.4,mm,22.4,22.4,DATASHEET,JST eXH tr.5 cột B; top entry,MPN V3 chưa chốt
+XHDepth,5.75,mm,5.75,5.75,DATASHEET,JST eXH tr.5 header top entry,Chiều sâu bao header
+XHMated,9.8,mm,9.8,9.8,DATASHEET,JST eXH tr.1–2 chiều cao ghép,Chừa uốn và vùng rút thêm
+A1RefX,28,mm,28,28,PROVISIONAL,Bao đặt chỗ minh họa; outline A1 TBD,Không dùng kiểm fit
+A1RefY,32,mm,32,32,PROVISIONAL,Bao đặt chỗ minh họa; outline A1 TBD,Không dùng kiểm fit
+A1RefZ,10,mm,10,10,PROVISIONAL,Bao đặt chỗ minh họa; outline A1 TBD,Không dùng kiểm fit
+ModelTolerance,0.0001,mm,0.0001,0.0001,DESIGN_ASSUMPTION,Ngưỡng đối chiếu STEP,Không phải dung sai in
+B2Bore,2.6,mm,2.6,2.6,PROVISIONAL,Phác so sánh đường T,Không dùng tạo phần cứng
+PortFromLeft_D,3.65,mm,3.65,3.65,DERIVED,INMP441 Hình 16 4.72 trừ 1.07,Package proxy
+PortFromLeft_A,3.02,mm,3.02,3.02,DATASHEET,ICS-40730 Hình 10 kích thước tham chiếu,Package proxy
