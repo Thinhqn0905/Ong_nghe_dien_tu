@@ -45,6 +45,12 @@ nominal,B,blank_D,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PAS
 nominal,B,blank_stub_D,Thể tích đứng + gioăng > 0,23.943648409334614,mm³,PASS,TOOL_CHECK
 nominal,B,blank_A,Rò hình học và giao ≤ tol; vòng phủ > 0,0.0,mm³,PASS,TOOL_CHECK
 nominal,B,blank_stub_A,Thể tích đứng + gioăng > 0,23.943648409334607,mm³,PASS,TOOL_CHECK
+csv_extrema,A-D/B2,package_to_carrier_D,≥ 0,0.0125,mm,PASS,DERIVED
+csv_extrema,A-A/B2,package_to_carrier_A,≥ 0,0.02,mm,PASS,DERIVED
+csv_extrema,A-D/A-A/B2,mic_compression_min,15–25,16.260162602,%,PASS,DERIVED
+csv_extrema,A-D/A-A/B2,mic_compression_max,15–25,23.622047244,%,PASS,DERIVED
+csv_extrema,A-D/A-A/B2,interface_compression_min,15–25,15.447154472,%,PASS,DERIVED
+csv_extrema,A-D/A-A/B2,interface_compression_max,15–25,24.409448819,%,PASS,DERIVED
 W1_port_A,B,case_summary,Xem guard và ca chi tiết,Lỗ PCB che port package ở biên lệch,,FAIL,TOOL_CHECK
 W1_port_A_datasheet,B,case_summary,Xem guard và ca chi tiết,Lỗ PCB che port package ở biên lệch,,FAIL,TOOL_CHECK
 W1_low_compression,B,case_summary,Xem guard và ca chi tiết,Nén gioăng ngoài biên coupon,,FAIL,TOOL_CHECK
@@ -432,40 +438,40 @@ export,B2,STL,"Kín và manifold, không tự giao; bbox ≤ 0,02 mm, ΔV < 1%",
 nominal,A/B,barb_wall_mm,2 x LineWidth,0.9000000000000001,mm,PASS,DERIVED
 nominal,A/B,face_land_A_B2_mm,2 x LineWidth,1.05,mm,PASS,DERIVED
 nominal,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
-nominal,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
 nominal,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+nominal,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
 acoustics_min,A/B,barb_wall_mm,2 x LineWidth,0.9249999999999999,mm,PASS,DERIVED
 acoustics_min,A/B,face_land_A_B2_mm,2 x LineWidth,1.1,mm,PASS,DERIVED
 acoustics_min,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
-acoustics_min,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
 acoustics_min,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+acoustics_min,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
 acoustics_max,A/B,barb_wall_mm,2 x LineWidth,0.8499999999999999,mm,PASS,DERIVED
 acoustics_max,A/B,face_land_A_B2_mm,2 x LineWidth,0.925,mm,PASS,DERIVED
 acoustics_max,A/B,face_land_B1_mm,LineWidth,0.6499999999999999,mm,PASS,DERIVED
-acoustics_max,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
 acoustics_max,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+acoustics_max,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
 registration_tight,A/B,barb_wall_mm,2 x LineWidth,0.875,mm,PASS,DERIVED
 registration_tight,A/B,face_land_A_B2_mm,2 x LineWidth,1.1,mm,PASS,DERIVED
 registration_tight,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
-registration_tight,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
 registration_tight,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+registration_tight,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
 compression_min,A/B,barb_wall_mm,2 x LineWidth,0.9000000000000001,mm,PASS,DERIVED
 compression_min,A/B,face_land_A_B2_mm,2 x LineWidth,1.05,mm,PASS,DERIVED
 compression_min,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
-compression_min,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",16.260162601626014,%,PASS,DERIVED
 compression_min,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",15.44715447154471,%,PASS,DERIVED
+compression_min,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",16.260162601626014,%,PASS,DERIVED
 compression_max,A/B,barb_wall_mm,2 x LineWidth,0.9000000000000001,mm,PASS,DERIVED
 compression_max,A/B,face_land_A_B2_mm,2 x LineWidth,1.05,mm,PASS,DERIVED
 compression_max,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
-compression_max,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",23.62204724409449,%,PASS,DERIVED
 compression_max,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",24.409448818897637,%,PASS,DERIVED
+compression_max,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",23.62204724409449,%,PASS,DERIVED
 packaging_min_clearance,A/B,barb_wall_mm,2 x LineWidth,0.9000000000000001,mm,PASS,DERIVED
 packaging_min_clearance,A/B,face_land_A_B2_mm,2 x LineWidth,1.05,mm,PASS,DERIVED
 packaging_min_clearance,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
-packaging_min_clearance,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
 packaging_min_clearance,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+packaging_min_clearance,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
 packaging_structure,A/B,barb_wall_mm,2 x LineWidth,0.9000000000000001,mm,PASS,DERIVED
 packaging_structure,A/B,face_land_A_B2_mm,2 x LineWidth,1.05,mm,PASS,DERIVED
 packaging_structure,A/B,face_land_B1_mm,LineWidth,0.75,mm,PASS,DERIVED
-packaging_structure,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
 packaging_structure,A/B,interface_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
+packaging_structure,A/B,mic_compression_pct,"[CompressionMin, CompressionMax]",19.999999999999996,%,PASS,DERIVED
