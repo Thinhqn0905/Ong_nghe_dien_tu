@@ -30,3 +30,16 @@ Ba cấu hình dùng lại đúng 01 INMP441 và 01 ICS-40730. Phần báo giá 
 5. Xác nhận có thể làm theo thứ tự coupon → A → B, mỗi đợt chờ owner duyệt. Nếu cần sửa CAD, xin đánh dấu trực tiếp vị trí và lý do trên ảnh hoặc bản cắt.
 
 Xin cảm ơn xưởng.
+
+## Người nhận dự kiến · M-W3 sớm
+
+Danh sách để owner chọn nơi hỏi giá, tra **29/11/2026**. Cả sáu nơi công bố FDM PLA/PETG. Đọc giá theo đúng điều kiện từng trang. Thời gian báo giá, thời gian máy và thời gian nhận hàng là ba mốc khác nhau.
+
+| Xưởng · khu vực | Kênh gửi file và nhận báo giá | Giá công bố (VNĐ) | Thời gian công bố | Kiểm cấu hình Ø0,4 / layer 0,12–0,16 mm | Nguồn |
+|---|---|---|---|---|---|
+| Good Gearz · TP.HCM, Bảy Hiền | Zalo qua trang giá, nhận STL/STEP/3MF/OBJ | PLA/PETG chuẩn từ 1.200 đ/g, tối thiểu 70.000 đ, nhận 1 mẫu | Báo trong ngày. Máy chạy mẫu nhỏ khoảng 30 phút đến 2–3 giờ | Công bố layer 0,12–0,28 mm. **MANUAL_CHECK** nozzle và coupon. | [Bảng giá](https://goodgearz.com/bang-gia-in-3d/) |
+| CT3D · TP.HCM, Linh Trung/Tam Bình/Quận 6 cũ | Website, Zalo 0975 008 728 hoặc email trên trang, nhận STL/STEP/OBJ/3MF | PLA/PETG từ 650 đ/g, dưới 50 g áp dụng mức tối thiểu. Chế độ 0,08–0,12 mm báo theo file. | 1–3 ngày với file sẵn là mốc thị trường trên bài 19/10/2026. ETA xưởng **MANUAL_CHECK**. | Có lớp 0,12 mm trong dải công bố. **MANUAL_CHECK** nozzle, layer 0,16 mm và coupon. | [Bảng giá và quy trình](https://ct3dgroup.com/cong-nghe/gia-in-3d-tphcm/) |
+| Tiệm 3D · TP.HCM, Tân Phú/Thủ Đức | Form báo giá hoặc Zalo 0384 844 730, gửi file kèm kích thước. Tân Phú tiếp nhận trực tuyến. | Mốc tham khảo 08/2026 tại TP.HCM, PLA 2.000–3.000 đ/g, PETG 2.500–3.500 đ/g. Giá xưởng theo file. | Tham khảo 1–3 ngày cho PLA/PETG. ETA xưởng **MANUAL_CHECK**. | **MANUAL_CHECK** nozzle, layer và coupon. | [Kênh gửi và bảng tham khảo](https://tiem3d.com/blog/in-3d-o-dau-tphcm/) |
+| 3D Minion · Hà Nội | Form tư vấn trên trang dịch vụ, nhận STL/STEP/OBJ | Công bố từ vài chục nghìn đồng cho chi tiết nhỏ. Đơn giá **MANUAL_CHECK**. | Báo trong ngày. Có thể lấy chi tiết nhỏ trong ngày, lịch cụ thể theo file. | Nhận 1 mẫu. **MANUAL_CHECK** nozzle, layer và coupon. | [Dịch vụ FDM](https://3dminion.com/dich-vu/dich-vu-in-3d-fdm/) |
+| TT Minimal · Hà Nội, Thanh Liệt | Form đính kèm file hoặc Zalo trên trang. Công cụ ước tính nhận STL/OBJ/3MF. | PLA/PETG dưới 1 kg 1.500 đ/g, mốc 800 đ/g áp dụng từ 4 kg | Công cụ ước tính khoảng 5 giây theo công bố. Hạn phản hồi và ETA xưởng **MANUAL_CHECK**. | **MANUAL_CHECK** nozzle, layer và coupon. | [Dịch vụ và bảng giá](https://www.ttminimal.com/in-3d/) |
+| SAN3D · Hà Nội, Vân Canh | Email san3d02@gmail.com theo trang dịch vụ, định dạng nhận **MANUAL_CHECK** | PLA/PETG dưới 1 kg 1.000 đ/g. Trang có biểu phí theo giờ riêng, cách áp dụng **MANUAL_CHECK**. | **MANUAL_CHECK** thời gian báo giá và lịch in. | **MANUAL_CHECK** nozzle, layer và coupon. | [Biểu giá và liên hệ](https://san3d.vn/dich-vu-in-3d/) |
