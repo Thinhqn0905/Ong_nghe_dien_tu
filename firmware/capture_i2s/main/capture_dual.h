@@ -19,7 +19,6 @@ typedef enum {
 
 // Metadata trong RAM. Chưa là wire format.
 typedef struct {
-    const char *sensor_id;
     uint32_t epoch;
     uint64_t block_sequence;
     uint64_t first_stream_sample;
@@ -30,7 +29,7 @@ typedef struct {
     uint32_t nominal_bclk_hz;
     uint32_t nominal_mclk_hz;
     uint32_t sample_count;
-    uint32_t settling_discarded_samples;
+    uint32_t settling_samples;
     uint32_t clipping_code_hits;
     int32_t gain_mdb;
     uint32_t calibration_id;
@@ -47,4 +46,6 @@ typedef struct {
 esp_err_t capture_dual_start(capture_dual_mode_t mode, uint32_t epoch);
 // Đọc luân phiên khi thu cả hai. Khi lỗi, giữ metadata và đóng epoch.
 esp_err_t capture_dual_read(capture_dual_stream_t stream, capture_dual_block_t *block);
+esp_err_t capture_dual_stop(void);
+capture_dual_metadata_t capture_dual_snapshot(capture_dual_stream_t stream);
 esp_err_t capture_dual_close(void);

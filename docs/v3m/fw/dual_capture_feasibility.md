@@ -1,5 +1,7 @@
 # Khả thi firmware DUAL_CAPTURE · M-W1
 
+Tài liệu ghi baseline M-W1. M-W2 đã chốt GPIO21 thay GPIO9 và nối entry point với USB. Xem [quyết định GPIO/clock](dual_gpio_clock.md) và [hợp đồng I2S5](dual_usb_capture.md).
+
 **CONDITIONAL_ELECTRICAL** cho main revision V3, **PENDING_HARDWARE** cho clock trên chân, alignment, độ trễ, throughput và nguồn. Baseline firmware M-W0 là `0e0b388`. Phạm vi đánh giá theo [spec §6.3–4, §6.8–9 và §13](../MASTER_PROMPT_MECH_V3.md), [D-V3M-01…03](../../../mechanical/v3/design_decisions.md) và [hợp đồng capture V2](../../v2/fw/capture_contract.md).
 
 ## Topology và các chế độ

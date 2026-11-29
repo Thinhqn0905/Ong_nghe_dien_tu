@@ -3,7 +3,6 @@
 #include "driver/gpio.h"
 #include "driver/i2s_std.h"
 #include "esp_attr.h"
-#include "esp_log.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -87,31 +86,48 @@ static esp_err_t init_rx(dual_rx_t *input, bool master, int din)
     return i2s_channel_register_event_callback(input->rx, &callbacks, input);
 }
 
-esp_err_t capture_dual_close(void)
+esp_err_t capture_dual_stop(void)
 {
     failed = true;
+    esp_err_t result = ESP_OK;
     for (unsigned i = 0; i < CAPTURE_DUAL_STREAM_COUNT; ++i) {
         dual_rx_t *input = &inputs[i];
         if (input->enabled) {
             const esp_err_t err = i2s_channel_disable(input->rx);
-            if (err != ESP_OK) {
-                return err;
+            if (err == ESP_OK) {
+                input->enabled = false;
+            } else if (result == ESP_OK) {
+                result = err;
             }
-            input->enabled = false;
         }
     }
+    return result;
+}
+
+capture_dual_metadata_t capture_dual_snapshot(capture_dual_stream_t stream)
+{
+    const dual_rx_t *input = &inputs[stream];
+    capture_dual_metadata_t meta = input->metadata;
+    meta.counters.dma_overflows = overflow_count(input);
+    return meta;
+}
+
+esp_err_t capture_dual_close(void)
+{
+    esp_err_t result = capture_dual_stop();
     // Bỏ RX slave trước khi giải phóng MCLK.
     for (unsigned i = CAPTURE_DUAL_STREAM_COUNT; i > 0; --i) {
         dual_rx_t *input = &inputs[i - 1];
-        if (input->rx != NULL) {
+        if (input->rx != NULL && !input->enabled) {
             const esp_err_t err = i2s_del_channel(input->rx);
-            if (err != ESP_OK) {
-                return err;
+            if (err == ESP_OK) {
+                *input = (dual_rx_t){0};
+            } else if (result == ESP_OK) {
+                result = err;
             }
-            *input = (dual_rx_t){0};
         }
     }
-    return ESP_OK;
+    return result;
 }
 
 esp_err_t capture_dual_start(capture_dual_mode_t mode, uint32_t epoch)
@@ -155,10 +171,8 @@ esp_err_t capture_dual_start(capture_dual_mode_t mode, uint32_t epoch)
             .nominal_mclk_hz = 256 * CAPTURE_FS_HZ,
         };
         digital->metadata = common;
-        digital->metadata.sensor_id = "INMP441";
         digital->metadata.calibration_id = CONFIG_CAPTURE_CALIBRATION_ID;
         analog->metadata = common;
-        analog->metadata.sensor_id = "ICS-40730";
         analog->metadata.calibration_id = CONFIG_CAPTURE_DUAL_ANALOG_CALIBRATION_ID;
         analog->metadata.gain_mdb = CONFIG_CAPTURE_PCM1808_GAIN_MDB;
     }
@@ -180,10 +194,10 @@ esp_err_t capture_dual_read(capture_dual_stream_t stream, capture_dual_block_t *
 
     size_t bytes = 0;
     esp_err_t err = i2s_channel_read(input->rx, stereo, sizeof(stereo), &bytes, 100);
-    block->metadata = input->metadata;
+    block->metadata = capture_dual_snapshot(stream);
     capture_dual_metadata_t *meta = &block->metadata;
     meta->read_done_us = esp_timer_get_time();
-    meta->counters.dma_overflows = overflow_count(input);
+    meta->sample_count = 0;
     meta->counters.dma_timeouts += err == ESP_ERR_TIMEOUT;
     meta->counters.short_reads += bytes != sizeof(stereo);
     const unsigned warmup = stream == CAPTURE_DUAL_ANALOG ? ANALOG_WARMUP : 32;
@@ -191,6 +205,7 @@ esp_err_t capture_dual_read(capture_dual_stream_t stream, capture_dual_block_t *
     if (err != ESP_OK || bytes != sizeof(stereo) || meta->counters.dma_overflows != 0) {
         failed = true;
         ++meta->counters.dropped_packets;
+        input->metadata.counters = meta->counters;
         return err != ESP_OK ? err : (bytes != sizeof(stereo) ? ESP_ERR_INVALID_SIZE : ESP_FAIL);
     }
 
@@ -198,21 +213,15 @@ esp_err_t capture_dual_read(capture_dual_stream_t stream, capture_dual_block_t *
     capture_select_slot(block->samples, stereo, slot);
     meta->sample_count = CAPTURE_PACKET_SAMPLES;
     if (meta->settling) {
-        meta->settling_discarded_samples += CAPTURE_PACKET_SAMPLES;
+        meta->settling_samples += CAPTURE_PACKET_SAMPLES;
     }
     for (unsigned i = 0; i < CAPTURE_PACKET_SAMPLES; ++i) {
         const uint32_t code = block->samples[i] >> 8;
         meta->clipping_code_hits += code == 0x7fffff || code == 0x800000;
     }
 
-    input->metadata.counters = meta->counters;
-    input->metadata.settling_discarded_samples = meta->settling_discarded_samples;
+    input->metadata = *meta;
     ++input->metadata.block_sequence;
     input->metadata.first_stream_sample += CAPTURE_PACKET_SAMPLES;
     return ESP_OK;
-}
-
-void app_main(void)
-{
-    ESP_LOGW("capture_dual", "DUAL_CAPTURE build-only; cho ICD V3, sink raw va bench.");
 }
