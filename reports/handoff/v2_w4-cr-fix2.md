@@ -10,8 +10,8 @@ Xử lý CR01, CR06, CR13–CR15 của đọc nguội. Ghi người phụ trách
 
 ## Đầu vào và revision
 
-- Master mục 1–3, 10, 12–13, 15–16, D15–D36 và D-V2-08/09/10/11/12/15/16. Báo cáo đọc nguội dùng snapshot `9ea169b`. Phần trạng thái theo dõi thêm các commit đã tích hợp trên `v2/dual-path`, gồm `995b0e5` cho F1, `0058493` và D-V2-17 cho preset FT-2R, `0064379` cho CR05/07–10/16. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định trong checkout](../../decisions/DECISIONS.md) · [Đọc nguội](../review/v2_cold_read_by_E.md)
-- Schematic main V2 và A1 tại checkout, CAD strap `6f008fa`, wiring/reference netlist `ef866c7`. Nguồn hãng dùng các PDF cục bộ đã kiểm chữ ký %PDF- với SHA-256, URL và ngày truy cập trong manifest. [Netlist main](../../hardware/schematic/stethoscope_v1/stethoscope_v1.net) · [Netlist A1](../../hardware/schematic/analog_v2/analog_v2.net) · [Reference netlist](../../docs/v2/afe/reference_netlist.md) · [Manifest](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200419Z_V2_W4_CR_FIX2_audit/manifest.json>)
+- Master mục 1–3, 10, 12–13, 15–16, D15–D36 và D-V2-08/09/10/11/12/15/16. Báo cáo đọc nguội dùng snapshot `9ea169b`. Phần trạng thái theo dõi thêm các commit đã tích hợp trên `v2/dual-path`, gồm `995b0e5` cho F1, `0058493` và D-V2-17 cho preset FT-2R, `0064379` cho CR05/07–10/16. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định trong checkout](../../decisions/DECISIONS.md) · [Đọc nguội](../review/v2_cold_read_by_E.md)
+- Schematic main V2 và A1 tại checkout, CAD strap `6f008fa`, wiring/reference netlist `ef866c7`. Nguồn hãng dùng các PDF cục bộ đã kiểm chữ ký %PDF- với SHA-256, URL và ngày truy cập trong manifest. [Netlist main](../../hardware/schematic/main/main.net) · [Netlist A1](../../hardware/schematic/cartridge_a1/cartridge_a1.net) · [Reference netlist](../../docs/design/afe/reference_netlist.md) · [Manifest](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200419Z_V2_W4_CR_FIX2_audit/manifest.json>)
 
 ## Lệnh đã chạy và phiên bản công cụ
 
@@ -27,15 +27,15 @@ py -3.10 hardware/breadboard/check_fixture_netlist.py
 py -3.10 hardware/breadboard/check_fixture_netlist.py
 py -3.10 -B reports/handoff/check_w5_handoff.py fill_replay
 git apply --check "$runs/20261128T200419Z_V2_W4_CR_FIX2_audit/cr15_mpn.patch"
-powershell.exe -NoProfile -File scripts/regress_v2.ps1
-powershell.exe -NoProfile -File scripts/regress_v2.ps1
+powershell.exe -NoProfile -File scripts/regress.ps1
+powershell.exe -NoProfile -File scripts/regress.ps1
 git diff --cached --check
 ```
 
 ## Artifact và đường dẫn bằng chứng
 
 - [BOM hai nhánh](../../hardware/handoff/07_bom.csv) · [Bảng lắp và ICD](../../hardware/handoff/08_pin_map_icd.md) · [BOM bench](../../hardware/breadboard/bom_thu.md) · [FT-2R](../../hardware/breadboard/fixture_two_rail.md) · [Wiring](../../hardware/breadboard/wiring.md) · [Phiếu đo](../../hardware/breadboard/phieu_do.md)
-- [Điểm mở](../../hardware/handoff/14_OPEN_ISSUES.md) · [Đầu nối](../../hardware/handoff/11_connector_mechanical.md) · [Handoff V2](../../hardware/HANDOFF_V2.md) · [Chỉ mục](../../hardware/handoff/README.md) · [Checklist](../../hardware/handoff/15_release_checklist.md) · [Power tree](../../docs/v2/power/power_tree.md)
+- [Điểm mở](../../hardware/handoff/14_OPEN_ISSUES.md) · [Đầu nối](../../hardware/handoff/11_connector_mechanical.md) · [Handoff V2](../../hardware/HANDOFF.md) · [Chỉ mục](../../hardware/handoff/README.md) · [Checklist](../../hardware/handoff/15_release_checklist.md) · [Power tree](../../docs/design/power/power_tree.md)
 - [Audit lần 1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200237Z_V2_W4_CR_FIX2_audit/manifest.json>) · [Audit lặp](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200419Z_V2_W4_CR_FIX2_audit/manifest.json>) · [Patch CR15](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200419Z_V2_W4_CR_FIX2_audit/cr15_mpn.patch>) · [PDF ứng viên](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200419Z_V2_W4_CR_FIX2_audit/candidate/fresh.pdf>)
 - [Fixture lần 1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200112Z_V2_W5_FIXTURE_netlist/manifest.json>) · [Fixture lặp](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200132Z_V2_W5_FIXTURE_netlist/manifest.json>) · [Kiểm hồ sơ](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200937Z_W5_HANDOFF_fill_replay/manifest.json>)
 - [Hồi quy lần 1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T195654Z_REGRESS_V2/manifest.json>) · [Hồi quy lặp](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200419Z_REGRESS_V2/manifest.json>) · [Đối chiếu hai lượt](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T201333Z_V2_W4_CR_FIX2_repeat/manifest.json>) · [Ảnh review V1/A1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200711Z_V2_W4_CR_FIX2_visual/manifest.json>) · [Trang 4–5 danh mục JST](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200537Z_V2_W4_CR_FIX2_JST/manifest.json>)

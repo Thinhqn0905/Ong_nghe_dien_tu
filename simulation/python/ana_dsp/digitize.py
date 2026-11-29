@@ -22,8 +22,8 @@ import pymupdf
 MAIN = Path("E:/PROJECTS/ong_nghe_dien_tu")
 PDF = MAIN / "references/datasheets/ICS-40730_DS-000139_Rev1.1.pdf"
 REPO = Path(__file__).resolve().parents[3]
-CSV = REPO / "docs/v2/dsp/ics40730_fig3.csv"
-META = REPO / "docs/v2/dsp/ics40730_fig3.json"
+CSV = REPO / "docs/design/dsp/ics40730_fig3.csv"
+META = REPO / "docs/design/dsp/ics40730_fig3.json"
 
 
 def digest(path):

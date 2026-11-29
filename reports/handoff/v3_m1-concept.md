@@ -22,17 +22,17 @@ $env:PYTHONDONTWRITEBYTECODE = '1'
 $fc = 'C:/Users/ADMIN/AppData/Local/Programs/FreeCAD 1.1/bin/python.exe'
 $runs = 'E:/PROJECTS/ong_nghe_dien_tu/runs'
 $run = Join-Path $runs ((Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ') + '_M1_CONCEPT_nominal')
-& $fc mechanical/v3/adapter_v3_build.py --run $run
-py -3.10 mechanical/v3/adapter_v3_build.py --render $run
+& $fc mechanical/adapter/adapter_build.py --run $run
+py -3.10 mechanical/adapter/adapter_build.py --render $run
 ```
 
 Đặt hậu tố run mới khi đổi tham số. Ví dụ thêm `--set Bore=2.0` vào lệnh build rồi render cùng đường dẫn đó. Manifest mỗi run lưu lệnh đã thực thi và SHA của source, CSV, baseline, PDF, kết quả.
 
 ## Hiện vật (Artifacts)
 
-- [Concept và so sánh B1/B2](../../mechanical/v3/concept_tradeoff.md) · [ICD](../../mechanical/v3/interface_control.md) · [CSV](../../mechanical/v3/parameters.csv).
-- [Builder](../../mechanical/v3/adapter_v3_build.py) · [FreeCAD và Spreadsheet](../../mechanical/v3/adapter_v3.FCStd). Trong cây mô hình, `Parts` chứa các chi tiết, `References` chứa carrier/package proxy, gioăng ép và bao A1, `AirDomains` chứa miền khí. Dùng phím Space để bật/tắt từng chi tiết. Chỉnh CSV hoặc truyền `--set` rồi dựng lại; Spreadsheet là snapshot của run.
-- [Hình top A và B1](../../mechanical/v3/drawings/modular_preview.png) · [Mặt cắt qua hai port và so sánh khoang](../../mechanical/v3/drawings/plenum_section.png).
+- [Concept và so sánh B1/B2](../../mechanical/adapter/concept_tradeoff.md) · [ICD](../../mechanical/adapter/interface_control.md) · [CSV](../../mechanical/adapter/parameters.csv).
+- [Builder](../../mechanical/adapter/adapter_build.py) · [FreeCAD và Spreadsheet](../../mechanical/adapter/adapter.FCStd). Trong cây mô hình, `Parts` chứa các chi tiết, `References` chứa carrier/package proxy, gioăng ép và bao A1, `AirDomains` chứa miền khí. Dùng phím Space để bật/tắt từng chi tiết. Chỉnh CSV hoặc truyền `--set` rồi dựng lại; Spreadsheet là snapshot của run.
+- [Hình top A và B1](../../mechanical/adapter/drawings/modular_preview.png) · [Mặt cắt qua hai port và so sánh khoang](../../mechanical/adapter/drawings/plenum_section.png).
 - Run mã đã commit `E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T014101Z_M1_CONCEPT_committed/`. Có `manifest.json`, `results.json` chứa geometry từng solid và L/A/V, `self_check.json` lưu đối chiếu và FAIL lệch tâm biên, 15 STEP preview và hai PNG.
 
 ## Kết quả (Results)

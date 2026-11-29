@@ -17,7 +17,7 @@
 
 Đối chiếu ICD08 draft6, pinmap/netlist/main sheet08, BOM và power budget09; ICD cơ khí11, open issues14/checklist15/acceptance16; power_tree/FT-2R; A1 netlist/reference; firmware capture_backend/profile/Kconfig và capture_contract. Đọc kiến trúc/baseline/decision register/task graph/master/changelog/owner decisions V2, output contract/traceability; CAD V2 README/builder/handoff, measurement/assembly/print/acoustic protocol và nguồn cơ khí theo §2–3 để giữ đúng interface hai bó dây.
 
-PDF đã lưu tại `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`, không tải PDF mới. Bảy nguồn được kiểm `%PDF`/SHA256, revision/trang/URL ở [sources.json](../../docs/v3m/electrical/sources.json): WROOM v1.8 Bảng3-1; JST eXH tr.1–5; INMP441 Rev1.1; PCM1808 SLES177B; AP2112 DS39724; ICS-40730 DS-000139 Rev1.1; MCP6022 DS20001685F. Đã mở web đối chiếu hãng WROOM/JST/INMP441/PCM1808/AP2112 và listing connector VN; ICS/MCP dùng snapshot V2 pin hash. Không dùng listing generic làm nguồn thông số điện.
+PDF đã lưu tại `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`, không tải PDF mới. Bảy nguồn được kiểm `%PDF`/SHA256, revision/trang/URL ở [sources.json](../../docs/design/electrical/sources.json): WROOM v1.8 Bảng3-1; JST eXH tr.1–5; INMP441 Rev1.1; PCM1808 SLES177B; AP2112 DS39724; ICS-40730 DS-000139 Rev1.1; MCP6022 DS20001685F. Đã mở web đối chiếu hãng WROOM/JST/INMP441/PCM1808/AP2112 và listing connector VN; ICS/MCP dùng snapshot V2 pin hash. Không dùng listing generic làm nguồn thông số điện.
 
 ## Commands
 
@@ -27,8 +27,8 @@ git branch --show-current
 git rev-parse HEAD
 git diff 263ed2e HEAD --stat
 $env:PYTHONIOENCODING = 'utf-8'
-py -3.10 docs/v3m/electrical/check_dual.py
-py -3.10 docs/v3m/electrical/check_dual.py --case repeat
+py -3.10 docs/design/electrical/check_dual.py
+py -3.10 docs/design/electrical/check_dual.py --case repeat
 git diff --check
 ```
 
@@ -38,13 +38,13 @@ Lệnh checker chỉ đọc docs/reference/netlist/PDF, tạo run UTC mới ở 
 
 | Artifact | Nội dung |
 |---|---|
-| [dual_icd.md](../../docs/v3m/electrical/dual_icd.md) | Bảng14 chân, connector exact, dây/nhãn, clock fan-out, stream/nguồn/sequencing |
-| [pin_resource.md](../../docs/v3m/electrical/pin_resource.md) | GPIO9 ưu tiên ngay đầu; danh sách ứng viên, loại xung đột, contract W3 với codex-D |
-| [power_dual.md](../../docs/v3m/electrical/power_dual.md) | DC/peak/inrush/nhiệt, FT-2R, reverse-current FAIL, ripple/return và blocker pin |
-| [main_delta_for_engineer.md](../../docs/v3m/electrical/main_delta_for_engineer.md) | E01–E10, checklist từng yêu cầu + trang/bảng, điều kiện kỹ sư/W3 |
-| [dual_reference.json](../../docs/v3m/electrical/dual_reference.json) | Reference logic tách riêng, không giả netlist KiCad |
-| [check_dual.py](../../docs/v3m/electrical/check_dual.py) | Entry point kiểm38 mục +5 negative controls, manifest/source hashes |
-| [sources.json](../../docs/v3m/electrical/sources.json) |07 PDF pin hash + listing và giới hạn mua hàng |
+| [dual_icd.md](../../docs/design/electrical/dual_icd.md) | Bảng14 chân, connector exact, dây/nhãn, clock fan-out, stream/nguồn/sequencing |
+| [pin_resource.md](../../docs/design/electrical/pin_resource.md) | GPIO9 ưu tiên ngay đầu; danh sách ứng viên, loại xung đột, contract W3 với codex-D |
+| [power_dual.md](../../docs/design/electrical/power_dual.md) | DC/peak/inrush/nhiệt, FT-2R, reverse-current FAIL, ripple/return và blocker pin |
+| [main_delta_for_engineer.md](../../docs/design/electrical/main_delta_for_engineer.md) | E01–E10, checklist từng yêu cầu + trang/bảng, điều kiện kỹ sư/W3 |
+| [dual_reference.json](../../docs/design/electrical/dual_reference.json) | Reference logic tách riêng, không giả netlist KiCad |
+| [check_dual.py](../../docs/design/electrical/check_dual.py) | Entry point kiểm38 mục +5 negative controls, manifest/source hashes |
+| [sources.json](../../docs/design/electrical/sources.json) |07 PDF pin hash + listing và giới hạn mua hàng |
 
 Run A: [manifest](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T014736Z_M1_DUAL_ICD_baseline/manifest.json>), [results](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T014736Z_M1_DUAL_ICD_baseline/results.json>).
 
@@ -105,4 +105,4 @@ Coordinator cấp số, chưa sửa sổ quyết định: (1) main V3 tách DIN_
 | Checker chạy một lần hoặc thay source âm thầm |Entry point chạy A/B run mới;38/38 mỗi lượt,5 caFAIL giữ nguyên; results trùng byte, manifest hash nguồn mỗi lượt |
 | Bảng tiếng Việt bị tràn/cắt khi render |Render toàn bộ04 tài liệu và handoff; tự xem từng trang QA, ghi kết quả/đường dẫn trong manifest QA; sửa lỗi trình bày trước bàn giao |
 
-Checklist từng dòng với spec và nguồn nằm ở main_delta §3. Final scope check: chỉ `docs/v3m/electrical/` và handoff này được stage; run/reference ngoài worktree không commit; không push/đổi branch/sửa worktree khác.
+Checklist từng dòng với spec và nguồn nằm ở main_delta §3. Final scope check: chỉ `docs/design/electrical/` và handoff này được stage; run/reference ngoài worktree không commit; không push/đổi branch/sửa worktree khác.

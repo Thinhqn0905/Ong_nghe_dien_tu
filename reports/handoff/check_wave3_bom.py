@@ -22,7 +22,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[2]
 HANDOFF = ROOT / "hardware/handoff"
-CAD = ROOT / "hardware/schematic/stethoscope_v1"
+CAD = ROOT / "hardware/schematic/main"
 BOM_FIELDS = "Reference,Value,Footprint,MPN"
 DATE_STAMP = "%Y%m%dT%H%M%SZ"
 ACTIVE_PATTERN = re.compile(

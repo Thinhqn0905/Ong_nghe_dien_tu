@@ -10,19 +10,19 @@ Review chéo vai trò A về provenance, MPN và an toàn của gói D-B01/02, A
 
 ## Inputs and source revisions
 
-- [Master §1–3, §9.2, §10.3, §11.1, §15–16](../../docs/v2/MASTER_PROMPT_V2.md) · [D15–D36, D-V2-08–11](../../decisions/DECISIONS.md) · [Hợp đồng bằng chứng](../../docs/02_output_contract.md).
-- Bench tại merge `a456b0e`, [ICD 08](../../hardware/handoff/08_pin_map_icd.md), [KiCad A1](../../hardware/schematic/analog_v2/analog_v2.net), [BOM A1](../../docs/v2/afe/bom_analog.csv), [V1](../../hardware/HANDOFF_V1.md), [review F01/F02/F05–F07 của D](../review/v2_hw_review_by_D.md). Nhánh E kiểm theo commit `a91c7ecbfc0512d751a7064294acb42bceb875d6`.
+- [Master §1–3, §9.2, §10.3, §11.1, §15–16](../../docs/design/MASTER_PROMPT_V2.md) · [D15–D36, D-V2-08–11](../../decisions/DECISIONS.md) · [Hợp đồng bằng chứng](../../docs/02_output_contract.md).
+- Bench tại merge `a456b0e`, [ICD 08](../../hardware/handoff/08_pin_map_icd.md), [KiCad A1](../../hardware/schematic/cartridge_a1/cartridge_a1.net), [BOM A1](../../docs/design/afe/bom_analog.csv), [V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md), [review F01/F02/F05–F07 của D](../review/v2_hw_review_by_D.md). Nhánh E kiểm theo commit `a91c7ecbfc0512d751a7064294acb42bceb875d6`.
 - PDF hãng ở `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`. Dùng DS-INMP441-00 Rev. 1.1, DS-000139 Rev. 1.1, TI SLES177B, Microchip DS20001685F, Diodes DS39724 Rev. 2-2, Espressif WROOM v1.8, JST eXH, Matsuyoshi FT-801, AOS AO3401A và Energizer E91. Bản cục bộ và SHA256 từng nguồn được pin trong `checks.json`. JST có provenance URL/ngày truy cập trong `JST_XH_eXH.v2-w2-cad-connector.json`. Dùng các bản đã lưu.
 
 ## Commands executed / tool versions
 
-- PowerShell, Python 3.10.11 với `PYTHONIOENCODING=utf-8`. Chạy `py -3.10 <run>/review.py <run>` ở gốc worktree. Runner trong run gọi `py -3.10 hardware/schematic/analog_v2/check_netlist.py hardware/schematic/analog_v2/analog_v2.net`, kiểm dãy chân J1, tập chân IC nhận 5 V và strap từ XML, rồi render các trang nguồn bằng PyMuPDF 1.28.2. Chép runner sang run mới và chạy lại cùng lệnh.
+- PowerShell, Python 3.10.11 với `PYTHONIOENCODING=utf-8`. Chạy `py -3.10 <run>/review.py <run>` ở gốc worktree. Runner trong run gọi `py -3.10 hardware/schematic/cartridge_a1/check_netlist.py hardware/schematic/cartridge_a1/cartridge_a1.net`, kiểm dãy chân J1, tập chân IC nhận 5 V và strap từ XML, rồi render các trang nguồn bằng PyMuPDF 1.28.2. Chép runner sang run mới và chạy lại cùng lệnh.
 - Đọc nhánh E bằng `git show v2w/w5-doc-fixes:reports/handoff/v2_w5-doc-fixes.md` và `git diff HEAD...v2w/w5-doc-fixes -- hardware/breadboard`. Tra nhánh và tìm tham chiếu cũ bằng `git log`, `git rev-parse` và `rg`.
 - Dùng Python của FreeCAD 1.1.4 chạy `mechanical/adapter_v2_build.py --run <run>`, sau đó `py -3.10 mechanical/adapter_v2_build.py --render <run>`, hai thư mục độc lập. Dùng Markdown 3.8.2, Playwright, Edge và PyMuPDF render báo cáo/handoff để soát trình bày.
 
 ## Artifacts and evidence paths
 
-- [Báo cáo review có bảng phát hiện](../../docs/v2/sourcing/review_bench_mech.md).
+- [Báo cáo review có bảng phát hiện](../../docs/design/sourcing/review_bench_mech.md).
 - Run cục bộ dưới `E:/PROJECTS/ong_nghe_dien_tu/runs/`.
 
 | Run UTC | Bằng chứng |

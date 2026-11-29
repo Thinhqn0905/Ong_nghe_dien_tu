@@ -1,6 +1,6 @@
 # Bàn giao Wave 3 · sch-supervisor
 
-Sheet `02_Reset_Supervisor` đã thay U3 TBD bằng TL431ACDR + LM393DR theo D30. Sheet `06_Battery_Monitor` ghi ba vùng D31 tại VBAT sau SW1. Trang PDF 8 giữ TP1–TP7 và chỉ vị trí TP8–TP12 trên sheet reset. Bản schematic dùng cho review và dựng mẫu, với giá trị reset **PROVISIONAL**. [Project KiCad](../../hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_pro) · [PDF 8 trang A3](../../hardware/schematic/stethoscope_v1/stethoscope_v1.pdf)
+Sheet `02_Reset_Supervisor` đã thay U3 TBD bằng TL431ACDR + LM393DR theo D30. Sheet `06_Battery_Monitor` ghi ba vùng D31 tại VBAT sau SW1. Trang PDF 8 giữ TP1–TP7 và chỉ vị trí TP8–TP12 trên sheet reset. Bản schematic dùng cho review và dựng mẫu, với giá trị reset **PROVISIONAL**. [Project KiCad](../../hardware/schematic/main/main.kicad_pro) · [PDF 8 trang A3](../../hardware/schematic/main/main.pdf)
 
 ## Kết quả và tái lập
 
@@ -22,7 +22,7 @@ Run dưới `E:/PROJECTS/ong_nghe_dien_tu/runs/`.
 - Run chẩn đoán `20261128T141504Z_HW_SCH_supervisor` ghi ba cảnh báo đầu dây tại nhánh Rh và hai ngõ ra U4. Đã dời nhãn tới đầu dây, rồi chạy lại trong hai thư mục mới. Báo cáo FAIL ban đầu được giữ.
 
 ```powershell
-$verify = 'hardware/schematic/stethoscope_v1/verify.py'
+$verify = 'hardware/schematic/main/verify.py'
 $first = python $verify
 if ($LASTEXITCODE -ne 0) { throw 'Kiểm tra schematic thất bại' }
 python $verify --repeat-of $first
@@ -32,7 +32,7 @@ Chạy từ gốc worktree với Python 3.10.11, KiCad CLI 10.0.8 và MiKTeX `pd
 
 ## Tự kiểm
 
-Bảng net đầy đủ tại [check_netlist.py dòng 11](../../hardware/schematic/stethoscope_v1/check_netlist.py#L11) được lập trước khi chỉnh generator. Mỗi hàng yêu cầu đúng tập đầu chân, gồm cả nhánh EN đi qua sheet hệ thống tới U1.3 và TP3.
+Bảng net đầy đủ tại [check_netlist.py dòng 11](../../hardware/schematic/main/check_netlist.py#L11) được lập trước khi chỉnh generator. Mỗi hàng yêu cầu đúng tập đầu chân, gồm cả nhánh EN đi qua sheet hệ thống tới U1.3 và TP3.
 
 | Yêu cầu | Kết quả và vị trí kiểm |
 |---|---|
@@ -42,8 +42,8 @@ Bảng net đầy đủ tại [check_netlist.py dòng 11](../../hardware/schemat
 | Ngưỡng và hysteresis | PASS CAD. R19 7,5 kΩ nối RV1 5 kΩ, wiper 2 nối đầu 3 tại S. R20 3,30 kΩ kéo S xuống GND, R21 4,70 kΩ kéo GOOD lên 3V3_SYS, R22 1,00 MΩ nối GOOD về S. PDF tr.3, netlist RT_TRIM/S/GOOD. |
 | Timer và hướng xả | PASS CAD. R23 47 kΩ nối GOOD–TD, C12 1 µF nối TD–GND. Đường xả TD → R24 1,2 kΩ → D1.1 anode → D1.3 cathode tại GOOD. D1.2 hở có cờ NC. PDF tr.3, Diodes tr.1–2, netlist TD/TD_DISCH/GOOD. |
 | Kéo EN, nút RESET, DNP | PASS CAD. R14 10 kΩ ±1% lên 3V3_SYS. U4.7 open collector và SW2 cùng kéo EN xuống. R13 100 kΩ và C6 1 nF (`C_EN`) nối EN–GND và có cờ DNP trong netlist. Dùng nối trực tiếp U4.7–EN theo nhánh chính của handoff. |
-| Hiệu chỉnh và trạng thái mô hình | PASS ghi chú. PDF tr.3 và [generate.py dòng 507](../../hardware/schematic/stethoscope_v1/generate.py#L507) ghi 25 °C, hướng chỉnh RV1, cạnh rơi 3,045 V và phép đo lại. Mạch và giá trị tiếp tục PROVISIONAL. |
-| D31 | PASS ghi chú. PDF tr.7 và [generate.py dòng 673](../../hardware/schematic/stethoscope_v1/generate.py#L673) ghi đúng phân vùng, gồm cảnh báo ở cả biên 4,0 và 4,1 V. Netlist đối chiếu 120 kΩ/47 kΩ, 100 nF, GPIO1 và VIN sau SW1. |
+| Hiệu chỉnh và trạng thái mô hình | PASS ghi chú. PDF tr.3 và [generate.py dòng 507](../../hardware/schematic/main/generate.py#L507) ghi 25 °C, hướng chỉnh RV1, cạnh rơi 3,045 V và phép đo lại. Mạch và giá trị tiếp tục PROVISIONAL. |
+| D31 | PASS ghi chú. PDF tr.7 và [generate.py dòng 673](../../hardware/schematic/main/generate.py#L673) ghi đúng phân vùng, gồm cảnh báo ở cả biên 4,0 và 4,1 V. Netlist đối chiếu 120 kΩ/47 kΩ, 100 nF, GPIO1 và VIN sau SW1. |
 | Test point | PASS CAD. PNG tr.8 và netlist đối chiếu TP1–TP7. Chú thích tr.8 dẫn TP8 K, TP9 VREF, TP10 S, TP11 GOOD, TP12 TD về sheet reset. Đọc rõ từng TP trên PNG tr.3. Các node nội bộ nằm trên cùng sheet với mạch. |
 
 ### Đọc từng PNG ở 150 dpi
@@ -68,7 +68,7 @@ Bảng net đầy đủ tại [check_netlist.py dòng 11](../../hardware/schemat
 
 ### Nguồn
 
-Tái sử dụng generator, cấu trúc thư viện và quy trình kiểm KiCad của dự án tại `28bf8c527f4b705745f342be299e4483c8273882:hardware/schematic/stethoscope_v1/`, trên baseline `05a7fed83a8bce4ed68203ace97a81339b44e4fa`. Symbol BAT54S và trimmer lấy từ `Diode.kicad_sym` và `Device.kicad_sym` của KiCad 10.0.8, theo [giấy phép thư viện KiCad](https://www.kicad.org/libraries/license/). Hai symbol IC mới vẽ theo pinout hãng. Tái sử dụng tham số mạch từ [handoff reset-alt](../../hardware/handoff/reset_alt_model_params.md) ở commit `3a5e136`.
+Tái sử dụng generator, cấu trúc thư viện và quy trình kiểm KiCad của dự án tại `28bf8c527f4b705745f342be299e4483c8273882:hardware/schematic/main/`, trên baseline `05a7fed83a8bce4ed68203ace97a81339b44e4fa`. Symbol BAT54S và trimmer lấy từ `Diode.kicad_sym` và `Device.kicad_sym` của KiCad 10.0.8, theo [giấy phép thư viện KiCad](https://www.kicad.org/libraries/license/). Hai symbol IC mới vẽ theo pinout hãng. Tái sử dụng tham số mạch từ [handoff reset-alt](../../hardware/handoff/reset_alt_model_params.md) ở commit `3a5e136`.
 
 Ba datasheet đã có sẵn trong `references/datasheets/` của repo chính.
 

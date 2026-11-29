@@ -98,8 +98,8 @@ def main():
                    evidence(datasheets / "PCM1808_SLES177B.pdf", revision="SLES177B", pages=[4]),
                    *[evidence(root / name) for name in (
                        "decisions/DECISIONS.md", "hardware/breadboard/fixture_two_rail.md",
-                       "hardware/schematic/analog_v2/analog_v2.net",
-                       "hardware/schematic/stethoscope_v1/stethoscope_v1.net",
+                       "hardware/schematic/cartridge_a1/cartridge_a1.net",
+                       "hardware/schematic/main/main.net",
                    )]],
         "outputs": [evidence(report), evidence(log_path)],
     }

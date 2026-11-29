@@ -35,7 +35,7 @@ Sơ đồ thể hiện kiến trúc mục tiêu D15/D25/D28/D32–D35. AP2112 c�
 
 ## V2 dual-path
 
-V2 dùng chung đầu nghe ALPK2 FT-801 và ESP32-S3-WROOM-1-N8R8. Tắt nguồn trước khi thay cartridge và chỉ nối một đầu ra I²S vào DIN mỗi lần. [Kiến trúc và hợp đồng dữ liệu](docs/v2/01_architecture.md) · [Master Prompt V2](docs/v2/MASTER_PROMPT_V2.md)
+V2 dùng chung đầu nghe ALPK2 FT-801 và ESP32-S3-WROOM-1-N8R8. Tắt nguồn trước khi thay cartridge và chỉ nối một đầu ra I²S vào DIN mỗi lần. [Kiến trúc và hợp đồng dữ liệu](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/docs/v2/01_architecture.md) · [Master Prompt V2](docs/design/MASTER_PROMPT_V2.md)
 
 ```mermaid
 flowchart TD
@@ -52,13 +52,13 @@ flowchart TD
 
 | Gate | Trạng thái và phần còn mở |
 |---|---|
-| A · Nguồn và linh kiện | Hồ sơ tài liệu `HANDOFF_READY`. ICS-40730 và flex EVB tương ứng thuộc PCN EOL, nguồn mua phù hợp còn `PENDING_PROCUREMENT` và chặn bench toàn chuỗi analog. [Handoff A](reports/handoff/v2_w1-sourcing.md) · [Phương án mua](docs/v2/sourcing/procurement_decision.md) |
-| C1 · AFE/ADC | A1 gain 10× `CONDITIONAL`, có netlist và `MODEL_SIM`. Còn schematic KiCad analog, xác nhận rail 5 V và đo nhiễu/clock thực. [Handoff C1](reports/handoff/v2_w1-afe.md) · [Nguồn V2](docs/v2/power/README.md) |
+| A · Nguồn và linh kiện | Hồ sơ tài liệu `HANDOFF_READY`. ICS-40730 và flex EVB tương ứng thuộc PCN EOL, nguồn mua phù hợp còn `PENDING_PROCUREMENT` và chặn bench toàn chuỗi analog. [Handoff A](reports/handoff/v2_w1-sourcing.md) · [Phương án mua](docs/design/sourcing/procurement_decision.md) |
+| C1 · AFE/ADC | A1 gain 10× `CONDITIONAL`, có netlist và `MODEL_SIM`. Còn schematic KiCad analog, xác nhận rail 5 V và đo nhiễu/clock thực. [Handoff C1](reports/handoff/v2_w1-afe.md) · [Nguồn V2](docs/design/power/README.md) |
 | D · Firmware | Hai preset có `FIRMWARE_BUILD` và replay `SYNTHETIC_TEST`. Clock, packing trên LA và capture vật lý `PENDING_HARDWARE`. [Handoff D](reports/handoff/v2_w1-fw.md) |
 | E · Cơ khí | Đế chung và hai cartridge đã kiểm hình học danh nghĩa, `CONDITIONAL` đến khi đo mẫu thật ở G0. [Handoff E](reports/handoff/v2_w2-cad-connector.md) |
 | B · DSP | Có hồi quy V1, so sánh A/B `MODEL_SIM` và regression `SYNTHETIC_TEST` với profile C1. So sánh bench/phantom `PENDING_HARDWARE`. [Handoff B](reports/handoff/v2_w1-dsp.md) · [Tích hợp AFE](reports/handoff/v2_w2-fix-s05.md) |
 
-[Chỉ mục V2](docs/v2/README.md) · [Hồ sơ bàn giao phần cứng V2](hardware/handoff/README.md) · [Thử từng khối trên bench](hardware/breadboard/) · [Danh sách chuẩn bị G0](docs/v2/sourcing/g0_shopping_list.md)
+[Chỉ mục V2](docs/design/README.md) · [Hồ sơ bàn giao phần cứng V2](hardware/handoff/README.md) · [Thử từng khối trên bench](hardware/breadboard/) · [Danh sách chuẩn bị G0](docs/design/sourcing/g0_shopping_list.md)
 
 ## Bắt đầu trên Windows
 
@@ -80,7 +80,7 @@ flowchart TD
    | ESP-IDF v6.1.1 | `E:/Espressif/esp-idf-v6.1.1`, toolchain `E:/Espressif/tools`. Xem [lệnh kích hoạt và build](firmware/README.md). |
    | MATLAB R2025a | `E:/Programer/bin/matlab.exe`, cần Signal Processing Toolbox cho DSP01. [Đối chiếu MATLAB](simulation/matlab/README.md) |
    | LTspice 24.x | `D:/Subject_ProjectClass/AnalogDesign/LTspice.exe`. Có thể cấu hình bằng `LTSPICE_EXE`. [Mô phỏng điện](simulation/ltspice/README.md) |
-   | KiCad 10 | `kicad-cli` qua PATH hoặc `C:/Users/ADMIN/AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe` trên máy bàn giao. [Kiểm schematic](hardware/schematic/stethoscope_v1/README.md) |
+   | KiCad 10 | `kicad-cli` qua PATH hoặc `C:/Users/ADMIN/AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe` trên máy bàn giao. [Kiểm schematic](hardware/schematic/main/README.md) |
 
 3. Chọn test ID trong [đặc tả Phase 1](docs/01_phase1_sensor_simulation.md) rồi mở README của nhóm tương ứng. Với phép đo thật, dùng [quy trình bench](experiments/README.md) sau khi có fixture và xác nhận G0.
 

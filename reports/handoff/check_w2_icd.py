@@ -60,9 +60,9 @@ def audit(run, inputs):
     preset = fw / "sdkconfig.defaults.pcm1808"
     backend = fw / "main/capture_backend.c"
     profile = fw / "main/capture_profile.c"
-    v1 = ROOT / "hardware/schematic/stethoscope_v1/check_netlist.py"
-    a1 = AFE / "docs/v2/afe/reference_netlist.md"
-    a1_design = AFE / "docs/v2/afe/design.md"
+    v1 = ROOT / "hardware/schematic/main/check_netlist.py"
+    a1 = AFE / "docs/design/afe/reference_netlist.md"
+    a1_design = AFE / "docs/design/afe/design.md"
     inputs.extend([kconfig, preset, backend, profile, v1, a1, a1_design])
     sources = source_pages(run, inputs)
     icd = DOCS[0].read_text(encoding="utf-8")
@@ -178,7 +178,7 @@ def main():
     started = datetime.now(timezone.utc)
     run = REPO_MAIN / "runs" / f"{started:%Y%m%dT%H%M%SZ}_W2_ICD_{args.case}"
     run.mkdir()
-    inputs = DOCS + [Path(__file__), ROOT / "docs/v2/MASTER_PROMPT_V2.md",
+    inputs = DOCS + [Path(__file__), ROOT / "docs/design/MASTER_PROMPT_V2.md",
                     ROOT / "decisions/DECISIONS.md", ROOT / "mechanical/adapter_v2_build.py"]
     results = audit(run, inputs)
     browser_version = render(run)

@@ -6,11 +6,11 @@
 
 ## Goal
 
-Cung cấp phiếu để kỹ sư ghi phạm vi review, phản hồi từng điểm kỹ thuật và xác nhận tiếp nhận hồ sơ V2 trên SHA tích hợp cuối. [Master §13/15/16](../../docs/v2/MASTER_PROMPT_V2.md)
+Cung cấp phiếu để kỹ sư ghi phạm vi review, phản hồi từng điểm kỹ thuật và xác nhận tiếp nhận hồ sơ V2 trên SHA tích hợp cuối. [Master §13/15/16](../../docs/design/MASTER_PROMPT_V2.md)
 
 ## Inputs and source revisions
 
-- Baseline worktree nêu trên, D15–D36 và D-V2-01…22, thứ tự đọc trong Handoff V2, danh sách owner mục 14, điều kiện mục 15. Đọc thêm Handoff V1, quy cách xuất bằng chứng và meta ở repo chính. [Quyết định](../../decisions/DECISIONS.md) · [Handoff V2](../../hardware/HANDOFF_V2.md) · [Mục 14](../../hardware/handoff/14_OPEN_ISSUES.md) · [Checklist 15](../../hardware/handoff/15_release_checklist.md)
+- Baseline worktree nêu trên, D15–D36 và D-V2-01…22, thứ tự đọc trong Handoff V2, danh sách owner mục 14, điều kiện mục 15. Đọc thêm Handoff V1, quy cách xuất bằng chứng và meta ở repo chính. [Quyết định](../../decisions/DECISIONS.md) · [Handoff V2](../../hardware/HANDOFF.md) · [Mục 14](../../hardware/handoff/14_OPEN_ISSUES.md) · [Checklist 15](../../hardware/handoff/15_release_checklist.md)
 - Review D tại `467696a3eb59c21bfb4053209f0894ac0d3878cd` và audit trên `d4d21f19239bd8114e146358da748dd889483b8d`. Datasheet bản local trong `references/datasheets/` ở repo chính, vị trí đối chiếu ghi dưới mục Tự kiểm. [Review D](../review/v2_prerelease_by_D.md) · [Audit](v2_w5-audit-final.md)
 
 ## Commands executed / tool versions
@@ -63,4 +63,4 @@ Hai file Markdown ghi lại điều kiện bàn giao. D31/D32/D35/D36, ICD, sche
 | Đọc footprint hoặc tụ tham chiếu thành thiết kế đã duyệt | So riêng keep-out, footprint và tụ với WROOM v1.8 tr. 45–46, TDK DS-000139 Rev. 1.1 tr. 11–13, TDK C2012X7R1E225K125AB tr. 1–2, Nichicon UWT tr. 1–2 và Recommended Land Size tr. 1. |
 | Dùng nhầm trị số cũ hoặc hiểu sai giá trị xác nhận | So riêng VBAT và reset với D31/D32/D35/D36, hướng dẫn Espressif mục ADC và CHIP_PU, ESP-IDF `Kconfig.power` và cấu hình V2. Kiểm trường xác nhận để trống, quy tắc SHA và giới hạn của phiếu theo master §16. |
 
-[Ràng buộc PCB](../../hardware/handoff/10_pcb_constraints.md) · [ICD](../../hardware/handoff/08_pin_map_icd.md) · [Đối chiếu trích dẫn hãng](../../docs/v2/sourcing/citation_audit.md)
+[Ràng buộc PCB](../../hardware/handoff/10_pcb_constraints.md) · [ICD](../../hardware/handoff/08_pin_map_icd.md) · [Đối chiếu trích dẫn hãng](../../docs/design/sourcing/citation_audit.md)

@@ -21,7 +21,7 @@ NET = ROOT / "simulation/ltspice/power_v2"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "simulation/ltspice/tools"))
 from run import EXE, MAIN, csv_write, read_measures, read_raw, sha
-sys.path.insert(0, str(ROOT / "hardware/schematic/stethoscope_v1"))
+sys.path.insert(0, str(ROOT / "hardware/schematic/main"))
 from check_netlist import components, read_netlist
 
 XCHECK = ROOT / "simulation/python/xcheck_5v/run.py"
@@ -64,8 +64,8 @@ def dc(vin, resistance, ron, step=0, wire=0):
 
 
 def inputs():
-    main = ROOT / "hardware/schematic/stethoscope_v1/stethoscope_v1.net"
-    analog = ROOT / "hardware/schematic/analog_v2/analog_v2.net"
+    main = ROOT / "hardware/schematic/main/main.net"
+    analog = ROOT / "hardware/schematic/cartridge_a1/cartridge_a1.net"
     nets, _ = read_netlist(main)
     for name, pins in {
         "5V_LAB_RAW": "J6:1 F1:1", "5V_LAB_FUSED": "F1:2 Q2:3",
@@ -96,12 +96,12 @@ def inputs():
         fuse = next(row for row in csv.DictReader(handle) if "MAIN.F1" in row.values())
     assert fuse["mpn"] == "MF-NSMF020X-2", "F1 đổi MPN: cập nhật mô hình"
     paths = [Path(__file__), NET / "j6_5v_behavioral.inc", main, analog,
-             ROOT / "hardware/handoff/07_bom.csv", ROOT / "docs/v2/power/power_tree.md",
+             ROOT / "hardware/handoff/07_bom.csv", ROOT / "docs/design/power/power_tree.md",
              ROOT / "decisions/DECISIONS.md", ROOT / "docs/02_output_contract.md",
              ROOT / "simulation/ltspice/tools/run.py",
-             ROOT / "hardware/schematic/stethoscope_v1/check_netlist.py",
-             ROOT / "hardware/schematic/stethoscope_v1/generate.py", EXE, XCHECK,
-             ROOT / "docs/v2/power/f1_selection.md",
+             ROOT / "hardware/schematic/main/check_netlist.py",
+             ROOT / "hardware/schematic/main/generate.py", EXE, XCHECK,
+             ROOT / "docs/design/power/f1_selection.md",
              ROOT / "reports/handoff/v2_w2-xcheck-5v.md"]
     records = [sha(path) for path in paths]
     for name, revision, url, digest in SOURCES:

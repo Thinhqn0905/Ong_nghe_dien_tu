@@ -10,11 +10,11 @@ Trình owner một quyết định về việc mua ICS-40730 ngoài kênh ưu ti
 
 ## Inputs and source revisions · Đầu vào
 
-- Master §§1–3, 5.1, 6, 9, 10, 15–16, D15–D36, D-V2-01…07, hợp đồng đầu ra, handoff V1, Gate A và CAD Wave 1E. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Gate A](v2_w1-sourcing.md) · [Wave 1E](v2_w1-mech.md)
-- DS-000139 Rev. 1.1, PCN-000772, DS-INMP441-00 Rev. 1.1, DS20001685F, SLES177B, SLAS831D, AN-1165 Rev. 1.0 và ZIP model MCP6021 Rev. B. [Kiểm kê nguồn](../../docs/v2/sourcing/source_audit.md)
-- **Cập nhật provenance ngày 29/11/2026 (ICT).** AN-000012 Rev. 1.4 (17/07/2020) đã lưu tại `references/datasheets/AN-000012_Rev1.4.pdf`, SHA256 `73e50b5509409381b11e808d680bf4707f77cf24d2a4dc8e71a281fee857978c`. Tr. 1 Hình 1 và Bảng 1 xác nhận bốn dây và tụ bypass 0,1 µF, Hình 5 xác nhận bao flex 13,5 × 5,0 mm, Bảng 2 xác nhận mic ICS-40730 có cổng đáy. Tr. 2 Hình 9 chụp đúng EV_ICS-40730-FX. [PDF TDK qua Mouser](https://www.mouser.cn/datasheet/2/400/AN_000012_v1_4-2307930.pdf) · [Hồ sơ tải và SHA256](../../docs/v2/sourcing/source_audit.md#nguồn-flex-ev_ics-40730-fx)
+- Master §§1–3, 5.1, 6, 9, 10, 15–16, D15–D36, D-V2-01…07, hợp đồng đầu ra, handoff V1, Gate A và CAD Wave 1E. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Gate A](v2_w1-sourcing.md) · [Wave 1E](v2_w1-mech.md)
+- DS-000139 Rev. 1.1, PCN-000772, DS-INMP441-00 Rev. 1.1, DS20001685F, SLES177B, SLAS831D, AN-1165 Rev. 1.0 và ZIP model MCP6021 Rev. B. [Kiểm kê nguồn](../../docs/design/sourcing/source_audit.md)
+- **Cập nhật provenance ngày 29/11/2026 (ICT).** AN-000012 Rev. 1.4 (17/07/2020) đã lưu tại `references/datasheets/AN-000012_Rev1.4.pdf`, SHA256 `73e50b5509409381b11e808d680bf4707f77cf24d2a4dc8e71a281fee857978c`. Tr. 1 Hình 1 và Bảng 1 xác nhận bốn dây và tụ bypass 0,1 µF, Hình 5 xác nhận bao flex 13,5 × 5,0 mm, Bảng 2 xác nhận mic ICS-40730 có cổng đáy. Tr. 2 Hình 9 chụp đúng EV_ICS-40730-FX. [PDF TDK qua Mouser](https://www.mouser.cn/datasheet/2/400/AN_000012_v1_4-2307930.pdf) · [Hồ sơ tải và SHA256](../../docs/design/sourcing/source_audit.md#nguồn-flex-ev_ics-40730-fx)
 - AFE worktree Codex-C tại HEAD `4d4ab228670fd5f9d9f0939013f9f76e0811011b`. Review snapshot gồm `sources.json`, `design.md` và `reference_netlist.md` chưa track lúc đọc. Lưu bản sao và SHA256 trong run AFE/procurement. CAD nguồn `3d115ba700ba8402e817d88cbceb35d4557c93dd`.
-- Bằng chứng web ngày 29/11/2026 ICT. Trang JLC VN chi tiết và chính sách có GET 200. Dữ liệu quốc tế đến từ snapshot theo vùng và các trang giao hàng công khai. [Tờ trình và link nguồn](../../docs/v2/sourcing/procurement_decision.md)
+- Bằng chứng web ngày 29/11/2026 ICT. Trang JLC VN chi tiết và chính sách có GET 200. Dữ liệu quốc tế đến từ snapshot theo vùng và các trang giao hàng công khai. [Tờ trình và link nguồn](../../docs/design/sourcing/procurement_decision.md)
 
 ## Commands executed / tool versions · Lệnh và công cụ
 
@@ -38,8 +38,8 @@ git diff --check
 
 | Đầu ra | Đường dẫn |
 |---|---|
-| Tờ trình A–D và điều khoản ADC | [procurement_decision.md](../../docs/v2/sourcing/procurement_decision.md) |
-| Finding MPN/variant/package | [provenance_review.md](../../docs/v2/sourcing/provenance_review.md) |
+| Tờ trình A–D và điều khoản ADC | [procurement_decision.md](../../docs/design/sourcing/procurement_decision.md) |
+| Finding MPN/variant/package | [provenance_review.md](../../docs/design/sourcing/provenance_review.md) |
 | GET, snapshot giá và AFE, tính tổng, đối chiếu SHA256 và Markdown | Repo chính `runs/20261128T173607Z_W2A-PROC_check`, `runs/20261128T173618Z_W2A-PROC_replay` và `runs/20261128T173741Z_W2A-PROC_check_again` có render handoff. Xem `manifest.json`, `web.json`, `results.json` và `audit.py`. |
 | Dựng CAD độc lập | Repo chính `runs/20261128T172857Z_W2A-CAD_reproduce`. Xem bốn PNG, `results.json` và `manifest.json`. |
 

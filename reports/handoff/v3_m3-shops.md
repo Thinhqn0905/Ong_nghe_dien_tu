@@ -4,15 +4,15 @@
 
 ## Mục tiêu và đầu vào
 
-Lập danh sách dịch vụ trong nước để owner hỏi giá coupon FT-801 V3, gioăng và hàn một ICS-40730 LGA trên carrier/A1 do kỹ sư kiểm. Đầu vào gồm master §0–3, §9, §13, M-W0, D15–D36, D-V2-01…26 và D-V3M-01…09, RFQ, đặc tả in, sourcing, BOM, ICD, ME-02…06 và DS-000139 Rev. 1.1 tr. 5, 11–13. [Spec](../../docs/v3m/MASTER_PROMPT_MECH_V3.md) · [Quyết định](../../decisions/DECISIONS.md) · [Điểm mở](../../mechanical/v3/OPEN_ISSUES.md)
+Lập danh sách dịch vụ trong nước để owner hỏi giá coupon FT-801 V3, gioăng và hàn một ICS-40730 LGA trên carrier/A1 do kỹ sư kiểm. Đầu vào gồm master §0–3, §9, §13, M-W0, D15–D36, D-V2-01…26 và D-V3M-01…09, RFQ, đặc tả in, sourcing, BOM, ICD, ME-02…06 và DS-000139 Rev. 1.1 tr. 5, 11–13. [Spec](../../docs/design/MASTER_PROMPT_MECH_V3.md) · [Quyết định](../../decisions/DECISIONS.md) · [Điểm mở](../../mechanical/adapter/OPEN_ISSUES.md)
 
 ## Lệnh và artifacts
 
 Kiểm nguồn bằng trang công khai và lặp GET chỉ đọc. Chạy từ gốc worktree với `PYTHONIOENCODING=utf-8` và `python "<run>/verify.py" --public-get`. Manifest từng run có lệnh đầy đủ, phiên bản, SHA nguồn, tham số và kết quả. Bản PDF hãng dùng file đã lưu trong `references/datasheets/`, nhận diện `%PDF-` và SHA-256 theo S04.
 
-- [RFQ](../../mechanical/v3/print_shop_rfq.md) thêm mục người nhận, sáu xưởng chia đều TP.HCM và Hà Nội.
-- [Sourcing](../../mechanical/v3/sourcing_mech.md) cập nhật P02/P05/P08 qua mục dịch vụ, giữ dự toán gốc làm mốc PROVISIONAL.
-- [Dịch vụ địa phương](../../mechanical/v3/local_services.md) ghi năm lead silicone/O-ring, đối chiếu punch, bốn lead SMT và yêu cầu chuyển kỹ sư khi thiếu dịch vụ.
+- [RFQ](../../mechanical/adapter/print_shop_rfq.md) thêm mục người nhận, sáu xưởng chia đều TP.HCM và Hà Nội.
+- [Sourcing](../../mechanical/adapter/sourcing_mech.md) cập nhật P02/P05/P08 qua mục dịch vụ, giữ dự toán gốc làm mốc PROVISIONAL.
+- [Dịch vụ địa phương](../../mechanical/adapter/local_services.md) ghi năm lead silicone/O-ring, đối chiếu punch, bốn lead SMT và yêu cầu chuyển kỹ sư khi thiếu dịch vụ.
 
 Run chính `runs/20261129T023308Z_M-W3_m3-shops_review` và run lặp `runs/20261129T023309Z_M-W3_m3-shops_repeat` dưới `E:/PROJECTS/ong_nghe_dien_tu/`. Mỗi run có ảnh render từng trang và log kiểm.
 

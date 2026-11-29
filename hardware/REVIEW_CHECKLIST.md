@@ -1,6 +1,6 @@
 # Checklist review phần cứng V1
 
-Dành cho kỹ sư phần cứng trước layout và trong bring-up. Đánh dấu cột **KQ**: `OK` / `NG` / `N/A`, ghi người kiểm và ngày. Tài liệu gốc: [HANDOFF_V1.md](HANDOFF_V1.md) (branch `hardware`), [schematic PDF](schematic/stethoscope_v1/stethoscope_v1.pdf), [requirements](handoff/requirements.md), [DECISIONS](../decisions/DECISIONS.md) D23–D36.
+Dành cho kỹ sư phần cứng trước layout và trong bring-up. Đánh dấu cột **KQ**: `OK` / `NG` / `N/A`, ghi người kiểm và ngày. Tài liệu gốc: [HANDOFF_V1.md](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) (branch `hardware`), [schematic PDF](schematic/main/main.pdf), [requirements](handoff/requirements.md), [DECISIONS](../decisions/DECISIONS.md) D23–D36.
 
 ## Mức 1 — có thể làm board không chạy hoặc hỏng
 

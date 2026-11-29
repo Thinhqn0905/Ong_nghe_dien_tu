@@ -8,7 +8,7 @@
 | [`bench_v2.py`](tools/bench_v2.py) | Đọc plan và dữ liệu capture hoặc số đo tham chiếu cho A-B01/A-B02/A-B03, G2/G3 |
 | [`check_bench_v2.py`](tools/check_bench_v2.py), [`check_capture_v2.py`](tools/check_capture_v2.py) | Smoke `SYNTHETIC_TEST` và replay fixture C từ hai build Gate D |
 
-Dùng [sơ đồ và phiếu bench](../hardware/breadboard/README.md), [firmware V2](../firmware/README.md) và [hợp đồng capture](../docs/v2/fw/capture_contract.md) để tạo setup, proof LA và plan. `COM7` là ví dụ cổng thu. Điền đường dẫn JSON từ capture vào lệnh inspect và dùng shift đã kiểm trên cùng trace. V2 phân tích trên PCM24 hoặc raw đã giải mã, lưu PCM16 để nghe. Phép đo vật lý còn `PENDING_HARDWARE`.
+Dùng [sơ đồ và phiếu bench](../hardware/breadboard/README.md), [firmware V2](../firmware/README.md) và [hợp đồng capture](../docs/design/fw/capture_contract.md) để tạo setup, proof LA và plan. `COM7` là ví dụ cổng thu. Điền đường dẫn JSON từ capture vào lệnh inspect và dùng shift đã kiểm trên cùng trace. V2 phân tích trên PCM24 hoặc raw đã giải mã, lưu PCM16 để nghe. Phép đo vật lý còn `PENDING_HARDWARE`.
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'

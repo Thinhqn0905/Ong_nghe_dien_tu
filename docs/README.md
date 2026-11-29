@@ -11,6 +11,6 @@ Kết quả hiện có gồm `MODEL_SIM`, `CIRCUIT_SIM` và các kiểm tra côn
 
 ## V2 dual-path
 
-Bắt đầu từ chỉ mục V2 để tra đặc tả, quyết định owner và thay đổi từ V1. [docs/v2/](v2/README.md) · [MASTER_PROMPT_V2](v2/MASTER_PROMPT_V2.md) · [OWNER_DECISIONS](v2/OWNER_DECISIONS.md) · [CHANGELOG_V2](v2/CHANGELOG_V2.md)
+Bắt đầu từ chỉ mục V2 để tra đặc tả, quyết định owner và thay đổi từ V1. [docs/design/](design/README.md) · [MASTER_PROMPT_V2](design/MASTER_PROMPT_V2.md) · [OWNER_DECISIONS](design/OWNER_DECISIONS.md) · [CHANGELOG_V2](../CHANGELOG.md)
 
-Tài liệu theo khối gồm AFE, nguồn, DSP, nguồn cung và các phép đối chứng độc lập. [afe](v2/afe/README.md) · [power](v2/power/README.md) · [dsp](v2/dsp/README.md) · [sourcing](v2/sourcing/README.md) · [xcheck](v2/xcheck/)
+Tài liệu theo khối gồm AFE, nguồn, DSP, nguồn cung và các phép đối chứng độc lập. [afe](design/afe/README.md) · [power](design/power/README.md) · [dsp](design/dsp/README.md) · [sourcing](design/sourcing/README.md) · [xcheck](design/xcheck/)

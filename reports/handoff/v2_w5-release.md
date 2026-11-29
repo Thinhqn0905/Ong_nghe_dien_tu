@@ -10,9 +10,9 @@
 
 ## Inputs and source revisions · Đầu vào
 
-- Master §1–3, §13, §15–16, D15–D36 và D-V2-01–12/15, output contract, meta và `Instruction/Evidence_Integrity.md` ở repo chính, baseline V1 `42378ba`, review độc lập `982b253` và review bench `61b0db6`. D-V2-12/15 đọc tại `git show 1cdbc6f:decisions/DECISIONS.md`. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Quy cách đầu ra](../../docs/02_output_contract.md) · [V1](../../hardware/HANDOFF_V1.md)
+- Master §1–3, §13, §15–16, D15–D36 và D-V2-01–12/15, output contract, meta và `Instruction/Evidence_Integrity.md` ở repo chính, baseline V1 `42378ba`, review độc lập `982b253` và review bench `61b0db6`. D-V2-12/15 đọc tại `git show 1cdbc6f:decisions/DECISIONS.md`. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Quy cách đầu ra](../../docs/02_output_contract.md) · [V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
 - Codex-C làm F02/F04 tại `E:/PROJECTS/ong_nghe_wt/w2-main-v2/`, giao `6f008fa` trong lúc kiểm. `git show 6f008fa:reports/handoff/v2_w2-main-v2.md` trả báo cáo và runs chính thức. Codex-D review lại tại `v2w/w4-review-fix-d`. Kết quả review tại `982b253` bám revision cũ.
-- Bản PDF địa phương đã ghim: PCN-000772 tr. 1–2, AN-000012 Rev. 1.4 tr. 1–2, PCM1808 SLES177B tr. 3–4, 16 và 20, WROOM v1.8 tr. 11–12, JST eXH tr. 3–5, DS-000139 Rev. 1.1 và DS-INMP441-00 Rev. 1.1. [Kiểm kê nguồn](../../docs/v2/sourcing/source_audit.md) · [Bảng pin hãng](../../docs/v2/sourcing/sensor_specs.md)
+- Bản PDF địa phương đã ghim: PCN-000772 tr. 1–2, AN-000012 Rev. 1.4 tr. 1–2, PCM1808 SLES177B tr. 3–4, 16 và 20, WROOM v1.8 tr. 11–12, JST eXH tr. 3–5, DS-000139 Rev. 1.1 và DS-INMP441-00 Rev. 1.1. [Kiểm kê nguồn](../../docs/design/sourcing/source_audit.md) · [Bảng pin hãng](../../docs/design/sourcing/sensor_specs.md)
 
 ## Commands executed / tool versions · Lệnh và công cụ
 

@@ -4,11 +4,11 @@
 
 ## Goal
 
-Chuẩn bị giỏ mua G0, lựa chọn host, dự toán và phiếu kiểm để owner có thể lên lịch D-B01/D-B02 và P-B01/P-B02 độc lập với mua analog. [Master §1–3, §11.1, §14–16](../../docs/v2/MASTER_PROMPT_V2.md)
+Chuẩn bị giỏ mua G0, lựa chọn host, dự toán và phiếu kiểm để owner có thể lên lịch D-B01/D-B02 và P-B01/P-B02 độc lập với mua analog. [Master §1–3, §11.1, §14–16](../../docs/design/MASTER_PROMPT_V2.md)
 
 ## Inputs
 
-- [Quyết định D15–D36](../../decisions/DECISIONS.md), [handoff V1](../../hardware/HANDOFF_V1.md), [BOM ứng viên](../../hardware/handoff/bom_candidates.csv), [BOM nguồn VN](../../hardware/handoff/bom_sourcing_vn.csv), [sourcing V2](../../docs/v2/sourcing/sourcing_v2.csv), [W1 sourcing](v2_w1-sourcing.md).
+- [Quyết định D15–D36](../../decisions/DECISIONS.md), [handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md), [BOM ứng viên](../../hardware/handoff/bom_candidates.csv), [BOM nguồn VN](../../hardware/handoff/bom_sourcing_vn.csv), [sourcing V2](../../docs/design/sourcing/sourcing_v2.csv), [W1 sourcing](v2_w1-sourcing.md).
 - [Wiring](../../hardware/breadboard/wiring.md), [phiếu đo bench](../../hardware/breadboard/phieu_do.md), [checklist cơ khí G0](../../mechanical/measurement_checklist.md), [quy cách đầu ra](../../docs/02_output_contract.md) và PDF đã lưu trong `references/datasheets/` ở repo chính.
 - File meta và hướng dẫn toàn vẹn bằng chứng đọc ở repo chính. Mốc giờ dùng UTC cho run và ngày 29/11/2026 theo giờ VN cho sourcing.
 
@@ -21,8 +21,8 @@ Chuẩn bị giỏ mua G0, lựa chọn host, dự toán và phiếu kiểm đ�
 
 | Đầu ra | Tệp |
 |---|---|
-| Giỏ, host theo điều kiện, dụng cụ và dự toán | [g0_shopping_list.md](../../docs/v2/sourcing/g0_shopping_list.md) · [g0_shopping_list.csv](../../docs/v2/sourcing/g0_shopping_list.csv) |
-| Phiếu nhận hàng từng mẫu/lô | [incoming_inspection.md](../../docs/v2/sourcing/incoming_inspection.md) |
+| Giỏ, host theo điều kiện, dụng cụ và dự toán | [g0_shopping_list.md](../../docs/design/sourcing/g0_shopping_list.md) · [g0_shopping_list.csv](../../docs/design/sourcing/g0_shopping_list.csv) |
+| Phiếu nhận hàng từng mẫu/lô | [incoming_inspection.md](../../docs/design/sourcing/incoming_inspection.md) |
 | Hai lần kiểm URL, ở `E:/PROJECTS/ong_nghe_dien_tu/runs/` | `20261128T174015Z_V2-W3A_g0_sources/` và `20261128T174537Z_V2-W3A_g0_recheck/`. Mỗi run có `http.json`, raw body và `manifest.json` |
 | Kiểm tài liệu và render, cùng thư mục runs | `20261128T175027Z_V2-W3A_g0_final_review/` và `20261128T175028Z_V2-W3A_g0_final_review_repeat/`. Có `verify.json`, PDF/ảnh trang và manifest. |
 

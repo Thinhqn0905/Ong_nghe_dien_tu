@@ -1,13 +1,13 @@
 # Bàn giao Wave 3 · sch-divider
 
-Sheet `06_Battery_Monitor` dùng R11 160 kΩ ±1%, R12 51 kΩ ±1% và C10 100 nF theo D32. Ghi chú trên trang 7 nêu hệ số `51/211`, cửa sổ startup của Espressif và ngưỡng D31. Gói bàn giao phần cứng áp dụng D30 (TL431ACDR + LM393DR) và giữ hồ sơ MAX809T để đối chứng. [PDF A3, 8 trang](../../hardware/schematic/stethoscope_v1/stethoscope_v1.pdf) · [Yêu cầu điện](../../hardware/handoff/requirements.md) · [BOM](../../hardware/handoff/bom_candidates.csv)
+Sheet `06_Battery_Monitor` dùng R11 160 kΩ ±1%, R12 51 kΩ ±1% và C10 100 nF theo D32. Ghi chú trên trang 7 nêu hệ số `51/211`, cửa sổ startup của Espressif và ngưỡng D31. Gói bàn giao phần cứng áp dụng D30 (TL431ACDR + LM393DR) và giữ hồ sơ MAX809T để đối chứng. [PDF A3, 8 trang](../../hardware/schematic/main/main.pdf) · [Yêu cầu điện](../../hardware/handoff/requirements.md) · [BOM](../../hardware/handoff/bom_candidates.csv)
 
 ## Run và lệnh tái lập
 
 Gốc run là `E:/PROJECTS/ong_nghe_dien_tu/runs/`. Run đầu `20261128T142431Z_HW_SCH_divider`. Run lặp sạch và nguồn PDF bàn giao là `20261128T142627Z_HW_SCH_divider`. Dùng Python 3.10.11, KiCad CLI 10.0.8 và MiKTeX `pdftoppm` 24.04.0. Chạy từ gốc worktree.
 
 ```powershell
-$verify = 'hardware/schematic/stethoscope_v1/verify.py'
+$verify = 'hardware/schematic/main/verify.py'
 $first = (py -3.10 $verify --case divider | Select-Object -First 1)
 if ($LASTEXITCODE -ne 0) { throw 'Run đầu lỗi' }
 py -3.10 $verify --case divider --repeat-of $first

@@ -1,6 +1,6 @@
 # Phiếu xác nhận tiếp nhận bàn giao phần cứng V2
 
-**Phiên bản** 1.0 · **Owner** Kỹ sư tiếp nhận / Coordinator · **Đầu vào** [Handoff V2](../HANDOFF_V2.md) · **Điểm mở** [Mục 14](14_OPEN_ISSUES.md) · **Ngày** `2026-11-29`
+**Phiên bản** 1.0 · **Owner** Kỹ sư tiếp nhận / Coordinator · **Đầu vào** [Handoff V2](../HANDOFF.md) · **Điểm mở** [Mục 14](14_OPEN_ISSUES.md) · **Ngày** `2026-11-29`
 
 ## Người tiếp nhận
 
@@ -12,12 +12,12 @@
 
 ## Tài liệu đã đọc trên SHA tiếp nhận
 
-Đánh dấu từng dòng đã đọc theo [thứ tự bàn giao](../HANDOFF_V2.md).
+Đánh dấu từng dòng đã đọc theo [thứ tự bàn giao](../HANDOFF.md).
 
 1. [ ] [Yêu cầu](requirements.md), [kiến trúc](02_architecture.md) và [ICD](08_pin_map_icd.md).
-2. [ ] Main V2 [project KiCad](../schematic/stethoscope_v1/stethoscope_v1.kicad_pro), [PDF](../schematic/stethoscope_v1/stethoscope_v1.pdf) và A1 [project KiCad](../schematic/analog_v2/analog_v2.kicad_pro), [PDF](../schematic/analog_v2/analog_v2.pdf).
+2. [ ] Main V2 [project KiCad](../schematic/main/main.kicad_pro), [PDF](../schematic/main/main.pdf) và A1 [project KiCad](../schematic/cartridge_a1/cartridge_a1.kicad_pro), [PDF](../schematic/cartridge_a1/cartridge_a1.pdf).
    - [ ] [BOM V2](07_bom.csv), [mạch và netlist](reference_circuits.md), [ràng buộc PCB](10_pcb_constraints.md).
-3. [ ] [Ngân sách nguồn](09_power_budget.md), [D-V2-16](../../decisions/DECISIONS.md) và [cơ sở chọn F1](../../docs/v2/power/f1_selection.md).
+3. [ ] [Ngân sách nguồn](09_power_budget.md), [D-V2-16](../../decisions/DECISIONS.md) và [cơ sở chọn F1](../../docs/design/power/f1_selection.md).
 4. [ ] [FT-2R r2](../breadboard/fixture_two_rail.md) và [wiring](../breadboard/wiring.md), sau đó [bench/phantom](13_bench_phantom_test.md).
    - [ ] [Preset thu FT-2R](../breadboard/fixture_two_rail.md#firmware-thu-cho-ft-2r), [bàn giao firmware](12_firmware_handoff.md) và [phiếu đo](../breadboard/phieu_do.md).
 
@@ -34,7 +34,7 @@
 | **AGND/DGND**. Chân 2/5 PCM1808 nối trực tiếp trở kháng thấp dưới IC. Giữ hồi clock liên tục và tránh đường mic/bias. [Ràng buộc PCB](10_pcb_constraints.md) | ☐ | ☐ | ☐ | ............ |
 | **Keep-out anten**. Đối chiếu module WROOM, mép board và vỏ. Giữ vùng anten trống đồng, đường mạch, via và linh kiện theo hướng dẫn hãng. [Ràng buộc PCB](10_pcb_constraints.md) | ☐ | ☐ | ☐ | ............ |
 | **Footprint chưa chốt**. Đối chiếu footprint tham chiếu với package và mẫu thật, gồm pin 1, lỗ âm, gioăng, land pattern, stencil và bao đầu nối. [Ràng buộc PCB](10_pcb_constraints.md) · [Cơ khí](11_connector_mechanical.md) | ☐ | ☐ | ☐ | ............ |
-| **Tụ A1 và mã thay thế**. So mã với BOM. Với C2/C7, kiểm tụ không phân cực và Ceff ≥ 1,1 µF tại bias làm việc. Với C10/C12/C14, kiểm dung lượng, định mức, cực tính và footprint. Ghi mã thay thế dự kiến và căn cứ duyệt. [Chọn tụ](../../docs/v2/afe/cap_selection.md) · [BOM](07_bom.csv) | ☐ | ☐ | ☐ | ............ |
+| **Tụ A1 và mã thay thế**. So mã với BOM. Với C2/C7, kiểm tụ không phân cực và Ceff ≥ 1,1 µF tại bias làm việc. Với C10/C12/C14, kiểm dung lượng, định mức, cực tính và footprint. Ghi mã thay thế dự kiến và căn cứ duyệt. [Chọn tụ](../../docs/design/afe/cap_selection.md) · [BOM](07_bom.csv) | ☐ | ☐ | ☐ | ............ |
 | **Chống cắm nhầm MAIN.J1/J6**. Hai đầu JST XH 2P cùng loại, cần nhãn `AA` / `5 V LAB` và màu dây riêng. Ghi kết luận về nhu cầu chặn cơ khí. [Đầu nối](11_connector_mechanical.md) | ☐ | ☐ | ☐ | ............ |
 | **VBAT**. D32 dùng 160 kΩ/51 kΩ + 100 nF. D36 chờ 30 ms. D31 dừng thu digital khi dưới 4,0 V. Ngưỡng analog còn mở. [Ngân sách nguồn](09_power_budget.md) | ☐ | ☐ | ☐ | ............ |
 | **Reset**. D35 dùng RC EN 10 kΩ/1 µF và brownout nội danh định 2,98 V. Supervisor rời thuộc lịch sử thiết kế. Giữ ca ramp 50 ms `FAIL` và xác nhận trên mẫu ở T01. [Ngân sách nguồn](09_power_budget.md) · [Mô phỏng](06_simulation_summary.md) | ☐ | ☐ | ☐ | ............ |
@@ -72,7 +72,7 @@ Bảng dưới gom mọi việc còn mở theo mức ảnh hưởng để giao v
 
 | # | Điểm review | Cách kiểm | Tham chiếu | Người nhận / hạn | KQ |
 |---|---|---|---|---|---|
-| 16 | **MPN passive A1 còn `PENDING_PROCUREMENT`** (R1–R9, C1/C3–C6/C8/C9/C11/C13) | Giá trị đã chốt; chọn MPN theo nguồn mua, R2/R3 0,1 %, C6 C0G | [bom_analog.csv](../../docs/v2/afe/bom_analog.csv) | | |
+| 16 | **MPN passive A1 còn `PENDING_PROCUREMENT`** (R1–R9, C1/C3–C6/C8/C9/C11/C13) | Giá trị đã chốt; chọn MPN theo nguồn mua, R2/R3 0,1 %, C6 C0G | [bom_analog.csv](../../docs/design/afe/bom_analog.csv) | | |
 | 17 | **Footprint/carrier ICS-40730** (LGA bottom-port) | Lỗ âm PCB, gioăng, stencil, hướng pin 1, cách hàn (reflow/hot air) | CR11, mic-footprint | | |
 | 18 | **A1.J1**: header hay hàn dây | Theo G0 và gá | CR11 | | |
 | 19 | **14 TP trên A1** chạm được bằng probe | Đặt TP cạnh mép, ghi nhãn silkscreen | CR12 | | |
@@ -82,8 +82,8 @@ Bảng dưới gom mọi việc còn mở theo mức ảnh hưởng để giao v
 
 | # | Việc | Ghi chú | Người nhận / hạn | KQ |
 |---|---|---|---|---|
-| 21 | Mua ICS-40730 | Lead Shopee VN (robotbit.vn, ~81.000 đ, 29/11/2026) rẻ hơn nhiều các nguồn đã tra; kiểm marking/lô khi nhận, mua dư 2–3 con vì hàn LGA dễ hỏng. [Tờ trình](../../docs/v2/sourcing/procurement_decision.md) | | |
-| 22 | Mua F1, C2/C7, C10/C12/C14, PCM1808, MCP6022 | Nội địa hoặc ngoại lệ LCSC. [OWNER_DECISIONS](../../docs/v2/OWNER_DECISIONS.md) | | |
+| 21 | Mua ICS-40730 | Lead Shopee VN (robotbit.vn, ~81.000 đ, 29/11/2026) rẻ hơn nhiều các nguồn đã tra; kiểm marking/lô khi nhận, mua dư 2–3 con vì hàn LGA dễ hỏng. [Tờ trình](../../docs/design/sourcing/procurement_decision.md) | | |
+| 22 | Mua F1, C2/C7, C10/C12/C14, PCM1808, MCP6022 | Nội địa hoặc ngoại lệ LCSC. [OWNER_DECISIONS](../../docs/design/OWNER_DECISIONS.md) | | |
 | 23 | Chạy A-B01 → A-B02 → A-B03, rồi G0–G4 | A-B01/A-B02 không cần mic. [Bench/phantom](13_bench_phantom_test.md) · [Phiếu đo](../breadboard/phieu_do.md) | | |
 
 ## Câu hỏi mở cho kỹ sư

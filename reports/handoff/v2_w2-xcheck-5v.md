@@ -6,13 +6,13 @@
 
 ## Goal
 
-Kiểm độc lập bằng Python đường J6 → F1 100 mA → Q2 AO3401A → TP9/J_CART.8 → J1.8. Tính biên DC/xung, dòng nạp và công suất, ứng suất và dòng khi đảo cực. Đối chiếu với đầu ra cuối Codex-C khi có. [Master prompt §1–3, §10, §15–16](../../docs/v2/MASTER_PROMPT_V2.md) · [D-V2-10/12/15](../../decisions/DECISIONS.md)
+Kiểm độc lập bằng Python đường J6 → F1 100 mA → Q2 AO3401A → TP9/J_CART.8 → J1.8. Tính biên DC/xung, dòng nạp và công suất, ứng suất và dòng khi đảo cực. Đối chiếu với đầu ra cuối Codex-C khi có. [Master prompt §1–3, §10, §15–16](../../docs/design/MASTER_PROMPT_V2.md) · [D-V2-10/12/15](../../decisions/DECISIONS.md)
 
 ## Inputs and source revisions
 
-- Netlist main và cartridge, BOM `MAIN_F1`, ngân sách nguồn V2. Main xác nhận F1 ở phía drain Q2, source là TP9/J_CART.8. Cartridge xác nhận C4/C5/C9/C10 mắc trực tiếp song song 5V_ANA–GND. [Mạch và đầu vào](../../docs/v2/xcheck/5v_ana.md#đầu-vào-và-vị-trí-đo)
+- Netlist main và cartridge, BOM `MAIN_F1`, ngân sách nguồn V2. Main xác nhận F1 ở phía drain Q2, source là TP9/J_CART.8. Cartridge xác nhận C4/C5/C9/C10 mắc trực tiếp song song 5V_ANA–GND. [Mạch và đầu vào](../../docs/design/xcheck/5v_ana.md#đầu-vào-và-vị-trí-đo)
 - AOS AO3401A Rev. 3.1, TI PCM1808 SLES177B và Microchip MCP6022 DS20001685F từ kho datasheet ở repo chính. Script kiểm chữ ký `%PDF` và SHA256 trong mỗi lượt, ghi đường dẫn, URL, trang và ngày kiểm bản lưu vào manifest. [Manifest A](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190838Z_V2_W2_XCHECK_5V_a/manifest.json>)
-- Quy tắc người dùng, meta ở repo chính, D15–D36, quy cách đầu ra và bàn giao V1. [Output contract](../../docs/02_output_contract.md) · [Handoff V1](../../hardware/HANDOFF_V1.md)
+- Quy tắc người dùng, meta ở repo chính, D15–D36, quy cách đầu ra và bàn giao V1. [Output contract](../../docs/02_output_contract.md) · [Handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
 
 ## Commands executed / tool versions
 
@@ -32,7 +32,7 @@ pdftoppm -r 115 -singlefile -png "$run/xcheck_5v.pdf" "$run/pdf_render"
 
 | Mục | Nguồn |
 |---|---|
-| Báo cáo và bảng đối chiếu | [5v_ana.md](../../docs/v2/xcheck/5v_ana.md) |
+| Báo cáo và bảng đối chiếu | [5v_ana.md](../../docs/design/xcheck/5v_ana.md) |
 | Run A | [Manifest](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190838Z_V2_W2_XCHECK_5V_a/manifest.json>) · [PDF](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190838Z_V2_W2_XCHECK_5V_a/xcheck_5v.pdf>) · [Các phép tự kiểm](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190838Z_V2_W2_XCHECK_5V_a/checks.json>) |
 | Run B | [Manifest](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190848Z_V2_W2_XCHECK_5V_b/manifest.json>) · [PNG](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190848Z_V2_W2_XCHECK_5V_b/xcheck_5v.png>) |
 | Trace tính toán | `metrics.csv`, `dc.csv`, `pulse.csv`, `inrush.csv`, `reverse.csv`, `netlist_inputs.json` có SHA256 ở mỗi manifest. |
@@ -61,7 +61,7 @@ MPN F1, R lớn nhất theo nhiệt, đường cong thời gian–dòng, I²t v�
 
 ## Open decisions / next step
 
-**Đề xuất D-V2-xx, coordinator cấp số.** Giữ D-V2-12 `CONDITIONAL`. Dùng ngân sách F1 ≤11,44 Ω tại tải 20 mA xác lập, nguồn lab 4,75 V trước dây 1 Ω và dự trù Q2 60 mΩ làm mốc sàng lọc biên 0 mV. Chốt MPN theo R lớn nhất với dự trữ điện áp, I²t, derating và xung lặp. Sau đó đo đồng thời điện áp J6/TP9/VCC PCM1808, dòng J6 và VGS khi khởi động/tải bước, kiểm đảo cực nguội trên fixture giới hạn dòng. Đóng hàng đối chiếu khi có bản cuối Codex-C. [Phân tích và bảng so](../../docs/v2/xcheck/5v_ana.md#đối-chiếu-với-codex-c)
+**Đề xuất D-V2-xx, coordinator cấp số.** Giữ D-V2-12 `CONDITIONAL`. Dùng ngân sách F1 ≤11,44 Ω tại tải 20 mA xác lập, nguồn lab 4,75 V trước dây 1 Ω và dự trù Q2 60 mΩ làm mốc sàng lọc biên 0 mV. Chốt MPN theo R lớn nhất với dự trữ điện áp, I²t, derating và xung lặp. Sau đó đo đồng thời điện áp J6/TP9/VCC PCM1808, dòng J6 và VGS khi khởi động/tải bước, kiểm đảo cực nguội trên fixture giới hạn dòng. Đóng hàng đối chiếu khi có bản cuối Codex-C. [Phân tích và bảng so](../../docs/design/xcheck/5v_ana.md#đối-chiếu-với-codex-c)
 
 ## Tự kiểm
 

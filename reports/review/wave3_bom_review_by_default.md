@@ -4,7 +4,7 @@ Review dưới đây giữ nguyên kết quả của revision đã kiểm. BOM �
 
 **Kết luận:** schematic tham chiếu áp dụng D30–D32. BOM đặt hàng còn **PROVISIONAL**. Thiếu footprint, mã mua và xác nhận giá cho một số vị trí. Hai bảng nguồn hiện hành thiếu các dòng của supervisor rời và còn một ghi chú sai về R12. Các kiểm tra bên dưới ở mức TOOL_CHECK, SOURCE_REPORTED hoặc DERIVED. Nghiệm thu phần cứng chờ T01.
 
-Đối chiếu tại commit nền **fbedf0c** của `wave3/bom-review` ngày 28/11/2026. KiCad 10.0.8 xuất 59 dòng, tất cả có số lượng 1 theo designator. Netlist có 61 designator, gồm 12 điểm đo và hai vị trí C6/R13 có cả cờ DNP lẫn exclude-from-BOM. Các trường Reference, Value, MPN, Datasheet, Footprint, Quantity và DNP có trong export. Năm vị trí có đủ MPN, PDF hãng và footprint là U1–U4, D1. J2/J3 có trường Datasheet nhưng chứa trang sản phẩm. C6/R13 được phục hồi từ netlist với số lượng lắp và mua bằng 0. [Schematic PDF 8 trang](../../hardware/schematic/stethoscope_v1/stethoscope_v1.pdf) · [BOM tổng và truy vết từng designator](../../hardware/handoff/bom_v1_summary.csv)
+Đối chiếu tại commit nền **fbedf0c** của `wave3/bom-review` ngày 28/11/2026. KiCad 10.0.8 xuất 59 dòng, tất cả có số lượng 1 theo designator. Netlist có 61 designator, gồm 12 điểm đo và hai vị trí C6/R13 có cả cờ DNP lẫn exclude-from-BOM. Các trường Reference, Value, MPN, Datasheet, Footprint, Quantity và DNP có trong export. Năm vị trí có đủ MPN, PDF hãng và footprint là U1–U4, D1. J2/J3 có trường Datasheet nhưng chứa trang sản phẩm. C6/R13 được phục hồi từ netlist với số lượng lắp và mua bằng 0. [Schematic PDF 8 trang](../../hardware/schematic/main/main.pdf) · [BOM tổng và truy vết từng designator](../../hardware/handoff/bom_v1_summary.csv)
 
 ## Finding và đề xuất
 

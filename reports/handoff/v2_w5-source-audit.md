@@ -10,8 +10,8 @@ Kiểm kê trích dẫn, xác minh provenance và đối chiếu thông số ưu
 
 ## Inputs and source revisions
 
-- [Master §1–3, §14–16](../../docs/v2/MASTER_PROMPT_V2.md), [D15–D36, D-V2-01–09](../../decisions/DECISIONS.md), [quy cách đầu ra](../../docs/02_output_contract.md) và `Instruction/Evidence_Integrity.md` tại repo chính.
-- Các file Git trong phạm vi tại commit đầu vào. Bảng đối chiếu ghi tên PDF, revision và trang cùng 42 mục kiểm. SHA256 của PDF thực dùng, cấu hình ESP-IDF và nguồn đã pin nằm trong manifest. [Báo cáo](../../docs/v2/sourcing/citation_audit.md)
+- [Master §1–3, §14–16](../../docs/design/MASTER_PROMPT_V2.md), [D15–D36, D-V2-01–09](../../decisions/DECISIONS.md), [quy cách đầu ra](../../docs/02_output_contract.md) và `Instruction/Evidence_Integrity.md` tại repo chính.
+- Các file Git trong phạm vi tại commit đầu vào. Bảng đối chiếu ghi tên PDF, revision và trang cùng 42 mục kiểm. SHA256 của PDF thực dùng, cấu hình ESP-IDF và nguồn đã pin nằm trong manifest. [Báo cáo](../../docs/design/sourcing/citation_audit.md)
 
 ## Commands executed / tool versions
 
@@ -19,7 +19,7 @@ Python 3.10.11, PyMuPDF 1.28.2, Git 2.53.0.windows.2. Chạy hai lần cùng l�
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
-py -3.10 docs/v2/sourcing/audit_citations.py --revision fdecd13 --provenance E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T160043Z_CAD_REUSE_sources/manifest.json
+py -3.10 docs/design/sourcing/audit_citations.py --revision fdecd13 --provenance E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T160043Z_CAD_REUSE_sources/manifest.json
 git diff --check
 ```
 
@@ -27,9 +27,9 @@ Run spot-check lưu `verify.py`, lệnh tái chạy trong manifest, trích text 
 
 ## Artifacts and evidence paths
 
-- [Script](../../docs/v2/sourcing/audit_citations.py) và [báo cáo](../../docs/v2/sourcing/citation_audit.md).
+- [Script](../../docs/design/sourcing/audit_citations.py) và [báo cáo](../../docs/design/sourcing/citation_audit.md).
 - `E:/PROJECTS/ong_nghe_dien_tu/runs/` chứa `20261128T180017Z_V2-W5A_citations` (A), `20261128T180231Z_V2-W5A_citations` (B) và `20261128T180505Z_V2-W5A_spotcheck` (trang nguồn và kiểm fixture). Mỗi run có `manifest.json`.
-- Hai sửa trích dẫn gồm bảng ordering DevKitC-1 v1.0 tại `docs/v2/sourcing/g0_shopping_list.md:19` và PDF AN-1165 Rev. 1.0 tại `docs/v2/sourcing/sensor_specs.md:82`. Cả hai URL đích trả HTTP 206 trong spot-check. [DevKitC-1 v1.0](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html#ordering-information)
+- Hai sửa trích dẫn gồm bảng ordering DevKitC-1 v1.0 tại `docs/design/sourcing/g0_shopping_list.md:19` và PDF AN-1165 Rev. 1.0 tại `docs/design/sourcing/sensor_specs.md:82`. Cả hai URL đích trả HTTP 206 trong spot-check. [DevKitC-1 v1.0](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.0.html#ordering-information)
 
 ## Results
 

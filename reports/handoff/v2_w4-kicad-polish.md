@@ -10,7 +10,7 @@
 
 ## Inputs and source revisions
 
-- Master §1–3, §12, §15–16, D15–D36, D-V2-08/09/10/12/15, quy cách đầu ra, handoff V1 và hai finding của Codex-D. Dùng file meta và Evidence Integrity ở repo chính. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Review trước sửa](v2_w4-review-fix-d.md) · [V1](../../hardware/HANDOFF_V1.md)
+- Master §1–3, §12, §15–16, D15–D36, D-V2-08/09/10/12/15, quy cách đầu ra, handoff V1 và hai finding của Codex-D. Dùng file meta và Evidence Integrity ở repo chính. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Review trước sửa](v2_w4-review-fix-d.md) · [V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
 - Datasheet cục bộ gồm JST eXH PDF tr. 3–5 cho số circuit, hướng chân 1 và mã 8 chân, Microchip DS20001685F tr. 15 Bảng 3-1 cho OUTA, TI SLES177B tr. 3 bảng chân cho VINL/VINR, tr. 14–17 Bảng 1–3 cho clock/mode, ESP32-S3-WROOM-1/1U v1.8 tr. 11–12 Bảng 3-1 cho GPIO/pad. Manifest lưu SHA-256 các bản PDF sử dụng.
 
 ## Commands executed / tool versions
@@ -20,20 +20,20 @@ KiCad 10.0.8, Python 3.10.11, Poppler 24.04.0, PyMuPDF 1.28.2 và Windows PowerS
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
 $runs = 'E:/PROJECTS/ong_nghe_dien_tu/runs'
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main
-py -3.10 hardware/schematic/analog_v2/verify.py
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main --repeat-of "$runs/20261128T185944Z_HW_SCH_v2_main"
-py -3.10 hardware/schematic/analog_v2/verify.py --repeat-of "$runs/20261128T185944Z_V2-W2C_schematic"
-py -3.10 hardware/schematic/stethoscope_v1/check_netlist.py hardware/schematic/stethoscope_v1/stethoscope_v1.net --case v2_main
-py -3.10 hardware/schematic/analog_v2/check_netlist.py hardware/schematic/analog_v2/analog_v2.net --bom hardware/schematic/analog_v2/bom_analog.csv
-powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/regress_v2.ps1
+py -3.10 hardware/schematic/main/verify.py --case v2_main
+py -3.10 hardware/schematic/cartridge_a1/verify.py
+py -3.10 hardware/schematic/main/verify.py --case v2_main --repeat-of "$runs/20261128T185944Z_HW_SCH_v2_main"
+py -3.10 hardware/schematic/cartridge_a1/verify.py --repeat-of "$runs/20261128T185944Z_V2-W2C_schematic"
+py -3.10 hardware/schematic/main/check_netlist.py hardware/schematic/main/main.net --case v2_main
+py -3.10 hardware/schematic/cartridge_a1/check_netlist.py hardware/schematic/cartridge_a1/cartridge_a1.net --bom hardware/schematic/cartridge_a1/bom_analog.csv
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/regress.ps1
 ```
 
 `audit.py` so source, netlist và PDF với baseline. `source_check.py` kiểm lại từ bản sao của hai project trong worktree bằng `kicad-cli sch erc --severity-all --exit-code-violations`, rồi xuất netlist và gọi hai checker.
 
 ## Artifacts and evidence paths
 
-- Bản vẽ đã xuất lại, report ERC và netlist main nằm trong thư mục source. BOM 07 dùng `MAIN.J7`. ICD 08 thêm một dòng ánh xạ. [PDF analog](../../hardware/schematic/analog_v2/analog_v2.pdf) · [PDF main](../../hardware/schematic/stethoscope_v1/stethoscope_v1.pdf) · [BOM](../../hardware/handoff/07_bom.csv) · [ICD](../../hardware/handoff/08_pin_map_icd.md#j_cart--đầu-nối-đề-xuất)
+- Bản vẽ đã xuất lại, report ERC và netlist main nằm trong thư mục source. BOM 07 dùng `MAIN.J7`. ICD 08 thêm một dòng ánh xạ. [PDF analog](../../hardware/schematic/cartridge_a1/cartridge_a1.pdf) · [PDF main](../../hardware/schematic/main/main.pdf) · [BOM](../../hardware/handoff/07_bom.csv) · [ICD](../../hardware/handoff/08_pin_map_icd.md#j_cart--đầu-nối-đề-xuất)
 - Hai lượt main có manifest, log netlist và 9 ảnh trang mỗi lượt. [Lượt đầu](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T185944Z_HW_SCH_v2_main/manifest.json>) · [Lượt lặp](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190052Z_HW_SCH_v2_main/manifest.json>)
 - Hai lượt analog có manifest, log netlist và 4 ảnh trang cùng preview footprint mỗi lượt. [Lượt đầu](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T185944Z_V2-W2C_schematic/manifest.json>) · [Lượt lặp](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190054Z_V2-W2C_schematic/manifest.json>)
 - Run đối chiếu lưu ảnh trước/sau, vùng pixel thay đổi và SHA-256 đầu vào/ra. Run kiểm source lưu lệnh, mã thoát và báo cáo strict ERC. [Đối chiếu baseline](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190844Z_W4_KICAD_POLISH_review/manifest.json>) · [Kiểm source](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190935Z_W4_KICAD_POLISH_source/manifest.json>)

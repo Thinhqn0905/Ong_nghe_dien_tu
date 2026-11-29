@@ -6,12 +6,12 @@
 
 ## Goal
 
-Xác lập ngân sách điện trở và dòng F1 có biên cho FT-2R, kiểm MPN/datasheet và nguồn mua, tính lại VCC PCM1808 theo tải DC/xung và đề xuất D-V2-16 để coordinator xét. [Master prompt §1–3, §10, §15–16](../../docs/v2/MASTER_PROMPT_V2.md)
+Xác lập ngân sách điện trở và dòng F1 có biên cho FT-2R, kiểm MPN/datasheet và nguồn mua, tính lại VCC PCM1808 theo tải DC/xung và đề xuất D-V2-16 để coordinator xét. [Master prompt §1–3, §10, §15–16](../../docs/design/MASTER_PROMPT_V2.md)
 
 ## Inputs and source revisions
 
 - D15–D36, D-V2-10/12/15, netlist main và cartridge, BOM `MAIN_F1` 100 mA có MPN chờ xác nhận, FT-2R r1, ngân sách tải và đối chứng xung F1 cũ tại `fab47cc55d2432fd7a60feff0c9974de44c625c3`. [Quyết định](../../decisions/DECISIONS.md) · [Fixture](../../hardware/breadboard/fixture_two_rail.md) · [Đối chứng cũ](v2_w2-xcheck-5v.md)
-- Bourns MF-NSMF Rev. AF 09/26, Littelfuse RXEF 10/22/18, TI PCM1808 SLES177B, AOS AO3401A Rev. 3.1 và Microchip MCP6022 DS20001685F. Hai PDF bổ sung vào `references/datasheets/` của repo chính và được đối chiếu chữ ký PDF, URL, SHA256, ngày truy cập. Bản Littelfuse do DigiKey lưu, sau khi URL tải trực tiếp trả HTTP 403. [Nguồn và hash](../../docs/v2/power/f1_selection.md#nguồn-mua-và-tài-liệu)
+- Bourns MF-NSMF Rev. AF 09/26, Littelfuse RXEF 10/22/18, TI PCM1808 SLES177B, AOS AO3401A Rev. 3.1 và Microchip MCP6022 DS20001685F. Hai PDF bổ sung vào `references/datasheets/` của repo chính và được đối chiếu chữ ký PDF, URL, SHA256, ngày truy cập. Bản Littelfuse do DigiKey lưu, sau khi URL tải trực tiếp trả HTTP 403. [Nguồn và hash](../../docs/design/power/f1_selection.md#nguồn-mua-và-tài-liệu)
 
 ## Commands executed / tool versions
 
@@ -33,7 +33,7 @@ pdftoppm -r 115 -png "$run/f1_selection.pdf" "$run/pdf_render"
 
 | Mục | Đường dẫn |
 |---|---|
-| Báo cáo kỹ thuật và sourcing | [f1_selection.md](../../docs/v2/power/f1_selection.md) |
+| Báo cáo kỹ thuật và sourcing | [f1_selection.md](../../docs/design/power/f1_selection.md) |
 | Run A | [Manifest](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192309Z_V2_W2_F1_SELECT_a/manifest.json>) · [PDF](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192309Z_V2_W2_F1_SELECT_a/f1_selection.pdf>) · [Ảnh render](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192309Z_V2_W2_F1_SELECT_a/pdf_render-1.png>) · [Tự kiểm](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192309Z_V2_W2_F1_SELECT_a/checks.json>) |
 | Run B | [Manifest](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192331Z_V2_W2_F1_SELECT_b/manifest.json>) · [PNG](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192331Z_V2_W2_F1_SELECT_b/f1_selection.png>) |
 | Lượt hồi quy | [Manifest mới](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T191725Z_V2_W2_XCHECK_5V_a/manifest.json>) · [Manifest lưu của đối chứng](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190838Z_V2_W2_XCHECK_5V_a/manifest.json>) |
@@ -64,7 +64,7 @@ R1max Bourns ở 23 °C sau reflow và RXEF050 ở 20 °C sau trip. R lớn nh�
 
 ## Open decisions / next step
 
-**Đề xuất D-V2-16** theo brief, coordinator đối chiếu ID với các handoff đang chờ. Dùng **Bourns MF-NSMF020X-2 (1206)** cho main khi nguồn mua và đo mẫu đạt. Giữ CH2 đặt **5,00 V / 30 mA**, yêu cầu **≥4,75 V thực dưới tải tại cọc nguồn trước dây**, R vòng ≤1 Ω, F1 ≤3,5 Ω ở 25 °C và ≤5 Ω ở 60 °C. Dùng CH2 CC để giới hạn dòng chập. Mốc ≥4,90 V chưa cần theo ngân sách đã quét. Coordinator xét nguồn mua LCSC hoặc RXEF050 THT trên fixture sau xác minh hãng. Đo Kelvin F1, đo CC trên tải giả, ghi CH2/J6/TP9/VCC khi bật nguồn/tải bước với C/E trước khi áp dụng sơ đồ/BOM và chạy A-B01. [Điều kiện kiểm bench](../../docs/v2/power/f1_selection.md#đề-xuất-d-v2-16)
+**Đề xuất D-V2-16** theo brief, coordinator đối chiếu ID với các handoff đang chờ. Dùng **Bourns MF-NSMF020X-2 (1206)** cho main khi nguồn mua và đo mẫu đạt. Giữ CH2 đặt **5,00 V / 30 mA**, yêu cầu **≥4,75 V thực dưới tải tại cọc nguồn trước dây**, R vòng ≤1 Ω, F1 ≤3,5 Ω ở 25 °C và ≤5 Ω ở 60 °C. Dùng CH2 CC để giới hạn dòng chập. Mốc ≥4,90 V chưa cần theo ngân sách đã quét. Coordinator xét nguồn mua LCSC hoặc RXEF050 THT trên fixture sau xác minh hãng. Đo Kelvin F1, đo CC trên tải giả, ghi CH2/J6/TP9/VCC khi bật nguồn/tải bước với C/E trước khi áp dụng sơ đồ/BOM và chạy A-B01. [Điều kiện kiểm bench](../../docs/design/power/f1_selection.md#đề-xuất-d-v2-16)
 
 ## Tự kiểm
 

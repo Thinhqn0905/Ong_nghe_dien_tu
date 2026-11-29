@@ -2,7 +2,7 @@
 
 ## Phạm vi và kết quả
 
-Đã tạo project tại `hardware/schematic/stethoscope_v1/`: sheet gốc và 7 sheet con hierarchical (nguồn/AP2112K-3.3, reset/supervisor, ESP32-S3-WROOM-1-N8R8, INMP441, USB/nạp, đo pin, test point/connector). Kết nối xuyên sheet dùng global label; file `.kicad_sch` và netlist là source điện. Dừng tại schematic; không có PCB, Gerber hay footprint đã chốt. `README.md` trong project ghi cách mở và các điều kiện review.
+Đã tạo project tại `hardware/schematic/main/`: sheet gốc và 7 sheet con hierarchical (nguồn/AP2112K-3.3, reset/supervisor, ESP32-S3-WROOM-1-N8R8, INMP441, USB/nạp, đo pin, test point/connector). Kết nối xuyên sheet dùng global label; file `.kicad_sch` và netlist là source điện. Dừng tại schematic; không có PCB, Gerber hay footprint đã chốt. `README.md` trong project ghi cách mở và các điều kiện review.
 
 Pin map lấy từ `E:/PROJECTS/ong_nghe_wt/bench-fw/firmware/capture_i2s/main/Kconfig.projbuild`, worktree commit `ff15885089c8fbab9fc9188d0a1ec6aba2986625`: GPIO4 BCLK, GPIO5 WS, GPIO6 SD, GPIO17 UART1 TX. WROOM pad 13/14 là USB D−/D+, pad 39 là GPIO1 ADC1_CH0. GPIO0/3/45/46 là strap; IO35–37 của N8R8 không dùng vì PSRAM. Kiểm tra pad theo ESP32-S3-WROOM-1 v1.8 tr.11–13 và [checklist Espressif](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html). GPIO0 có 10 kΩ lên 3V3 và nút BOOT; EN được kéo lên 10 kΩ, supervisor open-drain và nút RESET kéo xuống GND. C_EN DNP.
 
@@ -11,14 +11,14 @@ Supervisor dựa trên `E:/PROJECTS/ong_nghe_wt/power-reset/hardware/schematic/r
 ## Lệnh tái lập và run
 
 ```powershell
-python hardware/schematic/stethoscope_v1/generate.py
+python hardware/schematic/main/generate.py
 $cli = 'C:/Users/ADMIN/AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe'
 $run = 'E:/PROJECTS/ong_nghe_dien_tu/runs/<yyyymmddThhmmssZ>_HW_SCH_erc'
 New-Item -ItemType Directory -Path $run
-& $cli sch erc hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_sch -o "$run/erc.rpt"
-& $cli sch export pdf hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_sch -o "$run/stethoscope_v1.pdf"
-& $cli sch export netlist hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_sch -o "$run/stethoscope_v1.net"
-python hardware/schematic/stethoscope_v1/check_netlist.py "$run/stethoscope_v1.net"
+& $cli sch erc hardware/schematic/main/main.kicad_sch -o "$run/erc.rpt"
+& $cli sch export pdf hardware/schematic/main/main.kicad_sch -o "$run/stethoscope_v1.pdf"
+& $cli sch export netlist hardware/schematic/main/main.kicad_sch -o "$run/stethoscope_v1.net"
+python hardware/schematic/main/check_netlist.py "$run/stethoscope_v1.net"
 ```
 
 Run cuối: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T130032Z_HW_SCH_erc/`. Có `manifest.json`, SHA256 input/output, `tool_version.txt`, lệnh/log, ERC, PDF và netlist. KiCad CLI 10.0.8 ở đường dẫn trên. Các run kiểm tra trong quá trình sửa được giữ nguyên: `20261128T125547Z_HW_SCH_erc` (82 vi phạm), `20261128T125639Z_HW_SCH_erc` (33), `20261128T125745Z_HW_SCH_erc` (51), `20261128T125825Z_HW_SCH_erc` (0); lỗi cũ là lưới và symbol/label trước khi sửa, không phải kết quả cuối.

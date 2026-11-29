@@ -9,7 +9,7 @@
 ## Inputs and source revisions
 
 - Master §1–3, §13, §15–16; D15–D36, D-V2-10/12/15; review A `61b0db6` và review D trên snapshot cũ `982b253`.
-- KiCad main và A1 `6f008fa`, merge `72f3a93`; ICD 08 V2 draft 5 tại `a7da93c`. Fixture FT-2R r1 dùng tải từ [power tree §2–3](../../docs/v2/power/power_tree.md).
+- KiCad main và A1 `6f008fa`, merge `72f3a93`; ICD 08 V2 draft 5 tại `a7da93c`. Fixture FT-2R r1 dùng tải từ [power tree §2–3](../../docs/design/power/power_tree.md).
 - SLES177B, WROOM v1.8 và các PDF hãng xem tại `references/datasheets/` ở repo chính. Manifest ghi URL, SHA-256 và thời gian đọc bản local.
 
 ## Commands executed / tool versions
@@ -27,7 +27,7 @@ Script xuất KiCad S-expression cho main và XML cho A1, chạy hai checker sch
 
 ## Artifacts and evidence paths
 
-- [Wiring](../../hardware/breadboard/wiring.md) · [Reference netlist](../../docs/v2/afe/reference_netlist.md) · [Script đối chiếu](../../hardware/breadboard/check_fixture_netlist.py).
+- [Wiring](../../hardware/breadboard/wiring.md) · [Reference netlist](../../docs/design/afe/reference_netlist.md) · [Script đối chiếu](../../hardware/breadboard/check_fixture_netlist.py).
 - [Fixture hai rail FT-2R r1](../../hardware/breadboard/fixture_two_rail.md) · [BOM thử](../../hardware/breadboard/bom_thu.md) · [Checklist phát hành](../../hardware/handoff/15_release_checklist.md).
 - Repo chính, `E:/PROJECTS/ong_nghe_dien_tu/runs/`. Các run netlist có tiền tố UTC `20261128T190054Z`, `20261128T190129Z` và `20261128T190401Z`, cùng hậu tố `_V2_W5_FIXTURE_netlist`. Mỗi run có manifest, netlist xuất trực tiếp, log checker và các bảng JSON.
 - Run `20261128T190239Z_V2_W5_FIXTURE_render` có hai báo cáo ERC. Run `20261128T190430Z_V2_W5_FIXTURE_visual_review` lưu PDF/PNG tự kiểm, `checks.log` đối chiếu SHA-256 và ba bản sao netlist thử lỗi.

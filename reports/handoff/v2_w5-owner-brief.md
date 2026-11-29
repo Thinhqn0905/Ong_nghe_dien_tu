@@ -2,7 +2,7 @@
 
 ## Task ID / Branch / Commit
 
-`V2_W5_OWNER_BRIEF` · `v2w/w5-owner-brief` · commit bàn giao xác định bằng `git log -1 -- docs/v2/OWNER_DECISIONS.md`. Snapshot tích hợp `a456b0eefa74a153e24f83e68625cca0a7083702` trên `v2/dual-path`, worktree xuất phát từ `94e297b`.
+`V2_W5_OWNER_BRIEF` · `v2w/w5-owner-brief` · commit bàn giao xác định bằng `git log -1 -- docs/design/OWNER_DECISIONS.md`. Snapshot tích hợp `a456b0eefa74a153e24f83e68625cca0a7083702` trên `v2/dual-path`, worktree xuất phát từ `94e297b`.
 
 ## Goal
 
@@ -10,8 +10,8 @@ Gói các lựa chọn cần owner chốt thành một trang tiếng Việt. Ch�
 
 ## Inputs and source revisions
 
-- Master §1–3, §5.1, §11–12, §15–16, hợp đồng đầu ra, handoff V1 và D15–D36, D-V2-01–11. Dùng quyết định repo khi văn bản cũ khác. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md)
-- Tờ trình ngoại lệ ICS-40730, giỏ G0, ngân sách nguồn, audit F11, review schematic và danh sách điểm mở. Gói bench analog `b9f60e1` vừa merge, đọc `reports/handoff/v2_w3-bench-analog.md:42–55` ở snapshot `a456b0e`. [Tờ trình](../../docs/v2/sourcing/procurement_decision.md) · [G0](../../docs/v2/sourcing/g0_shopping_list.md) · [Điểm mở](../../hardware/handoff/14_OPEN_ISSUES.md)
+- Master §1–3, §5.1, §11–12, §15–16, hợp đồng đầu ra, handoff V1 và D15–D36, D-V2-01–11. Dùng quyết định repo khi văn bản cũ khác. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md)
+- Tờ trình ngoại lệ ICS-40730, giỏ G0, ngân sách nguồn, audit F11, review schematic và danh sách điểm mở. Gói bench analog `b9f60e1` vừa merge, đọc `reports/handoff/v2_w3-bench-analog.md:42–55` ở snapshot `a456b0e`. [Tờ trình](../../docs/design/sourcing/procurement_decision.md) · [G0](../../docs/design/sourcing/g0_shopping_list.md) · [Điểm mở](../../hardware/handoff/14_OPEN_ISSUES.md)
 - Đối chiếu EOL ở PCN-000772 tr. 1–2 và flex ở AN-000012 Rev. 1.4 tr. 1 Hình 5, Bảng 1–2. Kiểm chân và lắp ICS-40730 ở DS-000139 Rev. 1.1 tr. 6 Bảng 4 và tr. 11–14. Kiểm INMP441 Rev. 1.1 tr. 4 Bảng 1 và cấu hình ESP32-S3-WROOM-1 tr. 3. Đối chiếu rail/mode ADC ở PCM1808 SLES177B tr. 3 Pin Functions và tr. 16 Bảng 2–3, rail op-amp ở MCP6022 DS20001685F tr. 3. Hash các bản đã đọc nằm trong manifest.
 
 ## Commands executed / tool versions
@@ -21,7 +21,7 @@ Gói các lựa chọn cần owner chốt thành một trang tiếng Việt. Ch�
 
 ## Artifacts and evidence paths
 
-- [Trang quyết định](../../docs/v2/OWNER_DECISIONS.md). Mỗi lựa chọn có nguồn tương đối và dòng. Liên kết bench A1 có trong nhánh tích hợp và sẽ có trong worktree sau merge.
+- [Trang quyết định](../../docs/design/OWNER_DECISIONS.md). Mỗi lựa chọn có nguồn tương đối và dòng. Liên kết bench A1 có trong nhánh tích hợp và sẽ có trong worktree sau merge.
 - Entry point, dẫn dòng trích từ Git, HTML, PDF A4 và ảnh 150 dpi nằm cùng manifest. [Run A](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T183538Z_V2_W5_OWNER_BRIEF_a/manifest.json>) · [Run B](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T183745Z_V2_W5_OWNER_BRIEF_b/manifest.json>)
 
 ## Results

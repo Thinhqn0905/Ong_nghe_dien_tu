@@ -247,7 +247,7 @@ def main():
                                  "Clock tính theo PCM1808; timing trên ESP32 và module chờ đo."],
                     outcome="FAIL")
     source_files = [HERE / "run.py", HERE / "model.py", HERE / "sources.json",
-                    WORKTREE / "docs/v2/MASTER_PROMPT_V2.md", WORKTREE / "decisions/DECISIONS.md"]
+                    WORKTREE / "docs/design/MASTER_PROMPT_V2.md", WORKTREE / "decisions/DECISIONS.md"]
     if args.matlab:
         source_files.append(MATLAB_SOURCE / "xcheck_afe_check.m")
     manifest["source_files"] = {path.relative_to(WORKTREE).as_posix(): sha256(path) for path in source_files}

@@ -10,11 +10,11 @@ Tìm mã thay thế có tồn niêm yết cho A1.C2/C7 khi TDK C2170308 hết h�
 
 ## Inputs and source revisions
 
-- Master V2 §1–3, §5.1, §6, §15–16. D-V2-04, D-V2-08, D-V2-21 và D-V2-22 áp dụng cho nguồn mua, ngưỡng Ceff và mã chính. Điểm DC lấy từ lần chạy `.op` CR12, đối chiếu hiệu hai pad từ `dc_bias.csv`, SHA256 `654fb901a1b50fa697d4648d8a0a534f5374b8580ac5d35553b08f224445c8c0`. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Handoff CR12](v2_w2-cap-mpn.md)
+- Master V2 §1–3, §5.1, §6, §15–16. D-V2-04, D-V2-08, D-V2-21 và D-V2-22 áp dụng cho nguồn mua, ngưỡng Ceff và mã chính. Điểm DC lấy từ lần chạy `.op` CR12, đối chiếu hiệu hai pad từ `dc_bias.csv`, SHA256 `654fb901a1b50fa697d4648d8a0a534f5374b8580ac5d35553b08f224445c8c0`. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Handoff CR12](v2_w2-cap-mpn.md)
 - Samsung Reference Sheet 17/07/2020, tr. 1 §A/B (điện, vỏ và chân), tr. 2 §C (điều kiện đo danh định), tr. 34 §5-4 (land), tr. 38 (giới hạn áp dụng). Dữ liệu DeltaC từ Product Center đúng biến thể `CL21B225KAFNNN#`, mục DC Bias Characteristics, 25 °C, 1 kHz, 1 Vrms. [PDF Samsung qua LCSC](https://atta.szlcsc.com/upload/public/pdf/source/20230905/19223CF6CCAD7669DE904C0A86BE3BAD.pdf) · [Đặc tuyến Samsung](https://product.samsungsem.com/mlcc/CL21B225KAFNNN.do)
-- Yageo spec sheet sinh 28/11/2026, tr. 1 Dimensions/Specifications, tr. 2 đồ thị Capacitance Change vs. DC Voltage Bias, tr. 4 giới hạn mô hình. Hai PDF có chữ ký `%PDF-`, URL, SHA256 và ngày truy cập trong bảng tài liệu. [PDF Yageo](https://yageogroup.com/download/specsheet/CC0805KKX7R8BB225) · [Danh mục PDF](../../docs/v2/afe/cap_selection.md#tài-liệu-tải-về)
-- Giá và tồn ngày 29/11/2026 ICT. LCSC và JLC Việt Nam dùng bản HTML lưu trực tiếp. element14 Việt Nam lấy qua bản trang do công cụ web đọc được vì tải trực tiếp trả HTTP 403. [Bảng nguồn mua](../../docs/v2/afe/cap_selection.md#tồn-và-giá-mã-thay-thế)
-- Bản sửa dùng BOM KiCad đã commit tại `6a1a09e`, BOM tài liệu AFE và các điều kiện của verifier A1. Hai PDF tụ lưu tại repo chính được kiểm lại chữ ký và SHA256 theo danh mục tải. [BOM AFE](../../docs/v2/afe/bom_analog.csv) · [Verifier A1](../../hardware/schematic/analog_v2/verify.py)
+- Yageo spec sheet sinh 28/11/2026, tr. 1 Dimensions/Specifications, tr. 2 đồ thị Capacitance Change vs. DC Voltage Bias, tr. 4 giới hạn mô hình. Hai PDF có chữ ký `%PDF-`, URL, SHA256 và ngày truy cập trong bảng tài liệu. [PDF Yageo](https://yageogroup.com/download/specsheet/CC0805KKX7R8BB225) · [Danh mục PDF](../../docs/design/afe/cap_selection.md#tài-liệu-tải-về)
+- Giá và tồn ngày 29/11/2026 ICT. LCSC và JLC Việt Nam dùng bản HTML lưu trực tiếp. element14 Việt Nam lấy qua bản trang do công cụ web đọc được vì tải trực tiếp trả HTTP 403. [Bảng nguồn mua](../../docs/design/afe/cap_selection.md#tồn-và-giá-mã-thay-thế)
+- Bản sửa dùng BOM KiCad đã commit tại `6a1a09e`, BOM tài liệu AFE và các điều kiện của verifier A1. Hai PDF tụ lưu tại repo chính được kiểm lại chữ ký và SHA256 theo danh mục tải. [BOM AFE](../../docs/design/afe/bom_analog.csv) · [Verifier A1](../../hardware/schematic/cartridge_a1/verify.py)
 
 ## Commands executed / tool versions
 
@@ -28,8 +28,8 @@ py -3.10 "$run/verify.py" $run $run
 py -3.10 "$run/verify.py" $run $repeat
 py -3.10 "$run/verify_delivery.py" $run $repeat
 py -3.10 "$run/render_docs.py" $run
-py -3.10 hardware/schematic/analog_v2/verify.py
-py -3.10 hardware/schematic/analog_v2/check_netlist.py "$cad/analog_v2.net" --bom hardware/schematic/analog_v2/bom_analog.csv
+py -3.10 hardware/schematic/cartridge_a1/verify.py
+py -3.10 hardware/schematic/cartridge_a1/check_netlist.py "$cad/analog_v2.net" --bom hardware/schematic/cartridge_a1/bom_analog.csv
 git diff --check
 ```
 
@@ -37,20 +37,20 @@ Lượt sửa dùng Python 3.10.11, KiCad 10.0.8, PyMuPDF 1.28.2, ESP-IDF v6.1.1
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
-py -3.10 hardware/schematic/analog_v2/generate.py
-py -3.10 hardware/schematic/analog_v2/verify.py
-py -3.10 hardware/schematic/analog_v2/verify.py --repeat-of $a1
-& scripts/regress_v2.ps1
+py -3.10 hardware/schematic/cartridge_a1/generate.py
+py -3.10 hardware/schematic/cartridge_a1/verify.py
+py -3.10 hardware/schematic/cartridge_a1/verify.py --repeat-of $a1
+& scripts/regress.ps1
 git diff --check
 ```
 
 ## Artifacts and evidence paths
 
-- [Bảng chọn tụ và nguồn mua](../../docs/v2/afe/cap_selection.md) · [BOM handoff](../../hardware/handoff/07_bom.csv) · [BOM A1](../../hardware/schematic/analog_v2/bom_analog.csv) · [Tờ trình chủ dự án](../../docs/v2/OWNER_DECISIONS.md)
+- [Bảng chọn tụ và nguồn mua](../../docs/design/afe/cap_selection.md) · [BOM handoff](../../hardware/handoff/07_bom.csv) · [BOM A1](../../hardware/schematic/cartridge_a1/bom_analog.csv) · [Tờ trình chủ dự án](../../docs/design/OWNER_DECISIONS.md)
 - `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T223936Z_V2-W2-CAP-ALT_selection/` có manifest, nguồn HTML/PDF, log tải, dãy số Samsung, vệt ảnh Yageo, bảng Ceff, snapshot tồn/giá và bản render.
 - `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T224633Z_V2-W2-CAP-ALT_recheck/` đọc lại đầu vào đã lưu. Bảy đầu ra tính toán/trích xuất khớp SHA256. `checkpoints.csv` có SHA256 `66ea0a8bb747693b7751fddea72f0e56f25881c62a34160eab07ef6b31d68658`.
 - `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T225035Z_V2-W2C_schematic/` lưu ERC, netlist, BOM sinh lại và manifest ca FAIL của verifier BOM.
-- Các run của bản sửa tại `E:/PROJECTS/ong_nghe_dien_tu/runs/` gồm lượt A1 `20261128T225532Z_V2-W2C_schematic/`, lượt lặp `20261128T225606Z_V2-W2C_schematic/` và đối chiếu `20261128T225709Z_V2-W2-CAP-ALT-FIX_review/`. Manifest ghi snapshot nguồn, hash, đầu ra và kết quả. [Bộ sinh A1](../../hardware/schematic/analog_v2/generate.py)
+- Các run của bản sửa tại `E:/PROJECTS/ong_nghe_dien_tu/runs/` gồm lượt A1 `20261128T225532Z_V2-W2C_schematic/`, lượt lặp `20261128T225606Z_V2-W2C_schematic/` và đối chiếu `20261128T225709Z_V2-W2-CAP-ALT-FIX_review/`. Manifest ghi snapshot nguồn, hash, đầu ra và kết quả. [Bộ sinh A1](../../hardware/schematic/cartridge_a1/generate.py)
 - Hồi quy đầy đủ tại `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T225605Z_REGRESS_V2/`. `manifest.json` dẫn tới manifest con, lệnh, log và hash; `summary.csv` tóm tắt từng bước.
 
 ## Results

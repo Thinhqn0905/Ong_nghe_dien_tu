@@ -11,7 +11,7 @@
 
 ## Inputs and source revisions
 
-- [Trang vào V2](../../hardware/HANDOFF_V2.md) ghi mốc `6fe5d89`. [Chỉ mục](../../hardware/handoff/README.md) và [checklist](../../hardware/handoff/15_release_checklist.md) ghi baseline `1cdbc6f`. Đối chiếu artifact thực tế ở commit đầu vào, kể cả đổi refdes sang J7 từ `1621954`.
+- [Trang vào V2](../../hardware/HANDOFF.md) ghi mốc `6fe5d89`. [Chỉ mục](../../hardware/handoff/README.md) và [checklist](../../hardware/handoff/15_release_checklist.md) ghi baseline `1cdbc6f`. Đối chiếu artifact thực tế ở commit đầu vào, kể cả đổi refdes sang J7 từ `1621954`.
 - Theo liên kết đến hai project KiCad, PDF, BOM V2 và BOM A1, ICD, bố trí PCB, power tree, FT-2R r1, wiring, hướng dẫn bench và bản xem trước CAD V2. Đọc thêm spec §1–3, §13, §15–16, D15–D36, D-V2-08–16 và quy tắc bằng chứng theo brief. Các báo cáo cũ được mở khi có liên kết từ hồ sơ.
 - Tài liệu hãng dùng bản cục bộ trong `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets`. Manifest ghi URL, SHA-256, giờ truy cập và đã kiểm magic `%PDF`. Hướng dẫn RF đối chiếu thêm mục bố trí module trên base board của Espressif. [Espressif · PCB Layout Design](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html#general-principles-of-pcb-layout-for-modules-positioning-a-module-on-a-base-board)
 

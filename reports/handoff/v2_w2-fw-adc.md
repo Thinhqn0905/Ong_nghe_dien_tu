@@ -12,7 +12,7 @@
 
 - Master §1–3, §8, §10.3, §15–16, hợp đồng đầu ra, D28/D31/D32/D35/D36 và D-V2-08/09. Gate C1 xác định OUT+ → MCP6022 gain 10× → PCM1808 VINL. [Gate C1](v2_w1-afe.md) · [ICD 08](../../hardware/handoff/08_pin_map_icd.md)
 - TI SLES177B Rev. B, tháng 08/2015. Bản địa phương có magic `%PDF`, SHA-256 `4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547`. Đối chiếu nguồn hãng ngày 2026-11-29 (UTC+7), tr. 3–5 cho pin/rail/logic, tr. 7–9 cho timing, tr. 14–18 cho clock, serial và startup. WROOM v1.8 tr. 11–12 cho pad. [PCM1808](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [WROOM](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
-- Schematic đọc từ worktree `w2-sch-analog/hardware/schematic/analog_v2/`. Snapshot cuối có `04_PCM1808.kicad_sch` SHA-256 `9083517576a5be31f62584d64b3b0da7e586730d5974c531633ab438800b51be`. Manifest clock lưu hash bốn trang và revision nguồn. Smoke AFE dùng mục `parameters` của manifest `20261128T175145Z_ANA_DSP03_afe` dẫn xuất từ model C. PSD phẳng tương đương phục vụ hook regression.
+- Schematic đọc từ worktree `w2-sch-analog/hardware/schematic/cartridge_a1/`. Snapshot cuối có `04_PCM1808.kicad_sch` SHA-256 `9083517576a5be31f62584d64b3b0da7e586730d5974c531633ab438800b51be`. Manifest clock lưu hash bốn trang và revision nguồn. Smoke AFE dùng mục `parameters` của manifest `20261128T175145Z_ANA_DSP03_afe` dẫn xuất từ model C. PSD phẳng tương đương phục vụ hook regression.
 
 ## Commands executed / tool versions
 
@@ -30,7 +30,7 @@ Build script ghi lệnh `set-target esp32s3`, `build`, `image-info`, GCC và fix
 
 ## Artifacts and evidence paths
 
-- [Hợp đồng capture](../../docs/v2/fw/capture_contract.md), [review clock/data](../../docs/v2/fw/review_clock_data.md), [hướng dẫn build](../../firmware/README.md).
+- [Hợp đồng capture](../../docs/design/fw/capture_contract.md), [review clock/data](../../docs/design/fw/review_clock_data.md), [hướng dẫn build](../../firmware/README.md).
 - Run gốc ở `E:/PROJECTS/ong_nghe_dien_tu/runs/`. Hai run chính `20261128T175512Z_W2_FW_ADC_release1` và `20261128T175908Z_W2_FW_ADC_release2` có manifest, log, cấu hình, firmware BIN, CSV trạng thái pin, fixture wire, WAV và JSON kiểm capture.
 - Bench V1 `20261128T175732Z_TOOL_CHECK_bench_fw` / `20261128T180052Z_TOOL_CHECK_bench_fw`. Bench Wave 3 `20261128T180201Z_W3_SYNTH_fwadc1` / `20261128T180213Z_W3_SYNTH_fwadc2`. DSP `20261128T180054Z_DSP_REGRESSION_smoke` / `20261128T180207Z_DSP_REGRESSION_smoke`. Review lặp `20261128T180503Z_W2_FW_ADC_clock_repeat`.
 
@@ -56,7 +56,7 @@ Startup 3,5 s là giả định Gate C1. Reset 1024 SCKI = 0,25 ms, ADC chờ 89
 
 ## Impact on V1 and shared interface
 
-INMP441 tiếp tục phát I2S2 với slot trái, bỏ 32 block. Host đọc I2S1/I2S2 lịch sử và I2S3 analog. PWR1 và UART1 dùng framing cũ. VBAT GPIO1 với 160/51 kΩ, đợi 30 ms, dừng dưới 4,0 V. EN RC và brownout 2,98 V theo D35. Giắc dùng chung yêu cầu một cartridge và một nguồn DOUT vào GPIO6. [Hợp đồng capture](../../docs/v2/fw/capture_contract.md)
+INMP441 tiếp tục phát I2S2 với slot trái, bỏ 32 block. Host đọc I2S1/I2S2 lịch sử và I2S3 analog. PWR1 và UART1 dùng framing cũ. VBAT GPIO1 với 160/51 kΩ, đợi 30 ms, dừng dưới 4,0 V. EN RC và brownout 2,98 V theo D35. Giắc dùng chung yêu cầu một cartridge và một nguồn DOUT vào GPIO6. [Hợp đồng capture](../../docs/design/fw/capture_contract.md)
 
 ## Open decisions / next step
 

@@ -10,8 +10,8 @@ Review độc lập PWR_SIM05V_01–04 về topology J6/F1/Q2 và A1, giá trị
 
 ## Inputs and source revisions
 
-- Master §1–3, §10, §12, §15–16, quy cách đầu ra và hồ sơ C. Quyết định liên quan D-V2-10/12/15/16/18/21/22/24/25, đối chiếu V1 theo D15–D36. Đọc quy tắc phiên và evidence từ repo chính. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Output contract](../../docs/02_output_contract.md) · [Bàn giao C](v2_w2-pwr-5v-sim.md)
-- Source KiCad Main V2 và A1 tại baseline, BOM A1 và MAIN_F1, deck/model và runner của C. D-V2-22 đã áp C10 10 µF/16 V qua `8525bf3`. [Main V2](../../hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_sch) · [A1](../../hardware/schematic/analog_v2/analog_v2.kicad_sch) · [BOM](../../hardware/handoff/07_bom.csv) · [Model](../../simulation/ltspice/power_v2/j6_5v_behavioral.inc)
+- Master §1–3, §10, §12, §15–16, quy cách đầu ra và hồ sơ C. Quyết định liên quan D-V2-10/12/15/16/18/21/22/24/25, đối chiếu V1 theo D15–D36. Đọc quy tắc phiên và evidence từ repo chính. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Output contract](../../docs/02_output_contract.md) · [Bàn giao C](v2_w2-pwr-5v-sim.md)
+- Source KiCad Main V2 và A1 tại baseline, BOM A1 và MAIN_F1, deck/model và runner của C. D-V2-22 đã áp C10 10 µF/16 V qua `8525bf3`. [Main V2](../../hardware/schematic/main/main.kicad_sch) · [A1](../../hardware/schematic/cartridge_a1/cartridge_a1.kicad_sch) · [BOM](../../hardware/handoff/07_bom.csv) · [Model](../../simulation/ltspice/power_v2/j6_5v_behavioral.inc)
 - Năm PDF hãng dùng bản lưu tại `references/datasheets/` trong repo chính. Kiểm chữ ký `%PDF-`, SHA256, revision và trang. URL, hash và ngày đọc lưu trong manifest. [AOS Rev. 3.1 tr. 1–4](https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf) · [Bourns Rev. AF tr. 1, 3](https://www.bourns.com/docs/product-datasheets/mf-nsmf.pdf) · [TI SLES177B tr. 4, 6, 19](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [Microchip DS20001685F tr. 3](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf) · [Nichicon CAT.8100N tr. 1–2](https://www.nichicon.co.jp/english/series_items/catalog_pdf/e-uwt.pdf)
 
 ## Commands executed / tool versions
@@ -23,8 +23,8 @@ $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $run = 'E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T230146Z_V2_W4_REVIEW_5V_independent'
 $k = "$env:LOCALAPPDATA/Programs/KiCad/10.0/bin/kicad-cli.exe"
-$main = 'hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_sch'
-$a1 = 'hardware/schematic/analog_v2/analog_v2.kicad_sch'
+$main = 'hardware/schematic/main/main.kicad_sch'
+$a1 = 'hardware/schematic/cartridge_a1/cartridge_a1.kicad_sch'
 & $k sch export netlist --format kicadxml -o "$run/main.xml" $main
 & $k sch export netlist --format kicadxml -o "$run/a1.xml" $a1
 & $k sch export pdf -o "$run/main.pdf" $main
@@ -65,7 +65,7 @@ Q2 dùng conductance tuyến tính theo VSG và diode xấp xỉ. Thử độ nh
 
 ## Impact on V1 and shared interface
 
-Review áp dụng cho nguồn J6 và A1 trên cặp MAIN.J7/A1.J1, với 5V_ANA tại chân 8 và GND tại chân 2/5. Gói chỉ gồm hai tài liệu review V2. D31/D32/D35/D36 và baseline V1 được đối chiếu từ hồ sơ hiện hành. [ICD](../../hardware/handoff/08_pin_map_icd.md) · [V1](../../hardware/HANDOFF_V1.md)
+Review áp dụng cho nguồn J6 và A1 trên cặp MAIN.J7/A1.J1, với 5V_ANA tại chân 8 và GND tại chân 2/5. Gói chỉ gồm hai tài liệu review V2. D31/D32/D35/D36 và baseline V1 được đối chiếu từ hồ sơ hiện hành. [ICD](../../hardware/handoff/08_pin_map_icd.md) · [V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
 
 ## Open decisions / next step
 

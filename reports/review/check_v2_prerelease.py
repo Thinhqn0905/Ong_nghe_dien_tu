@@ -15,22 +15,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = Path("E:/PROJECTS/ong_nghe_dien_tu/runs")
-MAIN = ROOT / "hardware/schematic/stethoscope_v1"
-ANALOG = ROOT / "hardware/schematic/analog_v2"
+MAIN = ROOT / "hardware/schematic/main"
+ANALOG = ROOT / "hardware/schematic/cartridge_a1"
 sys.path.insert(0, str(MAIN))
 from check_netlist import components, read_netlist
 
 DECISIONS = [
     "hardware/handoff/02_architecture.md",
     "hardware/handoff/08_pin_map_icd.md",
-    "docs/v2/fw/capture_contract.md",
-    "docs/v2/sourcing/procurement_decision.md",
-    "docs/v2/afe/design.md",
-    "docs/v2/power/power_tree.md",
+    "docs/design/fw/capture_contract.md",
+    "docs/design/sourcing/procurement_decision.md",
+    "docs/design/afe/design.md",
+    "docs/design/power/power_tree.md",
     "mechanical/measurement_checklist.md",
     "simulation/ltspice/analog/evidence/manifest.json",
     "firmware/capture_i2s/sdkconfig.defaults.pcm1808",
-    "docs/v2/power/power_tree.md",
+    "docs/design/power/power_tree.md",
     "reports/handoff/v2_w2-fw-adc.md",
     "reports/handoff/v2_w2-main-v2.md",
     "reports/handoff/v2_w4-review-sch.md",
@@ -38,10 +38,10 @@ DECISIONS = [
     "hardware/breadboard/fixture_two_rail.md",
     "reports/handoff/v2_w2-f1-select.md",
     "reports/handoff/v2_w4-fw-bench-bypass.md",
-    "hardware/schematic/stethoscope_v1/08_Cartridge_V2.kicad_sch",
+    "hardware/schematic/main/08_Cartridge_V2.kicad_sch",
     "reports/handoff/v2_w5-readmes.md",
     "reports/handoff/v2_w4-series-r.md",
-    "docs/v2/afe/cap_selection.md",
+    "docs/design/afe/cap_selection.md",
 ]
 RUN_EVIDENCE = {
     6: "20261128T181439Z_HW_SCH_rc_reset/manifest.json",

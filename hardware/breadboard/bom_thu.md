@@ -21,13 +21,13 @@ Số lượng cho một setup mỗi lần. Xác nhận nhãn, lô, rating và co
 | A-B02/03 | R1 100 kΩ 1%, R2 9 kΩ 0,1%, R3 1 kΩ 0,1%, R4/R5 10 kΩ 1%, R6 100 Ω 1% | 1 / 1 / 1 / 2 / 1 | Bias đầu vào, hồi tiếp gain 10×, chia VMID và cách ly tải |
 | A-B02/03 | C2 TDK C2012X7R1E225K125AB (2,2 µF X7R 25 V 0805, D-V2-21), C3 47 µF 10 V, C4 100 nF, C5 1 µF 10 V, C6 10 nF C0G | 1 mỗi loại | C2 hiệu dụng ≥1,1 µF ở DC bias. C3 cực dương tại VMID. C7/C8 dùng lại từ A-B01 |
 | A-B02 | Trở nguồn giả và kết cuối MIC_P khoảng 180 Ω | 1 bộ | Trở ra tổng của pad khi kích, trở kết cuối tương đương khi đo nền |
-| A-B03 | ICS-40730, carrier bottom-port đã lắp, C1 100 nF | 1 bộ | `BLOCKING_ANALOG_BENCH`, `PENDING_PROCUREMENT`. Kiểm lỗ âm thông, pin 1, lô và nhãn carrier. [Procurement](../../docs/v2/sourcing/procurement_decision.md) · [Carrier](../../mechanical/assembly_guide.md) |
+| A-B03 | ICS-40730, carrier bottom-port đã lắp, C1 100 nF | 1 bộ | `BLOCKING_ANALOG_BENCH`, `PENDING_PROCUREMENT`. Kiểm lỗ âm thông, pin 1, lô và nhãn carrier. [Procurement](../../docs/design/sourcing/procurement_decision.md) · [Carrier](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/assembly_guide.md) |
 | P-B01 | AP2112K-3.3TRG1 SOT-25 và fixture, tụ 1 µF X7R/X5R | 1 + 2 | Tụ thử theo datasheet, đo C hiệu dụng, kiểm revision cụm nguồn sau đó |
 | P-B01/02 | Tải điện tử hoặc RL tải có rating, probe nhiệt, nguồn lập trình ramp/dip | 1 bộ | Tải 10/33/100/150 mA. Giới hạn nhiệt và công suất theo fixture đã duyệt |
-| P-B02 | R 10 kΩ, C 1 µF, nút RESET thường hở. Fixture chọn nguồn AA/OFF/USB nếu thử đúng baseline | 1 bộ | Xác minh mạng EN của board, tránh lắp song song với RC có sẵn. Q1/SW1 và đầu vào theo [handoff V1](../HANDOFF_V1.md) |
+| P-B02 | R 10 kΩ, C 1 µF, nút RESET thường hở. Fixture chọn nguồn AA/OFF/USB nếu thử đúng baseline | 1 bộ | Xác minh mạng EN của board, tránh lắp song song với RC có sẵn. Q1/SW1 và đầu vào theo [handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) |
 | G1–G4 | FT-801 nguyên bản, ống PVC Y-05, 1 thân, 2 loại kẹp, gioăng, 2 bộ vít M3/đệm/ê-cu, dây rút, tee kiểm kín | 1 bộ | Ba chiều dài 15/30/60 mm tự do. Các thông số fit chờ G0 |
 | G1–G4 | Phantom/fixture, bộ kích và reference dải 20–2000 Hz, gauge lực, gá đỡ thân và dây | 1 bộ | Kiểm nguồn ở 20–60 Hz và thông tin hiệu chuẩn reference. Giữ setup ảnh/rating |
 
 Khi lọc BOM lắp riêng analog, lấy cả `COMMON` và `ANALOG_ICS40730`, rồi chọn các dòng tương ứng main/A1 và cách kết thúc dây. Main chạy analog qua J7, để J2 rỗng. R4 là pull-down SD của nhánh digital, xem [bảng lắp main](../handoff/08_pin_map_icd.md#lắp-main-theo-nhánh). A1.R5 10 kΩ thuộc mạch VMID.
 
-Giá trị và designator analog theo [BOM KiCad A1](../schematic/analog_v2/bom_analog.csv) và [netlist A1](../schematic/analog_v2/analog_v2.net). A-B01 thực hiện khi có PCM1808 và fixture phù hợp. A-B02 thêm MCP6022 cùng mạng A1 và dùng lại ADC đã hiệu chuẩn. Hai ca điện độc lập với việc có mẫu ICS-40730.
+Giá trị và designator analog theo [BOM KiCad A1](../schematic/cartridge_a1/bom_analog.csv) và [netlist A1](../schematic/cartridge_a1/cartridge_a1.net). A-B01 thực hiện khi có PCM1808 và fixture phù hợp. A-B02 thêm MCP6022 cùng mạng A1 và dùng lại ADC đã hiệu chuẩn. Hai ca điện độc lập với việc có mẫu ICS-40730.

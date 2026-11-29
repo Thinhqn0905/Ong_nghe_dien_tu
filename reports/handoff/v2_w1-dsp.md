@@ -16,7 +16,7 @@ py -3.10 simulation/python/ab_dsp/run.py
 py -3.10 simulation/python/dsp_verify/audit.py
 ```
 
-**Artifacts and evidence paths:** [mô tả mô hình](../../docs/v2/dsp/README.md), [CSV đáp tuyến](../../docs/v2/dsp/ics40730_fig3.csv), [metadata](../../docs/v2/dsp/ics40730_fig3.json), [PDF đồ thị](../../docs/v2/dsp/ics40730_fig3.pdf); run `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T172653Z_ANA_DSP01_fig3/`, `20261128T172839Z_ANA_DSP02_matlab/`, `20261128T172718Z_AB_DSP01-04_replay/`, `20261128T172422Z_DSP_VERIFY_wave3/`. Mỗi run có manifest/hash; A/B có CSV, WAV float32/PCM16, metadata, biểu đồ waveform/PSD/STFT và PDF đáp tuyến.
+**Artifacts and evidence paths:** [mô tả mô hình](../../docs/design/dsp/README.md), [CSV đáp tuyến](../../docs/design/dsp/ics40730_fig3.csv), [metadata](../../docs/design/dsp/ics40730_fig3.json), [PDF đồ thị](../../docs/design/dsp/ics40730_fig3.pdf); run `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T172653Z_ANA_DSP01_fig3/`, `20261128T172839Z_ANA_DSP02_matlab/`, `20261128T172718Z_AB_DSP01-04_replay/`, `20261128T172422Z_DSP_VERIFY_wave3/`. Mỗi run có manifest/hash; A/B có CSV, WAV float32/PCM16, metadata, biểu đồ waveform/PSD/STFT và PDF đáp tuyến.
 
 **Results:**
 

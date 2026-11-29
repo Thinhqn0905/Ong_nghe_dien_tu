@@ -10,7 +10,7 @@ Cập nhật gá FT-801 cho J_CART ở ngoài gá và cho bó dây qua khe mở 
 
 ## Inputs and source revisions
 
-- Master Prompt §1–3, §9.2, §15–16, D15–D36 và ICD 08/11 tại baseline. CAD tham chiếu W1E ở commit `3d115ba700ba8402e817d88cbceb35d4557c93dd`, run `20261128T171550Z_W1E-CAD_release`. [Master Prompt](../../docs/v2/MASTER_PROMPT_V2.md) · [ICD 08](../../hardware/handoff/08_pin_map_icd.md) · [ICD 11](../../hardware/handoff/11_connector_mechanical.md) · [Handoff W1E](v2_w1-mech.md)
+- Master Prompt §1–3, §9.2, §15–16, D15–D36 và ICD 08/11 tại baseline. CAD tham chiếu W1E ở commit `3d115ba700ba8402e817d88cbceb35d4557c93dd`, run `20261128T171550Z_W1E-CAD_release`. [Master Prompt](../../docs/design/MASTER_PROMPT_V2.md) · [ICD 08](../../hardware/handoff/08_pin_map_icd.md) · [ICD 11](../../hardware/handoff/11_connector_mechanical.md) · [Handoff W1E](v2_w1-mech.md)
 - JST XH catalog tải trực tiếp ngày 2026-11-29 theo giờ địa phương, kiểm `%PDF` và byte trùng bản tại `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/JST_XH_eXH.pdf`. SHA256 `9426b136902f11900825077535e5c65032b7fbc31ffb59c5e9e1f463bb20fb90`. URL, thời điểm UTC và hash lưu tại `JST_XH_eXH.v2-w2-cad-connector.json` cùng thư mục. [JST XH](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf)
 - Tài liệu FT-801 Matsuyoshi tr. 1, INMP441 DS-INMP441-00 Rev. 1.1 tr. 17–19 và ICS-40730 DS-000139 Rev. 1.1 tr. 11, 13. PDF nguồn và hash riêng có trong manifest. Các package dùng kích thước danh nghĩa từ tài liệu, còn bao breakout/carrier chờ đo.
 
@@ -33,11 +33,11 @@ Ca đối chứng chạy lại `--run` với `--set` như bảng Tự kiểm. L�
 
 | Đầu ra | Đường dẫn |
 |---|---|
-| Source và model tham số | [adapter_v2_build.py](../../mechanical/adapter_v2_build.py), [adapter_v2.FCStd](../../mechanical/adapter_v2.FCStd) |
-| INMP441 | [Tách lớp](../../mechanical/adapter_v2_inmp441_exploded.png), [mặt cắt](../../mechanical/adapter_v2_inmp441_section.png) |
-| ICS-40730 | [Tách lớp](../../mechanical/adapter_v2_ics40730_exploded.png), [mặt cắt](../../mechanical/adapter_v2_ics40730_section.png) |
-| PROVISIONAL_PREVIEW | Thân [STEP](../../mechanical/adapter_v2_base_PROVISIONAL_PREVIEW.step)/[STL](../../mechanical/adapter_v2_base_PROVISIONAL_PREVIEW.stl), kẹp INMP441 [STEP](../../mechanical/mount_inmp441_PROVISIONAL_PREVIEW.step)/[STL](../../mechanical/mount_inmp441_PROVISIONAL_PREVIEW.stl), kẹp ICS-40730 [STEP](../../mechanical/mount_ics40730_PROVISIONAL_PREVIEW.step)/[STL](../../mechanical/mount_ics40730_PROVISIONAL_PREVIEW.stl) |
-| Lắp và đo mẫu | [Hướng dẫn](../../mechanical/assembly_guide.md), [checklist G0](../../mechanical/measurement_checklist.md) |
+| Source và model tham số | [adapter_v2_build.py](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/adapter_v2_build.py), [adapter_v2.FCStd](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/adapter_v2.FCStd) |
+| INMP441 | [Tách lớp](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/adapter_v2_inmp441_exploded.png), [mặt cắt](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/adapter_v2_inmp441_section.png) |
+| ICS-40730 | [Tách lớp](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/adapter_v2_ics40730_exploded.png), [mặt cắt](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/adapter_v2_ics40730_section.png) |
+| PROVISIONAL_PREVIEW | Thân [STEP](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/adapter_v2_base_PROVISIONAL_PREVIEW.step)/[STL](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/adapter_v2_base_PROVISIONAL_PREVIEW.stl), kẹp INMP441 [STEP](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/mount_inmp441_PROVISIONAL_PREVIEW.step)/[STL](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/mount_inmp441_PROVISIONAL_PREVIEW.stl), kẹp ICS-40730 [STEP](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/mount_ics40730_PROVISIONAL_PREVIEW.step)/[STL](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/mount_ics40730_PROVISIONAL_PREVIEW.stl) |
+| Lắp và đo mẫu | [Hướng dẫn](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/assembly_guide.md), [checklist G0](../../mechanical/measurement_checklist.md) |
 
 Run cục bộ dưới `E:/PROJECTS/ong_nghe_dien_tu/runs/`.
 

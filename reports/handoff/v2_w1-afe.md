@@ -16,9 +16,9 @@ So sánh A1/A2/A3, chọn một primary có điều kiện, tính gain/headroom/
 
 ## Inputs and source revisions
 
-Đã đọc master §1–3/6/15/16, D15–D36, output contract, HANDOFF_V1, báo cáo và meta ở repo chính. Chỉ thay file trong `simulation/ltspice/analog/`, `simulation/python/afe/`, `docs/v2/afe/`, `reports/handoff/`; không sửa meta/decisions/V1/worktree khác.
+Đã đọc master §1–3/6/15/16, D15–D36, output contract, HANDOFF_V1, báo cáo và meta ở repo chính. Chỉ thay file trong `simulation/ltspice/analog/`, `simulation/python/afe/`, `docs/design/afe/`, `reports/handoff/`; không sửa meta/decisions/V1/worktree khác.
 
-PDF được tái dùng từ audit A `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T171532Z_V2-W1A_source_audit/manifest.json`, kiểm `%PDF` và SHA256 trước chạy. [sources.json](../../docs/v2/afe/sources.json) ghi URL, path tuyệt đối, ngày truy cập và full hash:
+PDF được tái dùng từ audit A `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T171532Z_V2-W1A_source_audit/manifest.json`, kiểm `%PDF` và SHA256 trước chạy. [sources.json](../../docs/design/afe/sources.json) ghi URL, path tuyệt đối, ngày truy cập và full hash:
 
 | Nguồn | Revision / trang dùng |
 |---|---|
@@ -45,7 +45,7 @@ Hai lệnh release exit0, outcomeCONDITIONAL, mỗi run78case. Lệnh vendor exi
 
 ## Artifacts and evidence paths
 
-- [Thiết kế và budget](../../docs/v2/afe/design.md), [reference netlist](../../docs/v2/afe/reference_netlist.md), [checklist từng dòng](../../docs/v2/afe/checklist.md), [tự xem hình](../../docs/v2/afe/visual_review.md).
+- [Thiết kế và budget](../../docs/design/afe/design.md), [reference netlist](../../docs/design/afe/reference_netlist.md), [checklist từng dòng](../../docs/design/afe/checklist.md), [tự xem hình](../../docs/design/afe/visual_review.md).
 - Entry point [run.py](../../simulation/python/afe/run.py); template [a1.cir](../../simulation/ltspice/analog/a1.cir); model giả định [opamp_assumed.lib](../../simulation/ltspice/analog/opamp_assumed.lib).
 - [Evidence đóng gói](../../simulation/ltspice/analog/evidence/manifest.json): bảngCSV,11PNG, .cir/.log đại diện, history và package_manifest.json. Mọi hash của raw/output đầy đủ ở manifest run gốc; không chép raw lớn vào git.
 - Run chính: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T173812Z_ANA_SIM_release2/`.
@@ -107,8 +107,8 @@ A xác nhận mic EOL/stock, carrier, exact MPN/package và nguồn mua. Wave2 d
 
 ## Tự kiểm
 
-1. **Render/xem:** đã mở đủ11PNG của bản bàn giao, kiểm trục/đơn vị/legend. Sửa lỗi gộp cycles/giây bằng hình riêng rồi chạy lại. Các bản lỗi trước đó cũng đã xem; raw và hình lỗi vẫn giữ. Có [biên bản](../../docs/v2/afe/visual_review.md). Không tạo PDF/schematic/CAD mới.
-2. **Spec/datasheet từng dòng:** [checklist](../../docs/v2/afe/checklist.md) map6.1–6.4 tới trang/bảng và artifact; phần thiếu ghi BLOCKED/PENDING.
+1. **Render/xem:** đã mở đủ11PNG của bản bàn giao, kiểm trục/đơn vị/legend. Sửa lỗi gộp cycles/giây bằng hình riêng rồi chạy lại. Các bản lỗi trước đó cũng đã xem; raw và hình lỗi vẫn giữ. Có [biên bản](../../docs/design/afe/visual_review.md). Không tạo PDF/schematic/CAD mới.
+2. **Spec/datasheet từng dòng:** [checklist](../../docs/design/afe/checklist.md) map6.1–6.4 tới trang/bảng và artifact; phần thiếu ghi BLOCKED/PENDING.
 3. **Tái lập:** release1/release2 cùng source hash, mỗi78case/exit0;106tệpCSV/PNG/JSON trùng byte;13cross-checkPASS. Đã kiểm outputhash của cả hai manifest.
 4. **Các cách kết quả có thể sai và kiểm tra tương ứng:**
 

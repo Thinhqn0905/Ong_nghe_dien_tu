@@ -10,7 +10,7 @@ Sửa ba lỗi trình bày QA03–QA05, xuất lại PDF main và analog, kiểm
 
 ## Inputs and source revisions
 
-- Master §1–3, §12, §15–16, D15–D36, D-V2-08/09/12/15, quy cách đầu ra, quy tắc bằng chứng, handoff V1 và baseline PDF, netlist, ICD, BOM. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [QA](../review/v2_visual_qa_by_E.md) · [V1](../../hardware/HANDOFF_V1.md)
+- Master §1–3, §12, §15–16, D15–D36, D-V2-08/09/12/15, quy cách đầu ra, quy tắc bằng chứng, handoff V1 và baseline PDF, netlist, ICD, BOM. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [QA](../review/v2_visual_qa_by_E.md) · [V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
 - Datasheet cục bộ gồm GCT USB4105 tr. 1, ST DS4260 Rev. 7 tr. 1, ESP32-S3-WROOM-1/1U v1.8 tr. 11–12 Bảng 3-1, Microchip DS20001685F tr. 15 Bảng 3-1 và TI SLES177B tr. 3 bảng chân. Đã kiểm đầu tệp `%PDF` và ghi SHA-256 trong manifest kiểm source.
 
 ## Commands executed / tool versions
@@ -20,18 +20,18 @@ Python 3.10.11, KiCad 10.0.8, Poppler 24.04.0, PyMuPDF 1.28.2. Các verifier t�
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
 $runs = 'E:/PROJECTS/ong_nghe_dien_tu/runs'
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main
-py -3.10 hardware/schematic/analog_v2/verify.py
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main --repeat-of "$runs/20261128T192453Z_HW_SCH_v2_main"
-py -3.10 hardware/schematic/analog_v2/verify.py --repeat-of "$runs/20261128T191847Z_V2-W2C_schematic"
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case rc_reset
+py -3.10 hardware/schematic/main/verify.py --case v2_main
+py -3.10 hardware/schematic/cartridge_a1/verify.py
+py -3.10 hardware/schematic/main/verify.py --case v2_main --repeat-of "$runs/20261128T192453Z_HW_SCH_v2_main"
+py -3.10 hardware/schematic/cartridge_a1/verify.py --repeat-of "$runs/20261128T191847Z_V2-W2C_schematic"
+py -3.10 hardware/schematic/main/verify.py --case rc_reset
 ```
 
 `visual.py` so PDF với baseline ở 180 dpi và tạo ảnh vùng chi tiết ở tỷ lệ A4. `source_check.py` đối chiếu bản source đã chép với kết quả generator, chạy `kicad-cli sch erc --severity-all --exit-code-violations`, xuất netlist rồi gọi `check_netlist.py` cho baseline và bản xuất mới. Lệnh đầy đủ nằm trong manifest từng run.
 
 ## Artifacts and evidence paths
 
-- Hai PDF mới, ba sheet đã sửa, ký hiệu KiCad cục bộ và generator tương ứng nằm trong source. [PDF main](../../hardware/schematic/stethoscope_v1/stethoscope_v1.pdf) · [PDF analog](../../hardware/schematic/analog_v2/analog_v2.pdf) · [Bảng QA](../review/v2_visual_qa_by_E.md)
+- Hai PDF mới, ba sheet đã sửa, ký hiệu KiCad cục bộ và generator tương ứng nằm trong source. [PDF main](../../hardware/schematic/main/main.pdf) · [PDF analog](../../hardware/schematic/cartridge_a1/cartridge_a1.pdf) · [Bảng QA](../review/v2_visual_qa_by_E.md)
 - Main V2 [lượt đầu](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192453Z_HW_SCH_v2_main/manifest.json>) và [lượt lặp](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192515Z_HW_SCH_v2_main/manifest.json>). Analog [lượt đầu](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T191847Z_V2-W2C_schematic/manifest.json>) và [lượt lặp](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T191923Z_V2-W2C_schematic/manifest.json>).
 - Ảnh toàn trang, chi tiết trước/sau và ảnh tỷ lệ A4 nằm cùng manifest hình. [So PDF và ảnh](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192514Z_W4_SCH_QA_visual/manifest.json>) · [Kiểm source](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192529Z_W4_SCH_QA_source/manifest.json>) · [Hồi quy V1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T191922Z_HW_SCH_rc_reset/manifest.json>)
 

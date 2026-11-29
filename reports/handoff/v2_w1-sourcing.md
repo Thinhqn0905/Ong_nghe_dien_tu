@@ -11,23 +11,23 @@ Cung cấp thông số có trang/hình/bảng để W1C/W1E bắt đầu, khảo
 ## Inputs and source revisions
 
 - Master §1–3, §5, §15–16, quyết định D15–D36, hợp đồng output và bàn giao V1. D20 giữ R03 ở mức tham khảo qua ghi chú, R02 và bản IEEE R04 dùng PDF người dùng cung cấp.
-- ICS-40730 DS-000139 Rev. 1.1, AN-1165 Rev. 1.0, PCN-000772, INMP441 DS-INMP441-00 Rev. 1.1, PCM1808 SLES177B, PCM1860/61 SLAS831D, MCP6022 DS20001685F, MCP6002 DS20001733L, model Microchip Rev. B. URL và SHA‑256 trong [kiểm kê nguồn](../../docs/v2/sourcing/source_audit.md).
+- ICS-40730 DS-000139 Rev. 1.1, AN-1165 Rev. 1.0, PCN-000772, INMP441 DS-INMP441-00 Rev. 1.1, PCM1808 SLES177B, PCM1860/61 SLAS831D, MCP6022 DS20001685F, MCP6002 DS20001733L, model Microchip Rev. B. URL và SHA‑256 trong [kiểm kê nguồn](../../docs/design/sourcing/source_audit.md).
 - Snapshot sourcing ngày 29/11/2026 UTC+7. Bản đọc trực tiếp và chỉ mục công khai dùng để ghi giá/variant. Bảng chi phí baseline từ [BOM V1](../../hardware/handoff/bom_v1_summary.csv).
 
 ## Commands executed / tool versions
 
-- `$env:PYTHONIOENCODING='utf-8'`, `py -3.10 docs/v2/sourcing/audit_sources.py --fetch --render` để tải/kiểm chữ ký, revision và hash, trích trang và render. `py -3.10 docs/v2/sourcing/audit_sources.py --render` để làm lại từ bản local. Python 3.10.11, PyMuPDF 1.28.2, Requests 2.31.0.
+- `$env:PYTHONIOENCODING='utf-8'`, `py -3.10 docs/design/sourcing/audit_sources.py --fetch --render` để tải/kiểm chữ ký, revision và hash, trích trang và render. `py -3.10 docs/design/sourcing/audit_sources.py --render` để làm lại từ bản local. Python 3.10.11, PyMuPDF 1.28.2, Requests 2.31.0.
 - GET bằng Python Requests và đối chiếu trang hãng/kênh mua qua web. Đối chiếu SHA‑256 các URL TI bằng byte gốc. `git diff --cached --check` kiểm patch.
 
 ## Artifacts and evidence paths
 
 | Đầu ra | Đường dẫn |
 |---|---|
-| Bảng sensor, ADC và op-amp | [sensor_specs.md](../../docs/v2/sourcing/sensor_specs.md) |
-| PDF/revision/hash và sai khác từ brief/trang hãng | [source_audit.md](../../docs/v2/sourcing/source_audit.md) |
-| CSV 15 cột theo §5.1, ứng viên và dự toán | [sourcing_v2.csv](../../docs/v2/sourcing/sourcing_v2.csv) · [bom_budget.md](../../docs/v2/sourcing/bom_budget.md) |
-| Đối chiếu R01–R04 | [literature_v2.md](../../docs/v2/sourcing/literature_v2.md) |
-| Entry point | [audit_sources.py](../../docs/v2/sourcing/audit_sources.py) |
+| Bảng sensor, ADC và op-amp | [sensor_specs.md](../../docs/design/sourcing/sensor_specs.md) |
+| PDF/revision/hash và sai khác từ brief/trang hãng | [source_audit.md](../../docs/design/sourcing/source_audit.md) |
+| CSV 15 cột theo §5.1, ứng viên và dự toán | [sourcing_v2.csv](../../docs/design/sourcing/sourcing_v2.csv) · [bom_budget.md](../../docs/design/sourcing/bom_budget.md) |
+| Đối chiếu R01–R04 | [literature_v2.md](../../docs/design/sourcing/literature_v2.md) |
+| Entry point | [audit_sources.py](../../docs/design/sourcing/audit_sources.py) |
 | PDF, ZIP gốc | `E:/PROJECTS/ong_nghe_dien_tu/references/{datasheets,papers,vendor_models}/` |
 | Hai manifest tái lập tại repo chính | `runs/20261128T172536Z_V2-W1A_source_audit/manifest.json`, `runs/20261128T172600Z_V2-W1A_source_audit/manifest.json` |
 | Log HTTP và probe model | `runs/20261128T171532Z_V2-W1A_source_audit/http_seed_checks.txt` và `runs/20261128T170837Z_V2-W1A_source_audit/model_endpoint_attempts.txt` ở repo chính |
@@ -36,7 +36,7 @@ Cung cấp thông số có trang/hình/bảng để W1C/W1E bắt đầu, khảo
 
 - **Gate A tài liệu — `HANDOFF_READY`.** Có bảng trích trang, kiểm kê nguồn/MPN/revision, BOM ứng viên, blocker. Kiểm tài liệu đủ dùng cho mô hình tham chiếu.
 - **Bench analog — `PENDING_PROCUREMENT / BLOCKING_ANALOG_BENCH`.** PCN-000772 xác nhận EOL cho bare ICS-40730 và flex eval. Ba kênh ưu tiên chưa có listing đúng mã xác minh được. JLC có listing bare IC theo yêu cầu báo giá, DigiKey UK có đúng flex eval theo catalog quốc tế. Chủ dự án cần duyệt ngoại lệ và có xác nhận giao trước khi mở bench.
-- **ADC và chi phí — `CONDITIONAL`.** PCM1808 module cho bench, PCM1808PWR cho schematic. Một dự phòng là PCM1861DBT, có listing Mouser ngoài ưu tiên. Dự toán PCM1808 **1.848.612–2.738.612 đ**, PCM1861DBT **1.889.612–2.839.612 đ**, gồm phần dự trù và giả định theo [dự toán](../../docs/v2/sourcing/bom_budget.md).
+- **ADC và chi phí — `CONDITIONAL`.** PCM1808 module cho bench, PCM1808PWR cho schematic. Một dự phòng là PCM1861DBT, có listing Mouser ngoài ưu tiên. Dự toán PCM1808 **1.848.612–2.738.612 đ**, PCM1861DBT **1.889.612–2.839.612 đ**, gồm phần dự trù và giả định theo [dự toán](../../docs/design/sourcing/bom_budget.md).
 
 ## Scope of evidence
 

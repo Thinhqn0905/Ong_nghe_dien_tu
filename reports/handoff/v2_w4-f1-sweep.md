@@ -10,8 +10,8 @@
 
 ## Inputs and source revisions
 
-- Master §1–3, §10, §12–13, §15–16, D15–D36, D-V2-10/12/15/16, quy cách đầu ra, quy tắc bằng chứng tại repo chính và handoff V1. Mốc kiểm run là `ba0ec08` cộng các file sửa trong worktree. Manifest ghi SHA-256 của các đầu vào tương ứng. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [V1](../../hardware/HANDOFF_V1.md)
-- Bourns MF-NSMF Rev. AF 09/26, Littelfuse RXEF 10/22/18 và TI PCM1808 SLES177B từ `references/datasheets/` ở repo chính. Đã kiểm chữ ký `%PDF-`, hash, URL và trang trong manifest quét. [Hồ sơ F1](../../docs/v2/power/f1_selection.md)
+- Master §1–3, §10, §12–13, §15–16, D15–D36, D-V2-10/12/15/16, quy cách đầu ra, quy tắc bằng chứng tại repo chính và handoff V1. Mốc kiểm run là `ba0ec08` cộng các file sửa trong worktree. Manifest ghi SHA-256 của các đầu vào tương ứng. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
+- Bourns MF-NSMF Rev. AF 09/26, Littelfuse RXEF 10/22/18 và TI PCM1808 SLES177B từ `references/datasheets/` ở repo chính. Đã kiểm chữ ký `%PDF-`, hash, URL và trang trong manifest quét. [Hồ sơ F1](../../docs/design/power/f1_selection.md)
 - LCSC xác nhận C210358 là đúng MPN. IC Đây Rồi có niêm yết RXEF050 THT. Ngoại lệ, giá giao và hãng/lô mẫu còn mở. [LCSC](https://www.lcsc.com/product-detail/Resettable-Fuses_BOURNS-MF-NSMF020X-2_C210358.html) · [IC Đây Rồi](https://icdayroi.com/cau-chi-tu-phuc-hoi-rxef050-72v-0-5a)
 
 ## Commands executed / tool versions
@@ -22,19 +22,19 @@ Python 3.10.11, KiCad 10.0.8, Poppler 24.04.0 và Windows PowerShell. Hai verifi
 $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $runs = 'E:/PROJECTS/ong_nghe_dien_tu/runs'
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main --repeat-of "$runs/20261128T193015Z_HW_SCH_v2_main"
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main --repeat-of "$runs/20261128T193204Z_HW_SCH_v2_main"
+py -3.10 hardware/schematic/main/verify.py --case v2_main
+py -3.10 hardware/schematic/main/verify.py --case v2_main --repeat-of "$runs/20261128T193015Z_HW_SCH_v2_main"
+py -3.10 hardware/schematic/main/verify.py --case v2_main --repeat-of "$runs/20261128T193204Z_HW_SCH_v2_main"
 py -3.10 hardware/breadboard/check_fixture_netlist.py
 git grep -nE '100 ?mA.*(F1|PTC)|F1.*100 ?mA' -- ':!reports/**'
 git grep -nE '100 ?mA.*(F1|PTC)|F1.*100 ?mA' -- ':!reports/**' ':!decisions/DECISIONS.md' ':!simulation/python/xcheck_5v/run.py'
-powershell.exe -NoProfile -File scripts/regress_v2.ps1
+powershell.exe -NoProfile -File scripts/regress.ps1
 ```
 
 ## Artifacts and evidence paths
 
-- [Sheet 08](../../hardware/schematic/stethoscope_v1/08_Cartridge_V2.kicad_sch), [PDF main 9 trang](../../hardware/schematic/stethoscope_v1/stethoscope_v1.pdf), [netlist main](../../hardware/schematic/stethoscope_v1/stethoscope_v1.net), [ERC](../../hardware/schematic/stethoscope_v1/erc.rpt) và [chỉ mục kiểm](../../hardware/schematic/stethoscope_v1/verification.json).
-- [BOM](../../hardware/handoff/07_bom.csv), [ICD draft 6](../../hardware/handoff/08_pin_map_icd.md), [nguồn](../../docs/v2/power/power_tree.md), [FT-2R r2](../../hardware/breadboard/fixture_two_rail.md), [owner](../../docs/v2/OWNER_DECISIONS.md) và [shopping](../../docs/v2/sourcing/g0_shopping_list.md).
+- [Sheet 08](../../hardware/schematic/main/08_Cartridge_V2.kicad_sch), [PDF main 9 trang](../../hardware/schematic/main/main.pdf), [netlist main](../../hardware/schematic/main/main.net), [ERC](../../hardware/schematic/main/erc.rpt) và [chỉ mục kiểm](../../hardware/schematic/main/verification.json).
+- [BOM](../../hardware/handoff/07_bom.csv), [ICD draft 6](../../hardware/handoff/08_pin_map_icd.md), [nguồn](../../docs/design/power/power_tree.md), [FT-2R r2](../../hardware/breadboard/fixture_two_rail.md), [owner](../../docs/design/OWNER_DECISIONS.md) và [shopping](../../docs/design/sourcing/g0_shopping_list.md).
 - [Run xuất CAD](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T193015Z_HW_SCH_v2_main/manifest.json>) · [Trang 9 ở 150 dpi](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T193015Z_HW_SCH_v2_main/page-9.png>) · [Run lặp cuối](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T193602Z_HW_SCH_v2_main/manifest.json>) · [Run fixture](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T193438Z_V2_W5_FIXTURE_netlist/manifest.json>) · [Run lặp fixture](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T194040Z_V2_W5_FIXTURE_netlist/manifest.json>).
 - [Run quét và đối chứng F1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T193742Z_V2_W4_F1_SWEEP_audit/manifest.json>) · [Grep ngoài reports](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T193742Z_V2_W4_F1_SWEEP_audit/grep-outside-reports.log>) · [Grep hiện hành](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T193742Z_V2_W4_F1_SWEEP_audit/grep-current.log>).
 - [Manifest hồi quy V2](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T193131Z_REGRESS_V2/manifest.json>) · [Tổng hợp 11 bước](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T193131Z_REGRESS_V2/summary.csv>).
@@ -46,7 +46,7 @@ powershell.exe -NoProfile -File scripts/regress_v2.ps1
 | Schematic V2 | **PASS**. ERC 0 lỗi, 0 cảnh báo. `check_netlist.py` kiểm 30 net, 136 đầu chân, 28 NC, 49 footprint hiện diện trong thư viện. Đã xuất lại PDF A3 9 trang. Hai lần lặp cho cùng source, net, linh kiện và PNG 9/9. |
 | Hồi quy V2 | **PASS 11/11**, exit 0, gồm DSP, bench tổng hợp, ESP-IDF v6.1.1, hai firmware và 54/54 bước kiểm pin mỗi preset, schematic V1/A1 và adapter FreeCAD. |
 | ICD và fixture | **PASS** ở mức CAD/tài liệu, 8/8 chân J_CART ↔ J1. Sửa checker lấy reference J7 của KiCad cho Value J_CART. Lần chạy trước sửa báo FAIL và được giữ trong run `20261128T193348Z_V2_W5_FIXTURE_netlist`. |
-| BOM và grep | **PASS**. Một dòng `MAIN_F1`, đúng MPN Bourns và package. Grep ngoài `reports/` trả đúng ba dòng lịch sử, gồm nội dung F1 cũ ở D-V2-12, ghi chú thay F1 ở D-V2-16 và đầu vào cố định của `simulation/python/xcheck_5v/run.py`. Phần ghi lịch sử của D-V2-12 đã được thay bởi D-V2-16. Script quét đời cũ nằm ngoài phạm vi ghi, được đánh dấu superseded cho cấu hình F1 trong [tài liệu quét](../../docs/v2/xcheck/5v_ana.md). Grep sau hai ngoại lệ này trả 0 dòng, exit 1 theo Git. |
+| BOM và grep | **PASS**. Một dòng `MAIN_F1`, đúng MPN Bourns và package. Grep ngoài `reports/` trả đúng ba dòng lịch sử, gồm nội dung F1 cũ ở D-V2-12, ghi chú thay F1 ở D-V2-16 và đầu vào cố định của `simulation/python/xcheck_5v/run.py`. Phần ghi lịch sử của D-V2-12 đã được thay bởi D-V2-16. Script quét đời cũ nằm ngoài phạm vi ghi, được đánh dấu superseded cho cấu hình F1 trong [tài liệu quét](../../docs/design/xcheck/5v_ana.md). Grep sau hai ngoại lệ này trả 0 dòng, exit 1 theo Git. |
 | Mua và bench | **PENDING_PROCUREMENT** cho LCSC C210358. **PENDING_HARDWARE** cho R F1, inrush, CC và áp tại PCM1808. RXEF050 THT chỉ dành cho fixture rời sau xác minh hãng/lô. |
 
 ## Scope of evidence
@@ -56,7 +56,7 @@ ERC, netlist, PDF, BOM và kiểm fixture thuộc `DESIGN_ASSUMPTION` ở mức 
 ## Limitations / assumptions
 
 - Footprint CAD tham chiếu `Fuse:Fuse_1206_3216Metric` có pad 1,25 × 1,75 mm và khe 1,55 mm. Bourns Style 2 khuyến nghị 1,0 × 1,6 mm và khe 2,0 mm danh định. Kỹ sư duyệt land pattern trước layout. [Bourns tr. 8](https://www.bourns.com/docs/product-datasheets/mf-nsmf.pdf)
-- Giới hạn R ≤3,5 Ω ở 25 °C và ≤5 Ω ở 60 °C là tiêu chí kiểm mẫu của D-V2-16. Nguồn CH2 đặt 5,00 V / 30 mA và làm nhiệm vụ giới hạn dòng chập. Đo CH2 ≥4,75 V dưới tải trước dây, R vòng ngoài F1/Q2 ≤1 Ω và ghi trace CH2/J6/TP9/VCC, CV/CC trước A-B01. [Tiêu chí áp dụng](../../docs/v2/power/f1_selection.md#áp-dụng-d-v2-16)
+- Giới hạn R ≤3,5 Ω ở 25 °C và ≤5 Ω ở 60 °C là tiêu chí kiểm mẫu của D-V2-16. Nguồn CH2 đặt 5,00 V / 30 mA và làm nhiệm vụ giới hạn dòng chập. Đo CH2 ≥4,75 V dưới tải trước dây, R vòng ngoài F1/Q2 ≤1 Ω và ghi trace CH2/J6/TP9/VCC, CV/CC trước A-B01. [Tiêu chí áp dụng](../../docs/design/power/f1_selection.md#áp-dụng-d-v2-16)
 
 ## Impact on V1 and shared interface
 

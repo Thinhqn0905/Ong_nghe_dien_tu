@@ -1,6 +1,6 @@
 # Đối chiếu độc lập AFE
 
-[`run.py`](run.py) chạy [mô hình Python](model.py) và MATLAB để đối chiếu gain, headroom, noise, coupling và clock. [Revision nguồn](sources.json) · [Phép tính](../../../docs/v2/xcheck/tinh_doi_chung_afe.md) · [So với Gate C1](../../../docs/v2/xcheck/doi_chieu_C.md)
+[`run.py`](run.py) chạy [mô hình Python](model.py) và MATLAB để đối chiếu gain, headroom, noise, coupling và clock. [Revision nguồn](sources.json) · [Phép tính](../../../docs/design/xcheck/tinh_doi_chung_afe.md) · [So với Gate C1](../../../docs/design/xcheck/doi_chieu_C.md)
 
 Chạy từ gốc worktree với Python 3.10 và MATLAB. Run ghi CSV, log, đồ thị và manifest ở mức `MODEL_SIM`.
 

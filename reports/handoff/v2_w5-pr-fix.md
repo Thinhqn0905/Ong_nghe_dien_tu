@@ -10,7 +10,7 @@
 
 ## Inputs and source revisions
 
-- Master §1–3, §8, §13, §15–16 và review Codex-D trên `467696a`. D31/D32/D35/D36 và D-V2-12/15/17/18/20/22 theo sổ quyết định ở `2a35771`. MPN J1/J6 đã áp ở `2c08dc0`, tụ A1 ở `8525bf3`. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Review](../review/v2_prerelease_by_D.md) · [Quyết định](../../decisions/DECISIONS.md)
+- Master §1–3, §8, §13, §15–16 và review Codex-D trên `467696a`. D31/D32/D35/D36 và D-V2-12/15/17/18/20/22 theo sổ quyết định ở `2a35771`. MPN J1/J6 đã áp ở `2c08dc0`, tụ A1 ở `8525bf3`. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Review](../review/v2_prerelease_by_D.md) · [Quyết định](../../decisions/DECISIONS.md)
 - KiCad main/A1, ICD 08 draft 6, BOM KiCad A1, mã header firmware và parser. Nguồn hãng đã lưu ở `references/datasheets/` của repo chính, hash và URL trong manifest fixture. [ICD](../../hardware/handoff/08_pin_map_icd.md) · [Header](../../firmware/capture_i2s/main/capture_format.h) · [Parser](../../experiments/tools/bench_wire.py)
 
 ## Commands executed / tool versions
@@ -22,15 +22,15 @@ $env:PYTHONUTF8 = '1'
 py -3.10 reports/handoff/check_v2_readme_links.py
 py -3.10 hardware/breadboard/check_fixture_netlist.py
 py -3.10 experiments/tools/check_bench_v2.py --case prfixft2r --ft2r
-powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/regress_v2.ps1
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/regress.ps1
 ```
 
 Lượt hồi quy chạy lại đặt `OPENBLAS_NUM_THREADS=1` và `OMP_NUM_THREADS=1` trong tiến trình gọi lệnh.
 
 ## Artifacts and evidence paths
 
-- [Lắp FT-2R](../../hardware/breadboard/fixture_two_rail.md) · [Quy trình thu](../../hardware/breadboard/README.md#thu-analog) · [Hợp đồng capture](../../docs/v2/fw/capture_contract.md) · [BOM 07](../../hardware/handoff/07_bom.csv) · [Power tree](../../docs/v2/power/power_tree.md)
-- [Checklist phát hành](../../hardware/handoff/15_release_checklist.md) · [Trang vào cho kỹ sư](../../hardware/HANDOFF_V2.md) · [Trạng thái từng PR](../review/v2_prerelease_by_D.md)
+- [Lắp FT-2R](../../hardware/breadboard/fixture_two_rail.md) · [Quy trình thu](../../hardware/breadboard/README.md#thu-analog) · [Hợp đồng capture](../../docs/design/fw/capture_contract.md) · [BOM 07](../../hardware/handoff/07_bom.csv) · [Power tree](../../docs/design/power/power_tree.md)
+- [Checklist phát hành](../../hardware/handoff/15_release_checklist.md) · [Trang vào cho kỹ sư](../../hardware/HANDOFF.md) · [Trạng thái từng PR](../review/v2_prerelease_by_D.md)
 - [Fixture lượt đầu](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T222456Z_V2_W5_FIXTURE_netlist/manifest.json>) · [Fixture lượt cuối](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T224122Z_V2_W5_FIXTURE_netlist/manifest.json>)
 - [Replay I2S4 lượt 1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T222548Z_W3_SYNTH_prfixft2r/manifest.json>) · [Replay I2S4 lượt 2](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T223012Z_W3_SYNTH_prfixft2r/manifest.json>)
 - [Kiểm link, BOM và render tài liệu](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T223754Z_V2_W5_PR_FIX_final_visual/manifest.json>) · [Render handoff cuối](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T225609Z_V2_W5_PR_FIX_handoff/manifest.json>) · [SVG footprint](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T225412Z_V2_W5_PR_FIX_svg/manifest.json>)
@@ -57,7 +57,7 @@ Một lượt lặp hồi quy ghi `BLOCKED_TOOLCHAIN` ở bước import DSP, ti
 
 ## Impact on V1 and shared interface
 
-Gói chỉ sửa tài liệu và BOM bàn giao. Regression bao phủ capture digital, firmware, DSP và schematic. D31/D32/D35/D36 áp dụng cho nguồn chuẩn. FT-2R dùng bypass opt-in theo D-V2-17. [Handoff V1](../../hardware/HANDOFF_V1.md)
+Gói chỉ sửa tài liệu và BOM bàn giao. Regression bao phủ capture digital, firmware, DSP và schematic. D31/D32/D35/D36 áp dụng cho nguồn chuẩn. FT-2R dùng bypass opt-in theo D-V2-17. [Handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
 
 ## Open decisions / next step
 

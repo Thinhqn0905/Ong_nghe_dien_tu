@@ -10,7 +10,7 @@
 
 ## Đầu vào và revision nguồn
 
-- [Master §1–3, §6.3, §13, §15–16](../../docs/v2/MASTER_PROMPT_V2.md) · [D28, D31–D36, D-V2-09 và D-V2-20](../../decisions/DECISIONS.md) · [ICD 08](../../hardware/handoff/08_pin_map_icd.md).
+- [Master §1–3, §6.3, §13, §15–16](../../docs/design/MASTER_PROMPT_V2.md) · [D28, D31–D36, D-V2-09 và D-V2-20](../../decisions/DECISIONS.md) · [ICD 08](../../hardware/handoff/08_pin_map_icd.md).
 - ESP32-S3-WROOM-1/WROOM-1U v1.8, tr. 11–12, Bảng 3-1. PCM1808 SLES177B, tr. 3 bảng Pin Functions, tr. 7 mục timing, tr. 16 Bảng 2–3 và tr. 21 §10.1.5–6. JST eXH tr. 3–5 cho thứ tự circuit. PDF cục bộ và SHA-256 có trong manifest KiCad tương ứng. [Espressif](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf) · [TI](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [JST](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf).
 - R2/R3 dùng footprint KiCad `Resistor_SMD:R_0603_1608Metric`. Trường MPN của hai symbol cũ để trống. BOM hiện hành ghi UNI-ROYAL `0603WAF0000T5E` cho cả hai. Dùng mã BOM cho R27 và R28. [BOM ứng viên](../../hardware/handoff/bom_candidates.csv) · [BOM 07](../../hardware/handoff/07_bom.csv).
 
@@ -20,21 +20,21 @@ Chạy từ gốc worktree với `PYTHONIOENCODING=utf-8`. Python 3.10.11, KiCad
 
 ```powershell
 $runs = 'E:/PROJECTS/ong_nghe_dien_tu/runs'
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main --repeat-of "$runs/20261128T201820Z_HW_SCH_v2_main"
-py -3.10 hardware/schematic/analog_v2/verify.py
-py -3.10 hardware/schematic/analog_v2/verify.py --repeat-of "$runs/20261128T202002Z_V2-W2C_schematic"
+py -3.10 hardware/schematic/main/verify.py --case v2_main
+py -3.10 hardware/schematic/main/verify.py --case v2_main --repeat-of "$runs/20261128T201820Z_HW_SCH_v2_main"
+py -3.10 hardware/schematic/cartridge_a1/verify.py
+py -3.10 hardware/schematic/cartridge_a1/verify.py --repeat-of "$runs/20261128T202002Z_V2-W2C_schematic"
 py -3.10 reports/handoff/check_w5_handoff.py doc_fixes
 py -3.10 reports/handoff/check_w5_handoff.py doc_fixes_replay
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/regress_v2.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/regress.ps1
 ```
 
 Audit độc lập dùng `audit.py` trong run diff, đọc bản baseline từ `ca024fc`, so đầu chân/net liên trang, toàn bộ linh kiện cũ và source sinh lại với `--case v1`. `git diff --check` kiểm whitespace.
 
 ## Hiện vật và đường dẫn bằng chứng
 
-- Main V2 [PDF 9 trang](../../hardware/schematic/stethoscope_v1/stethoscope_v1.pdf) · [netlist](../../hardware/schematic/stethoscope_v1/stethoscope_v1.net) · [kết quả kiểm](../../hardware/schematic/stethoscope_v1/verification.json) · [run lặp và ảnh 150 dpi](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T202002Z_HW_SCH_v2_main/manifest.json>).
-- A1 [PDF 4 trang](../../hardware/schematic/analog_v2/analog_v2.pdf) · [netlist XML](../../hardware/schematic/analog_v2/analog_v2.net) · [BOM sinh từ source](../../hardware/schematic/analog_v2/bom_analog.csv) · [kết quả kiểm](../../hardware/schematic/analog_v2/verification.json) · [run lặp và ảnh 150 dpi](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T202132Z_V2-W2C_schematic/manifest.json>).
+- Main V2 [PDF 9 trang](../../hardware/schematic/main/main.pdf) · [netlist](../../hardware/schematic/main/main.net) · [kết quả kiểm](../../hardware/schematic/main/verification.json) · [run lặp và ảnh 150 dpi](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T202002Z_HW_SCH_v2_main/manifest.json>).
+- A1 [PDF 4 trang](../../hardware/schematic/cartridge_a1/cartridge_a1.pdf) · [netlist XML](../../hardware/schematic/cartridge_a1/cartridge_a1.net) · [BOM sinh từ source](../../hardware/schematic/cartridge_a1/bom_analog.csv) · [kết quả kiểm](../../hardware/schematic/cartridge_a1/verification.json) · [run lặp và ảnh 150 dpi](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T202132Z_V2-W2C_schematic/manifest.json>).
 - [BOM tổng](../../hardware/handoff/07_bom.csv) · [ICD](../../hardware/handoff/08_pin_map_icd.md) · [ràng buộc PCB](../../hardware/handoff/10_pcb_constraints.md).
 - [Manifest audit](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T202357Z_V2-W4-SERIES-R_netdiff_final/manifest.json>) · [diff main](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T202357Z_V2-W4-SERIES-R_netdiff_final/MAIN.diff>) · [diff A1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T202357Z_V2-W4-SERIES-R_netdiff_final/A1.diff>).
 - [Checker doc_fixes](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T202359Z_W5_HANDOFF_doc_fixes/manifest.json>) · [lượt lặp](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T202358Z_W5_HANDOFF_doc_fixes_replay/manifest.json>) · [regression V2](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T202003Z_REGRESS_V2/manifest.json>).
@@ -50,7 +50,7 @@ Audit độc lập dùng `audit.py` trong run diff, đọc bản baseline từ `
 
 `doc_fixes` và `doc_fixes_replay` đều PASS với 410 liên kết và 85 dòng BOM tổng. Checker đối chiếu đầy đủ bảng net/chân/NC của A1 và số liệu ERC thay tiêu chí cố định 17 net. Hai `checks.json` trùng SHA-256. Ca FAIL cũ của W5 vẫn được dẫn trong [bàn giao CR fix 2](v2_w4-cr-fix2.md).
 
-`scripts/regress_v2.ps1` PASS 11/11 bước, exit 0, có chạy adapter. DSP và cả hai bench tổng hợp PASS. ESP-IDF v6.1.1 build được cả hai preset, mỗi preset đạt 54/54 bước kiểm pin. KiCad V1/A1 và kiểm hình học adapter đều PASS. [Tổng hợp regression](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T202003Z_REGRESS_V2/summary.csv>).
+`scripts/regress.ps1` PASS 11/11 bước, exit 0, có chạy adapter. DSP và cả hai bench tổng hợp PASS. ESP-IDF v6.1.1 build được cả hai preset, mỗi preset đạt 54/54 bước kiểm pin. KiCad V1/A1 và kiểm hình học adapter đều PASS. [Tổng hợp regression](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T202003Z_REGRESS_V2/summary.csv>).
 
 ## Tự kiểm
 

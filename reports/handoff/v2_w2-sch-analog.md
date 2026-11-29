@@ -21,10 +21,10 @@ Dựng schematic tham chiếu KiCad 10 cho A1 đã qua C1: ICS-40730 OUT+ → MC
 | Op-amp | DS20001685F: tr.1 package MCP6022 SOIC, tr.15 bảng3-1 đủ8chân; nguồn5V, bufferB |
 | ADC | SLES177B: tr.3 đủ14chân; tr.14/16/17 clock/slave/format; tr.19 Fig26 và tr.21 §10.1 nguồn/ground/VREF/RC |
 | JST XH | eXH local9trang; tr.4 XHP-8, tr.5 B8B-XH-A, pin1/circuit và pitch2,50mm; ICD08/11 quy định pinout và dây |
-| Sourcing | `docs/v2/sourcing/sourcing_v2.csv` baseline40abf84; chỉ3IC có lead đúng MPN; không xác nhận đặt hàng |
-| Hàm vẽ tái dùng | `hardware/schematic/stethoscope_v1/generate.py` tại baseline40abf84; import Sheet/label/port/kiểm dây/symbol chuẩn, giữ snapshot/hash trong run |
+| Sourcing | `docs/design/sourcing/sourcing_v2.csv` baseline40abf84; chỉ3IC có lead đúng MPN; không xác nhận đặt hàng |
+| Hàm vẽ tái dùng | `hardware/schematic/main/generate.py` tại baseline40abf84; import Sheet/label/port/kiểm dây/symbol chuẩn, giữ snapshot/hash trong run |
 
-PDF tái dùng tại `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`, kiểm `%PDF` và SHA256 so [sources.json](../../docs/v2/afe/sources.json). Manifest ghi full hash/URL/ngày truy cập của nguồn; JST ghi hash/URL/ngày đọc local. Không tải PDF mới hay sao chép CAD vendor. Thư viện chuẩn KiCad theo giấy phép thư viện, link trong README.
+PDF tái dùng tại `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`, kiểm `%PDF` và SHA256 so [sources.json](../../docs/design/afe/sources.json). Manifest ghi full hash/URL/ngày truy cập của nguồn; JST ghi hash/URL/ngày đọc local. Không tải PDF mới hay sao chép CAD vendor. Thư viện chuẩn KiCad theo giấy phép thư viện, link trong README.
 
 ## Commands executed / tool versions
 
@@ -32,20 +32,20 @@ Python3.10.11, KiCad10.0.8, PyMuPDF1.28.2; PowerShell. Không thêm dependency.
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
-py -3.10 hardware/schematic/analog_v2/generate.py
-py -3.10 hardware/schematic/analog_v2/verify.py
-py -3.10 hardware/schematic/analog_v2/verify.py --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T180648Z_V2-W2C_schematic
-py -3.10 hardware/schematic/analog_v2/check_netlist.py hardware/schematic/analog_v2/analog_v2.net
+py -3.10 hardware/schematic/cartridge_a1/generate.py
+py -3.10 hardware/schematic/cartridge_a1/verify.py
+py -3.10 hardware/schematic/cartridge_a1/verify.py --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T180648Z_V2-W2C_schematic
+py -3.10 hardware/schematic/cartridge_a1/check_netlist.py hardware/schematic/cartridge_a1/cartridge_a1.net
 ```
 
 Mỗi `verify.py` chạy snapshot bộ sinh trong run mới, ERC với `--exit-code-violations`, xuất `--format kicadxml`, checker độc lập, ba case phá lỗi, PDF và từng PNG150dpi, SVG/PNG footprint. Exact argv/log/version nằm trong manifest. Khi sửa schematic chạy lại hai lệnh verify; không tái dùng log cũ.
 
 ## Artifacts and evidence paths
 
-- [Project/source](../../hardware/schematic/analog_v2/analog_v2.kicad_pro), [PDF4trangA3](../../hardware/schematic/analog_v2/analog_v2.pdf), [netlistXML](../../hardware/schematic/analog_v2/analog_v2.net), [ERC](../../hardware/schematic/analog_v2/erc.rpt).
-- [Bộ sinh](../../hardware/schematic/analog_v2/generate.py), [check_netlist](../../hardware/schematic/analog_v2/check_netlist.py), [entry point](../../hardware/schematic/analog_v2/verify.py), [bảng34châncustom](../../hardware/schematic/analog_v2/pin_audit.json), [hướng dẫn](../../hardware/schematic/analog_v2/README.md).
-- [Thư viện symbol](../../hardware/schematic/analog_v2/lib/AnalogV2.kicad_sym), [footprintmic](../../hardware/schematic/analog_v2/AnalogV2.pretty/ICS-40730_DS000139.kicad_mod), [ảnhmic](../../hardware/schematic/analog_v2/mic-footprint.png).
-- [Reference netlist](../../docs/v2/afe/reference_netlist.md), [BOM38vịtrí](../../docs/v2/afe/bom_analog.csv), [checklist từng dòng](../../docs/v2/afe/schematic_review.md).
+- [Project/source](../../hardware/schematic/cartridge_a1/cartridge_a1.kicad_pro), [PDF4trangA3](../../hardware/schematic/cartridge_a1/cartridge_a1.pdf), [netlistXML](../../hardware/schematic/cartridge_a1/cartridge_a1.net), [ERC](../../hardware/schematic/cartridge_a1/erc.rpt).
+- [Bộ sinh](../../hardware/schematic/cartridge_a1/generate.py), [check_netlist](../../hardware/schematic/cartridge_a1/check_netlist.py), [entry point](../../hardware/schematic/cartridge_a1/verify.py), [bảng34châncustom](../../hardware/schematic/cartridge_a1/pin_audit.json), [hướng dẫn](../../hardware/schematic/cartridge_a1/README.md).
+- [Thư viện symbol](../../hardware/schematic/cartridge_a1/lib/AnalogV2.kicad_sym), [footprintmic](../../hardware/schematic/cartridge_a1/AnalogV2.pretty/ICS-40730_DS000139.kicad_mod), [ảnhmic](../../hardware/schematic/cartridge_a1/mic-footprint.png).
+- [Reference netlist](../../docs/design/afe/reference_netlist.md), [BOM38vịtrí](../../docs/design/afe/bom_analog.csv), [checklist từng dòng](../../docs/design/afe/schematic_review.md).
 - Run cuối: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T180648Z_V2-W2C_schematic/`.
 - Run lặp: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T180757Z_V2-W2C_schematic/`, exit code 0, manifest PASS; source/net/4PNG/footprint khớp run trước.
 - Mỗi run có `manifest.json`, `metrics.csv`, `inputs/`, `source/`, `erc.rpt`, `check.log`, PDF, `page-1..4.png`, `mic-footprint.png`, ba netlist lỗi cố ý và log lỗi được kỳ vọng.
@@ -84,9 +84,9 @@ Không sửa V1, firmware, hardware/handoff, power/reset/VBAT hoặc quyết đ�
 
 ## Tự kiểm
 
-1. Checklist từng dòng: [schematic_review.md](../../docs/v2/afe/schematic_review.md), đủ 34 chân custom và số trang datasheet. Bảng EXPECTED viết trước generator; checker đọc XML xuất bởi KiCad, không đọc dict nối dây từ generator.
+1. Checklist từng dòng: [schematic_review.md](../../docs/design/afe/schematic_review.md), đủ 34 chân custom và số trang datasheet. Bảng EXPECTED viết trước generator; checker đọc XML xuất bởi KiCad, không đọc dict nối dây từ generator.
 2. Đã mở và tự xem **cả bốn ảnh trang của run180757Z ở 150 dpi**, cùng `mic-footprint.png`: trang 1 phân cấp/JST/14TP rõ; trang 2 OUT− có NC và Cin không chồng chữ; trang 3 follower B có dot nối, gain/RC/Cout tách rõ; trang 4 ba tụ điện phân có dấu (+) đúng rail/VREF, strap và label không đè chân. Không thấy chữ chồng, chân hở hoặc linh kiện thiếu dây/nhãn. Footprint: pad 1/2/3 bên trái từ trên xuống, ring GND bên phải, lỗ âm mở. Bản đầu có chữ xoay chồng đã được giữ và sửa.
-3. Chạy lại entry point vào run180757Z, so với180648Z: **PASS**, source/net/bốn PNG/footprint khớp. Hash ảnh đã xem và manifest gốc được ghi trong [verification.json](../../hardware/schematic/analog_v2/verification.json); trường visual_review tự động trong manifest run vẫn PENDING vì script không thể thay người xem, handoff này ghi kết quả xem thực tế.
+3. Chạy lại entry point vào run180757Z, so với180648Z: **PASS**, source/net/bốn PNG/footprint khớp. Hash ảnh đã xem và manifest gốc được ghi trong [verification.json](../../hardware/schematic/cartridge_a1/verification.json); trường visual_review tự động trong manifest run vẫn PENDING vì script không thể thay người xem, handoff này ghi kết quả xem thực tế.
 4. Ba cách có thể sai đã kiểm: **header cũ cấp nhầm rail** → từng chân ICD và cố ý đảo 1/8; **symbol/footprint sai số chân hoặc phản chiếu** → pin_audit 34 chân, DS top view tr.6 xoay 90° và tr.11/13, assert pad/hole và xem ảnh; **ERC0 vẫn sai gain/unused/VREF** → EXPECTED toàn bộ net, 38 giá trị, thử R2=19k/OUT−GND, xác nhận VREF không tải VBIAS. Fit và điện thực vẫn pending.
 5. Chỉ stage phạm vi giao, xem diff và git status trước commit. Không push, đổi branch, chạm meta/decision/V1/handoff ICD hoặc xóa run FAIL.
 

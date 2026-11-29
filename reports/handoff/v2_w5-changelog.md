@@ -10,9 +10,9 @@ Tóm tắt thay đổi V1 → V2 theo quyết định và merge. Tạo trang và
 
 ## Inputs and source revisions · Đầu vào
 
-- Master §1–3, §13, §15–16, brief w5-changelog, quy cách đầu ra và D15–D36, D-V2-01–12/15/16 tại `6fe5d89`. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quy cách đầu ra](../../docs/02_output_contract.md) · [Quyết định](../../decisions/DECISIONS.md)
+- Master §1–3, §13, §15–16, brief w5-changelog, quy cách đầu ra và D15–D36, D-V2-01–12/15/16 tại `6fe5d89`. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quy cách đầu ra](../../docs/02_output_contract.md) · [Quyết định](../../decisions/DECISIONS.md)
 - Checklist §16 của merge `6beab20`, review F02/F03/F04 của `e643e6e`, FT-2R của `9438fde`, đổi reference J7 từ `1020ff4`, quyết định F1 tại `f209fee` sau merge `527cd42`. [Checklist](../../hardware/handoff/15_release_checklist.md) · [Review D](v2_w4-review-fix-d.md) · [FT-2R](../../hardware/breadboard/fixture_two_rail.md)
-- PDF hãng đã lưu tại repo chính. Xem tr./bảng trong phần Tự kiểm và mục dẫn nguồn của các gói đã tích hợp. [Bảng pin và rail](../../hardware/handoff/08_pin_map_icd.md) · [Nguồn F1](../../docs/v2/power/f1_selection.md) · [Audit sourcing](../../docs/v2/sourcing/source_audit.md)
+- PDF hãng đã lưu tại repo chính. Xem tr./bảng trong phần Tự kiểm và mục dẫn nguồn của các gói đã tích hợp. [Bảng pin và rail](../../hardware/handoff/08_pin_map_icd.md) · [Nguồn F1](../../docs/design/power/f1_selection.md) · [Audit sourcing](../../docs/design/sourcing/source_audit.md)
 
 ## Commands executed / tool versions · Lệnh và công cụ
 
@@ -28,7 +28,7 @@ git diff --cached --check
 
 ## Artifacts and evidence paths · Bằng chứng
 
-- [Changelog V1 → V2](../../docs/v2/CHANGELOG_V2.md) · [Trang vào cho kỹ sư](../../hardware/HANDOFF_V2.md)
+- [Changelog V1 → V2](../../CHANGELOG.md) · [Trang vào cho kỹ sư](../../hardware/HANDOFF.md)
 - Run `20261128T193713Z_W5_CHANGELOG_initial` và `20261128T193713Z_W5_CHANGELOG_replay` ở `E:/PROJECTS/ong_nghe_dien_tu/runs/`. Mỗi run lưu script, `checks.json`, `manifest.json` và PDF/PNG của ba tệp Markdown. Run `20261128T193419Z_W5_CHANGELOG_initial` giữ lỗi kiểm từ khóa PCN. Tr. 1 có mã mic, tr. 2 ghi điều khoản mua/giao cuối.
 
 ## Results · Kết quả
@@ -45,11 +45,11 @@ Hai chỉ mục mô tả mốc tích hợp `6fe5d89` để kỹ sư truy đượ
 
 ## Impact on V1 and shared interface · Ảnh hưởng
 
-Ba tệp mới mô tả regression và giao diện đã tích hợp. Digital kế thừa GPIO4/5/6, VBAT 160 kΩ/51 kΩ và 30 ms, dừng dưới 4,0 V, RC EN và brownout danh định 2,98 V. V2 thêm J7/J_CART với MCLK GPIO8 và 5V_ANA ở hốc 8. [V1](../../hardware/HANDOFF_V1.md) · [ICD 08](../../hardware/handoff/08_pin_map_icd.md)
+Ba tệp mới mô tả regression và giao diện đã tích hợp. Digital kế thừa GPIO4/5/6, VBAT 160 kΩ/51 kΩ và 30 ms, dừng dưới 4,0 V, RC EN và brownout danh định 2,98 V. V2 thêm J7/J_CART với MCLK GPIO8 và 5V_ANA ở hốc 8. [V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) · [ICD 08](../../hardware/handoff/08_pin_map_icd.md)
 
 ## Open decisions / next step · Quyết định mở
 
-**Đề xuất D-V2-18, ID tạm.** Dùng `hardware/HANDOFF_V2.md` làm trang vào khi cập nhật nhánh `hardware`. Kèm toàn bộ đích liên kết V2 và ghi SHA review đúng bản bàn giao trong checklist. Codex-D đang đồng bộ D-V2-16 trong hồ sơ handoff. Coordinator xác nhận CAD/PDF/BOM đã đồng bộ và đối chiếu trạng thái bench bypass trước khi cập nhật mốc. D-V2-18 chờ coordinator cấp ID.
+**Đề xuất D-V2-18, ID tạm.** Dùng `hardware/HANDOFF.md` làm trang vào khi cập nhật nhánh `hardware`. Kèm toàn bộ đích liên kết V2 và ghi SHA review đúng bản bàn giao trong checklist. Codex-D đang đồng bộ D-V2-16 trong hồ sơ handoff. Coordinator xác nhận CAD/PDF/BOM đã đồng bộ và đối chiếu trạng thái bench bypass trước khi cập nhật mốc. D-V2-18 chờ coordinator cấp ID.
 
 ## Tự kiểm
 

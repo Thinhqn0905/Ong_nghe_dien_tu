@@ -296,12 +296,12 @@ def main():
               "inputs":[],"outcome":"BLOCKED","ltspice_commands":[]}
     results=[]; checks=[]; figures={};axes={};parameters={};overloads=[]
     try:
-        sources=json.loads((ROOT/"docs/v2/afe/sources.json").read_text(encoding="utf-8"))
+        sources=json.loads((ROOT/"docs/design/afe/sources.json").read_text(encoding="utf-8"))
         for row in sources:
             p=Path(row['absolute_path']); assert digest(p)['sha256']==row['sha256'],str(p)
             manifest['inputs'].append(row)
         source_dir=out/"source";source_dir.mkdir()
-        for p in [Path(__file__), ROOT/"simulation/ltspice/analog/a1.cir",ROOT/"docs/v2/afe/sources.json",
+        for p in [Path(__file__), ROOT/"simulation/ltspice/analog/a1.cir",ROOT/"docs/design/afe/sources.json",
                   ROOT/"simulation/ltspice/tools/run.py",ROOT/"simulation/ltspice/analog/opamp_assumed.lib"]:
             manifest['inputs'].append(digest(p)); shutil.copy2(p,source_dir/("raw_reader.py" if p.name=='run.py' and p!=Path(__file__) else p.name))
         manifest['budget']=budget(out)

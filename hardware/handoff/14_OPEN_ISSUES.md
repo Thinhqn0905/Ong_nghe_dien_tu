@@ -4,7 +4,7 @@
 
 ## Điểm mở V2 và ảnh hưởng tới bàn giao
 
-V2-01 đến V2-07 lần lượt bao quát đủ bảy mục tối thiểu của master §13. V2-08 theo dõi điều kiện tiếp nhận. [Yêu cầu §13, dòng 347–355](../../docs/v2/MASTER_PROMPT_V2.md#L347-L355)
+V2-01 đến V2-07 lần lượt bao quát đủ bảy mục tối thiểu của master §13. V2-08 theo dõi điều kiện tiếp nhận. [Yêu cầu §13, dòng 347–355](../../docs/design/MASTER_PROMPT_V2.md#L347-L355)
 
 | ID | Trạng thái / vấn đề | Owner | Việc tiếp theo và điều kiện đóng |
 |---|---|---|---|
@@ -22,7 +22,7 @@ V2-01 đến V2-07 lần lượt bao quát đủ bảy mục tối thiểu của
 | ID | Trạng thái / vấn đề | Owner | Việc tiếp theo và điều kiện đóng |
 |---|---|---|---|
 | CR11 | `PENDING_HARDWARE`. G0 còn thiếu mẫu HS1271V, ICS-40730/carrier, kích thước lỗ âm/gioăng, bao linh kiện và hướng cắm. | Codex-E / Codex-A / kỹ sư | Sau G0, phát bản giao diện ghi tâm lỗ âm, mặt ép gioăng, bao hai mặt PCB, vùng cấm linh kiện, stencil và hướng pin 1. Chốt header A1.J1 hay hàn dây trực tiếp trước khi khóa bao kích thước. [Phiếu G0](../../mechanical/measurement_checklist.md) · [TDK DS-000139 Rev. 1.1 tr. 11–13, Hình 8–11](https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf) |
-| CR12 | D-V2-21 đã áp vào schematic/BOM A1. C2/C7 dùng TDK C2012X7R1E225K125AB, C10/C12/C14 dùng Nichicon UWT1C100MCL1GB. `PENDING_PROCUREMENT`, LCSC ngoại lệ chờ duyệt. Pad 0805 và stencil chờ kỹ sư duyệt. | Owner / Codex-A / Codex-C / kỹ sư | Xác minh giá, MOQ, tồn và giao trước khi duyệt nguồn. So pad reflow 0805 với khuyến nghị TDK. Đo Ceff C2/C7 ≥1,1 µF tại bias làm việc và kiểm cực UWT trên mẫu. Đối chiếu 14 pad đo với BOM CAD và ICD, ghi mặt tiếp cận và đường hồi probe. [Chọn tụ](../../docs/v2/afe/cap_selection.md) · [BOM V2](07_bom.csv) · [Điểm đo ICD](08_pin_map_icd.md#dây-trình-tự-lắp-và-điểm-đo) |
+| CR12 | D-V2-21 đã áp vào schematic/BOM A1. C2/C7 dùng TDK C2012X7R1E225K125AB, C10/C12/C14 dùng Nichicon UWT1C100MCL1GB. `PENDING_PROCUREMENT`, LCSC ngoại lệ chờ duyệt. Pad 0805 và stencil chờ kỹ sư duyệt. | Owner / Codex-A / Codex-C / kỹ sư | Xác minh giá, MOQ, tồn và giao trước khi duyệt nguồn. So pad reflow 0805 với khuyến nghị TDK. Đo Ceff C2/C7 ≥1,1 µF tại bias làm việc và kiểm cực UWT trên mẫu. Đối chiếu 14 pad đo với BOM CAD và ICD, ghi mặt tiếp cận và đường hồi probe. [Chọn tụ](../../docs/design/afe/cap_selection.md) · [BOM V2](07_bom.csv) · [Điểm đo ICD](08_pin_map_icd.md#dây-trình-tự-lắp-và-điểm-đo) |
 | CR15 | `CONDITIONAL`. MAIN.J1 (AA) và MAIN.J6 (5 V lab) dùng cùng JST XH 2P, có thể cắm chéo. Netlist và BOM cùng ghi `B2B-XH-A(LF)(SN)` theo D-V2-18 (`2c08dc0`). | Codex-C / Codex-E / kỹ sư | Ghi silkscreen và nhãn hai đầu dây `AA` / `5 V LAB`, phân biệt màu dây. Nếu cần chặn cắm chéo bằng cơ khí, đánh giá họ giắc khác hoặc khác số chân theo envelope rồi duyệt cập nhật CAD/BOM/ICD. Xác minh lắp thử, cực tính và khả năng cắm chéo trước khi chốt. [Đầu nối](11_connector_mechanical.md#phân-biệt-đầu-nguồn-main) · [JST XH tr. 4–5](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf) |
 
 ## D-V2-25 · Cắm ngược J6 khi rail còn điện
@@ -43,10 +43,10 @@ Review `982b253` là bằng chứng độc lập tại revision khi review ban �
 
 | Finding | Trạng thái và mốc commit | Owner / việc tiếp theo |
 |---|---|---|
-| F01 · harness | Đã sửa tài liệu theo `a91c7ec`, `5f189b0`. D-V2-15 tại `1cdbc6f` chốt J_CART ↔ J1 1:1, 5 V chỉ chân 8. D xác nhận 8/8 circuit tại `467696a`. [Bảng J_CART](08_pin_map_icd.md#j_cart--đầu-nối-đề-xuất) · [Power tree](../../docs/v2/power/power_tree.md) | Owner đo continuity, cách ly và áp từng hốc trước khi gắn cartridge. |
+| F01 · harness | Đã sửa tài liệu theo `a91c7ec`, `5f189b0`. D-V2-15 tại `1cdbc6f` chốt J_CART ↔ J1 1:1, 5 V chỉ chân 8. D xác nhận 8/8 circuit tại `467696a`. [Bảng J_CART](08_pin_map_icd.md#j_cart--đầu-nối-đề-xuất) · [Power tree](../../docs/design/power/power_tree.md) | Owner đo continuity, cách ly và áp từng hốc trước khi gắn cartridge. |
 | F02 · strap | **Đã đóng phần CAD/tài liệu.** D-V2-12 và CAD `6f008fa` dùng R7/R8/R9 10 kΩ kéo MD0/MD1/FMT xuống GND. Wiring và reference netlist đã đồng bộ tại `ef866c7`. D xác nhận trên `467696a`. [Strap trong ICD](08_pin_map_icd.md#chế-độ-và-chân-cục-bộ) · [BOM](07_bom.csv) | Owner đo strap 000 ở A-B01, `PENDING_HARDWARE`. [TI SLES177B tr. 16, Bảng 2–3](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) |
 | F03 · discard | Đã sửa tài liệu tại `e31995a`. D-V2-11 dùng 3500 ms/56.064 mẫu tính từ RX. [Trình tự thu trong ICD](08_pin_map_icd.md#dây-trình-tự-lắp-và-điểm-đo) · [Firmware](12_firmware_handoff.md) | Codex-D và owner lưu trace rail/clock/VBIAS/VINL để kiểm settling thật. |
-| D-V2-16 · F1 | Main chọn Bourns MF-NSMF020X-2 1206, giữ 200 mA ở 23 °C. LCSC C210358 chờ ngoại lệ `PENDING_PROCUREMENT`. RXEF050 THT dự phòng fixture rời sau xác minh hãng/lô. [BOM](07_bom.csv) · [Tiêu chí](../../docs/v2/power/f1_selection.md) | Owner duyệt nguồn mua. Kỹ sư/owner đo R F1 ở 25/60 °C, xác minh CH2 CC 30 mA, đo inrush và VCC ADC dưới tải trước A-B01. `PENDING_HARDWARE`. |
+| D-V2-16 · F1 | Main chọn Bourns MF-NSMF020X-2 1206, giữ 200 mA ở 23 °C. LCSC C210358 chờ ngoại lệ `PENDING_PROCUREMENT`. RXEF050 THT dự phòng fixture rời sau xác minh hãng/lô. [BOM](07_bom.csv) · [Tiêu chí](../../docs/design/power/f1_selection.md) | Owner duyệt nguồn mua. Kỹ sư/owner đo R F1 ở 25/60 °C, xác minh CH2 CC 30 mA, đo inrush và VCC ADC dưới tải trước A-B01. `PENDING_HARDWARE`. |
 | F04 · main V2 | Tích hợp CAD ở `72f3a93`. D đã review main/A1 ở `467696a`, gồm F1 và R27/R28. [Mạch tham chiếu](reference_circuits.md) · [Review](../../reports/review/v2_prerelease_by_D.md) | C/owner kiểm cách ly LDO khi cấp trực tiếp 3,30 V và đo backfeed theo fixture hai rail. |
 | F05 · tụ A1 | Đã cập nhật MPN, điện áp định mức và footprint theo D-V2-21. [BOM](07_bom.csv) | Theo dõi duyệt pad, mua đúng MPN và kiểm mẫu theo CR12. |
 | F06 · BOM harness | Đã sửa số lượng theo hai cách kết thúc harness ở `a91c7ec`. [BOM](07_bom.csv) · [ICD](08_pin_map_icd.md) | Codex-E/owner chọn cách lắp và kiểm pin 1 cùng continuity. |
@@ -54,21 +54,21 @@ Review `982b253` là bằng chứng độc lập tại revision khi review ban �
 
 ## Theo dõi F01–F11 của audit trích dẫn
 
-Mốc sửa dưới đây áp dụng cho tài liệu. Audit `20261128T182349Z_V2-W5A_citations` giữ `CONDITIONAL` theo kết quả truy xuất của snapshot đó. [Danh sách finding, dòng 49–65](../../docs/v2/sourcing/citation_audit.md#L49-L65) · [Run audit](../../reports/handoff/v2_w5-audit-open.md)
+Mốc sửa dưới đây áp dụng cho tài liệu. Audit `20261128T182349Z_V2-W5A_citations` giữ `CONDITIONAL` theo kết quả truy xuất của snapshot đó. [Danh sách finding, dòng 49–65](../../docs/design/sourcing/citation_audit.md#L49-L65) · [Run audit](../../reports/handoff/v2_w5-audit-open.md)
 
 | Finding | Trạng thái và mốc commit | Owner / việc tiếp theo |
 |---|---|---|
 | F01 · VBAT | Đã xử lý cách áp dụng ở `474e445`: master đánh dấu §10.2 lịch sử. D31/D32/D36 áp dụng 160 kΩ/51 kΩ, 30 ms, dừng <4,0 V. [Mục 09](09_power_budget.md) | Coordinator dẫn quyết định khi trích spec; kỹ sư đo T01 theo V2-04. |
-| F02 · MCLK | Đã sửa ở `474e445` (đính chính Wave 1) và `a91c7ec` (ICD). D-V2-09 dùng GPIO8; thiết kế AFE đã dẫn quyết định. [Thiết kế AFE, dòng 67](../../docs/v2/afe/design.md#L67) | C/D đối chiếu main và đo MCLK ở A-B01. |
-| F03 · barb | Đã sửa ở `474e445`: Ø5 mm là giả định. [Đính chính đầu master](../../docs/v2/MASTER_PROMPT_V2.md#L1-L7) | E/owner đo ở G0. |
+| F02 · MCLK | Đã sửa ở `474e445` (đính chính Wave 1) và `a91c7ec` (ICD). D-V2-09 dùng GPIO8; thiết kế AFE đã dẫn quyết định. [Thiết kế AFE, dòng 67](../../docs/design/afe/design.md#L67) | C/D đối chiếu main và đo MCLK ở A-B01. |
+| F03 · barb | Đã sửa ở `474e445`: Ø5 mm là giả định. [Đính chính đầu master](../../docs/design/MASTER_PROMPT_V2.md#L1-L7) | E/owner đo ở G0. |
 | F04 · FT-801 | Đã sửa tại `62b38f9`: website xác nhận No.Y-05; PDF FT-801 tr. 1 cho ID 4 mm, chiều dài 60 cm. [Nguồn kích thước](../../mechanical/references/ft801_verified_specs.md) | E/owner ghi kích thước mẫu ở G0. |
-| F05 · flex | Đã sửa tại `4c8c32c`, `62b38f9`: ghim AN-000012 Rev. 1.4, tr. 1 Hình 1/5, Bảng 1–2 và tr. 2 Hình 9. [Hồ sơ nguồn](../../docs/v2/sourcing/source_audit.md) | A/E kiểm đúng flex và fit nếu owner chọn mẫu này. |
-| F06 · ESD | Đã sửa tại `62b38f9`: ghim USBLC6-2 ST DS4260 Rev. 7, tr. 1 khớp sáu chân U5. [Handoff V1](../HANDOFF_V1.md) | A/kỹ sư kiểm marking và chân 1 theo Q10. |
-| F07 · link DevKit | Đã sửa tại `39fa36f`: guide DevKitC-1 v1.0, bảng ordering. [Giỏ G0](../../docs/v2/sourcing/g0_shopping_list.md) | A/owner xác nhận đúng board và quy định học phần theo V2-07. |
-| F08 · AN-1165 | Đã sửa tại `39fa36f`: dẫn PDF AN-1165 Rev. 1.0 ở thông số sensor. [Thông số](../../docs/v2/sourcing/sensor_specs.md) | A giữ revision và hash khi dùng số liệu. |
+| F05 · flex | Đã sửa tại `4c8c32c`, `62b38f9`: ghim AN-000012 Rev. 1.4, tr. 1 Hình 1/5, Bảng 1–2 và tr. 2 Hình 9. [Hồ sơ nguồn](../../docs/design/sourcing/source_audit.md) | A/E kiểm đúng flex và fit nếu owner chọn mẫu này. |
+| F06 · ESD | Đã sửa tại `62b38f9`: ghim USBLC6-2 ST DS4260 Rev. 7, tr. 1 khớp sáu chân U5. [Handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) | A/kỹ sư kiểm marking và chân 1 theo Q10. |
+| F07 · link DevKit | Đã sửa tại `39fa36f`: guide DevKitC-1 v1.0, bảng ordering. [Giỏ G0](../../docs/design/sourcing/g0_shopping_list.md) | A/owner xác nhận đúng board và quy định học phần theo V2-07. |
+| F08 · AN-1165 | Đã sửa tại `39fa36f`: dẫn PDF AN-1165 Rev. 1.0 ở thông số sensor. [Thông số](../../docs/design/sourcing/sensor_specs.md) | A giữ revision và hash khi dùng số liệu. |
 | F09 · package PCM186x | Đã sửa AFE tại `40abf84`, ghi lại ở `4c8c32c`, `62b38f9`. TI SLAS831D tr. PDF 136 xác nhận DBT 30 chân. [Handoff sourcing](../../reports/handoff/v2_w2-procurement.md) | A/C kiểm exact MPN nếu xét ADC dự phòng. |
-| F10 · URL lịch sử | Đã sửa tại `94e297b`: phân biệt nguồn AN-1165 legacy và PDF Rev. 1.0 đã ghim. [Danh mục nguồn AFE](../../docs/v2/afe/sources.json) | A/C dùng bản ghim, giữ log truy xuất lịch sử. |
-| F11 · listing | Đã xử lý link CSV MCP6002 tại `4c8c32c`, kit cân tại `62b38f9` và seed lịch sử ở master tại `94e297b`. [CSV sourcing](../../docs/v2/sourcing/sourcing_v2.csv) · [BOM phantom](../../mechanical/phantom_bom_vn.md) | A/owner xác nhận SKU, tồn, giá và giao trước khi mua. `PENDING_PROCUREMENT`. |
+| F10 · URL lịch sử | Đã sửa tại `94e297b`: phân biệt nguồn AN-1165 legacy và PDF Rev. 1.0 đã ghim. [Danh mục nguồn AFE](../../docs/design/afe/sources.json) | A/C dùng bản ghim, giữ log truy xuất lịch sử. |
+| F11 · listing | Đã xử lý link CSV MCP6002 tại `4c8c32c`, kit cân tại `62b38f9` và seed lịch sử ở master tại `94e297b`. [CSV sourcing](../../docs/design/sourcing/sourcing_v2.csv) · [BOM phantom](../../mechanical/phantom_bom_vn.md) | A/owner xác nhận SKU, tồn, giá và giao trước khi mua. `PENDING_PROCUREMENT`. |
 
 ## Điểm mở V1 tiếp tục theo dõi
 
@@ -86,4 +86,4 @@ Mốc sửa dưới đây áp dụng cho tài liệu. Audit `20261128T182349Z_V2
 | Q10 | U5 USBLC6-2SC6: sơ đồ chức năng ST tr.1 khớp I/O1 1/6, I/O2 3/4, GND 2 và VBUS 5 trong netlist. Fit/orientation trên mẫu còn PENDING_HARDWARE. | Đối chiếu marking, package, pin 1 và flow-through trên mẫu, rồi kỹ sư review ESD/return. | Kỹ sư + sourcing |
 | Q11 | **Đã đóng 2026-11-29:** `17fb512` sửa chú thích sheet 06, `c2e9701` đặt mặc định `c07_budget_d32.py` chờ 30 ms (D36). | Run `20261128T181439Z_HW_SCH_rc_reset` kiểm ERC và netlist. | Coordinator |
 
-Q03/Q04 bao quát dropout, PSRR, ổn định vòng và điều kiện nhiệt, Q05 bao quát sai số D36 và vòng reset C07. T01–T07 và G0–G4 cần mẫu, fixture và bằng chứng gốc. [Bàn giao V1](../HANDOFF_V1.md) · [Bằng chứng Wave 1](../../reports/handoff/wave1_ltspice.md) · [Handoff BOM và D35](../../reports/handoff/wave3_bom-fix.md)
+Q03/Q04 bao quát dropout, PSRR, ổn định vòng và điều kiện nhiệt, Q05 bao quát sai số D36 và vòng reset C07. T01–T07 và G0–G4 cần mẫu, fixture và bằng chứng gốc. [Bàn giao V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) · [Bằng chứng Wave 1](../../reports/handoff/wave1_ltspice.md) · [Handoff BOM và D35](../../reports/handoff/wave3_bom-fix.md)

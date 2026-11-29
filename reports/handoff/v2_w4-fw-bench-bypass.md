@@ -10,7 +10,7 @@ Cho phép thu PCM1808 khi fixture FT-2R cấp thẳng 3,30 V vào TP2 và GPIO1 
 
 ## Inputs and source revisions
 
-- Master V2 §1–3, §8.1–8.2 và §15–16. D26/D31 quy định lockout và không tự thu lại, D28/D32/D36 quy định GPIO1 ADC1_CH0, 160 kΩ/51 kΩ và chờ 30 ms. D35 áp dụng reset RC và brownout ESP32-S3 2,98 V. D-V2-08/09/11 quy định PCM1808, MCLK và settling. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md)
+- Master V2 §1–3, §8.1–8.2 và §15–16. D26/D31 quy định lockout và không tự thu lại, D28/D32/D36 quy định GPIO1 ADC1_CH0, 160 kΩ/51 kΩ và chờ 30 ms. D35 áp dụng reset RC và brownout ESP32-S3 2,98 V. D-V2-08/09/11 quy định PCM1808, MCLK và settling. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md)
 - FT-2R r1 dùng TP2/J6 và đã ghi blocker mất sense; đối chiếu AP2112 DS39724 tr. 2, ESP32-S3-WROOM-1 v1.8 Bảng 4-6/6-2, INMP441 DS-INMP441-00 Rev. 1.1 tr. 11–12 và PCM1808 SLES177B tr. 4, 14–17. Nguồn PDF local tại `references/datasheets/` của repo chính. [Handoff fixture](v2_w5-fixture.md) · [Handoff firmware](v2_w1-fw.md)
 
 ## Commands executed / tool versions
@@ -21,7 +21,7 @@ Chạy từ gốc worktree, với `$env:PYTHONIOENCODING = 'utf-8'` và `$run` l
 powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File firmware/capture_i2s/tests/build_gate_d.ps1 -Run $run
 py -3.10 experiments/tools/check_capture_v2.py $run
 py -3.10 experiments/tools/check_bench_v2.py --case ft2r --ft2r
-powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/regress_v2.ps1
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/regress.ps1
 ```
 
 ## Artifacts and evidence paths
@@ -52,7 +52,7 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/
 
 ## Impact on V1 and shared interface
 
-INMP441 chuẩn phát I2S2 và PCM1808 chuẩn phát I2S3. Parser đọc I2S1–I2S4. Payload DMA mono 256 từ, 16 kHz, pin map UART/I²S và cách đổi PCM giữ hợp đồng hiện hành. Cầu chia, 30 ms, ngưỡng stop/warn 4.000/4.100 mV và brownout 2,98 V dùng cùng cấu hình chung. [Bàn giao V1](../../hardware/HANDOFF_V1.md)
+INMP441 chuẩn phát I2S2 và PCM1808 chuẩn phát I2S3. Parser đọc I2S1–I2S4. Payload DMA mono 256 từ, 16 kHz, pin map UART/I²S và cách đổi PCM giữ hợp đồng hiện hành. Cầu chia, 30 ms, ngưỡng stop/warn 4.000/4.100 mV và brownout 2,98 V dùng cùng cấu hình chung. [Bàn giao V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
 
 ## Open decisions / next step
 

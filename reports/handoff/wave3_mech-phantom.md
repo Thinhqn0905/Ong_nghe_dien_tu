@@ -1,6 +1,6 @@
 # Bàn giao Wave 3 · mech-phantom
 
-- CAD OpenSCAD r1 cho FT-801 ↔ INMP441 có đường âm thẳng, gioăng quanh lỗ PCB, kẹp tháo rời và cặp nút thử kín/rò. Dùng chung thân cho ống L15/L30/L60. [CAD](../../mechanical/ft801_inmp441.scad), [checklist đo mẫu và lắp](../../mechanical/ft801_inmp441.md)
+- CAD OpenSCAD r1 cho FT-801 ↔ INMP441 có đường âm thẳng, gioăng quanh lỗ PCB, kẹp tháo rời và cặp nút thử kín/rò. Dùng chung thân cho ống L15/L30/L60. [CAD](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/ft801_inmp441.scad), [checklist đo mẫu và lắp](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/ft801_inmp441.md)
 - Protocol T04–T07 quy định pilot nguồn 20–60 Hz bằng mic reference và phép đo rung trên bề mặt phantom, stepped-sine, SNR/đặc trưng tim và phổi, thử chiều dài/lực/độ kín. G2 dùng bốn checkpoint 20/30/40/60 Hz quy chiếu 100 Hz, mức kích chung xác định bằng pilot và biên bất định quanh ngưỡng −12 dB. [Protocol](../../mechanical/phantom_protocol_t04_t07.md), [danh sách mua hoặc mượn tại Việt Nam](../../mechanical/phantom_bom_vn.md)
 - Đối chiếu chữ ký `%PDF`, nguồn và các trang kỹ thuật của hai PDF người dùng cung cấp trong repo chính. R02 cập nhật kết quả nghe mù Table 2 tr. 5, R04 thêm định vị trên bản IEEE cho cấu hình phantom và tải giữ kín. [R02](../../references/notes/R02_Torre_Cruz_wireless.md), [R04](../../references/notes/R04_Gaudio_diaphragm.md)
 

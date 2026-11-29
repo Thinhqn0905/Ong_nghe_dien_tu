@@ -115,7 +115,7 @@ Bổ sung bốn run LTspice mới nhất của lượt review độc lập 20261
 | [runs/20261128T221724Z_V2-W2C_schematic/check_versioned.log](runs/20261128T221724Z_V2-W2C_schematic/check_versioned.log) | 90 | `8e880b861a742643203550bcc646947bb777aab387e67ad2c2b922ce35cd86dc` |
 | [runs/20261128T221724Z_V2-W2C_schematic/erc.rpt](runs/20261128T221724Z_V2-W2C_schematic/erc.rpt) | 448 | `c1d0c5922c8c435cbf530122816362cf72b6228bfe0df119e631534ebdebcff4` |
 | [runs/20261128T221724Z_V2-W2C_schematic/footprint.log](runs/20261128T221724Z_V2-W2C_schematic/footprint.log) | 276 | `970271183d173035d1dd24e5beaade65369daf8674f0ec41fbc0e06c8ad9aea8` |
-| [runs/20261128T221724Z_V2-W2C_schematic/inputs/hardware/schematic/analog_v2/pin_audit.json](runs/20261128T221724Z_V2-W2C_schematic/inputs/hardware/schematic/analog_v2/pin_audit.json) | 976 | `1529287d4fc40ad6228976220fa69f98d24c77419d883a8877e0da2777ca2de8` |
+| [runs/20261128T221724Z_V2-W2C_schematic/inputs/hardware/schematic/cartridge_a1/pin_audit.json](runs/20261128T221724Z_V2-W2C_schematic/inputs/hardware/schematic/cartridge_a1/pin_audit.json) | 976 | `1529287d4fc40ad6228976220fa69f98d24c77419d883a8877e0da2777ca2de8` |
 | [runs/20261128T221724Z_V2-W2C_schematic/manifest.json](runs/20261128T221724Z_V2-W2C_schematic/manifest.json) | 18991 | `e7f37e0ba2db6573720000591e11a0454244fec455c5a5a18310ae74f6d746c9` |
 | [runs/20261128T221724Z_V2-W2C_schematic/metrics.csv](runs/20261128T221724Z_V2-W2C_schematic/metrics.csv) | 826 | `7abfc4c939f84162419368ae90f52be57e4a78279cea2ad40f9945c20c78473d` |
 | [runs/20261128T223004Z_V2_W5_FIXTURE_netlist/analog_v2-check.log](runs/20261128T223004Z_V2_W5_FIXTURE_netlist/analog_v2-check.log) | 90 | `8e880b861a742643203550bcc646947bb777aab387e67ad2c2b922ce35cd86dc` |

@@ -6,7 +6,7 @@
 
 ## Goal
 
-Khép S01–S04 trên đường capture/inspect và phân tích A-B01–03/G2/G3. Kiểm lại I2S1/PWR1, I2S2, ngưỡng pin hai backend và hợp đồng DSP. [Review S01–S04](../../docs/v2/dsp/review_scaling.md) · [Master V2 §1–3, §8, §11, §15–16](../../docs/v2/MASTER_PROMPT_V2.md)
+Khép S01–S04 trên đường capture/inspect và phân tích A-B01–03/G2/G3. Kiểm lại I2S1/PWR1, I2S2, ngưỡng pin hai backend và hợp đồng DSP. [Review S01–S04](../../docs/design/dsp/review_scaling.md) · [Master V2 §1–3, §8, §11, §15–16](../../docs/design/MASTER_PROMPT_V2.md)
 
 ## Inputs and source revisions
 
@@ -32,7 +32,7 @@ git diff --check
 
 ## Artifacts and evidence paths
 
-- Entry point và schema của plan/sidecar. [Capture và inspect](../../experiments/tools/bench.py) · [Phân tích Wave 3](../../experiments/tools/bench_v2.py) · [Hợp đồng capture và checklist LA](../../docs/v2/fw/capture_contract.md)
+- Entry point và schema của plan/sidecar. [Capture và inspect](../../experiments/tools/bench.py) · [Phân tích Wave 3](../../experiments/tools/bench_v2.py) · [Hợp đồng capture và checklist LA](../../docs/design/fw/capture_contract.md)
 - Fixture, raw/WAV, CSV, JSON và log có SHA256 theo từng run. [Wave 3 lượt 1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T175000Z_W3_SYNTH_scalingrelease1/manifest.json>) · [Lượt 2](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T175000Z_W3_SYNTH_scalingrelease2/manifest.json>)
 - [Regression V1 lượt 1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T175000Z_TOOL_CHECK_bench_fw/manifest.json>) · [Lượt 2](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T175000Z_TOOL_CHECK_bench_fw_02/manifest.json>) · [Pin, I2S2 và DSP lượt 1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T174957Z_W3_FIX_REG_release1/manifest.json>) · [Lượt 2](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T174957Z_W3_FIX_REG_release2/manifest.json>)
 - Đối chiếu hai lượt khớp 21 ca Wave 3, 3.647 giá trị/trạng thái, 6 JSON so sánh, SHA256 của 95 wire và 28 WAV. Khớp 25 metrics V1, CSV pin và kết quả DSP. Khi đối chiếu bỏ đường dẫn nguồn và chuẩn hóa tên ca có hậu tố lượt chạy. [Run đối chiếu](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T175224Z_W3_FIX_COMPARE_replay/manifest.json>)

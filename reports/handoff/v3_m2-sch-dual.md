@@ -6,14 +6,14 @@
 
 ## Goal — mục tiêu
 
-Sửa **duy nhất** main project `hardware/schematic/stethoscope_v1/` cho A-D/A-A/B: J2 digital GPIO6, J7 analog GPIO9 qua MAIN.R28/TP10, clock BCLK/WS chung, MCLK GPIO8 chỉ analog. **CONDITIONAL_ELECTRICAL**, GPIO9/pad17 **PROVISIONAL đến M-W3 codex-D**. Giữ G0 và **PENDING_HARDWARE**.
+Sửa **duy nhất** main project `hardware/schematic/main/` cho A-D/A-A/B: J2 digital GPIO6, J7 analog GPIO9 qua MAIN.R28/TP10, clock BCLK/WS chung, MCLK GPIO8 chỉ analog. **CONDITIONAL_ELECTRICAL**, GPIO9/pad17 **PROVISIONAL đến M-W3 codex-D**. Giữ G0 và **PENDING_HARDWARE**.
 
 ## Inputs — đầu vào và phạm vi cần cập nhật
 
-- [Spec §0–3, §6.7, §13](../../docs/v3m/MASTER_PROMPT_MECH_V3.md), [audit/task graph/quyết định](../../mechanical/v3/), D15–D36, D-V2-01…26, D-V3M-01…09 trong [sổ quyết định](../../decisions/DECISIONS.md).
-- [M-W1 điện](../../docs/v3m/electrical/dual_icd.md), [pin/resource](../../docs/v3m/electrical/pin_resource.md), [power](../../docs/v3m/electrical/power_dual.md), [delta kỹ sư](../../docs/v3m/electrical/main_delta_for_engineer.md), [khả thi firmware codex-D](../../docs/v3m/fw/dual_capture_feasibility.md): cùng đề xuất DIN_ANA GPIO9/pad17.
+- [Spec §0–3, §6.7, §13](../../docs/design/MASTER_PROMPT_MECH_V3.md), [audit/task graph/quyết định](../../mechanical/adapter/), D15–D36, D-V2-01…26, D-V3M-01…09 trong [sổ quyết định](../../decisions/DECISIONS.md).
+- [M-W1 điện](../../docs/design/electrical/dual_icd.md), [pin/resource](../../docs/design/electrical/pin_resource.md), [power](../../docs/design/electrical/power_dual.md), [delta kỹ sư](../../docs/design/electrical/main_delta_for_engineer.md), [khả thi firmware codex-D](../../docs/design/fw/dual_capture_feasibility.md): cùng đề xuất DIN_ANA GPIO9/pad17.
 - Main generator, callers trong verify/checker/regress; A1 import generator main để dùng hàm vẽ nên phải kiểm A1; BOM07, ICD08, constraints10, connector11 và tài liệu M-W1 phải theo source mới. Không có fixture/firmware/export PCB mới.
-- PDF local đã kiểm `%PDF` và SHA256 theo [sources.json](../../docs/v3m/electrical/sources.json): WROOM v1.8 tr.11–12 Bảng3-1 (GPIO9 = pad17, GPIO8 = pad12); JST eXH tr.1/3–5 (XH6P/8P, No.1 circuit); INMP441 Rev1.1 tr.5/8/10–12 (SD/SCK/WS, R 100k, slot/64 clock); PCM1808 SLES177B tr.3/7/16–18/21 (pinout, slave 000, timing, source damping). Không tải PDF hoặc dẫn giá/tồn kho mới.
+- PDF local đã kiểm `%PDF` và SHA256 theo [sources.json](../../docs/design/electrical/sources.json): WROOM v1.8 tr.11–12 Bảng3-1 (GPIO9 = pad17, GPIO8 = pad12); JST eXH tr.1/3–5 (XH6P/8P, No.1 circuit); INMP441 Rev1.1 tr.5/8/10–12 (SD/SCK/WS, R 100k, slot/64 clock); PCM1808 SLES177B tr.3/7/16–18/21 (pinout, slave 000, timing, source damping). Không tải PDF hoặc dẫn giá/tồn kho mới.
 - Meta đọc ở repo chính bằng đường dẫn tuyệt đối; không sửa/commit meta. Mâu thuẫn baseline một mic/electret trong meta và đề bài cũ được supersede bởi D-V2-01/D-V3M-02/05 đúng 02 mic. D-V3M-06 sửa source hiện tại, nên D-V3M-03 “V3 riêng” chỉ giữ cho CAD; không dựng project main mới. Thuật ngữ gate in trong spec không dùng để nâng nhãn.
 
 ## Commands — lệnh và công cụ
@@ -23,14 +23,14 @@ Python3.10.11, KiCad10.0.8, Poppler24.04.0; các lệnh con/version/hash ở man
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
 $env:PYTHONDONTWRITEBYTECODE='1'
-py -3.10 hardware/schematic/stethoscope_v1/generate.py
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v3_dual
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v3_dual --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T021512Z_HW_SCH_v3_dual
-py -3.10 docs/v3m/electrical/check_dual.py
-py -3.10 docs/v3m/electrical/check_dual.py --case repeat
+py -3.10 hardware/schematic/main/generate.py
+py -3.10 hardware/schematic/main/verify.py --case v2_main
+py -3.10 hardware/schematic/main/verify.py --case v3_dual
+py -3.10 hardware/schematic/main/verify.py --case v3_dual --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T021512Z_HW_SCH_v3_dual
+py -3.10 docs/design/electrical/check_dual.py
+py -3.10 docs/design/electrical/check_dual.py --case repeat
 py -3.10 E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T021852Z_M2_SCH_DUAL_netdiff/audit.py
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/regress_v2.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/regress.ps1
 git diff --check
 ```
 
@@ -40,7 +40,7 @@ Run sạch dùng snapshot inputs của verifier; artifact đã kiểm được c
 
 | Hiện vật | Đường dẫn |
 |---|---|
-| Main duy nhất, source/PDF/netlist | [KiCad project](../../hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_pro), [PDF9 trang](../../hardware/schematic/stethoscope_v1/stethoscope_v1.pdf), [netlist](../../hardware/schematic/stethoscope_v1/stethoscope_v1.net), [README](../../hardware/schematic/stethoscope_v1/README.md) |
+| Main duy nhất, source/PDF/netlist | [KiCad project](../../hardware/schematic/main/main.kicad_pro), [PDF9 trang](../../hardware/schematic/main/main.pdf), [netlist](../../hardware/schematic/main/main.net), [README](../../hardware/schematic/main/README.md) |
 | Run V3 đã xem | [20261129T021512Z_HW_SCH_v3_dual](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T021512Z_HW_SCH_v3_dual/manifest.json>) |
 | Run V3 lặp, khớp9 PNG/source/net | [20261129T021620Z_HW_SCH_v3_dual](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T021620Z_HW_SCH_v3_dual/manifest.json>) |
 | Legacy V2, so9 sheet baseline | [20261129T020721Z_HW_SCH_v2_main](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T020721Z_HW_SCH_v2_main/manifest.json>) |

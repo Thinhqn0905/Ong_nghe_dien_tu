@@ -6,13 +6,13 @@
 
 ## Goal · Mục tiêu
 
-Định nghĩa đầu nối main ↔ cartridge dùng lần lượt cho INMP441 và ICS-40730 + AFE + PCM1808. Audit GPIO theo WROOM N8R8, quy định lắp, cấp nguồn và đo. [Master V2 §3, §13 mục 08, §15–16](../../docs/v2/MASTER_PROMPT_V2.md)
+Định nghĩa đầu nối main ↔ cartridge dùng lần lượt cho INMP441 và ICS-40730 + AFE + PCM1808. Audit GPIO theo WROOM N8R8, quy định lắp, cấp nguồn và đo. [Master V2 §3, §13 mục 08, §15–16](../../docs/design/MASTER_PROMPT_V2.md)
 
 ## Inputs and source revisions · Nguồn
 
-- D28/D31–D36, netlist V1 và firmware hai backend từ 31f1265cefdf55f6a07a1e9d4da9dba2abd1cf13. Kết quả build w1-fw dùng ESP-IDF v6.1.1. [Quyết định](../../decisions/DECISIONS.md) · [Bàn giao V1](../../hardware/HANDOFF_V1.md) · [w1-fw](v2_w1-fw.md)
+- D28/D31–D36, netlist V1 và firmware hai backend từ 31f1265cefdf55f6a07a1e9d4da9dba2abd1cf13. Kết quả build w1-fw dùng ESP-IDF v6.1.1. [Quyết định](../../decisions/DECISIONS.md) · [Bàn giao V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) · [w1-fw](v2_w1-fw.md)
 - Datasheet local ở references/datasheets/ của repo chính. Manifest ghi SHA256 của WROOM v1.8, INMP441 DS-INMP441-00 Rev. 1.1, ICS-40730 DS-000139 Rev. 1.1, PCM1808 SLES177B và JST XH. [URL và trang datasheet trong ICD](../../hardware/handoff/08_pin_map_icd.md)
-- Bản nháp Codex-C trong worktree w1-afe, tệp docs/v2/afe/{design,reference_netlist}.md. Đối chiếu theo SHA256 trong run vì nguồn đang được cập nhật tại worktree C. Tham số ConnectorW=7 mm từ CAD w1-mech. [w1-mech](v2_w1-mech.md)
+- Bản nháp Codex-C trong worktree w1-afe, tệp docs/design/afe/{design,reference_netlist}.md. Đối chiếu theo SHA256 trong run vì nguồn đang được cập nhật tại worktree C. Tham số ConnectorW=7 mm từ CAD w1-mech. [w1-mech](v2_w1-mech.md)
 
 ## Commands executed / tool versions · Lệnh và công cụ
 

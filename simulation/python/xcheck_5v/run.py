@@ -24,8 +24,8 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[3]
 MAIN = Path("E:/PROJECTS/ong_nghe_dien_tu")
 TEST_ID = "V2_W2_XCHECK_5V"
-MAIN_NET = ROOT / "hardware/schematic/stethoscope_v1/stethoscope_v1.net"
-ANA_NET = ROOT / "hardware/schematic/analog_v2/analog_v2.net"
+MAIN_NET = ROOT / "hardware/schematic/main/main.net"
+ANA_NET = ROOT / "hardware/schematic/cartridge_a1/cartridge_a1.net"
 BOM = ROOT / "hardware/handoff/07_bom.csv"
 PDF_DIR = MAIN / "references/datasheets"
 SOURCES = {

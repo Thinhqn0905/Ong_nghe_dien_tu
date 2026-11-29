@@ -10,7 +10,7 @@
 
 ## Inputs and source revisions
 
-- Master V2 §1–3, §13, §15–16; hợp đồng đầu ra; Evidence Integrity của repo chính. D15–D36 và D-V2-01–21 theo sổ chính. Baseline V1 `42378ba969256e5a70ddf48c8a8b28420fd80c0c`. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Handoff V1](../../hardware/HANDOFF_V1.md)
+- Master V2 §1–3, §13, §15–16; hợp đồng đầu ra; Evidence Integrity của repo chính. D15–D36 và D-V2-01–21 theo sổ chính. Baseline V1 `42378ba969256e5a70ddf48c8a8b28420fd80c0c`. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
 - Main V2/A1 tại `467696a` gồm root wiring, F1 D-V2-16, bypass D-V2-17, MPN J1/J6 D-V2-18 và R27/R28 D-V2-20. Tài liệu hãng dùng bản PDF cục bộ. Manifest KiCad, FT-2R và F1 ghi nguồn và hash. [Review D trước sửa](../review/v2_hw_review_by_D.md) · [Bảng đối chiếu §16 và trang datasheet](../review/v2_prerelease_by_D.md#đối-chiếu-từng-tiêu-chí-16)
 
 ## Commands executed / tool versions
@@ -19,15 +19,15 @@ Chạy từ gốc worktree với `PYTHONIOENCODING=utf-8`. Python 3.10.11, KiCad
 
 ```powershell
 $r = 'E:/PROJECTS/ong_nghe_dien_tu/runs'
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main
-py -3.10 hardware/schematic/analog_v2/verify.py
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main --repeat-of "$r/20261128T220247Z_HW_SCH_v2_main"
-py -3.10 hardware/schematic/analog_v2/verify.py --repeat-of "$r/20261128T220247Z_V2-W2C_schematic"
+py -3.10 hardware/schematic/main/verify.py --case v2_main
+py -3.10 hardware/schematic/cartridge_a1/verify.py
+py -3.10 hardware/schematic/main/verify.py --case v2_main --repeat-of "$r/20261128T220247Z_HW_SCH_v2_main"
+py -3.10 hardware/schematic/cartridge_a1/verify.py --repeat-of "$r/20261128T220247Z_V2-W2C_schematic"
 py -3.10 hardware/breadboard/check_fixture_netlist.py
 py -3.10 hardware/breadboard/check_fixture_netlist.py
 py -3.10 reports/review/check_v2_prerelease.py a "$r/20261128T220247Z_HW_SCH_v2_main" "$r/20261128T220247Z_V2-W2C_schematic"
 py -3.10 reports/review/check_v2_prerelease.py b "$r/20261128T220329Z_HW_SCH_v2_main" "$r/20261128T220329Z_V2-W2C_schematic"
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/regress_v2.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/regress.ps1
 py -3.10 experiments/tools/check_bench_v2.py --case ft2r --ft2r
 py -3.10 reports/handoff/check_w5_handoff.py doc_fixes
 py -3.10 reports/handoff/check_w5_handoff.py doc_fixes_replay

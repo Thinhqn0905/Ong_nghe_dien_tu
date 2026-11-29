@@ -11,11 +11,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MAIN = ROOT / "hardware/schematic/stethoscope_v1"
-A1 = ROOT / "hardware/schematic/analog_v2"
+MAIN = ROOT / "hardware/schematic/main"
+A1 = ROOT / "hardware/schematic/cartridge_a1"
 BENCH = ROOT / "hardware/breadboard"
 ICD = ROOT / "hardware/handoff/08_pin_map_icd.md"
-REF = ROOT / "docs/v2/afe/reference_netlist.md"
+REF = ROOT / "docs/design/afe/reference_netlist.md"
 KICAD = Path("C:/Users/ADMIN/AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe")
 
 # D-V2-12/15: thứ tự circuit, tên ICD, net main và net A1.
@@ -96,7 +96,7 @@ def run(kicad, main_repo):
             Path(__file__), ICD, REF, ROOT / "decisions/DECISIONS.md",
             BENCH / "wiring.md", BENCH / "fixture_two_rail.md", BENCH / "README.md",
             BENCH / "bom_thu.md", ROOT / "hardware/handoff/15_release_checklist.md",
-            ROOT / "docs/v2/power/power_tree.md", A1 / "bom_analog.csv",
+            ROOT / "docs/design/power/power_tree.md", A1 / "bom_analog.csv",
             *MAIN.glob("*.kicad_sch"), *A1.glob("*.kicad_sch"),
             *(folder / name for folder in (MAIN, A1) for name in
               (f"{folder.name}.net", f"{folder.name}.pdf", "check_netlist.py")),

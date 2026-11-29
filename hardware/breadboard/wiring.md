@@ -51,7 +51,7 @@ J_CART và J1 của A1 nối 1:1 theo số circuit. Xác định chân 1 trên h
 | 7 | `MCLK` | `MCLK` | `MCLK` | GPIO8 → SCKI (6), 4,096 MHz (256 × Fs) |
 | 8 | `5V_ANA` | `5V_ANA` | `5V_ANA` | PCM1808 VCC (3), thêm MCP6022 VDD (8) ở A-B02/A-B03 |
 
-Main V2 theo D-V2-12/16 nhận lab 5,00 V / 30 mA tại MAIN.J6.1 (+)/MAIN.J6.2 (GND). MAIN.J6.1 → F1 Bourns MF-NSMF020X-2 (1206, giữ 200 mA tại 23 °C) → Q2 AO3401A → `5V_ANA` → J_CART.8. Lab 3,30 V vào `3V3_SYS` tại MAIN.TP2 sau khi cô lập đầu ra AP2112, qua MAIN.R5 0 Ω đến J_CART.1. [Sheet 08](../schematic/stethoscope_v1/08_Cartridge_V2.kicad_sch) · [Fixture hai rail và phiếu kiểm hốc](fixture_two_rail.md)
+Main V2 theo D-V2-12/16 nhận lab 5,00 V / 30 mA tại MAIN.J6.1 (+)/MAIN.J6.2 (GND). MAIN.J6.1 → F1 Bourns MF-NSMF020X-2 (1206, giữ 200 mA tại 23 °C) → Q2 AO3401A → `5V_ANA` → J_CART.8. Lab 3,30 V vào `3V3_SYS` tại MAIN.TP2 sau khi cô lập đầu ra AP2112, qua MAIN.R5 0 Ω đến J_CART.1. [Sheet 08](../schematic/main/08_Cartridge_V2.kicad_sch) · [Fixture hai rail và phiếu kiểm hốc](fixture_two_rail.md)
 
 1. **5V_ANA chỉ cấp VCC PCM1808 và VDD MCP6022.** Dải làm việc của PCM1808 tại chân IC là VCC 4,5–5,5 V và VDD 2,7–3,6 V. Giữ GPIO, VDD số và ICS-40730 ở miền 3,3 V. Nối cả hai dây GND của JST. Nối AGND–DGND ngay dưới/gần ADC, bố trí đường hồi clock xa bias/mic. Trên bare PCM1808PWR đã hàn carrier, đặt 100 nF // 10 µF sát từng nút VCC→AGND, VDD→DGND, VREF (1)→AGND. VREF chỉ decouple.
 2. Bare A1 kéo MD0 (10) qua R7, MD1 (11) qua R8 và FMT (12) qua R9 xuống DGND. Mỗi R là 10 kΩ, 1%. Kiểm trạng thái 000 chọn slave Philips I²S 24 bit. Với module, xác minh strap thực cho cả ba mức thấp và ngoại vi đã lắp, gồm LDO, tụ AC, oscillator và chân nối GND. Chỉ nối SCKI/BCK/LRCK khi đã xác minh các chân này là input và clock onboard đã cô lập. Module thiếu đường vào rail tách biệt hoặc không chứng minh được mode/clock thì dùng bare fixture. Dùng một bộ tụ AC cho mỗi đường, tính cả tụ sẵn trên module. [SLES177B tr. 16 Bảng 2–3](https://www.ti.com/lit/ds/symlink/pcm1808.pdf)
@@ -59,7 +59,7 @@ Main V2 theo D-V2-12/16 nhận lab 5,00 V / 30 mA tại MAIN.J6.1 (+)/MAIN.J6.2 
 4. Bật generator sine zero offset sau khi bias ổn định. Kiểm Hi-Z/50 Ω của generator và đo biên độ thực tại VINL sau tụ bằng probe trở kháng cao. Dùng tụ ghép AC không phân cực theo BOM thử. VREF và bias VINL/R xấp xỉ 2,5 V. VINR luôn có tụ về AGND khi đo VINL. Với bài xác minh slot, đổi tone sang VINR trong một ca chẩn đoán riêng, giữ VINL ghép AC về AGND và chuyển lại VINL trước sweep. Kiểm scope và PCM cùng lúc. [Tiêu chí mức kích và kế hoạch thu](README.md#thu-analog)
 5. Với `SHORT`, tháo generator và nối đầu phía nguồn của tụ VINL về AGND. Với `TERMINATED`, thay bằng trở kết cuối đã ghi, ví dụ 50 Ω về AGND để mô phỏng trở ra generator. Giữ nguyên tụ AC và bias DC nội ở cả hai ca.
 
-Nguồn cho sơ đồ dây và rail là [ICD 08](../handoff/08_pin_map_icd.md), [netlist A1](../schematic/analog_v2/analog_v2.net) và [TI SLES177B tr. 3–4, 14–17, 19 Hình 26, 21 §10](https://www.ti.com/lit/ds/symlink/pcm1808.pdf).
+Nguồn cho sơ đồ dây và rail là [ICD 08](../handoff/08_pin_map_icd.md), [netlist A1](../schematic/cartridge_a1/cartridge_a1.net) và [TI SLES177B tr. 3–4, 14–17, 19 Hình 26, 21 §10](https://www.ti.com/lit/ds/symlink/pcm1808.pdf).
 
 ## A-B02 · MCP6022 gain 10×
 
@@ -78,7 +78,7 @@ U2A OUT (1) → AMP_OUT → R6 100 Ω → AA → C7 2,2 µF → PCM1808 VINL (13
 | Ghép ADC | Với module có tụ VINL sẵn, đưa AA đến phía nguồn của tụ nếu đã xác minh tụ đáp ứng C7. Nếu không, dùng bare fixture để giữ đúng một C7 và một C8 |
 
 - Mô phỏng trở ra OUT+ tại MIC_P khoảng 180 Ω Thévenin. Tính cả trở ra generator và attenuator khi chọn trở nối tiếp, rồi đo tỷ số Vout/Vin từ đầu generator đến MIC_P dưới tải ở từng tần số. Mass generator về AGND. Để đo noise, tháo nguồn kích và kết cuối phía nguồn của C2 tại MIC_P bằng khoảng 180 Ω về AGND, hoặc dùng pad đã đo có cùng trở ra và đầu vào kết cuối. Giữ C2 và mạng bias. Đo AMP_OUT bằng scope trước khi ghép ADC.
-- Điểm đo theo netlist A1 gồm A1.TP11 MIC_P, A1.TP12 AFE_IN, A1.TP13 VMID, A1.TP1 VBIAS, A1.TP2 AMP_OUT, A1.TP14 ADC_L, A1.TP3 ADC_VREF, A1.TP4–TP7 MCLK/BCLK/WS/ADC_DOUT và A1.TP8–TP10 5V_ANA/3V3_CART/GND. Trên breadboard, gắn nhãn theo net. Số TP là tham chiếu schematic. [Netlist A1](../schematic/analog_v2/analog_v2.net) · [Microchip DS20001685F tr. 1, 3–4](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf)
+- Điểm đo theo netlist A1 gồm A1.TP11 MIC_P, A1.TP12 AFE_IN, A1.TP13 VMID, A1.TP1 VBIAS, A1.TP2 AMP_OUT, A1.TP14 ADC_L, A1.TP3 ADC_VREF, A1.TP4–TP7 MCLK/BCLK/WS/ADC_DOUT và A1.TP8–TP10 5V_ANA/3V3_CART/GND. Trên breadboard, gắn nhãn theo net. Số TP là tham chiếu schematic. [Netlist A1](../schematic/cartridge_a1/cartridge_a1.net) · [Microchip DS20001685F tr. 1, 3–4](https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6021-Data-Sheet-DS20001685.pdf)
 
 ## A-B03 · ICS-40730 trên carrier
 
@@ -91,7 +91,7 @@ Giữ AFE và ADC A-B02. Khi đã tắt nguồn, tháo attenuator, trở nguồn
 | 3 OUT− | NC, để hở và cách ly |
 | 4 GND | GND analog gần AFE |
 
-Đo VDD, offset MIC_P điển hình 0,72 V, AFE_IN/VBIAS/AMP_OUT và ADC_L/VREF trước tone. Dải VDD hoạt động mic 1,5–3,63 V. **BLOCKING_ANALOG_BENCH** đến khi có ICS-40730 đúng mã và carrier đã lắp có lỗ âm thông. [TDK DS-000139 Rev. 1.1 tr. 3 Bảng 1, tr. 6 Bảng 4, tr. 8–9](https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf) · [Procurement](../../docs/v2/sourcing/procurement_decision.md)
+Đo VDD, offset MIC_P điển hình 0,72 V, AFE_IN/VBIAS/AMP_OUT và ADC_L/VREF trước tone. Dải VDD hoạt động mic 1,5–3,63 V. **BLOCKING_ANALOG_BENCH** đến khi có ICS-40730 đúng mã và carrier đã lắp có lỗ âm thông. [TDK DS-000139 Rev. 1.1 tr. 3 Bảng 1, tr. 6 Bảng 4, tr. 8–9](https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf) · [Procurement](../../docs/design/sourcing/procurement_decision.md)
 
 ## P-B01/P-B02 · AP2112K-3.3 và EN/BOR
 
@@ -109,4 +109,4 @@ Scope CH1: VIN sau chọn nguồn   CH2: 3V3 tại MCU   CH3: EN/CHIP_PU tại M
 ```
 
 - P-B01 dùng SOT-25 trên fixture, C vào/ra 1 µF X7R/X5R sát chân cho cấu hình datasheet, kiểm giá trị hiệu dụng tại bias. Cấu hình tụ của bản project được đo riêng khi chuyển P-B02. Xác minh EN của AP2112 và EN/CHIP_PU của ESP32-S3 là hai nút riêng. [AP2112 DS39724 Rev. 2-2 tr. 1–2, 8](https://www.diodes.com/datasheet/download/AP2112.pdf)
-- P-B02 theo [hồ sơ V1](../HANDOFF_V1.md): nếu thử chuỗi 3×AA/USB thì chọn đúng một nguồn qua SW1, đo VIN sau SW1. Với nguồn lab mô phỏng ramp, tháo pin và đường cấp USB khỏi node cấp nguồn. Dùng UART console không cấp 3V3 từ adapter. Đo trace tại module và lưu reset reason. Dùng RC 10 kΩ/1 µF, nút RESET và BOR nội 2,98 V. Khi cần cưỡng bức dip trực tiếp vào rail 3V3, dùng fixture nguồn điều khiển riêng đã duyệt, cô lập LDO/USB và ghi cấu hình. [D31–D36](../../decisions/DECISIONS.md)
+- P-B02 theo [hồ sơ V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md): nếu thử chuỗi 3×AA/USB thì chọn đúng một nguồn qua SW1, đo VIN sau SW1. Với nguồn lab mô phỏng ramp, tháo pin và đường cấp USB khỏi node cấp nguồn. Dùng UART console không cấp 3V3 từ adapter. Đo trace tại module và lưu reset reason. Dùng RC 10 kΩ/1 µF, nút RESET và BOR nội 2,98 V. Khi cần cưỡng bức dip trực tiếp vào rail 3V3, dùng fixture nguồn điều khiển riêng đã duyệt, cô lập LDO/USB và ghi cấu hình. [D31–D36](../../decisions/DECISIONS.md)

@@ -4,12 +4,12 @@
 
 ## Mục tiêu
 
-Chốt DIN2 và chứng minh hướng GPIO matrix ở mức source, giữ một BCLK/WS master và MCLK GPIO8. Nối raw hai cảm biến vào USB Serial/JTAG, giữ các preset single V2 và tái lập Gate D. [Spec §0–3, §6 và §13](../../docs/v3m/MASTER_PROMPT_MECH_V3.md) · [D-V3M-07/08](../../decisions/DECISIONS.md)
+Chốt DIN2 và chứng minh hướng GPIO matrix ở mức source, giữ một BCLK/WS master và MCLK GPIO8. Nối raw hai cảm biến vào USB Serial/JTAG, giữ các preset single V2 và tái lập Gate D. [Spec §0–3, §6 và §13](../../docs/design/MASTER_PROMPT_MECH_V3.md) · [D-V3M-07/08](../../decisions/DECISIONS.md)
 
 ## Đầu vào
 
-- M-W0 audit/task graph/D-V3M-01…03, M-W1 dual firmware và đề xuất pin của C. Quyết định repo đang áp dụng D28, D31/32/35/36, D-V2-02/08/09/11/14/17/20/25/26 và D-V3M-01/06/07/08/09. [M-W0](../../mechanical/v3/audit_baseline.md) · [M-W1](../../docs/v3m/fw/dual_capture_feasibility.md) · [Pin resource](../../docs/v3m/electrical/pin_resource.md)
-- WROOM-1 v1.8, ESP32-S3 v2.2, TRM v1.8, PCM1808 SLES177B, INMP441 DS-INMP441-00 Rev.1.1 và SDK v6.1.1 `051e4c4`. Nguồn pin, trang và SHA256 ghi trong bảng kỹ thuật. [Nguồn và timing](../../docs/v3m/fw/dual_gpio_clock.md)
+- M-W0 audit/task graph/D-V3M-01…03, M-W1 dual firmware và đề xuất pin của C. Quyết định repo đang áp dụng D28, D31/32/35/36, D-V2-02/08/09/11/14/17/20/25/26 và D-V3M-01/06/07/08/09. [M-W0](../../mechanical/adapter/audit_baseline.md) · [M-W1](../../docs/design/fw/dual_capture_feasibility.md) · [Pin resource](../../docs/design/electrical/pin_resource.md)
+- WROOM-1 v1.8, ESP32-S3 v2.2, TRM v1.8, PCM1808 SLES177B, INMP441 DS-INMP441-00 Rev.1.1 và SDK v6.1.1 `051e4c4`. Nguồn pin, trang và SHA256 ghi trong bảng kỹ thuật. [Nguồn và timing](../../docs/design/fw/dual_gpio_clock.md)
 
 ## Lệnh
 
@@ -29,8 +29,8 @@ Gate chạy compile, kiểm cấu hình và image, pin-map PCM1808 V2, fixture V
 
 | Đầu ra | Dùng cho |
 |---|---|
-| [DIN2, matrix, timing, bench marker](../../docs/v3m/fw/dual_gpio_clock.md) | Net delta W3, trích source SDK, biên setup/hold và kế hoạch đo |
-| [Hợp đồng I2S5 và lệnh host](../../docs/v3m/fw/dual_usb_capture.md) | Schema, drop/CRC, terminal, cách thu và replay |
+| [DIN2, matrix, timing, bench marker](../../docs/design/fw/dual_gpio_clock.md) | Net delta W3, trích source SDK, biên setup/hold và kế hoạch đo |
+| [Hợp đồng I2S5 và lệnh host](../../docs/design/fw/dual_usb_capture.md) | Schema, drop/CRC, terminal, cách thu và replay |
 | [Entry point firmware](../../firmware/capture_i2s/main/capture_dual_app.c) · [Encoder](../../firmware/capture_i2s/main/capture_dual_wire.c) | Chọn mode, kiểm VBAT, vòng đọc và sink USB |
 | [Host receiver](../../experiments/tools/dual_capture.py) · [Test tổng hợp](../../experiments/tools/check_dual_capture.py) · [Gate D](../../firmware/capture_i2s/tests/build_gate_d.ps1) | Wire nguyên trạng, raw theo sensor/epoch, JSONL và manifest |
 
@@ -38,7 +38,7 @@ Gate chạy compile, kiểm cấu hình và image, pin-map PCM1808 V2, fixture V
 
 **CHỐT DIN2 GPIO21, pad 23.** Codex-C đổi `DIN_ANA` từ GPIO9/pad17 PROVISIONAL sang GPIO21/pad23 trong schematic main hiện tại và tài liệu ICD ở W3. J7.6 tách khỏi GPIO6, J2.5 giữ GPIO6, GPIO4/5/8 giữ BCLK/WS/MCLK. Bằng chứng GPIO9/GPIO2 có low-level output glitch 60 µs điển hình khi cấp nguồn, còn GPIO21 vắng trong bảng glitch. N8R8 dùng flash Quad SPI và PSRAM Octal SPI. USB/JTAG, strap, UART, VBAT và LED giữ tài nguyên. [SoC v2.2, Bảng 2-1/2-2](https://documentation.espressif.com/esp32_s3_datasheet_en.pdf) · [WROOM-1 v1.8](https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
 
-**TOOL_CHECK / DERIVED.** I²S0 RX master duy nhất phát BCLK/WS/MCLK, I²S1 RX slave lấy BCLK/WS qua input matrix GPIO4/5. PCM1808 BCK falling → DOUT valid tối đa 40 ns ở slave. Ngân sách danh định trước skew và setup/hold nội ESP là 448,28/478,28 ns, đo xác nhận trên fixture. [Chi tiết clock](../../docs/v3m/fw/dual_gpio_clock.md)
+**TOOL_CHECK / DERIVED.** I²S0 RX master duy nhất phát BCLK/WS/MCLK, I²S1 RX slave lấy BCLK/WS qua input matrix GPIO4/5. PCM1808 BCK falling → DOUT valid tối đa 40 ns ở slave. Ngân sách danh định trước skew và setup/hold nội ESP là 448,28/478,28 ns, đo xác nhận trên fixture. [Chi tiết clock](../../docs/design/fw/dual_gpio_clock.md)
 
 **SYNTHETIC_TEST.** Replay offline một epoch có startup và 1.875 block liên tục sau mốc startup muộn hơn, tương đương 480.000 mẫu/cảm biến. Host nhận đủ hai END và giữ nguyên wire 4.824.832 B. Manifest tại `E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T022028Z_M-W2-D_host30s/manifest.json`.
 
@@ -59,7 +59,7 @@ Gate chạy compile, kiểm cấu hình và image, pin-map PCM1808 V2, fixture V
 
 ## Phạm vi bằng chứng và giới hạn
 
-GPIO21 và tuyến clock là quyết định cho firmware và đầu vào W3. Hardware đang **CONDITIONAL_ELECTRICAL**. **PENDING_HARDWARE** cho main V3, thử reset/rail/backfeed, cận skew qua matrix, bit packing, offset DMA, độ trễ, drift, phục hồi khi USB nghẽn và throughput. Số timing và tốc độ dự toán là DATASHEET/DERIVED. G0, fixture nguồn và duyệt sơ đồ bởi kỹ sư vẫn là điều kiện bench. Chưa có dữ liệu raw đo thực. [Checklist bench](../../docs/v3m/fw/dual_gpio_clock.md#bench-marker-và-tiêu-chí)
+GPIO21 và tuyến clock là quyết định cho firmware và đầu vào W3. Hardware đang **CONDITIONAL_ELECTRICAL**. **PENDING_HARDWARE** cho main V3, thử reset/rail/backfeed, cận skew qua matrix, bit packing, offset DMA, độ trễ, drift, phục hồi khi USB nghẽn và throughput. Số timing và tốc độ dự toán là DATASHEET/DERIVED. G0, fixture nguồn và duyệt sơ đồ bởi kỹ sư vẫn là điều kiện bench. Chưa có dữ liệu raw đo thực. [Checklist bench](../../docs/design/fw/dual_gpio_clock.md#bench-marker-và-tiêu-chí)
 
 ## Ảnh hưởng V2 và mâu thuẫn
 

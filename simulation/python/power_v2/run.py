@@ -28,7 +28,7 @@ import c07_budget_d32 as c07
 
 
 NETLISTS = ROOT / "simulation/ltspice/power_v2"
-SOURCES = ROOT / "docs/v2/power/sources.json"
+SOURCES = ROOT / "docs/design/power/sources.json"
 CHANNELS = ("direct", "undamped", "damped")
 LABELS = ("Cấp trực tiếp", "LC", "LC + nhánh RC")
 
@@ -228,7 +228,7 @@ def execute(test_id, tag, sources):
         "baseline_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "inputs": [sha(path) for path in local_inputs] + sources,
         "interface_sources": [
-            "4913e8dd785e4ee7e91859708929162910fe8af7:docs/v2/afe/reference_netlist.md",
+            "4913e8dd785e4ee7e91859708929162910fe8af7:docs/design/afe/reference_netlist.md",
             "dbb20f2169741b72cf1fdf65699bd0c54e022fbb:hardware/handoff/08_pin_map_icd.md",
         ],
     }

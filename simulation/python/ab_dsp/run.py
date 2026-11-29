@@ -26,7 +26,7 @@ from dsp.stetho_dsp.filters import bandpass_sos, filter_block, initial_state
 from dsp.stetho_dsp.pipeline import pcm16
 
 CFG = Path(__file__).with_name("config.json")
-FIG = REPO / "docs/v2/dsp/ics40730_fig3.csv"
+FIG = REPO / "docs/design/dsp/ics40730_fig3.csv"
 FS = 16000
 BANDS = {"heart_low": (20, 60), "heart": (20, 500), "lung": (50, 2000)}
 FREQS = (20, 30, 40, 60, 100, 500, 1000, 2000)

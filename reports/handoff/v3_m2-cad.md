@@ -8,19 +8,19 @@ Dựng A-D, A-A và B từ M-W1 cho cùng một main PCB revision. Dùng B2 theo
 
 ## Đầu vào
 
-- Spec §0–3, §7, §13; [audit M-W0](../../mechanical/v3/audit_baseline.md), [task graph](../../mechanical/v3/task_graph.md), [quyết định V3](../../mechanical/v3/design_decisions.md) và [D15–D36, D-V2-01…26, D-V3M-01…09](../../decisions/DECISIONS.md). M-W1 chọn B1 trước D-V3M-04. Gói này theo quyết định owner trong repo.
-- Đế barb, hai kẹp, proxy carrier, ê-cu/vít và các guard từ M-W1/V2. Dùng [dual ICD](../../docs/v3m/electrical/dual_icd.md) cho phân bổ JST XH. Kích thước thật, G0, outline main và A1 đang chờ.
+- Spec §0–3, §7, §13; [audit M-W0](../../mechanical/adapter/audit_baseline.md), [task graph](../../mechanical/adapter/task_graph.md), [quyết định V3](../../mechanical/adapter/design_decisions.md) và [D15–D36, D-V2-01…26, D-V3M-01…09](../../decisions/DECISIONS.md). M-W1 chọn B1 trước D-V3M-04. Gói này theo quyết định owner trong repo.
+- Đế barb, hai kẹp, proxy carrier, ê-cu/vít và các guard từ M-W1/V2. Dùng [dual ICD](../../docs/design/electrical/dual_icd.md) cho phân bổ JST XH. Kích thước thật, G0, outline main và A1 đang chờ.
 - Đọc tám trang PDF local, kiểm chữ ký `%PDF`. SHA-256, link phiên bản gốc và ảnh từng trang ở `runs/20261129T021130Z_M2_CAD_source_review/`. INMP441 DS-INMP441-00 Rev.1.1 tr.17/19; ICS-40730 DS-000139 Rev.1.1 tr.11/13; FT-801 IFU tr.1; JST eXH tr.1/4/5. [FT-801](https://www.matsuyoshi.co.jp/assets/pdf/att/att_00115788.pdf) · [INMP441](https://product.tdk.cn/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf) · [ICS-40730](https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf) · [JST eXH](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf)
 
 ## Lệnh
 
-Chạy từ worktree theo [README](../../mechanical/v3/README.md). FreeCAD 1.1.4 / Python 3.11 dựng bằng `adapter_v3_build.py --run <run>`. Python 3.10 / Matplotlib dựng hình bằng `adapter_v3_build.py --render <run>`. Run gốc và lặp là `20261129T022008Z_M2_CAD_nominal` và `20261129T022008Z_M2_CAD_repeat` dưới `E:/PROJECTS/ong_nghe_dien_tu/runs/`. Cross-check dùng Python 3.10, chạy `crosscheck.py <run gốc> <run lặp> <worktree>` trong `20261129T022114Z_M2_CAD_crosscheck`. Bước đóng gói thêm 40 dòng DERIVED cho thành/độ nén từ kết quả hai run vào ma trận.
+Chạy từ worktree theo [README](../../mechanical/adapter/README.md). FreeCAD 1.1.4 / Python 3.11 dựng bằng `adapter_v3_build.py --run <run>`. Python 3.10 / Matplotlib dựng hình bằng `adapter_v3_build.py --render <run>`. Run gốc và lặp là `20261129T022008Z_M2_CAD_nominal` và `20261129T022008Z_M2_CAD_repeat` dưới `E:/PROJECTS/ong_nghe_dien_tu/runs/`. Cross-check dùng Python 3.10, chạy `crosscheck.py <run gốc> <run lặp> <worktree>` trong `20261129T022114Z_M2_CAD_crosscheck`. Bước đóng gói thêm 40 dòng DERIVED cho thành/độ nén từ kết quả hai run vào ma trận.
 
 ## Hiện vật
 
-- [FCStd](../../mechanical/v3/adapter_v3.FCStd) và [tham số](../../mechanical/v3/parameters.csv). Trong `Configurations`, bật một assembly. B1 có nhóm đối chứng. Hai gá dùng App::Link tới cùng chi tiết nguồn ở A và B.
-- [STEP/STL preview](../../mechanical/v3/exports/preview/), [coupon](../../mechanical/v3/coupons/), [hình](../../mechanical/v3/drawings/), [hướng dẫn lắp](../../mechanical/v3/assembly_guide.md).
-- [Ma trận kiểm](../../mechanical/v3/verification_matrix.csv), [manifest và SHA-256](../../mechanical/v3/manifest.json), [L/A/V cho codex-B](../../mechanical/v3/results.json) và [bảng B1/B2](../../mechanical/v3/concept_tradeoff.md).
+- [FCStd](../../mechanical/adapter/adapter.FCStd) và [tham số](../../mechanical/adapter/parameters.csv). Trong `Configurations`, bật một assembly. B1 có nhóm đối chứng. Hai gá dùng App::Link tới cùng chi tiết nguồn ở A và B.
+- [STEP/STL preview](../../mechanical/adapter/exports/preview/), [coupon](../../mechanical/adapter/coupons/), [hình](../../mechanical/adapter/drawings/), [hướng dẫn lắp](../../mechanical/adapter/assembly_guide.md).
+- [Ma trận kiểm](../../mechanical/adapter/verification_matrix.csv), [manifest và SHA-256](../../mechanical/adapter/manifest.json), [L/A/V cho codex-B](../../mechanical/adapter/results.json) và [bảng B1/B2](../../mechanical/adapter/concept_tradeoff.md).
 
 ## Kết quả
 

@@ -4,7 +4,7 @@
 
 **Goal:** kiểm hợp đồng `native → scale/offset → resample → mono → heart/lung → WAV`, thêm regression một lệnh, giữ checkpoint DSP V1 và V2, chuẩn bị cổng tham số AFE của C.
 
-**Inputs and source revisions:** `decisions/DECISIONS.md` D15–D36 và D-V2-03; `docs/v2/MASTER_PROMPT_V2.md` mục 2.7, 2.8, 7, 15, 16; `reports/handoff/v2_w1-dsp.md` từ baseline. ICS-40730 DS-000139 Rev 1.1 bản local SHA256 `184cb0761955eb8d676e963d21ebd7a20c1078461f04607d67f4c6924145b901`, `%PDF`, 15 trang: trang 3 Table 1 LF −3 dB 20 Hz typical; trang 7 Figure 3 đáp tuyến typical; trang 9 Figure 7 công thức coupling `fc=1/(2πCR)`. `configs/phase1.json` dùng DSP01 fc60 và Fs 16 kHz. Handoff C `E:/PROJECTS/ong_nghe_wt/w1-afe/reports/handoff/v2_w1-afe.md` chưa tồn tại lúc chạy.
+**Inputs and source revisions:** `decisions/DECISIONS.md` D15–D36 và D-V2-03; `docs/design/MASTER_PROMPT_V2.md` mục 2.7, 2.8, 7, 15, 16; `reports/handoff/v2_w1-dsp.md` từ baseline. ICS-40730 DS-000139 Rev 1.1 bản local SHA256 `184cb0761955eb8d676e963d21ebd7a20c1078461f04607d67f4c6924145b901`, `%PDF`, 15 trang: trang 3 Table 1 LF −3 dB 20 Hz typical; trang 7 Figure 3 đáp tuyến typical; trang 9 Figure 7 công thức coupling `fc=1/(2πCR)`. `configs/phase1.json` dùng DSP01 fc60 và Fs 16 kHz. Handoff C `E:/PROJECTS/ong_nghe_wt/w1-afe/reports/handoff/v2_w1-afe.md` chưa tồn tại lúc chạy.
 
 **Commands executed / tool versions:** Python 3.10.11, NumPy 2.0.2, SciPy 1.15.3, pytest 9.1.1. Từ gốc worktree:
 
@@ -14,7 +14,7 @@ py -3.10 simulation/python/regress_all.py
 git diff --check
 ```
 
-**Artifacts and evidence paths:** [`pipeline.py`](../../dsp/stetho_dsp/pipeline.py), [`test_contract.py`](../../simulation/python/tests_dsp/test_contract.py), [`regress_all.py`](../../simulation/python/regress_all.py), [hợp đồng và cách chạy](../../docs/v2/dsp/regression_contract.md). Run kiểm cuối: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T173421Z_DSP_REGRESSION_smoke/`; run so sánh `20261128T173355Z_DSP_REGRESSION_smoke/`. Mỗi run có `results.csv`, `run.log`, hai WAV, `manifest.json` với SHA256.
+**Artifacts and evidence paths:** [`pipeline.py`](../../dsp/stetho_dsp/pipeline.py), [`test_contract.py`](../../simulation/python/tests_dsp/test_contract.py), [`regress_all.py`](../../simulation/python/regress_all.py), [hợp đồng và cách chạy](../../docs/design/dsp/regression_contract.md). Run kiểm cuối: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T173421Z_DSP_REGRESSION_smoke/`; run so sánh `20261128T173355Z_DSP_REGRESSION_smoke/`. Mỗi run có `results.csv`, `run.log`, hai WAV, `manifest.json` với SHA256.
 
 **Results:**
 
@@ -31,7 +31,7 @@ git diff --check
 
 **Limitations / assumptions:** `full_scale`, `gain`, `offset` do caller khai báo; chưa có calibration điện áp/áp suất thực. `gap_mask` phải đến từ metadata capture, nếu không pipeline không tự phát hiện mất mẫu. API bảo thủ từ chối mode lung khi native Fs ≤4 kHz vì biên 2 kHz bằng/vượt Nyquist; script replay A/B cũ báo dải hợp lệ riêng. JSON AFE chỉ kiểm kiểu/giá trị/transfer hữu hạn, chưa kiểm nguồn đơn vị, ADC HPF và noise thực. Không có đồ thị/PDF/CAD mới; WAV đã đọc lại header và mẫu.
 
-**Impact on V1 and shared interface:** giữ Fs 16 kHz, mono, heart 20–500 Hz, lung 50–2000 Hz và raw float trước PCM16. Thêm module pipeline độc lập, không sửa filter/spectra hoặc dữ liệu/FAIL cũ. `dsp/README.md` và `docs/v2/dsp/README.md` dẫn tới hợp đồng mới.
+**Impact on V1 and shared interface:** giữ Fs 16 kHz, mono, heart 20–500 Hz, lung 50–2000 Hz và raw float trước PCM16. Thêm module pipeline độc lập, không sửa filter/spectra hoặc dữ liệu/FAIL cũ. `dsp/README.md` và `docs/design/dsp/README.md` dẫn tới hợp đồng mới.
 
 **Open decisions / next step:** đề xuất **D-V2-DSP-TEST-01**: dùng `simulation/python/regress_all.py` làm gate smoke bắt buộc trước merge; PASS checkpoint với `ANA_DSP03_AFE` BLOCKED chỉ cho phép outcome `CONDITIONAL`. Khi C bàn giao, review đơn vị gain, cực coupling, noise PSD, ADC HPF rồi cắm `--afe-json` và chạy lại; chưa chốt ưu thế sensor từ mô hình.
 

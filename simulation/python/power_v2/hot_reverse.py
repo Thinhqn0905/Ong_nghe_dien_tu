@@ -144,8 +144,8 @@ def self_check():
 
 
 def inputs():
-    main = ROOT / "hardware/schematic/stethoscope_v1/stethoscope_v1.net"
-    analog = ROOT / "hardware/schematic/analog_v2/analog_v2.net"
+    main = ROOT / "hardware/schematic/main/main.net"
+    analog = ROOT / "hardware/schematic/cartridge_a1/cartridge_a1.net"
     nets, _ = j6_5v.read_netlist(main)
     for net, pins in {"5V_LAB_RAW": "J6:1 F1:1", "5V_LAB_FUSED": "F1:2 Q2:3",
                       "5V_ANA": "Q2:2 J7:8 TP9:1", "Q2_GATE": "Q2:1 R26:1"}.items():
@@ -168,7 +168,7 @@ def inputs():
     paths = [main, analog, Path(__file__), Path(j6_5v.__file__), NET / "j6_5v_behavioral.inc",
              NET / f"{TEST}.cir", ROOT / "simulation/ltspice/tools/run.py", EXE,
              ROOT / "decisions/DECISIONS.md", ROOT / "docs/02_output_contract.md",
-             ROOT / "hardware/schematic/stethoscope_v1/check_netlist.py",
+             ROOT / "hardware/schematic/main/check_netlist.py",
              ROOT / "simulation/python/xcheck_5v/run.py"]
     paths += list((MAIN / "references/upstream/hot_reverse_20261129").glob("*"))
     records = [sha(p) for p in paths]

@@ -12,7 +12,7 @@ Baseline trước thay đổi: `86d2d5838d7c2b8e546b7678cf0e9d0d9d1c076f`; hash 
 
 ## Inputs and source revisions
 
-- Đọc meta ở `E:/PROJECTS/ong_nghe_dien_tu/`: `AGENTS.md`, `STATUS.md`, `SESSION_STATE.md`, `Instruction/Session_Checklist.md`, `Instruction/Evidence_Integrity.md`. Đọc [master §§1–3, 10, 15–16](../../docs/v2/MASTER_PROMPT_V2.md), [quyết định D15–D36, D-V2-16/24/25](../../decisions/DECISIONS.md), [output contract](../../docs/02_output_contract.md), [V1](../../hardware/HANDOFF_V1.md), [run trước](v2_w2-pwr-5v-sim.md) và [điểm mở](../../hardware/handoff/14_OPEN_ISSUES.md).
+- Đọc meta ở `E:/PROJECTS/ong_nghe_dien_tu/`: `AGENTS.md`, `STATUS.md`, `SESSION_STATE.md`, `Instruction/Session_Checklist.md`, `Instruction/Evidence_Integrity.md`. Đọc [master §§1–3, 10, 15–16](../../docs/design/MASTER_PROMPT_V2.md), [quyết định D15–D36, D-V2-16/24/25](../../decisions/DECISIONS.md), [output contract](../../docs/02_output_contract.md), [V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md), [run trước](v2_w2-pwr-5v-sim.md) và [điểm mở](../../hardware/handoff/14_OPEN_ISSUES.md).
 - Kiểm netlist thực: J6.1 → F1 → Q2.3 (D), Q2.2 (S) → TP9/J7.8; Q2.1 qua R26 10 kΩ xuống GND; diode thân D → S. A1 có U2.8 MCP6022 và U3.3 PCM1808 cùng rail, U2.4/U3.2 về GND. Tụ trực tiếp 11,2 µF; VMID 47 µF qua divider 10 kΩ/10 kΩ. C10 hiện **10 µF/16 V** theo D-V2-22, không dùng kiểm chuỗi `10uF 10V` của runner lịch sử.
 - Tái sử dụng nguyên [model Q2/tải/capacitance cũ](../../simulation/ltspice/power_v2/j6_5v_behavioral.inc), parser RAW/log và hàm hash/CSV trong `simulation/ltspice/tools/run.py`. Runner mới sinh riêng `j6_variant.inc` trong từng run; các deck 01–04 không đổi.
 

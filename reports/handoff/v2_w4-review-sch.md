@@ -12,7 +12,7 @@ Rà soát điện độc lập cho cartridge A1, đối chiếu datasheet từng
 
 - Master prompt §1–3, §6.3, §10 và §12, §15–16. `decisions/DECISIONS.md` D15–D36 và D-V2-08/09/10. V1 tham chiếu `42378ba` và review wave 3.
 - A1 KiCad `5e93dab` / `b5a956c`, firmware `0c87889`, BOM chung `0b73f3c`, ICD và reference netlist tại baseline. Header A1 lịch sử lấy từ `4913e8d` để kiểm hậu quả của hướng dẫn lắp cũ.
-- PDF hãng từ `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`. Đã kiểm magic `%PDF` và SHA-256 trên các bản dùng trực tiếp. Provenance và URL ICS/MCP/PCM xem [sources.json](../../docs/v2/afe/sources.json).
+- PDF hãng từ `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`. Đã kiểm magic `%PDF` và SHA-256 trên các bản dùng trực tiếp. Provenance và URL ICS/MCP/PCM xem [sources.json](../../docs/design/afe/sources.json).
 
 | PDF | SHA-256 |
 |---|---|
@@ -31,12 +31,12 @@ Python 3.10.11, KiCad 10.0.8, Poppler `pdftoppm` 24.04.0, PyMuPDF 1.28.2.
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
 $runRoot = 'E:/PROJECTS/ong_nghe_dien_tu/runs'
-py -3.10 hardware/schematic/analog_v2/verify.py
-py -3.10 hardware/schematic/analog_v2/verify.py --repeat-of "$runRoot/20261128T181415Z_V2-W2C_schematic"
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case rc_reset
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case rc_reset --repeat-of "$runRoot/20261128T181415Z_HW_SCH_rc_reset"
-git diff 42378ba a153f2b -- hardware/schematic/stethoscope_v1/
-git show 4913e8d:docs/v2/afe/reference_netlist.md
+py -3.10 hardware/schematic/cartridge_a1/verify.py
+py -3.10 hardware/schematic/cartridge_a1/verify.py --repeat-of "$runRoot/20261128T181415Z_V2-W2C_schematic"
+py -3.10 hardware/schematic/main/verify.py --case rc_reset
+py -3.10 hardware/schematic/main/verify.py --case rc_reset --repeat-of "$runRoot/20261128T181415Z_HW_SCH_rc_reset"
+git diff 42378ba a153f2b -- hardware/schematic/main/
+git show 4913e8d:docs/design/afe/reference_netlist.md
 ```
 
 Ngoài checker repo, đọc XML bằng Python `xml.etree.ElementTree`, tra net theo (ref, pin), đối chiếu trực tiếp với bảng datasheet và xác nhận U2.8/U3.3 là hai chân IC duy nhất trên 5V_ANA. So bản netlist đã commit với hai lần export theo tập đầu chân, giá trị và footprint.

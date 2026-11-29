@@ -6,13 +6,13 @@
 
 ## Goal
 
-Chạy các kiểm tra release V2 bằng một lệnh PowerShell 5.1, giữ log và manifest theo lượt, trả mã thoát để coordinator dùng trước khi push. [Master V2 §1–3, §8.2, §15–16](../../docs/v2/MASTER_PROMPT_V2.md) · [Hướng dẫn sử dụng](../../docs/v2/00_baseline_and_scope.md#regression-một-lệnh)
+Chạy các kiểm tra release V2 bằng một lệnh PowerShell 5.1, giữ log và manifest theo lượt, trả mã thoát để coordinator dùng trước khi push. [Master V2 §1–3, §8.2, §15–16](../../docs/design/MASTER_PROMPT_V2.md) · [Hướng dẫn sử dụng](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/docs/v2/00_baseline_and_scope.md#regression-một-lệnh)
 
 ## Inputs and source revisions
 
 - Git baseline chứa bản sửa schematic analog kiểm thêm tám chân connector theo ICD. D31/D32/D35/D36 chi phối cấu hình kiểm pin và reset. D-V2-08/09 chi phối AFE/PCM1808 và chân clock. D-V2-10 để ngưỡng vận hành analog mở. [Quyết định](../../decisions/DECISIONS.md) · [Handoff schematic](v2_w2-sch-analog-fix.md)
-- DSP nạp `simulation/python/ana_dsp/afe_profile.json` theo mặc định. Hai preset thêm lựa chọn backend vào `sdkconfig.defaults` dùng chung. Manifest con lưu hash của cấu hình và các nguồn đã dùng theo từng trình kiểm. [Hợp đồng DSP](../../docs/v2/dsp/regression_contract.md) · [Lần đối chiếu độc lập Wave 2](v2_w2-xcheck-compare.md)
-- Hai trình kiểm schematic đọc PDF và thư viện KiCad cục bộ. Analog so chữ ký `%PDF` và SHA256 của ICS-40730 DS-000139 Rev. 1.1, MCP6022 DS20001685F và PCM1808 SLES177B theo catalog. [Catalog nguồn AFE](../../docs/v2/afe/sources.json) · [Quy cách bằng chứng](../../docs/02_output_contract.md)
+- DSP nạp `simulation/python/ana_dsp/afe_profile.json` theo mặc định. Hai preset thêm lựa chọn backend vào `sdkconfig.defaults` dùng chung. Manifest con lưu hash của cấu hình và các nguồn đã dùng theo từng trình kiểm. [Hợp đồng DSP](../../docs/design/dsp/regression_contract.md) · [Lần đối chiếu độc lập Wave 2](v2_w2-xcheck-compare.md)
+- Hai trình kiểm schematic đọc PDF và thư viện KiCad cục bộ. Analog so chữ ký `%PDF` và SHA256 của ICS-40730 DS-000139 Rev. 1.1, MCP6022 DS20001685F và PCM1808 SLES177B theo catalog. [Catalog nguồn AFE](../../docs/design/afe/sources.json) · [Quy cách bằng chứng](../../docs/02_output_contract.md)
 
 ## Commands executed / tool versions
 
@@ -64,11 +64,11 @@ Runner dùng bộ công cụ và thư mục nguồn local của dự án. Hai tr
 
 ## Impact on V1 and shared interface
 
-Kiểm lại firmware digital, fixture host và schematic `rc_reset` theo baseline V1. Hai preset tiếp tục dùng GPIO4/5/6 cho BCLK/WS/DIN. PCM1808 thêm MCLK GPIO8 theo D-V2-09. Test pin dùng header sinh riêng cho từng preset và kiểm cùng cấu hình hiện tại. Cầu chia 160 kΩ/51 kΩ, chờ 30 ms, ngưỡng dừng digital <4,0 V và brownout 2,98 V theo D31/D32/D35/D36. Supervisor rời thuộc lịch sử quyết định. [Handoff V1](../../hardware/HANDOFF_V1.md) · [ICD](../../hardware/handoff/08_pin_map_icd.md)
+Kiểm lại firmware digital, fixture host và schematic `rc_reset` theo baseline V1. Hai preset tiếp tục dùng GPIO4/5/6 cho BCLK/WS/DIN. PCM1808 thêm MCLK GPIO8 theo D-V2-09. Test pin dùng header sinh riêng cho từng preset và kiểm cùng cấu hình hiện tại. Cầu chia 160 kΩ/51 kΩ, chờ 30 ms, ngưỡng dừng digital <4,0 V và brownout 2,98 V theo D31/D32/D35/D36. Supervisor rời thuộc lịch sử quyết định. [Handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) · [ICD](../../hardware/handoff/08_pin_map_icd.md)
 
 ## Open decisions / next step
 
-**Đề xuất D-V2-16, ID do coordinator xác nhận.** Dùng `scripts/regress_v2.ps1` làm kiểm tra trước khi push V2. Lưu manifest cùng commit tích hợp. Giữ mã `1` cho FAIL và `2` cho BLOCKED. Lượt chủ động bỏ FreeCAD có thể qua các bước còn lại với kết quả tổng `CONDITIONAL` và ghi rõ lý do. Nghiệm thu điện và phantom tiếp tục theo checklist phần cứng.
+**Đề xuất D-V2-16, ID do coordinator xác nhận.** Dùng `scripts/regress.ps1` làm kiểm tra trước khi push V2. Lưu manifest cùng commit tích hợp. Giữ mã `1` cho FAIL và `2` cho BLOCKED. Lượt chủ động bỏ FreeCAD có thể qua các bước còn lại với kết quả tổng `CONDITIONAL` và ghi rõ lý do. Nghiệm thu điện và phantom tiếp tục theo checklist phần cứng.
 
 ## Tự kiểm
 

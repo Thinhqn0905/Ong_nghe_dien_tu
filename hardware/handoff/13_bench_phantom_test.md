@@ -13,9 +13,9 @@
 | T04–T07 / G1–G3 | Kiểm phantom/reference trước, cùng vị trí/lực/gain hiệu chuẩn, L30 làm mốc và lặp theo protocol. So transfer dải thấp với reference và uncertainty, thu tim/phổi và paired ON/OFF, ghi SNR, clipping/dropout và raw mỗi nhánh. [Protocol](../../mechanical/acoustic_test_protocol.md) |
 | G4 | Owner và kỹ sư review dữ liệu, fit, điện, procurement và khả năng lặp trước đề xuất lựa chọn. |
 
-[Sơ đồ đấu nối](../breadboard/wiring.md) · [BOM thử](../breadboard/bom_thu.md) · [Phiếu đo](../breadboard/phieu_do.md) · [Quy trình và ngưỡng](../breadboard/README.md) · [Capture/inspect/bench_v2 và schema plan](../../docs/v2/fw/capture_contract.md)
+[Sơ đồ đấu nối](../breadboard/wiring.md) · [BOM thử](../breadboard/bom_thu.md) · [Phiếu đo](../breadboard/phieu_do.md) · [Quy trình và ngưỡng](../breadboard/README.md) · [Capture/inspect/bench_v2 và schema plan](../../docs/design/fw/capture_contract.md)
 
-Điền sơ đồ fixture A-B02/03 theo [netlist A1](../../docs/v2/afe/reference_netlist.md), [ICD](08_pin_map_icd.md) và [nguồn D-V2-10](09_power_budget.md). Ghi mapping theo tên net, kiểm tụ ghép đã có trên module và xác nhận fixture trước cấp điện. Với A1, bắt đầu đánh giá settling tại mốc ≥3,5 s sau khi rail/clock ổn định (DESIGN_ASSUMPTION).
+Điền sơ đồ fixture A-B02/03 theo [netlist A1](../../docs/design/afe/reference_netlist.md), [ICD](08_pin_map_icd.md) và [nguồn D-V2-10](09_power_budget.md). Ghi mapping theo tên net, kiểm tụ ghép đã có trên module và xác nhận fixture trước cấp điện. Với A1, bắt đầu đánh giá settling tại mốc ≥3,5 s sau khi rail/clock ổn định (DESIGN_ASSUMPTION).
 
 Khi dùng FT-2R cấp CH1 thẳng MAIN.TP2 với pin/VOUT U2 đã cách ly, thu bằng preset `bench_ft2r` theo D-V2-17. Dùng lệnh build/nạp của cấu hình đó và lưu UART0 cùng metadata I2S4. Khi MCU dùng nguồn có sense trước LDO hợp lệ, dùng preset PCM1808 chuẩn với lockout VBAT. [Firmware FT-2R](../breadboard/fixture_two_rail.md#firmware-thu-cho-ft-2r) · [Bàn giao firmware](12_firmware_handoff.md)
 

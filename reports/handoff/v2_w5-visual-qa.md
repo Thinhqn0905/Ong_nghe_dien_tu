@@ -12,7 +12,7 @@ Soát toàn bộ PNG/PDF track tại bản tích hợp V2, ghi lỗi trình bày
 
 ## Inputs and source revisions
 
-- [Master Prompt §§1–3, 13, 15–16](../../docs/v2/MASTER_PROMPT_V2.md), [quy cách đầu ra](../../docs/02_output_contract.md), [D15–D36 và quyết định V2](../../decisions/DECISIONS.md), [handoff V1](../../hardware/HANDOFF_V1.md), [review W4](v2_w4-review-fix-d.md), cùng quy tắc/chốt phiên ở repo chính.
+- [Master Prompt §§1–3, 13, 15–16](../../docs/design/MASTER_PROMPT_V2.md), [quy cách đầu ra](../../docs/02_output_contract.md), [D15–D36 và quyết định V2](../../decisions/DECISIONS.md), [handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md), [review W4](v2_w4-review-fix-d.md), cùng quy tắc/chốt phiên ở repo chính.
 - 26 PNG/PDF theo `git ls-files '*.png' '*.pdf'` và cây `v2/dual-path`. Nội dung blob bản merge và byte trong worktree có cùng SHA256 cho mọi tệp. [Danh mục, SHA256, kích thước trang, text PDF](E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190959Z_V2_VISUAL_QA_review/manifest.json)
 - Chín PDF hãng tại `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`. Đối chiếu trang theo bảng tự kiểm, kiểm chữ ký `%PDF` và ghi SHA256 ở manifest. Dùng bản local đã lưu. [Manifest và danh mục nguồn](E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190959Z_V2_VISUAL_QA_review/manifest.json)
 

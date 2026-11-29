@@ -6,13 +6,13 @@
 
 ## Goal
 
-Chuẩn bị để owner lần lượt kiểm PCM1808, MCP6022 gain 10× và chuỗi ICS-40730 → MCP6022 → PCM1808. Bàn giao dây theo nhãn đã truy chân, BOM thử, phiếu đo và lệnh thu/phân tích. [Master V2 §3, §6, §11, §15–16](../../docs/v2/MASTER_PROMPT_V2.md)
+Chuẩn bị để owner lần lượt kiểm PCM1808, MCP6022 gain 10× và chuỗi ICS-40730 → MCP6022 → PCM1808. Bàn giao dây theo nhãn đã truy chân, BOM thử, phiếu đo và lệnh thu/phân tích. [Master V2 §3, §6, §11, §15–16](../../docs/design/MASTER_PROMPT_V2.md)
 
 ## Inputs and source revisions
 
-- D-V2-08–11 và D31/D32/D35/D36. ICD 08 dùng JST XH 8 chân. Đối chiếu netlist repo với bản Codex-C sau chỉnh schematic tại commit `2194f65c4e2a9dc41823c629c85924a1f85ea530`. Diff đổi metadata export và thứ tự một dòng khai báo pin; phép kiểm kết nối và BOM khớp. [Quyết định](../../decisions/DECISIONS.md) · [ICD 08](../../hardware/handoff/08_pin_map_icd.md) · [Netlist A1](../../hardware/schematic/analog_v2/analog_v2.net) · [Bản netlist Codex-C đã kiểm](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T181923Z_W3_ANALOG_doccheck/analog_v2_codex-c.net>)
-- Mức tham chiếu từ Gate C1 và tài liệu TI PCM1808 SLES177B, Microchip DS20001685F, TDK DS-000139 Rev. 1.1. Rà bản PDF local đã duyệt, dấu `%PDF`, SHA256 và revision. [Thiết kế và ngân sách A1](../../docs/v2/afe/design.md) · [URL, trang và SHA256](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T181923Z_W3_ANALOG_doccheck/sources.json>)
-- Trạng thái ICS-40730/carrier theo tờ trình procurement. Capture preset PCM1808 và schema CLI theo firmware và bộ công cụ đã tích hợp. [Procurement](../../docs/v2/sourcing/procurement_decision.md) · [Hợp đồng capture](../../docs/v2/fw/capture_contract.md)
+- D-V2-08–11 và D31/D32/D35/D36. ICD 08 dùng JST XH 8 chân. Đối chiếu netlist repo với bản Codex-C sau chỉnh schematic tại commit `2194f65c4e2a9dc41823c629c85924a1f85ea530`. Diff đổi metadata export và thứ tự một dòng khai báo pin; phép kiểm kết nối và BOM khớp. [Quyết định](../../decisions/DECISIONS.md) · [ICD 08](../../hardware/handoff/08_pin_map_icd.md) · [Netlist A1](../../hardware/schematic/cartridge_a1/cartridge_a1.net) · [Bản netlist Codex-C đã kiểm](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T181923Z_W3_ANALOG_doccheck/analog_v2_codex-c.net>)
+- Mức tham chiếu từ Gate C1 và tài liệu TI PCM1808 SLES177B, Microchip DS20001685F, TDK DS-000139 Rev. 1.1. Rà bản PDF local đã duyệt, dấu `%PDF`, SHA256 và revision. [Thiết kế và ngân sách A1](../../docs/design/afe/design.md) · [URL, trang và SHA256](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T181923Z_W3_ANALOG_doccheck/sources.json>)
+- Trạng thái ICS-40730/carrier theo tờ trình procurement. Capture preset PCM1808 và schema CLI theo firmware và bộ công cụ đã tích hợp. [Procurement](../../docs/design/sourcing/procurement_decision.md) · [Hợp đồng capture](../../docs/design/fw/capture_contract.md)
 
 ## Commands executed / tool versions
 
@@ -20,9 +20,9 @@ ESP-IDF v6.1.1 và Python 3.10.11, NumPy 2.0.2, SciPy 1.15.3, pyserial 3.5. Rend
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
-py -3.10 hardware/schematic/analog_v2/check_netlist.py hardware/schematic/analog_v2/analog_v2.net
+py -3.10 hardware/schematic/cartridge_a1/check_netlist.py hardware/schematic/cartridge_a1/cartridge_a1.net
 $audit = 'E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T181923Z_W3_ANALOG_doccheck'
-py -3.10 hardware/schematic/analog_v2/check_netlist.py "$audit/analog_v2_codex-c.net"
+py -3.10 hardware/schematic/cartridge_a1/check_netlist.py "$audit/analog_v2_codex-c.net"
 py -3.10 experiments/tools/check_bench_v2.py --case w3analog28181923v1
 py -3.10 experiments/tools/check_bench_v2.py --case w3analog28181923v2
 py -3.10 experiments/tools/check_bench.py

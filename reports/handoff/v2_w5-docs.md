@@ -10,9 +10,9 @@ Cập nhật README gốc và 16 README của các nhóm tài liệu, mô phỏn
 
 ## Inputs and source revisions
 
-- Master V2 §§1–3, 13, 15–16, yêu cầu gói `w5-docs`, D15–D36, D-V2-01…10, quy cách đầu ra và handoff V1. Đọc quy tắc phiên và bằng chứng ở repo chính. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Quy cách đầu ra](../../docs/02_output_contract.md) · [Handoff V1](../../hardware/HANDOFF_V1.md)
+- Master V2 §§1–3, 13, 15–16, yêu cầu gói `w5-docs`, D15–D36, D-V2-01…10, quy cách đầu ra và handoff V1. Đọc quy tắc phiên và bằng chứng ở repo chính. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Quy cách đầu ra](../../docs/02_output_contract.md) · [Handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
 - Mốc tích hợp `2992aae` cho profile DSP mặc định, Gate D `31f1265`, sửa scaling `8e68164`, nguồn `70bf5d7`, CAD `6b13c25`, handoff analog `0b73f3c`. Lệnh và mức bằng chứng đối chiếu theo báo cáo các gói. [Handoff analog](v2_w5-handoff-fill.md) · [Gate D](v2_w1-fw.md) · [Scaling](v2_w3-fix-bench.md) · [CAD](v2_w2-cad-connector.md)
-- PDF local kiểm chữ ký `%PDF` và SHA256. Đối chiếu revision INMP441 DS-INMP441-00 Rev. 1.1, ICS-40730 DS-000139 Rev. 1.1, PCN-000772, PCM1808 SLES177B, MCP6022 DS20001685F, WROOM v1.8 và catalog JST XH. URL và provenance theo kiểm kê nguồn. [Gate A](../../docs/v2/sourcing/source_audit.md) · [AFE](../../docs/v2/afe/sources.json) · [ICD](../../hardware/handoff/08_pin_map_icd.md)
+- PDF local kiểm chữ ký `%PDF` và SHA256. Đối chiếu revision INMP441 DS-INMP441-00 Rev. 1.1, ICS-40730 DS-000139 Rev. 1.1, PCN-000772, PCM1808 SLES177B, MCP6022 DS20001685F, WROOM v1.8 và catalog JST XH. URL và provenance theo kiểm kê nguồn. [Gate A](../../docs/design/sourcing/source_audit.md) · [AFE](../../docs/design/afe/sources.json) · [ICD](../../hardware/handoff/08_pin_map_icd.md)
 
 ## Commands executed / tool versions
 
@@ -37,7 +37,7 @@ Lặp checker, ANA_DSP03 và bench V1. Kiểm `--help` của `bench_v2.py`, `pow
 
 ## Artifacts and evidence paths
 
-- README gốc có sơ đồ và trạng thái A/C1/D/E/B. [README gốc](../../README.md#v2-dual-path) · [Chỉ mục V2](../../docs/v2/README.md)
+- README gốc có sơ đồ và trạng thái A/C1/D/E/B. [README gốc](../../README.md#v2-dual-path) · [Chỉ mục V2](../../docs/design/README.md)
 - Hướng dẫn chạy bench, Kconfig/build, xem CAD và mô phỏng. [Bench](../../hardware/breadboard/README.md) · [Công cụ](../../experiments/README.md#bench-v2) · [Firmware](../../firmware/README.md) · [CAD](../../mechanical/README.md) · [LTspice](../../simulation/ltspice/analog/README.md)
 - [Checker](check_v2_readme_links.py) kiểm liên kết trong README từ Git index, gồm liên kết tham chiếu, ảnh và đề mục Markdown.
 - Run tại repo chính (local). Mỗi thư mục chứa manifest, kết quả hoặc bản render.

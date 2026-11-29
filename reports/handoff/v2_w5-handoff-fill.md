@@ -10,10 +10,10 @@ Cập nhật hồ sơ §13 theo A1, sourcing, nguồn, capture và DSP đã merg
 
 ## Inputs and source revisions · Đầu vào
 
-- Master §1–3, §13, §15–16; D15–D36 và D-V2-08/09/10. Nguồn chính nằm ở baseline đã nêu, đối chiếu với V1 `42378ba969256e5a70ddf48c8a8b28420fd80c0c`. Đã đọc meta và Evidence Integrity ở repo chính. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Quy cách đầu ra](../../docs/02_output_contract.md) · [Bàn giao V1](../../hardware/HANDOFF_V1.md)
-- AFE `4913e8d`, đối chứng `f11120d`, ICD `dbb20f2`, power `70bf5d7` và D-V2-10 `88b0776`, BOM/G0 `05b740b` / `f04ad97`. [Gate C1](v2_w1-afe.md) · [Đối chứng](v2_w1-xcheck.md) · [Nguồn](v2_w2-power.md) · [Sourcing](../../docs/v2/sourcing/procurement_decision.md)
+- Master §1–3, §13, §15–16; D15–D36 và D-V2-08/09/10. Nguồn chính nằm ở baseline đã nêu, đối chiếu với V1 `42378ba969256e5a70ddf48c8a8b28420fd80c0c`. Đã đọc meta và Evidence Integrity ở repo chính. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Quy cách đầu ra](../../docs/02_output_contract.md) · [Bàn giao V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
+- AFE `4913e8d`, đối chứng `f11120d`, ICD `dbb20f2`, power `70bf5d7` và D-V2-10 `88b0776`, BOM/G0 `05b740b` / `f04ad97`. [Gate C1](v2_w1-afe.md) · [Đối chứng](v2_w1-xcheck.md) · [Nguồn](v2_w2-power.md) · [Sourcing](../../docs/design/sourcing/procurement_decision.md)
 - Gate D dùng nguồn build `31f1265`, Wave 3 scaling `d1f8add`, DSP S05 `53e5ddf` và smoke mặc định ở `2992aae`. [Firmware](v2_w1-fw.md) · [Scaling](v2_w3-fix-bench.md) · [DSP V2](v2_w1-dsp.md) · [S05/ANA_DSP03](v2_w2-fix-s05.md)
-- PDF tại repo chính, gồm DS-000139 Rev.1.1, PCN-000772, SLES177B, DS20001685F, SLAS831D và nguồn WROOM/INMP441 V1. Dùng snapshot và provenance của các gói đã merge. [Nguồn AFE](../../docs/v2/afe/sources.json) · [Nguồn power](../../docs/v2/power/sources.json) · [Nguồn procurement](../../docs/v2/sourcing/source_audit.md)
+- PDF tại repo chính, gồm DS-000139 Rev.1.1, PCN-000772, SLES177B, DS20001685F, SLAS831D và nguồn WROOM/INMP441 V1. Dùng snapshot và provenance của các gói đã merge. [Nguồn AFE](../../docs/design/afe/sources.json) · [Nguồn power](../../docs/design/power/sources.json) · [Nguồn procurement](../../docs/design/sourcing/source_audit.md)
 
 ## Commands executed / tool versions · Lệnh và phiên bản
 

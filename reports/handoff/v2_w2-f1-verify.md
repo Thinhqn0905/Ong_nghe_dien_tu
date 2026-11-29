@@ -6,14 +6,14 @@
 
 ## Goal
 
-Đối chiếu đúng Bourns MF-NSMF020X-2 với tiêu chí D-V2-16, đánh giá biên dòng giữ và nguy cơ trip giả, tính độc lập đáy 5V_ANA và so với default. [Master §1–3, §10, §15–16](../../docs/v2/MASTER_PROMPT_V2.md) · [D-V2-16](../../decisions/DECISIONS.md)
+Đối chiếu đúng Bourns MF-NSMF020X-2 với tiêu chí D-V2-16, đánh giá biên dòng giữ và nguy cơ trip giả, tính độc lập đáy 5V_ANA và so với default. [Master §1–3, §10, §15–16](../../docs/design/MASTER_PROMPT_V2.md) · [D-V2-16](../../decisions/DECISIONS.md)
 
 ## Inputs and source revisions
 
 - Bourns MF-NSMF Rev. AF 09/26 (tr. 1–3, 6–7, 12), bản lưu tại repo chính, chữ ký `%PDF-` và SHA256 `1e98bb9b863b43db0264681e6fd7683c0ecd033b63683fd8e3d7cab3e9c69bcb`. Đối chiếu nguồn và bản lưu ngày 2026-11-29 ICT. [Datasheet Bourns](https://www.bourns.com/docs/product-datasheets/mf-nsmf.pdf)
 - AOS AO3401A Rev. 3.1 tr. 2–3, TI PCM1808 SLES177B tr. 4 §6.3, netlist main và A1, D-V2-16 và FT-2R r2. Manifest ghi hash của từng đầu vào. [AOS](https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf) · [TI](https://www.ti.com/lit/ds/symlink/pcm1808.pdf) · [FT-2R](../../hardware/breadboard/fixture_two_rail.md)
 - `dc.csv` và `pulse.csv` từ run chọn F1 của default, `inrush.csv` từ run lịch sử. Dùng làm kỳ vọng để so sau khi tính. [Default F1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192309Z_V2_W2_F1_SELECT_a/manifest.json>) · [Ca 5V lịch sử](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T190838Z_V2_W2_XCHECK_5V_a/manifest.json>)
-- Meta và quy tắc bằng chứng từ repo chính, hợp đồng đầu ra, handoff V1. [Quy cách đầu ra](../../docs/02_output_contract.md) · [Handoff V1](../../hardware/HANDOFF_V1.md)
+- Meta và quy tắc bằng chứng từ repo chính, hợp đồng đầu ra, handoff V1. [Quy cách đầu ra](../../docs/02_output_contract.md) · [Handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
 
 ## Commands executed / tool versions
 
@@ -29,7 +29,7 @@ Dùng `pdftotext -layout` kiểm hàng và chú thích, `pdftoppm -f <trang> -l 
 
 ## Artifacts and evidence paths
 
-- [Báo cáo đối chiếu](../../docs/v2/xcheck/f1_verify.md).
+- [Báo cáo đối chiếu](../../docs/design/xcheck/f1_verify.md).
 - Run A `20261128T225124Z_V2_W2_F1_VERIFY_a` với [manifest](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T225124Z_V2_W2_F1_VERIFY_a/manifest.json>) và [results.json](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T225124Z_V2_W2_F1_VERIFY_a/results.json>).
 - Run B `20261128T225125Z_V2_W2_F1_VERIFY_b` với [manifest](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T225125Z_V2_W2_F1_VERIFY_b/manifest.json>) và [results.json](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T225125Z_V2_W2_F1_VERIFY_b/results.json>).
 
@@ -53,7 +53,7 @@ Mô hình dùng R/C cố định, Q2 dẫn ngay, tải IC ngắt khi nạp, CC �
 
 ## Impact on V1 and shared interface
 
-Phạm vi kiểm là 5V_ANA sau J6/F1/Q2 tới PCM1808, T01–T07 V1 ngoài phạm vi. Diff gồm báo cáo kiểm, Python đối chứng và handoff. [Handoff V1](../../hardware/HANDOFF_V1.md) · [ICD V2](../../hardware/handoff/08_pin_map_icd.md)
+Phạm vi kiểm là 5V_ANA sau J6/F1/Q2 tới PCM1808, T01–T07 V1 ngoài phạm vi. Diff gồm báo cáo kiểm, Python đối chứng và handoff. [Handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) · [ICD V2](../../hardware/handoff/08_pin_map_icd.md)
 
 ## Open decisions / next step
 

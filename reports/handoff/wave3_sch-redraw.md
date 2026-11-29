@@ -1,6 +1,6 @@
 # Bàn giao Wave 3 · sch-redraw
 
-Đã vẽ lại schematic tham chiếu V1 thành 8 trang A3 gồm trang đấu nối hệ thống và 7 sheet con. Mạch có dây tại đầu chân, chân phân cấp, ký hiệu nguồn local và ghi chú thiết kế. Bản giao gồm [project KiCad](../../hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_pro) và [PDF](../../hardware/schematic/stethoscope_v1/stethoscope_v1.pdf).
+Đã vẽ lại schematic tham chiếu V1 thành 8 trang A3 gồm trang đấu nối hệ thống và 7 sheet con. Mạch có dây tại đầu chân, chân phân cấp, ký hiệu nguồn local và ghi chú thiết kế. Bản giao gồm [project KiCad](../../hardware/schematic/main/main.kicad_pro) và [PDF](../../hardware/schematic/main/main.pdf).
 
 ## Kết quả và run
 
@@ -24,8 +24,8 @@
 Từ gốc worktree, dùng Python 3.10.11, KiCad CLI 10.0.8 ở `C:/Users/ADMIN/AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe` và Poppler 24.04.0 (`pdftoppm`, MiKTeX).
 
 ```powershell
-py -3.10 hardware/schematic/stethoscope_v1/verify.py
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --repeat-of <duong-dan-run-moi>
+py -3.10 hardware/schematic/main/verify.py
+py -3.10 hardware/schematic/main/verify.py --repeat-of <duong-dan-run-moi>
 ```
 
 Mỗi run sạch giữ snapshot script, source, log, SHA-256 đầu vào/ra, `metrics.csv`, ERC, PDF, netlist và PNG. Manifest lượt 2 ghi thêm SHA-256 của thư viện standard. Khi so hai lượt, netlist được đọc theo nhóm chân và giá trị, còn bản PDF được so bằng hash từng PNG để bỏ qua metadata ngày xuất.
@@ -74,7 +74,7 @@ Mỗi run sạch giữ snapshot script, source, log, SHA-256 đầu vào/ra, `me
 
 Handoff reset đọc khi kết thúc tại `E:/PROJECTS/ong_nghe_wt/reset-alt/hardware/handoff/reset_alt_selection.md`, SHA-256 `c2a14c16761515c9405cc7f913469ba5de352e102c68c6a31b04ab627e6764c0`. Phương án rời với TL431ACDR + LM393DR là PROVISIONAL cho mẫu thử, LM385B-1.2 + LM393DR là dự phòng. Chốt BOM và các phép kiểm ngưỡng, nhiệt độ, ramp chậm và sụt ngắn đang BLOCKED. Sơ đồ V1 giữ U3 generic TBD/DNP trong khi chờ quyết định tích hợp.
 
-Dùng bản PDF sẵn có trong `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`. SHA-256 từng PDF, firmware Kconfig, brief và bảng quyết định nằm trong manifest. Phiên này dùng lại bố cục bảy sheet, tiêu đề các khối, helper S-expression và tham chiếu symbol từ `809d30e4c850fefe4375e64718cfe9d88fd60ab7:hardware/schematic/stethoscope_v1/generate.py`. Các symbol cài cùng KiCad 10.0.8 lấy từ `Device`, `Switch`, `Connector`, `RF_Module` và `power`, nhúng vào sheet. Hai ký hiệu nguồn local dẫn xuất từ GND và +3V3, trong `lib/Stetho.kicad_sym`. [Giấy phép thư viện KiCad](https://www.kicad.org/libraries/license/), [hướng dẫn KiCad 10](https://docs.kicad.org/10.0/en/eeschema/eeschema.html).
+Dùng bản PDF sẵn có trong `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`. SHA-256 từng PDF, firmware Kconfig, brief và bảng quyết định nằm trong manifest. Phiên này dùng lại bố cục bảy sheet, tiêu đề các khối, helper S-expression và tham chiếu symbol từ `809d30e4c850fefe4375e64718cfe9d88fd60ab7:hardware/schematic/main/generate.py`. Các symbol cài cùng KiCad 10.0.8 lấy từ `Device`, `Switch`, `Connector`, `RF_Module` và `power`, nhúng vào sheet. Hai ký hiệu nguồn local dẫn xuất từ GND và +3V3, trong `lib/Stetho.kicad_sym`. [Giấy phép thư viện KiCad](https://www.kicad.org/libraries/license/), [hướng dẫn KiCad 10](https://docs.kicad.org/10.0/en/eeschema/eeschema.html).
 
 - AP2112 tr. 1–2, sơ đồ ứng dụng và bảng chức năng chân; ESP32-S3-WROOM-1 v1.8 tr. 11–13, pad map và ghi chú PSRAM. [Diodes AP2112](https://www.diodes.com/datasheet/download/AP2112.pdf), [Espressif WROOM](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf), [Schematic Checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html).
 - INMP441 DS-INMP441-00 Rev. 1.1 tr. 8 và hình 7, VDD/decoupling, L/R và SD tri-state. GCT USB4105 bản vẽ tr. 1, pad USB-C. [Hshop HS1271V](https://hshop.vn/cam-bien-am-thanh-inmp441-i2s-omnidirectional-microphone), [GCT USB4105](https://gct.co/files/drawings/usb4105.pdf).

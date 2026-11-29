@@ -10,8 +10,8 @@
 
 ## Inputs and source revisions
 
-- Master §1–3, §10, §13, §15–16, quy cách output, D31/D32/D35/D36 và D-V2-16/18/22/24/25. D-V2-23 được ghi trên nhánh tích hợp tại `2d0d721` trong lúc thực hiện, sau merge `84a26f8` của gói `w2-cap-alt`. Changelog dẫn đúng mốc tích hợp. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Quy cách output](../../docs/02_output_contract.md)
-- Phiếu 16 từ `28704ff`, PR01–PR07 từ `8ad5c9e`, mô hình Codex-C từ `248ce00`, kiểm F1 độc lập và lượt review lại PWR_SIM05V tại baseline `86d2d58`. [Phiếu 16](../../hardware/handoff/16_engineer_acceptance.md) · [Kiểm F1](../../docs/v2/xcheck/f1_verify.md) · [Mô phỏng gốc](v2_w2-pwr-5v-sim.md) · [Manifest review độc lập](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T230146Z_V2_W4_REVIEW_5V_independent/manifest.json>)
+- Master §1–3, §10, §13, §15–16, quy cách output, D31/D32/D35/D36 và D-V2-16/18/22/24/25. D-V2-23 được ghi trên nhánh tích hợp tại `2d0d721` trong lúc thực hiện, sau merge `84a26f8` của gói `w2-cap-alt`. Changelog dẫn đúng mốc tích hợp. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Quy cách output](../../docs/02_output_contract.md)
+- Phiếu 16 từ `28704ff`, PR01–PR07 từ `8ad5c9e`, mô hình Codex-C từ `248ce00`, kiểm F1 độc lập và lượt review lại PWR_SIM05V tại baseline `86d2d58`. [Phiếu 16](../../hardware/handoff/16_engineer_acceptance.md) · [Kiểm F1](../../docs/design/xcheck/f1_verify.md) · [Mô phỏng gốc](v2_w2-pwr-5v-sim.md) · [Manifest review độc lập](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T230146Z_V2_W4_REVIEW_5V_independent/manifest.json>)
 
 ## Commands executed / tool versions
 
@@ -33,7 +33,7 @@ Runner nguyên bản dừng vào lúc kiểm C10. Bản sao audit trỏ về wor
 
 ## Artifacts and evidence paths
 
-- [Trang bàn giao](../../hardware/HANDOFF_V2.md) · [Checklist](../../hardware/handoff/15_release_checklist.md) · [FT-2R](../../hardware/breadboard/fixture_two_rail.md) · [Changelog](../../docs/v2/CHANGELOG_V2.md) · [Tờ trình owner](../../docs/v2/OWNER_DECISIONS.md) · [Ngân sách nguồn](../../hardware/handoff/09_power_budget.md) · [Power tree](../../docs/v2/power/power_tree.md)
+- [Trang bàn giao](../../hardware/HANDOFF.md) · [Checklist](../../hardware/handoff/15_release_checklist.md) · [FT-2R](../../hardware/breadboard/fixture_two_rail.md) · [Changelog](../../CHANGELOG.md) · [Tờ trình owner](../../docs/design/OWNER_DECISIONS.md) · [Ngân sách nguồn](../../hardware/handoff/09_power_budget.md) · [Power tree](../../docs/design/power/power_tree.md)
 - [INDEX staging](<E:/PROJECTS/ong_nghe_dien_tu/runs/_hw_evidence_v2/INDEX.md>) giữ 30 tệp nhẹ mới từ bốn run review hoàn tất `20261128T230151Z_PWR_SIM05V_01_replay`, `20261128T230339Z_PWR_SIM05V_02_replay`, `20261128T230438Z_PWR_SIM05V_03_replay`, `20261128T230449Z_PWR_SIM05V_04_replay`. Đường dẫn về raw theo manifest nguồn.
 - [Manifest audit](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T230720Z_V2_W5_SYNC_FINAL_audit/manifest.json>) · [Đối chiếu staged/replay và liên kết](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T230720Z_V2_W5_SYNC_FINAL_audit/verification.json>) · [Kiểm handoff](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T231239Z_W5_HANDOFF_replay/manifest.json>)
 

@@ -6,13 +6,13 @@
 
 ## Goal
 
-Đóng phần đối chiếu Wave 1 với cấu hình A1 của C và chạy lại các kiểm tra DSP, bench host, hai bản firmware, máy trạng thái pin và schematic `rc_reset` từ baseline tích hợp. [Spec §1–3, §6.2–6.3, §8.2, §14–16](../../docs/v2/MASTER_PROMPT_V2.md)
+Đóng phần đối chiếu Wave 1 với cấu hình A1 của C và chạy lại các kiểm tra DSP, bench host, hai bản firmware, máy trạng thái pin và schematic `rc_reset` từ baseline tích hợp. [Spec §1–3, §6.2–6.3, §8.2, §14–16](../../docs/design/MASTER_PROMPT_V2.md)
 
 ## Inputs and source revisions
 
-- D15–D36 và D-V2-01–10, hợp đồng đầu ra, handoff V1, tài liệu meta và quy cách bằng chứng tại repo chính. Branch build ở baseline tích hợp C1, D và các cập nhật bench, nguồn. [Quyết định](../../decisions/DECISIONS.md) · [Hợp đồng đầu ra](../../docs/02_output_contract.md) · [Handoff V1](../../hardware/HANDOFF_V1.md)
-- Gate C1 `20261128T173812Z_ANA_SIM_release2`. Bảng headroom, corner, noise và timing khớp SHA256 với manifest C. Tái dùng PDF ICS-40730 DS-000139 Rev. 1.1, PCM1808 SLES177B và MCP6022 DS20001685F. Đã kiểm chữ ký `%PDF` và SHA256. [Handoff C](v2_w1-afe.md) · [Gói bằng chứng C](../../simulation/ltspice/analog/evidence/package_manifest.json) · [Nguồn PDF, URL và ngày truy cập](../../docs/v2/afe/sources.json)
-- Schematic V1 sinh sạch từ `generate.py`. Preset firmware dùng `sdkconfig.defaults` chung và file backend riêng. [Verify KiCad](../../hardware/schematic/stethoscope_v1/verify.py) · [Preset và lệnh build Gate D](../../firmware/capture_i2s/tests/build_gate_d.ps1)
+- D15–D36 và D-V2-01–10, hợp đồng đầu ra, handoff V1, tài liệu meta và quy cách bằng chứng tại repo chính. Branch build ở baseline tích hợp C1, D và các cập nhật bench, nguồn. [Quyết định](../../decisions/DECISIONS.md) · [Hợp đồng đầu ra](../../docs/02_output_contract.md) · [Handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md)
+- Gate C1 `20261128T173812Z_ANA_SIM_release2`. Bảng headroom, corner, noise và timing khớp SHA256 với manifest C. Tái dùng PDF ICS-40730 DS-000139 Rev. 1.1, PCM1808 SLES177B và MCP6022 DS20001685F. Đã kiểm chữ ký `%PDF` và SHA256. [Handoff C](v2_w1-afe.md) · [Gói bằng chứng C](../../simulation/ltspice/analog/evidence/package_manifest.json) · [Nguồn PDF, URL và ngày truy cập](../../docs/design/afe/sources.json)
+- Schematic V1 sinh sạch từ `generate.py`. Preset firmware dùng `sdkconfig.defaults` chung và file backend riêng. [Verify KiCad](../../hardware/schematic/main/verify.py) · [Preset và lệnh build Gate D](../../firmware/capture_i2s/tests/build_gate_d.ps1)
 
 ## Commands executed / tool versions
 
@@ -27,7 +27,7 @@ py -3.10 simulation/python/regress_all.py
 py -3.10 "$reg/derive_afe_smoke.py" "$reg/afe_smoke.json"
 py -3.10 simulation/python/regress_all.py --afe-json "$reg/afe_smoke.json"
 py -3.10 experiments/tools/check_bench.py
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case rc_reset
+py -3.10 hardware/schematic/main/verify.py --case rc_reset
 & "$reg/build_gate_d_winps.ps1" -Run "$reg/fw_retry_a"
 & "$reg/build_gate_d_winps.ps1" -Run "$reg/fw_retry_b"
 py -3.10 experiments/tools/check_capture_v2.py "$reg/fw_retry_a"
@@ -41,7 +41,7 @@ Mỗi lượt firmware có thư mục build và SDKCONFIG mới, trên ESP32-S3.
 
 | Hạng mục | Run và sản phẩm |
 |---|---|
-| A1 C1 | [Bảng đối chiếu](../../docs/v2/xcheck/compare_c1.md) · [Run A](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T180136Z_V2_W2_C1_a/manifest.json>) · [Run B](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T180253Z_V2_W2_C1_b/manifest.json>) |
+| A1 C1 | [Bảng đối chiếu](../../docs/design/xcheck/compare_c1.md) · [Run A](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T180136Z_V2_W2_C1_a/manifest.json>) · [Run B](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T180253Z_V2_W2_C1_b/manifest.json>) |
 | DSP mặc định | [A](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T175735Z_DSP_REGRESSION_smoke/manifest.json>) · [B](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T175920Z_DSP_REGRESSION_smoke/manifest.json>) |
 | DSP với tham số mô hình C1 | [A](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T180300Z_DSP_REGRESSION_smoke/manifest.json>) · [B](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T180356Z_DSP_REGRESSION_smoke/manifest.json>) · [JSON smoke](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T175702Z_V2_W2_XCHECK_regression/afe_smoke.json>) |
 | Bench I2S1/PWR1 | [A](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T175810Z_TOOL_CHECK_bench_fw/manifest.json>) · [B](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T175925Z_TOOL_CHECK_bench_fw/manifest.json>) |
@@ -77,7 +77,7 @@ Regression kiểm D31/D32/D35/D36 ở cấu hình mặc định. Schematic dùng
 
 ## Open decisions / next step
 
-**Đề xuất D-V2-11** · Coordinator xác nhận ID. Ghi đối chiếu C1 là PASS ở mức `MODEL_SIM` cho cấu hình D-V2-08/09. Gate C1 tiếp tục `CONDITIONAL` cho A-B01/A-B02, headroom/noise thực, 5 V và sourcing. Ghi kết quả DSP mặc định `CONDITIONAL` khi chưa cấp JSON. Chỉ dùng JSON smoke ở phạm vi thử hook. [Thiết kế C1](../../docs/v2/afe/design.md) · [Hợp đồng DSP](../../docs/v2/dsp/regression_contract.md)
+**Đề xuất D-V2-11** · Coordinator xác nhận ID. Ghi đối chiếu C1 là PASS ở mức `MODEL_SIM` cho cấu hình D-V2-08/09. Gate C1 tiếp tục `CONDITIONAL` cho A-B01/A-B02, headroom/noise thực, 5 V và sourcing. Ghi kết quả DSP mặc định `CONDITIONAL` khi chưa cấp JSON. Chỉ dùng JSON smoke ở phạm vi thử hook. [Thiết kế C1](../../docs/design/afe/design.md) · [Hợp đồng DSP](../../docs/design/dsp/regression_contract.md)
 
 ## Tự kiểm
 

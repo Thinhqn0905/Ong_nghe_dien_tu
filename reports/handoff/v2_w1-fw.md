@@ -7,7 +7,7 @@ Baseline V1/V2 trước gói này tại `4d4ab228670fd5f9d9f0939013f9f76e0811011
 
 ## Goal
 
-Mở rộng firmware bench ESP32-S3 hiện có cho INMP441 và ICS-40730 qua PCM1808 ứng viên. Chọn backend khi build. Bàn giao transport raw có metadata, WAV PCM16, kiểm tra host và regression V1 theo §8. [Master V2](../../docs/v2/MASTER_PROMPT_V2.md)
+Mở rộng firmware bench ESP32-S3 hiện có cho INMP441 và ICS-40730 qua PCM1808 ứng viên. Chọn backend khi build. Bàn giao transport raw có metadata, WAV PCM16, kiểm tra host và regression V1 theo §8. [Master V2](../../docs/design/MASTER_PROMPT_V2.md)
 
 ## Inputs and source revisions
 

@@ -1,0 +1,1059 @@
+{
+  "MG2": "CAD_PREVIEW_READY",
+  "MG4": "PENDING_HARDWARE",
+  "MG5": "PENDING_COUPON",
+  "MG6": "BLOCKED",
+  "acoustic_model_M2": {
+    "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T022800Z_M2_ACOUSTIC_m2geom\\manifest.json",
+    "sha256": "cda24c0df46c0e5e7543c9576e5ceb631cb3ab51bf9a1e1b46b8af3dc790015b"
+  },
+  "branch": "m3w/m3-cad-fix",
+  "commands": [
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\FreeCAD 1.1\\bin\\python.exe",
+      "mechanical/adapter/adapter_build.py",
+      "--run",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024152Z_M3_CAD_FIX_nominal"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "mechanical/adapter/adapter_build.py",
+      "--render",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024152Z_M3_CAD_FIX_nominal"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\FreeCAD 1.1\\bin\\python.exe",
+      "mechanical/adapter/tools/independent_check.py",
+      "--run",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024152Z_M3_CAD_FIX_nominal",
+      "--out",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024152Z_M3_CAD_FIX_nominal_independent"
+    ],
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024327Z_M3_CAD_FIX_compare/compare_package.py",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024327Z_M3_CAD_FIX_compare",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024152Z_M3_CAD_FIX_nominal",
+      "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024150Z_M3_CAD_FIX_repeat",
+      "E:\\PROJECTS\\ong_nghe_wt\\m3-cad-fix"
+    ]
+  ],
+  "comparison": {
+    "FCStd_byte_equal": false,
+    "FCStd_reopened_metrics_equal": true,
+    "LAV_M2_equal": true,
+    "STEP_DATA_equal": {
+      "coupons/coupon_B2_channel_PROVISIONAL_PREVIEW.step": true,
+      "coupons/coupon_barb_v2_PROVISIONAL_PREVIEW.step": true,
+      "coupons/coupon_barb_v3_PROVISIONAL_PREVIEW.step": true,
+      "coupons/coupon_seat_clamp_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/B1_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/B2_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/analog_mount_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/blank_insert_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/common_inlet_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/digital_mount_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/dual_manifold_B1_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/dual_manifold_B2_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/face_seal_template_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/seal_template_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/single_A_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/single_D_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/single_face_seal_template_PROVISIONAL_PREVIEW.step": true,
+      "exports/preview/single_top_PROVISIONAL_PREVIEW.step": true
+    },
+    "STL_sha256_equal": {
+      "coupons/coupon_B2_channel_PROVISIONAL_PREVIEW.stl": true,
+      "coupons/coupon_barb_v2_PROVISIONAL_PREVIEW.stl": true,
+      "coupons/coupon_barb_v3_PROVISIONAL_PREVIEW.stl": true,
+      "coupons/coupon_seat_clamp_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/B1_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/B2_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/analog_mount_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/blank_insert_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/common_inlet_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/digital_mount_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/dual_manifold_B1_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/dual_manifold_B2_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/face_seal_template_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/seal_template_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/single_A_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/single_D_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/single_face_seal_template_PROVISIONAL_PREVIEW.stl": true,
+      "exports/preview/single_top_PROVISIONAL_PREVIEW.stl": true
+    },
+    "geometry_M2_equal": true,
+    "geometry_objects": 120,
+    "identical_sha256": {
+      "air_domain.png": true,
+      "drawings/slides/aa_assembly.png": true,
+      "drawings/slides/ad_assembly.png": true,
+      "drawings/slides/b2_assembly.png": true,
+      "drawings/slides/b2_dimensions.png": true,
+      "drawings/slides/b2_exploded.png": true,
+      "drawings/slides/b2_section.png": true,
+      "drawings/slides/system_overview.png": true,
+      "modular_preview.png": true,
+      "orthographic.png": true,
+      "parts_coupons.png": true,
+      "plenum_section.png": true,
+      "render_data.json": true,
+      "results.json": true,
+      "verification_matrix.csv": true
+    },
+    "independent_counts_each": {
+      "BLOCKED": 0,
+      "FAIL": 0,
+      "PASS": 512
+    },
+    "independent_results_sha256_equal": true,
+    "matrix_counts": {
+      "BLOCKED": 1,
+      "FAIL": 20,
+      "PASS": 414,
+      "PENDING_COUPON": 1
+    },
+    "negative_controls_detected": 11,
+    "nominal_groove_wall_mm": {
+      "B1": 0.75,
+      "B2": 1.049999999999999
+    },
+    "outcome": "PASS",
+    "packaged_matrix_counts": {
+      "BLOCKED": 1,
+      "FAIL": 20,
+      "PASS": 454,
+      "PENDING_COUPON": 1
+    },
+    "parameters_M2_equal": true,
+    "slides": {
+      "drawings/slides/aa_assembly.png": {
+        "dpi": [
+          180.00979999999998,
+          180.00979999999998
+        ],
+        "margins_px": [
+          319,
+          67,
+          317,
+          28
+        ],
+        "pixels": [
+          2399,
+          1350
+        ]
+      },
+      "drawings/slides/ad_assembly.png": {
+        "dpi": [
+          180.00979999999998,
+          180.00979999999998
+        ],
+        "margins_px": [
+          416,
+          67,
+          414,
+          28
+        ],
+        "pixels": [
+          2399,
+          1350
+        ]
+      },
+      "drawings/slides/b2_assembly.png": {
+        "dpi": [
+          180.00979999999998,
+          180.00979999999998
+        ],
+        "margins_px": [
+          173,
+          67,
+          171,
+          28
+        ],
+        "pixels": [
+          2399,
+          1350
+        ]
+      },
+      "drawings/slides/b2_dimensions.png": {
+        "dpi": [
+          180.00979999999998,
+          180.00979999999998
+        ],
+        "margins_px": [
+          313,
+          65,
+          161,
+          28
+        ],
+        "pixels": [
+          2399,
+          1350
+        ]
+      },
+      "drawings/slides/b2_exploded.png": {
+        "dpi": [
+          180.00979999999998,
+          180.00979999999998
+        ],
+        "margins_px": [
+          614,
+          67,
+          125,
+          28
+        ],
+        "pixels": [
+          2399,
+          1350
+        ]
+      },
+      "drawings/slides/b2_section.png": {
+        "dpi": [
+          180.00979999999998,
+          180.00979999999998
+        ],
+        "margins_px": [
+          499,
+          68,
+          498,
+          28
+        ],
+        "pixels": [
+          2399,
+          1350
+        ]
+      },
+      "drawings/slides/system_overview.png": {
+        "dpi": [
+          180.00979999999998,
+          180.00979999999998
+        ],
+        "margins_px": [
+          162,
+          68,
+          123,
+          28
+        ],
+        "pixels": [
+          2399,
+          1350
+        ]
+      }
+    },
+    "stl_max_bbox_delta_mm": 0.00249977111816424,
+    "stl_max_relative_error_percent": 0.16510114856584654,
+    "sweep_corners": 7,
+    "visual_review_png_sha256_equal": true,
+    "visual_review_run": "20261129T024131Z_M3_CAD_FIX_visual_depth"
+  },
+  "default_B": "B2",
+  "limitations": [
+    "Dung sai PROVISIONAL, chờ G0 và coupon",
+    "Bao main/A1 và đường dây tổng quan chỉ minh họa",
+    "Biến thể B2 nhỏ chỉ được kiểm nominal trên CAD, chờ mô hình và coupon"
+  ],
+  "outputs": [
+    {
+      "path": "mechanical/adapter/adapter.FCStd",
+      "sha256": "3cbbf2b6410816c11eefc76b1f48373f45546a5e04f0d4e6cc13f9ffb02e2974"
+    },
+    {
+      "path": "mechanical/adapter/coupons/coupon_B2_channel_PROVISIONAL_PREVIEW.step",
+      "sha256": "5bc81a8d3f11df7a3628d0e7f00880b55e57ba86f8bec764227c8ae22ca57eb1"
+    },
+    {
+      "path": "mechanical/adapter/coupons/coupon_B2_channel_PROVISIONAL_PREVIEW.stl",
+      "sha256": "2859d9e47486d1dd34cf90a7d301f0b0361d4c221356ab294c0bb2aa285becf5"
+    },
+    {
+      "path": "mechanical/adapter/coupons/coupon_barb_v2_PROVISIONAL_PREVIEW.step",
+      "sha256": "24671935d770ac30ae9970d8f9073e364653c9657e71aa80261a7a1fd9d05509"
+    },
+    {
+      "path": "mechanical/adapter/coupons/coupon_barb_v2_PROVISIONAL_PREVIEW.stl",
+      "sha256": "8e44257b9f4266fb3c7fb5d6e81918d96dbe653561f6312af9cb526f31404764"
+    },
+    {
+      "path": "mechanical/adapter/coupons/coupon_barb_v3_PROVISIONAL_PREVIEW.step",
+      "sha256": "faafce0692c1db1866c20d440e756d548ffa82ce85aaba5bb497eab62971bfef"
+    },
+    {
+      "path": "mechanical/adapter/coupons/coupon_barb_v3_PROVISIONAL_PREVIEW.stl",
+      "sha256": "53d83fb2cb89fd9ae8daa4b0ab1a5e40c315be54cd18d012dec7812b5387aedf"
+    },
+    {
+      "path": "mechanical/adapter/coupons/coupon_seat_clamp_PROVISIONAL_PREVIEW.step",
+      "sha256": "25a60447c2db0672bbd287557aa30043ca9814e3cf8bc902e185ae399d8eadf8"
+    },
+    {
+      "path": "mechanical/adapter/coupons/coupon_seat_clamp_PROVISIONAL_PREVIEW.stl",
+      "sha256": "1e2f87d9d13bc8c6596c6b791704702cda4ef68fd87836dd6e3a70b372f7cd9e"
+    },
+    {
+      "path": "mechanical/adapter/drawings/air_domain.png",
+      "sha256": "9518ec2de6437be50fc730f76aa859b6b188882ae625db4a4413d4a1de909c93"
+    },
+    {
+      "path": "mechanical/adapter/drawings/modular_preview.png",
+      "sha256": "bba56d2b1a0ab3ad8aaec32433eaa57f828cda9386e21483f4ef7614d4df9672"
+    },
+    {
+      "path": "mechanical/adapter/drawings/orthographic.png",
+      "sha256": "e70259f7dc22876124e9a215273dcb00bffabdb1164528b3931adfbe83d72ebd"
+    },
+    {
+      "path": "mechanical/adapter/drawings/parts_coupons.png",
+      "sha256": "b5981c8534ef76c2d0f332381c6126559d3442706590687f778de715b5264e7f"
+    },
+    {
+      "path": "mechanical/adapter/drawings/plenum_section.png",
+      "sha256": "48215eb5af31ba4b66ca746950f35735a41b01b5905d97b191d5724f1295c8b4"
+    },
+    {
+      "path": "mechanical/adapter/drawings/slides/aa_assembly.png",
+      "sha256": "ddc81dd0f2ac5c98eac0cef65906d8c4fb9409cf743d60a883754044802ec6c6"
+    },
+    {
+      "path": "mechanical/adapter/drawings/slides/ad_assembly.png",
+      "sha256": "791ab6b86cb812d16193b03ff2875826d23f160a6d91eb923f62e6db048dfd33"
+    },
+    {
+      "path": "mechanical/adapter/drawings/slides/b2_assembly.png",
+      "sha256": "f71333c7f3dc08c340c316ceb260b9eac11c2312d8b6b6a34da98443cfe4c31b"
+    },
+    {
+      "path": "mechanical/adapter/drawings/slides/b2_dimensions.png",
+      "sha256": "346a7a2b5f8691fb9b5795e0e4d27122b10d555becaf6f449f28a7197339dfd2"
+    },
+    {
+      "path": "mechanical/adapter/drawings/slides/b2_exploded.png",
+      "sha256": "16ea3af944044969ccdf7d9e8f963aed3d6b1abbbae5d47965403150fe79ee50"
+    },
+    {
+      "path": "mechanical/adapter/drawings/slides/b2_section.png",
+      "sha256": "bc50d06903075aebf3645796d912f679948844a6ab975477301488c3fc5e8078"
+    },
+    {
+      "path": "mechanical/adapter/drawings/slides/system_overview.png",
+      "sha256": "0effd6d429e09c15b68600b3a9b98d8e89eb5965ea151da4a9deb8ca9bf60649"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/analog_mount_PROVISIONAL_PREVIEW.step",
+      "sha256": "4eeb22e255ec6262215be1b22c2fd5d8454dec1d89793e9d776c11c515474e06"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/analog_mount_PROVISIONAL_PREVIEW.stl",
+      "sha256": "d5daa446baabaf9ef182161d9a5326094c67fab81f2e1c06c229a9fd103093e7"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/B1_PROVISIONAL_PREVIEW.step",
+      "sha256": "3f0c1a085653aeded82bc78a590121111fb7c750803e59f5d5c6100d26debb3a"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/B1_PROVISIONAL_PREVIEW.stl",
+      "sha256": "9a66593399f4c2aae59550ffc87ab3ca2aa0886fabf797d4344b208996d0d593"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/B2_PROVISIONAL_PREVIEW.step",
+      "sha256": "d96bc7adec3434fad61a238e548c6cbde617f1ed3522b94070b9b955e38ca7a3"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/B2_PROVISIONAL_PREVIEW.stl",
+      "sha256": "2741a695ccc4320017c7bc753b1c146811eb0403b3677255a0f51d7f6c624e36"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/blank_insert_PROVISIONAL_PREVIEW.step",
+      "sha256": "f126ed93b76e24505b69fe1feec093cfb845c557798b773d7de7f664c5b963ec"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/blank_insert_PROVISIONAL_PREVIEW.stl",
+      "sha256": "5d76919eb80b0bfd9f3b1070891b3aaba98bbe08791c2802c3604335fbcef190"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/common_inlet_PROVISIONAL_PREVIEW.step",
+      "sha256": "f77f85e5153253d700d655810475823b56924fcdd6db6383109702b79386243c"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/common_inlet_PROVISIONAL_PREVIEW.stl",
+      "sha256": "5f142b5e37911bcf235b0c57240e59aa8509d15e0f02353cbfe87ef5a214a640"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/digital_mount_PROVISIONAL_PREVIEW.step",
+      "sha256": "3318652e5898844dc6ee316d3242a03005f933346fffba2d48ca06dae10e68f6"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/digital_mount_PROVISIONAL_PREVIEW.stl",
+      "sha256": "d5daa446baabaf9ef182161d9a5326094c67fab81f2e1c06c229a9fd103093e7"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/dual_manifold_B1_PROVISIONAL_PREVIEW.step",
+      "sha256": "caa18da9280f588f4664a5827244be4857a42038ced598583514a06d9f4d9c97"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/dual_manifold_B1_PROVISIONAL_PREVIEW.stl",
+      "sha256": "a00c75cc80ac51c3367215074f639eff795710659053878700a7486bf58e3f1d"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/dual_manifold_B2_PROVISIONAL_PREVIEW.step",
+      "sha256": "dd32d097088ea8ca15133d2e5669920ce5601796afa2cab99df2867d388a51a5"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/dual_manifold_B2_PROVISIONAL_PREVIEW.stl",
+      "sha256": "f7cc7f0417ab077bed0a3d841172f46a04cfb2b8cac253e416663781cf115f25"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/face_seal_template_PROVISIONAL_PREVIEW.step",
+      "sha256": "a3df79e07575547c8533bb178dbd4b94a78d02eaec8d4f06bea5ca0a6d436156"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/face_seal_template_PROVISIONAL_PREVIEW.stl",
+      "sha256": "4b0884706eb2e00fbd1ca1d83855fdc7c6af8bffd638f9b610d803a51117db8b"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/seal_template_PROVISIONAL_PREVIEW.step",
+      "sha256": "2816ea9899beac1d551bb4377c3d5c98fd4f7d298dbde9c711ec2d02e0846c3e"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/seal_template_PROVISIONAL_PREVIEW.stl",
+      "sha256": "5a2bfede1a68057a4654a12c3d2d62f25e6acb9760a4a497db4278d9ededf183"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/single_A_PROVISIONAL_PREVIEW.step",
+      "sha256": "bb28c178494c41fcf681c261a5e65ff708b61790933c422ba6f0b553775d1398"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/single_A_PROVISIONAL_PREVIEW.stl",
+      "sha256": "a1c83a71462e1a3bb4ae0924db6db94787033e945d7eec7d2fa798da05f0d22c"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/single_D_PROVISIONAL_PREVIEW.step",
+      "sha256": "4203fbecdea6a924179ca4b6946a89e51cba6923f2f5f67912c6278b72109492"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/single_D_PROVISIONAL_PREVIEW.stl",
+      "sha256": "643ae6eb7762bda949db5bce3744e6f95eab38a6cbf43256a1ee16f0141268b5"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/single_face_seal_template_PROVISIONAL_PREVIEW.step",
+      "sha256": "fded9f8832cefdd8d32010eb67da796f3e6909d76c43f7031bd347234e433bf1"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/single_face_seal_template_PROVISIONAL_PREVIEW.stl",
+      "sha256": "8171f039a75291ffc3f7fb1463ee2b3b4df68a31ff9e36a86f822172b2cad29a"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/single_top_PROVISIONAL_PREVIEW.step",
+      "sha256": "f62c791097c3d772fe17c603f5f96c3603a7383044e7d3354a326264d2f6b628"
+    },
+    {
+      "path": "mechanical/adapter/exports/preview/single_top_PROVISIONAL_PREVIEW.stl",
+      "sha256": "0e3ac0be5394f5c06a99a76738e78ae8e86024363b65eac7aecd059b0d9ae94b"
+    },
+    {
+      "path": "mechanical/adapter/results.json",
+      "sha256": "b59aa6bc94c90f0032f5a5b96a2ad2bd037bd7f7a0fc2c8cbe6b6fdc23bea5dc"
+    },
+    {
+      "path": "mechanical/adapter/verification_matrix.csv",
+      "sha256": "026e1a076c61a5b2d5024857a8fefdffd3fe1332ac91acfd22b78e694a21ca24"
+    }
+  ],
+  "parameters": {
+    "A1Clear": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.0
+    },
+    "A1RefX": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 28.0
+    },
+    "A1RefY": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 32.0
+    },
+    "A1RefZ": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 10.0
+    },
+    "AlignMargin": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.15
+    },
+    "B2Depth": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.45
+    },
+    "B2Inlet": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.6
+    },
+    "B2Width": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.15
+    },
+    "BarbHeel": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.5
+    },
+    "BarbPeak": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 5.0
+    },
+    "BarbRamp": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.5
+    },
+    "BarbRoot": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.0
+    },
+    "BarbTip": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.85
+    },
+    "BaseT": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.0
+    },
+    "BoardGap": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.8
+    },
+    "Bore": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.05
+    },
+    "BranchBore_A": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.6
+    },
+    "BranchBore_D": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.6
+    },
+    "BranchL_A": {
+      "type": "DERIVED",
+      "unit": "mm",
+      "value": 3.3499999999999996
+    },
+    "BranchL_D": {
+      "type": "DERIVED",
+      "unit": "mm",
+      "value": 3.3499999999999996
+    },
+    "CarrierD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 14.0
+    },
+    "CarrierHole_A": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.05
+    },
+    "CarrierHole_D": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.8
+    },
+    "CarrierT_A": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.6
+    },
+    "CarrierT_D": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.6
+    },
+    "CarrierX_A": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 14.0
+    },
+    "CarrierY_A": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 16.0
+    },
+    "ClampFootW": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.65
+    },
+    "ClampHeadH": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.0
+    },
+    "ClampHeadOD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.5
+    },
+    "ClampHole": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.8
+    },
+    "ClampL": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 14.7
+    },
+    "ClampLipT": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.4
+    },
+    "ClampX": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 9.7
+    },
+    "ClampY": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.75
+    },
+    "CompressionMax": {
+      "type": "DESIGN_ASSUMPTION",
+      "unit": "percent",
+      "value": 25.0
+    },
+    "CompressionMin": {
+      "type": "DESIGN_ASSUMPTION",
+      "unit": "percent",
+      "value": 15.0
+    },
+    "DeckL": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 31.0
+    },
+    "DeckW": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 50.0
+    },
+    "FaceSealClear": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.1
+    },
+    "FaceSealDepth": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.0
+    },
+    "FaceSealID": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.9
+    },
+    "FaceSealOD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 7.5
+    },
+    "FingerClear": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.0
+    },
+    "GasketFree": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.25
+    },
+    "GasketID": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.8
+    },
+    "GasketOD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 5.4
+    },
+    "HousingDepth": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 5.7
+    },
+    "HousingHeight": {
+      "type": "DERIVED",
+      "unit": "mm",
+      "value": 7.75
+    },
+    "InterfaceHole": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.3
+    },
+    "InterfaceScrew": {
+      "type": "DESIGN_ASSUMPTION",
+      "unit": "mm",
+      "value": 3.0
+    },
+    "InterfaceWasherOD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 7.0
+    },
+    "InterfaceX": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 21.0
+    },
+    "InterfaceY": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 11.15
+    },
+    "LegacyCouponBore": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.6
+    },
+    "LineWidth": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.42
+    },
+    "MicPort_A": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 1.5
+    },
+    "MicPort_D": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 0.25
+    },
+    "ModelTolerance": {
+      "type": "DESIGN_ASSUMPTION",
+      "unit": "mm",
+      "value": 0.0001
+    },
+    "Nozzle": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.4
+    },
+    "NutH": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.0
+    },
+    "NutOD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 7.8
+    },
+    "PackageT_A": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 3.5
+    },
+    "PackageT_D": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 0.98
+    },
+    "PackageX": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 4.72
+    },
+    "PackageY": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 3.76
+    },
+    "PilotDepth": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.0
+    },
+    "PilotDia": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.1
+    },
+    "PlenumH": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.6
+    },
+    "PlenumVolume": {
+      "type": "DERIVED",
+      "unit": "mm3",
+      "value": 138.30796350910379
+    },
+    "PlenumW": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.2
+    },
+    "PortEntry": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.25
+    },
+    "PortFromLeft_A": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 3.02
+    },
+    "PortFromLeft_D": {
+      "type": "DERIVED",
+      "unit": "mm",
+      "value": 3.65
+    },
+    "PortSpacing": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 24.5
+    },
+    "SeatDepth": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 0.2
+    },
+    "SeatDia": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 5.6
+    },
+    "SingleBore": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.6
+    },
+    "SupportContactMin": {
+      "type": "DESIGN_ASSUMPTION",
+      "unit": "mm2",
+      "value": 1.0
+    },
+    "SupportL": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 2.4
+    },
+    "SupportW": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.1
+    },
+    "SupportX": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 6.25
+    },
+    "TabReach": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 9.0
+    },
+    "TabW": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 15.0
+    },
+    "TieHole": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.0
+    },
+    "TieX": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 5.0
+    },
+    "TopT": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 5.0
+    },
+    "TubeFit": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 4.0
+    },
+    "UnplugTravel": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 8.0
+    },
+    "WasherH": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 1.0
+    },
+    "WireA": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 6.0
+    },
+    "WireBend": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 10.0
+    },
+    "WireD": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 4.5
+    },
+    "WireH": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 3.0
+    },
+    "WireStart": {
+      "type": "PROVISIONAL",
+      "unit": "mm",
+      "value": 5.0
+    },
+    "XH6Width": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 17.4
+    },
+    "XH8Width": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 22.4
+    },
+    "XHDepth": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 5.75
+    },
+    "XHHeight": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 7.0
+    },
+    "XHMated": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 9.8
+    },
+    "XHP6Width": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 17.3
+    },
+    "XHP8Width": {
+      "type": "DATASHEET",
+      "unit": "mm",
+      "value": 22.3
+    }
+  },
+  "runs": {
+    "20261129T023816Z_M3_CAD_FIX_b2_reduced": {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T023816Z_M3_CAD_FIX_b2_reduced\\manifest.json",
+      "sha256": "40603afa35581aab38b8f7a520f06428c564d1e2b9337660298e9618acaaa181"
+    },
+    "20261129T023816Z_M3_CAD_FIX_b2_reduced_independent": {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T023816Z_M3_CAD_FIX_b2_reduced_independent\\manifest.json",
+      "sha256": "9273ca55267ee0607f18d6326eb5b33957aa61e85d49d0627e57fc7c06a9d87f"
+    },
+    "20261129T024150Z_M3_CAD_FIX_repeat": {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024150Z_M3_CAD_FIX_repeat\\manifest.json",
+      "sha256": "4d307308888fe18124de372236fc2505b4e3a0b23a838574ce47f6d9fccb1940"
+    },
+    "20261129T024150Z_M3_CAD_FIX_repeat_independent": {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024150Z_M3_CAD_FIX_repeat_independent\\manifest.json",
+      "sha256": "7c68bbd4220e5e487a715e4f9e8ddf6ad64447616de2161cb210ab3e4fbb2646"
+    },
+    "20261129T024152Z_M3_CAD_FIX_nominal": {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024152Z_M3_CAD_FIX_nominal\\manifest.json",
+      "sha256": "d193d93498282cccc1759ba73cafa13c4134b95d294c26a5b6093ef33231b3fa"
+    },
+    "20261129T024152Z_M3_CAD_FIX_nominal_independent": {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024152Z_M3_CAD_FIX_nominal_independent\\manifest.json",
+      "sha256": "1fb517c5ad2d6f346c43710043bdd004d8193386d994b9097fbca12c9aa5ae17"
+    },
+    "20261129T024327Z_M3_CAD_FIX_compare": {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T024327Z_M3_CAD_FIX_compare\\manifest.json",
+      "sha256": "48317a22180a220c8a1d9f49732e0242d59548d172c9d73352c831c966ab0958"
+    }
+  },
+  "source_commit": "59e79c0ed0e565c5d7d0fe2eb355fda63e16c287",
+  "source_inputs": [
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m3-cad-fix\\mechanical\\v3\\adapter_v3_build.py",
+      "sha256": "223a659ba07f910f308797610abdf4c71e565b52fc18dc7d876a5c895a20b200"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m3-cad-fix\\mechanical\\v3\\parameters.csv",
+      "sha256": "d96ba4c20a3af1c39c1b13379f30187b1a494d5f9cf3c31851bfab31e0a37067"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m3-cad-fix\\mechanical\\adapter_v2_build.py",
+      "sha256": "0c63f384ee91b579c50c9ad2fa45e8b36291322a05b032b93689eeb591d2410a"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m3-cad-fix\\mechanical\\v3\\preview_checks.py",
+      "sha256": "f415420185676fa449b65b7bc5158327a905df2708ef252aba18047cd2f1d9ca"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m3-cad-fix\\mechanical\\v3\\preview_drawings.py",
+      "sha256": "996a7afc642b8df6c4dadee81cb9841147626ecce0ba9b17f67502fe2e4ec4f5"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m3-cad-fix\\docs\\v3m\\MASTER_PROMPT_MECH_V3.md",
+      "sha256": "d0b3ee6710f69a08bfba7d4f572322a29e3b195dfc6b7c403cb130629886219e"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m3-cad-fix\\mechanical\\v3\\design_decisions.md",
+      "sha256": "1b32470f57d15efc28b6169ea9025b87a6f66f303961473ae36ee51c644d39d3"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m3-cad-fix\\decisions\\DECISIONS.md",
+      "sha256": "b76ecf82380b4f0897eac3adc5bf90ab01267f64b3fb72e906b6890dc2ac5ca4"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_wt\\m3-cad-fix\\docs\\v3m\\electrical\\dual_icd.md",
+      "sha256": "b67041f67fb72ab228c445a277253dc916680291b0169c2e6a057a640855503d"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\FT-801_Matsuyoshi_att_00115788.pdf",
+      "sha256": "eda449ac27c9562fb37bcb915497241fe5795bc273d8201bfefc9d687dc3f194"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\INMP441.pdf",
+      "sha256": "ddcc8ac55f9ff15e93760b5d01814bccbef0cebbb3857e0fb3954b2b4973d150"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\ICS-40730_DS-000139_Rev1.1.pdf",
+      "sha256": "184cb0761955eb8d676e963d21ebd7a20c1078461f04607d67f4c6924145b901"
+    },
+    {
+      "path": "E:\\PROJECTS\\ong_nghe_dien_tu\\references\\datasheets\\JST_XH_eXH.pdf",
+      "sha256": "9426b136902f11900825077535e5c65032b7fbc31ffb59c5e9e1f463bb20fb90"
+    }
+  ],
+  "test_id": "M3_CAD_FIX"
+}

@@ -6,13 +6,13 @@
 
 ## Goal · Mục tiêu
 
-Lập ngân sách và power tree cho từng cartridge. Rà AP2112, so nguồn 5 V cho PCM1808 + AFE, khảo sát độ nhạy ngưỡng pin analog và chuẩn bị cấu hình thử. [Master V2 §§1–3, 10, 15–16](../../docs/v2/MASTER_PROMPT_V2.md)
+Lập ngân sách và power tree cho từng cartridge. Rà AP2112, so nguồn 5 V cho PCM1808 + AFE, khảo sát độ nhạy ngưỡng pin analog và chuẩn bị cấu hình thử. [Master V2 §§1–3, 10, 15–16](../../docs/design/MASTER_PROMPT_V2.md)
 
 ## Inputs and source revisions · Đầu vào
 
-- D15–D36, trọng tâm D25/D31/D32/D35/D36 và D-V2-06. Đối chiếu meta ở repo chính, HANDOFF_V1, output contract, C06/C07, báo cáo SIM01/02/05 và sơ đồ nguồn V1. [Quyết định](../../decisions/DECISIONS.md) · [Bàn giao V1](../../hardware/HANDOFF_V1.md) · [Output contract](../../docs/02_output_contract.md)
-- AFE A1 `4913e8dd785e4ee7e91859708929162910fe8af7:docs/v2/afe/reference_netlist.md` và ICD `dbb20f2169741b72cf1fdf65699bd0c54e022fbb:hardware/handoff/08_pin_map_icd.md` đọc từ Git. A1 và ICD cùng cấp 5V_ANA cho MCP6022 và PCM1808 VCC. Pin 8 J_CART là 5V_ANA, pin 1 là 3V3_CART, pin 2/5 là hồi. C/D cần đối chiếu khác biệt GPIO7/GPIO8, thứ tự header A1/J_CART và thời gian discard AFE trước C1.
-- Chín tài liệu PDF kiểm chữ ký `%PDF-` và SHA256. MT3608 Rev. 1.0 và TPS7A20 SBVS338H mới lưu ở `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`. Danh mục ghi URL tải, thời điểm UTC, SHA256 và trang dùng. Listing Hshop, Linh Kiện Đây Rồi và Shopee VN mở ngày 29/11/2026 theo Asia/Bangkok. [Nguồn kỹ thuật](../../docs/v2/power/sources.json) · [Listing và trạng thái](../../docs/v2/power/power_tree.md#listing-đã-mở-ngày-29112026-giờ-địa-phương)
+- D15–D36, trọng tâm D25/D31/D32/D35/D36 và D-V2-06. Đối chiếu meta ở repo chính, HANDOFF_V1, output contract, C06/C07, báo cáo SIM01/02/05 và sơ đồ nguồn V1. [Quyết định](../../decisions/DECISIONS.md) · [Bàn giao V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) · [Output contract](../../docs/02_output_contract.md)
+- AFE A1 `4913e8dd785e4ee7e91859708929162910fe8af7:docs/design/afe/reference_netlist.md` và ICD `dbb20f2169741b72cf1fdf65699bd0c54e022fbb:hardware/handoff/08_pin_map_icd.md` đọc từ Git. A1 và ICD cùng cấp 5V_ANA cho MCP6022 và PCM1808 VCC. Pin 8 J_CART là 5V_ANA, pin 1 là 3V3_CART, pin 2/5 là hồi. C/D cần đối chiếu khác biệt GPIO7/GPIO8, thứ tự header A1/J_CART và thời gian discard AFE trước C1.
+- Chín tài liệu PDF kiểm chữ ký `%PDF-` và SHA256. MT3608 Rev. 1.0 và TPS7A20 SBVS338H mới lưu ở `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`. Danh mục ghi URL tải, thời điểm UTC, SHA256 và trang dùng. Listing Hshop, Linh Kiện Đây Rồi và Shopee VN mở ngày 29/11/2026 theo Asia/Bangkok. [Nguồn kỹ thuật](../../docs/design/power/sources.json) · [Listing và trạng thái](../../docs/design/power/power_tree.md#listing-đã-mở-ngày-29112026-giờ-địa-phương)
 
 ## Commands executed / tool versions · Lệnh và công cụ
 
@@ -27,7 +27,7 @@ Hai lượt bàn giao exit 0. Runner gọi `D:/Subject_ProjectClass/AnalogDesign
 
 ## Artifacts and evidence paths · Tệp bàn giao
 
-- [Power tree, bảng và quy trình bench](../../docs/v2/power/power_tree.md) · [Entry point](../../simulation/python/power_v2/run.py) · [Mạch lọc thử](../../simulation/ltspice/power_v2/filter_5v.inc).
+- [Power tree, bảng và quy trình bench](../../docs/design/power/power_tree.md) · [Entry point](../../simulation/python/power_v2/run.py) · [Mạch lọc thử](../../simulation/ltspice/power_v2/filter_5v.inc).
 - Thư mục gốc run `E:/PROJECTS/ong_nghe_dien_tu/runs/`. Mỗi run có `manifest.json` với input/output SHA256. PWR_BUDGET01 có `thermal.csv`, `boost_current.csv`, `battery.csv`, `summary.json`. PWR_SIM01–03 có .cir/.inc/.raw/.log, `metrics.csv`, PNG 300 dpi và PDF vector.
 
 | Test | Lượt bàn giao | Lượt tái lập |

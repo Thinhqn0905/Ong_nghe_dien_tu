@@ -4,7 +4,7 @@
 
 ## Mục tiêu và đầu vào
 
-Đối chiếu nguồn §3, chuẩn bị đo G0 §9 và BOM cơ khí VN cho cùng một bộ FT-801, một main và hai mic dùng qua ba cấu hình. Đầu vào gồm [spec](../../docs/v3m/MASTER_PROMPT_MECH_V3.md), [audit](../../mechanical/v3/audit_baseline.md), [task graph](../../mechanical/v3/task_graph.md), [D-V3M-01…03](../../mechanical/v3/design_decisions.md), D15–D36 và D-V2-01…26, hồ sơ V2 và tài liệu đã lưu ở repo chính.
+Đối chiếu nguồn §3, chuẩn bị đo G0 §9 và BOM cơ khí VN cho cùng một bộ FT-801, một main và hai mic dùng qua ba cấu hình. Đầu vào gồm [spec](../../docs/design/MASTER_PROMPT_MECH_V3.md), [audit](../../mechanical/adapter/audit_baseline.md), [task graph](../../mechanical/adapter/task_graph.md), [D-V3M-01…03](../../mechanical/adapter/design_decisions.md), D15–D36 và D-V2-01…26, hồ sơ V2 và tài liệu đã lưu ở repo chính.
 
 ## Lệnh và artifact
 
@@ -19,9 +19,9 @@ git diff --check
 
 | Artifact | Mở để |
 |---|---|
-| [Nguồn V3](../../mechanical/v3/references_v3.md) và [phân tích CAD reuse](../../mechanical/cad_reuse_analysis.md) | Tra revision, trang/hình, SHA256, giới hạn license, cập nhật M04 từ gói owner |
-| [Checklist G0](../../mechanical/measurement_checklist.md), [CSV](../../mechanical/v3/measurements_template.csv), [hướng dẫn một trang](../../mechanical/v3/measurement_guide.md) | Điền M0-01…M0-10 theo mẫu, cấu hình và lượt đo |
-| [Sourcing và dự toán](../../mechanical/v3/sourcing_mech.md), [BOM nháp](../../mechanical/v3/mechanical_bom.csv) | So giá, kho, ETA, chọn vật tư và đếm số lượng theo cấu hình |
+| [Nguồn V3](../../mechanical/adapter/source_references.md) và [phân tích CAD reuse](../../mechanical/cad_reuse_analysis.md) | Tra revision, trang/hình, SHA256, giới hạn license, cập nhật M04 từ gói owner |
+| [Checklist G0](../../mechanical/measurement_checklist.md), [CSV](../../mechanical/adapter/measurements_template.csv), [hướng dẫn một trang](../../mechanical/adapter/measurement_guide.md) | Điền M0-01…M0-10 theo mẫu, cấu hình và lượt đo |
+| [Sourcing và dự toán](../../mechanical/adapter/sourcing_mech.md), [BOM nháp](../../mechanical/adapter/mechanical_bom.csv) | So giá, kho, ETA, chọn vật tư và đếm số lượng theo cấu hình |
 
 ## Kết quả, phạm vi bằng chứng và giới hạn
 

@@ -11,7 +11,7 @@ Sửa full scale PCM1808 và kiểm chênh lệch S05, xử lý S01–S04 trong 
 
 ## Inputs and source revisions
 
-- Master prompt §1–3, 7, 15–16, output contract, handoff V1, D15–D36 và D-V2-03/08/09. [Review S01–S05](../../docs/v2/dsp/review_scaling.md)
+- Master prompt §1–3, 7, 15–16, output contract, handoff V1, D15–D36 và D-V2-03/08/09. [Review S01–S05](../../docs/design/dsp/review_scaling.md)
 - Datasheet trong `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`. Đã kiểm header `%PDF` và SHA256 của các bản local.
 
   | Tệp | SHA256 | Phần dùng |
@@ -53,7 +53,7 @@ Các tên run dưới đây nằm trong `E:/PROJECTS/ong_nghe_dien_tu/runs/`. M�
 | Hạng mục | Kết quả |
 |---|---|
 | S05 / AB_DSP01–04 | **PASS · MODEL_SIM.** 3 Vpp = 1,5 Vpeak = 1,06066017 Vrms sine. SNR analog giảm **0,511525 dB** ở 29/29 dòng khi giữ nguyên noise FS. Tone 100 Hz dải 20–500 Hz giảm từ 69,098849 xuống 68,587324 dB. 10 nguồn replay, 60 WAV đúng header và số mẫu, 0 mẫu clip ADC hoặc overshoot DSP. Sai số checkpoint tone tối đa 0,000399 dB. |
-| S01–S04 | S01 ghi `BLOCKED` hiệu chuẩn tuyệt đối ở sidecar. S02 đối chiếu đúng peak/RMS trong review và giao metric sine peak cho D. S03 dùng PCM16 canonical với SNR trước lượng tử. S04 giữ `PENDING_HARDWARE` cho proof I²S hai backend. Đề xuất file/dòng nằm trong [review scaling](../../docs/v2/dsp/review_scaling.md#đề-xuất-cho-d). |
+| S01–S04 | S01 ghi `BLOCKED` hiệu chuẩn tuyệt đối ở sidecar. S02 đối chiếu đúng peak/RMS trong review và giao metric sine peak cho D. S03 dùng PCM16 canonical với SNR trước lượng tử. S04 giữ `PENDING_HARDWARE` cho proof I²S hai backend. Đề xuất file/dòng nằm trong [review scaling](../../docs/design/dsp/review_scaling.md#đề-xuất-cho-d). |
 | ANA_DSP03 | **PASS · MODEL_SIM.** A1 gain danh định 10 V/V, Cin/Cout 2,2 µF, hai cực coupling xấp xỉ 0,72213/1,20371 Hz và ADC HPF 0,304 Hz. Nạp transfer phức từ C, suy hao điện tử 20/100 Hz −0,021467 dB. Tích hợp 8 điểm tần số và 3 dải nhiễu. PSD peak-FS tương đương 20–500 Hz là 9,99463×10⁻¹⁵ FS²/Hz trong kịch bản white/ADC ×1 của C. |
 | Regression | **PASS · SYNTHETIC_TEST.** DSP01, DSP04/05, ANA_DSP02, AB_DSP04, ANA_DSP03_AFE, DSP_CONTRACT đều PASS. Pytest 24/24 mỗi run. |
 

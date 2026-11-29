@@ -9,4 +9,4 @@ $env:PYTHONIOENCODING='utf-8'
 py -3.10 simulation/python/afe/run.py --label release1
 ```
 
-[Tùy chọn LTspice và model](../../ltspice/analog/README.md) · [Thiết kế AFE](../../../docs/v2/afe/README.md) · [Handoff Gate C1](../../../reports/handoff/v2_w1-afe.md)
+[Tùy chọn LTspice và model](../../ltspice/analog/README.md) · [Thiết kế AFE](../../../docs/design/afe/README.md) · [Handoff Gate C1](../../../reports/handoff/v2_w1-afe.md)

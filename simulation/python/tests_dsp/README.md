@@ -11,4 +11,4 @@ py -3.10 simulation/python/regress_all.py
 py -3.10 -m pytest simulation/python/tests_dsp/test_fw_scaling.py -q
 ```
 
-[Hợp đồng regression](../../../docs/v2/dsp/regression_contract.md) · [Review scaling](../../../reports/handoff/v2_w2-review-scaling.md)
+[Hợp đồng regression](../../../docs/design/dsp/regression_contract.md) · [Review scaling](../../../reports/handoff/v2_w2-review-scaling.md)

@@ -10,10 +10,10 @@
 
 ## Inputs and source revisions · Đầu vào
 
-- Master §§1–3, 13–16, D15–D36, hợp đồng đầu ra, quy định bằng chứng và bảng [Citation audit](../../docs/v2/sourcing/citation_audit.md#còn-mở).
+- Master §§1–3, 13–16, D15–D36, hợp đồng đầu ra, quy định bằng chứng và bảng [Citation audit](../../docs/design/sourcing/citation_audit.md#còn-mở).
 - ALPK2 FT-801 mục Description → Y-Tube, hướng dẫn FT-801 bản 5 ngày 17/05/2008 lưu tại Matsuyoshi. [ALPK2](https://alpk2.jp/en/product/double-head-stethoscope-standard-no-ft-801/) · [PDF tr. 1](https://www.matsuyoshi.co.jp/assets/pdf/att/att_00115788.pdf#page=1)
-- TDK AN-000012 Rev. 1.4 ngày 17/07/2020, ST DS4260 Rev. 7 tháng 12/2021, TI SLAS831D và Package Option Addendum trong bản lưu ngày 10/11/2025. [Provenance TDK và TI](../../docs/v2/sourcing/source_audit.md) · [Datasheet ST](https://www.st.com/content/st_com/en/technical-documents/DS4260.html)
-- Schematic USB V1 (symbol U5), diff `40abf84` tại AFE A3, listing Đức Huy và GET đối chứng link Hshop cũ. [Schematic](../../hardware/schematic/stethoscope_v1/05_USB_Programming.kicad_sch) · [Listing Đức Huy](https://dientuduchuy.com/products/combo-loadcell-1kg-hx711-loadcell-khung-mica)
+- TDK AN-000012 Rev. 1.4 ngày 17/07/2020, ST DS4260 Rev. 7 tháng 12/2021, TI SLAS831D và Package Option Addendum trong bản lưu ngày 10/11/2025. [Provenance TDK và TI](../../docs/design/sourcing/source_audit.md) · [Datasheet ST](https://www.st.com/content/st_com/en/technical-documents/DS4260.html)
+- Schematic USB V1 (symbol U5), diff `40abf84` tại AFE A3, listing Đức Huy và GET đối chứng link Hshop cũ. [Schematic](../../hardware/schematic/main/05_USB_Programming.kicad_sch) · [Listing Đức Huy](https://dientuduchuy.com/products/combo-loadcell-1kg-hx711-loadcell-khung-mica)
 
 ## Commands executed / tool versions · Lệnh và công cụ
 
@@ -27,10 +27,10 @@ $rerunName = "$([DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ'))_V2-W5A_open_rev
 $rerun = New-Item -ItemType Directory -Path (Join-Path $runs $rerunName)
 Copy-Item "$proof/review_sources.py" $rerun.FullName
 py -3.10 (Join-Path $rerun.FullName 'review_sources.py')
-py -3.10 docs/v2/sourcing/audit_citations.py --revision 62b38f9 `
+py -3.10 docs/design/sourcing/audit_citations.py --revision 62b38f9 `
   --provenance "$runs/20261128T160043Z_CAD_REUSE_sources/manifest.json" `
   --provenance "$runs/20261128T153231Z_BOM_FIX_d35/manifest.json"
-git show 40abf84 -- docs/v2/afe/design.md
+git show 40abf84 -- docs/design/afe/design.md
 git diff --check
 ~~~
 
@@ -69,7 +69,7 @@ Handoff V1 có căn cứ cho pinout U5 theo D33/D34. D31/D32/D35/D36 vẫn là c
 
 ## Open decisions / next step · Điểm chuyển tiếp
 
-**Đề xuất D-V2-12, số tạm để coordinator cấp.** Chấp nhận đóng năm mục trích dẫn ở phạm vi kiểm tài liệu. Dùng nguồn đã pin theo revision, trang/bảng/hình và SHA256 cho handoff. Coordinator/owner xử lý seed MCP6002 của F11 theo [CSV sourcing](../../docs/v2/sourcing/sourcing_v2.csv), ở mức `PENDING_PROCUREMENT`. Codex-C xử lý F10 và coordinator phân công #34 theo [bảng Còn mở](../../docs/v2/sourcing/citation_audit.md#còn-mở).
+**Đề xuất D-V2-12, số tạm để coordinator cấp.** Chấp nhận đóng năm mục trích dẫn ở phạm vi kiểm tài liệu. Dùng nguồn đã pin theo revision, trang/bảng/hình và SHA256 cho handoff. Coordinator/owner xử lý seed MCP6002 của F11 theo [CSV sourcing](../../docs/design/sourcing/sourcing_v2.csv), ở mức `PENDING_PROCUREMENT`. Codex-C xử lý F10 và coordinator phân công #34 theo [bảng Còn mở](../../docs/design/sourcing/citation_audit.md#còn-mở).
 
 ## Tự kiểm
 

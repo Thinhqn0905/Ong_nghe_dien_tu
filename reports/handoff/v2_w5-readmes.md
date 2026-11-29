@@ -6,11 +6,11 @@
 
 ## Goal
 
-Thêm điểm vào V2 cho năm thư mục và kiểm mọi liên kết tương đối trong năm README. [Master V2 §1–3, §13, §15–16](../../docs/v2/MASTER_PROMPT_V2.md)
+Thêm điểm vào V2 cho năm thư mục và kiểm mọi liên kết tương đối trong năm README. [Master V2 §1–3, §13, §15–16](../../docs/design/MASTER_PROMPT_V2.md)
 
 ## Inputs and source revisions
 
-D15–D36 và D-V2-01/02/03/08/10/12/15/16 ở baseline. Nguồn đối chiếu gồm đặc tả, hai hồ sơ bàn giao, fixture FT-2R, mã runner và kết quả hồi quy trước đó. D-V2-16 đang được worker D đồng bộ trong hồ sơ phần cứng. [Quyết định](../../decisions/DECISIONS.md) · [Handoff V1](../../hardware/HANDOFF_V1.md) · [Handoff V2](../../hardware/HANDOFF_V2.md) · [Quy cách đầu ra](../../docs/02_output_contract.md)
+D15–D36 và D-V2-01/02/03/08/10/12/15/16 ở baseline. Nguồn đối chiếu gồm đặc tả, hai hồ sơ bàn giao, fixture FT-2R, mã runner và kết quả hồi quy trước đó. D-V2-16 đang được worker D đồng bộ trong hồ sơ phần cứng. [Quyết định](../../decisions/DECISIONS.md) · [Handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) · [Handoff V2](../../hardware/HANDOFF.md) · [Quy cách đầu ra](../../docs/02_output_contract.md)
 
 ## Commands executed / tool versions
 

@@ -1,0 +1,110 @@
+{
+  "task_id": "M2-SCH-DUAL",
+  "status": "CONDITIONAL_ELECTRICAL",
+  "evidence_level": "TOOL_CHECK",
+  "outcome": "PASS",
+  "din_ana_status": "PROVISIONAL",
+  "baseline_commit": "1acc26e027d1b8d51e36283f84b4a2702f506c3a",
+  "run": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T021620Z_HW_SCH_v3_dual",
+  "repeat_of": "E:\\PROJECTS\\ong_nghe_dien_tu\\runs\\20261129T021512Z_HW_SCH_v3_dual",
+  "run_manifest_sha256": "06a47e28596d9f8b607edc4faa1d1835069ef19cd4e061ddbcbd9e42ff00967b",
+  "review_run": "E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T021852Z_M2_SCH_DUAL_netdiff",
+  "visual_review": "Đã xem đủ9 trang PNG150dpi tại run021512Z; trang1/4/5/9 thay đổi. R28/TP10 không chồng nét, title trong khung;9PNG run lặp khớp byte.",
+  "metrics": [
+    {
+      "metric": "erc_errors",
+      "case": "v3_dual",
+      "value": "0",
+      "unit": "lỗi",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "erc.rpt"
+    },
+    {
+      "metric": "erc_warnings",
+      "case": "v3_dual",
+      "value": "0",
+      "unit": "cảnh báo",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "erc.rpt"
+    },
+    {
+      "metric": "footprints_exist",
+      "case": "v3_dual",
+      "value": "52",
+      "unit": "linh kiện",
+      "limit": "52",
+      "status": "PASS",
+      "source_file": "main.net"
+    },
+    {
+      "metric": "nets_checked",
+      "case": "v3_dual",
+      "value": "33",
+      "unit": "net",
+      "limit": "33",
+      "status": "PASS",
+      "source_file": "main.net"
+    },
+    {
+      "metric": "no_connects",
+      "case": "v3_dual",
+      "value": "27",
+      "unit": "chân",
+      "limit": "27",
+      "status": "PASS",
+      "source_file": "main.net"
+    },
+    {
+      "metric": "dnp_parts",
+      "case": "v3_dual",
+      "value": "0",
+      "unit": "linh kiện",
+      "limit": "0",
+      "status": "PASS",
+      "source_file": "main.net"
+    },
+    {
+      "metric": "pdf_pages",
+      "case": "v3_dual",
+      "value": "9",
+      "unit": "trang",
+      "limit": "9",
+      "status": "PASS",
+      "source_file": "main.pdf"
+    },
+    {
+      "metric": "v1_nets_preserved",
+      "case": "v3_dual",
+      "value": "25",
+      "unit": "net",
+      "limit": "25",
+      "status": "PASS",
+      "source_file": "main.net"
+    },
+    {
+      "metric": "negative_controls",
+      "case": "v3_dual",
+      "value": "6",
+      "unit": "case",
+      "limit": "6",
+      "status": "PASS",
+      "source_file": "*.log"
+    },
+    {
+      "metric": "repeat_png_match",
+      "case": "v3_dual",
+      "value": "9",
+      "unit": "trang",
+      "limit": "9",
+      "status": "PASS",
+      "source_file": "page-*.png"
+    }
+  ],
+  "limitations": [
+    "GPIO21/pad23 chốt D-V3M-10 (codex-D), chờ kỹ sư duyệt",
+    "G0, rail, ringing/timing, alignment và fit PENDING_HARDWARE",
+    "Không layout/routing/Gerber; A1 và firmware không sửa"
+  ]
+}

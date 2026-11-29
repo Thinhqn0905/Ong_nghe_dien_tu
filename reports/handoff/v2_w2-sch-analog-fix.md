@@ -22,9 +22,9 @@ Vẽ lại trang 02–04 để linh kiện nối bằng dây với IC, vòng h�
 | Op-amp | DS20001685F tr.15 Bảng 3-1 và §3.5: tám chân MCP6022, nguồn và bypass |
 | ADC | SLES177B tr.3 pin functions; tr.19 Fig26; tr.21 §10.1.1–4: hai rail, GND, RC và VREF |
 | Header | `hardware/handoff/08_pin_map_icd.md` bảng J_CART tại baseline; JST eXH tr.1/4/5 theo pin audit có sẵn |
-| Hàm vẽ tái dùng | `hardware/schematic/stethoscope_v1/generate.py` tại baseline; snapshot/hash trong run; source V1 không sửa |
+| Hàm vẽ tái dùng | `hardware/schematic/main/generate.py` tại baseline; snapshot/hash trong run; source V1 không sửa |
 
-PDF đã có tại `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`, kiểm `%PDF` và SHA256 theo [sources.json](../../docs/v2/afe/sources.json). Không tải PDF mới. Các trang datasheet liên quan đã đọc lại; text đối chiếu lưu trong run review `datasheet_checks.txt`. URL/revision/ngày truy cập/hash đầy đủ nằm trong sources và manifest từng run, không nâng bằng chứng thành phép đo.
+PDF đã có tại `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`, kiểm `%PDF` và SHA256 theo [sources.json](../../docs/design/afe/sources.json). Không tải PDF mới. Các trang datasheet liên quan đã đọc lại; text đối chiếu lưu trong run review `datasheet_checks.txt`. URL/revision/ngày truy cập/hash đầy đủ nằm trong sources và manifest từng run, không nâng bằng chứng thành phép đo.
 
 ## Commands executed / tool versions
 
@@ -33,10 +33,10 @@ Python **3.10.11**, KiCad **10.0.8**, PyMuPDF **1.28.2**, PowerShell; không th�
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
 # Baseline trước sửa, rồi chạy lại sau khi sửa:
-py -3.10 hardware/schematic/analog_v2/verify.py
-py -3.10 hardware/schematic/analog_v2/verify.py --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T182113Z_V2-W2C_schematic
-py -3.10 hardware/schematic/analog_v2/generate.py
-py -3.10 hardware/schematic/analog_v2/check_netlist.py hardware/schematic/analog_v2/analog_v2.net
+py -3.10 hardware/schematic/cartridge_a1/verify.py
+py -3.10 hardware/schematic/cartridge_a1/verify.py --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T182113Z_V2-W2C_schematic
+py -3.10 hardware/schematic/cartridge_a1/generate.py
+py -3.10 hardware/schematic/cartridge_a1/check_netlist.py hardware/schematic/cartridge_a1/cartridge_a1.net
 rg -n -i 'J_CART|5VA|header A1|thứ tự.*header|pinout.*cũ' --glob '*.md' --glob '*.csv' .
 git diff --check
 ```
@@ -45,9 +45,9 @@ git diff --check
 
 ## Artifacts and evidence paths
 
-- [Project KiCad](../../hardware/schematic/analog_v2/analog_v2.kicad_pro), [PDF bốn trang](../../hardware/schematic/analog_v2/analog_v2.pdf), [netlist](../../hardware/schematic/analog_v2/analog_v2.net), [ERC](../../hardware/schematic/analog_v2/erc.rpt).
-- [Bộ sinh](../../hardware/schematic/analog_v2/generate.py), [entry point](../../hardware/schematic/analog_v2/verify.py), [checker độc lập không sửa](../../hardware/schematic/analog_v2/check_netlist.py), [verification/hash](../../hardware/schematic/analog_v2/verification.json).
-- [Bảng header và cảnh báo](../../docs/v2/afe/reference_netlist.md#giao-diện-j1-theo-icd-08-và-d-v2-09), [checklist từng dòng](../../docs/v2/afe/schematic_review.md#sửa-trình-bày-và-header--w2-sch-analog-fix), [README](../../hardware/schematic/analog_v2/README.md).
+- [Project KiCad](../../hardware/schematic/cartridge_a1/cartridge_a1.kicad_pro), [PDF bốn trang](../../hardware/schematic/cartridge_a1/cartridge_a1.pdf), [netlist](../../hardware/schematic/cartridge_a1/cartridge_a1.net), [ERC](../../hardware/schematic/cartridge_a1/erc.rpt).
+- [Bộ sinh](../../hardware/schematic/cartridge_a1/generate.py), [entry point](../../hardware/schematic/cartridge_a1/verify.py), [checker độc lập không sửa](../../hardware/schematic/cartridge_a1/check_netlist.py), [verification/hash](../../hardware/schematic/cartridge_a1/verification.json).
+- [Bảng header và cảnh báo](../../docs/design/afe/reference_netlist.md#giao-diện-j1-theo-icd-08-và-d-v2-09), [checklist từng dòng](../../docs/design/afe/schematic_review.md#sửa-trình-bày-và-header--w2-sch-analog-fix), [README](../../hardware/schematic/cartridge_a1/README.md).
 - Baseline: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T181442Z_V2-W2C_schematic/`.
 - Lượt cuối: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T182113Z_V2-W2C_schematic/`.
 - Lượt chạy lại: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T182219Z_V2-W2C_schematic/`.
@@ -82,8 +82,8 @@ Kết quả grep toàn repo Markdown/CSV: không tìm thấy bảng connector hi
 
 | Vị trí tại baseline | Tàn dư và việc coordinator cần làm |
 |---|---|
-| `docs/v2/fw/review_clock_data.md:26` | Câu “reference netlist hiện … 5VA chân 3/WS chân 5” mô tả snapshot cũ; đổi thành cảnh báo HISTORY và dẫn bảng hiện hành |
-| `docs/v2/power/power_tree.md:15` | Còn nói thứ tự header A1 khác J_CART; giới hạn câu đó cho fixture C1 cũ, J1 mới nối 1:1 |
+| `docs/design/fw/review_clock_data.md:26` | Câu “reference netlist hiện … 5VA chân 3/WS chân 5” mô tả snapshot cũ; đổi thành cảnh báo HISTORY và dẫn bảng hiện hành |
+| `docs/design/power/power_tree.md:15` | Còn nói thứ tự header A1 khác J_CART; giới hạn câu đó cho fixture C1 cũ, J1 mới nối 1:1 |
 | `hardware/handoff/08_pin_map_icd.md:31` | Tương tự: J1 schematic hiện hành khớp J_CART; dây chuyển chỉ cho fixture cũ. Bảng chân ICD đang đúng |
 | `hardware/handoff/02_architecture.md:13` | Phân biệt J2 V1, fixture A1 cũ và J1 tám chân hiện hành khi nói dây chuyển |
 | `reports/handoff/v2_w2-icd.md:58`, `v2_w2-power.md:14` | Nhận xét thứ tự header/GPIO7 là lịch sử input Wave 1; giữ revision cũ, dùng handoff này khi lắp schematic mới |
@@ -97,7 +97,7 @@ Không sửa V1, firmware, DSP, nguồn/reset/VBAT hoặc quyết định. D31/D
 
 ## Tự kiểm
 
-Checklist từng dòng so brief/spec/datasheet đã cập nhật trong [schematic_review.md](../../docs/v2/afe/schematic_review.md). Đã mở lần lượt **trang 1, 2, 3, 4** và `mic-footprint.png` của **cả run 182113Z và 182219Z**. Mỗi trang PNG có kích thước 2481×1754 px, tương ứng A3 ở 150 dpi. Hash hai lượt trùng nhau; full hash lưu tại verification.json.
+Checklist từng dòng so brief/spec/datasheet đã cập nhật trong [schematic_review.md](../../docs/design/afe/schematic_review.md). Đã mở lần lượt **trang 1, 2, 3, 4** và `mic-footprint.png` của **cả run 182113Z và 182219Z**. Mỗi trang PNG có kích thước 2481×1754 px, tương ứng A3 ở 150 dpi. Hash hai lượt trùng nhau; full hash lưu tại verification.json.
 
 | Trang/ảnh đã xem | Nội dung tự xem | Kết quả / SHA256 rút gọn |
 |---|---|---|

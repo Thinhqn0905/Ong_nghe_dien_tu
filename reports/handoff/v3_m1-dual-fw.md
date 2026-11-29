@@ -14,9 +14,9 @@
 
 ## Đầu vào
 
-- Spec §0–3, §6.3–4, §6.8–9, §13, audit M-W0, task graph, D-V2-02/09/11/14/17, D-V3M-01…03, ICD 08 và hai hợp đồng capture/đầu ra. [Spec](../../docs/v3m/MASTER_PROMPT_MECH_V3.md) · [Audit](../../mechanical/v3/audit_baseline.md) · [Task graph](../../mechanical/v3/task_graph.md) · [Quyết định V3](../../mechanical/v3/design_decisions.md)
+- Spec §0–3, §6.3–4, §6.8–9, §13, audit M-W0, task graph, D-V2-02/09/11/14/17, D-V3M-01…03, ICD 08 và hai hợp đồng capture/đầu ra. [Spec](../../docs/design/MASTER_PROMPT_MECH_V3.md) · [Audit](../../mechanical/adapter/audit_baseline.md) · [Task graph](../../mechanical/adapter/task_graph.md) · [Quyết định V3](../../mechanical/adapter/design_decisions.md)
 - ESP-IDF v6.1.1 ở `E:/Espressif/esp-idf-v6.1.1`, commit `051e4c4eb20346e043cdd47bc388fde75ff8af63`. Datasheet PCM1808 SLES177B, INMP441 DS-INMP441-00 Rev. 1.1, ICS-40730 DS-000139 Rev. 1.1, WROOM v1.8 và TRM ESP32-S3 v1.8 từ `references/datasheets/` của repo chính. Tệp và SHA256 trong manifest.
-- Codex-C đề xuất GPIO9 (pad module 17) tại `docs/v3m/electrical/pin_resource.md` trên worktree `m1-dual-icd`. Main V3 và pin chưa freeze. Phụ thuộc review M-W3.
+- Codex-C đề xuất GPIO9 (pad module 17) tại `docs/design/electrical/pin_resource.md` trên worktree `m1-dual-icd`. Main V3 và pin chưa freeze. Phụ thuộc review M-W3.
 
 ## Lệnh và bằng chứng
 
@@ -34,7 +34,7 @@ Các thư mục run được tạo trước mỗi lệnh và lưu `commands.txt`
 
 | Tệp | Nội dung |
 |---|---|
-| [dual_capture_feasibility.md](../../docs/v3m/fw/dual_capture_feasibility.md) | Topology, dẫn dòng SDK, startup/dừng, metadata, transport, marker/độ trễ/drift, rủi ro |
+| [dual_capture_feasibility.md](../../docs/design/fw/dual_capture_feasibility.md) | Topology, dẫn dòng SDK, startup/dừng, metadata, transport, marker/độ trễ/drift, rủi ro |
 | [capture_dual.c](../../firmware/capture_i2s/main/capture_dual.c) · [capture_dual.h](../../firmware/capture_i2s/main/capture_dual.h) | API ba chế độ, hai RX, raw từng nguồn, snapshot counters, startup và epoch |
 | [Preset dual](../../firmware/capture_i2s/sdkconfig.defaults.dual) · [Kconfig](../../firmware/capture_i2s/main/Kconfig.projbuild) · [Gate D](../../firmware/capture_i2s/tests/build_gate_d.ps1) | Cấu hình DIN2 PROVISIONAL và build thêm khi truyền `-Dual` |
 

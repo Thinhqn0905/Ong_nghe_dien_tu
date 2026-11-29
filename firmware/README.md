@@ -47,7 +47,7 @@ idf.py build
 | Kênh | Trái, L/R của mic nối GND | Trái, AFE nối VINL theo D-V2-08 |
 | Khởi động | Bỏ 32 block đủ 256 mẫu, 512 ms | Phát MCLK trước, bật RX sau khoảng ngắn rồi bỏ tối thiểu 3,5 s theo block |
 
-GPIO8 → SCKI cấp 4,096 MHz (256 Fs). Trong Kconfig, `CAPTURE_PCM1808_SETTLING_MS` mặc định 3500, làm tròn lên thành 219 block hay 56.064 mẫu. Gain AFE mặc định 20000 milli-dB (10×), có thể ghi đè cùng ID hiệu chuẩn. Các trường này dùng cho metadata. Tắt nguồn trước khi thay cartridge. [Kconfig](capture_i2s/main/Kconfig.projbuild) · [Trình tự cấp nguồn và clock ADC](../docs/v2/fw/capture_contract.md)
+GPIO8 → SCKI cấp 4,096 MHz (256 Fs). Trong Kconfig, `CAPTURE_PCM1808_SETTLING_MS` mặc định 3500, làm tròn lên thành 219 block hay 56.064 mẫu. Gain AFE mặc định 20000 milli-dB (10×), có thể ghi đè cùng ID hiệu chuẩn. Các trường này dùng cho metadata. Tắt nguồn trước khi thay cartridge. [Kconfig](capture_i2s/main/Kconfig.projbuild) · [Trình tự cấp nguồn và clock ADC](../docs/design/fw/capture_contract.md)
 
 Preset [bench_ft2r](capture_i2s/sdkconfig.defaults.bench_ft2r) chọn PCM1808 và bật `CAPTURE_VBAT_BENCH_BYPASS` chỉ cho fixture cấp thẳng 3,30 V vào TP2 từ nguồn lab có giới hạn dòng, với pin và VOUT U2 đã cách ly. Firmware ghi cảnh báo trên UART0, tiếp tục đọc ADC và giữ brownout 2,98 V. Dùng preset chuẩn khi chạy pin. [Lệnh build FT-2R](../hardware/breadboard/fixture_two_rail.md#firmware-thu-cho-ft-2r)
 
@@ -74,4 +74,4 @@ Khi bật bypass, firmware phát `I2S4` với header 72 byte, giữ offset 0–5
 
 Timeout có thể đồng thời là short-read. Firmware bỏ cả block lỗi, tăng sequence sau warm-up và báo bộ đếm trong frame hợp lệ kế tiếp. Overflow ghi theo sự kiện driver, sample loss chưa xác định. Gap phía host có thể chứa block đã đếm tại nguồn. `PWR1` dùng mã trạng thái 3 với bit boot cho BYPASS. JSON `power_events` lưu trạng thái và số đo khởi động nếu host nhận được gói này.
 
-Dùng `bench.py capture` để lưu `.wire`, raw DMA và JSON, rồi `bench.py inspect` với proof LA của cùng capture. Shift 8 là dự kiến ở cả hai backend. V2 xuất PCM24 để phân tích và PCM16 để nghe, dùng hệ số 32768 phía âm và 32767 phía dương, làm tròn đến mã gần nhất với điểm giữa về mã chẵn. Mặc định dither tắt. [Hợp đồng capture](../docs/v2/fw/capture_contract.md) · [Quy trình thu V2](../experiments/README.md#bench-v2)
+Dùng `bench.py capture` để lưu `.wire`, raw DMA và JSON, rồi `bench.py inspect` với proof LA của cùng capture. Shift 8 là dự kiến ở cả hai backend. V2 xuất PCM24 để phân tích và PCM16 để nghe, dùng hệ số 32768 phía âm và 32767 phía dương, làm tròn đến mã gần nhất với điểm giữa về mã chẵn. Mặc định dither tắt. [Hợp đồng capture](../docs/design/fw/capture_contract.md) · [Quy trình thu V2](../experiments/README.md#bench-v2)

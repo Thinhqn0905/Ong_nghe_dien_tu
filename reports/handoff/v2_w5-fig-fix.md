@@ -10,8 +10,8 @@ Sửa trình bày 14 đầu ra thuộc chín phát hiện QA06–QA14 từ các 
 
 ## Inputs and source revisions
 
-- Master Prompt §1–3, §6.2–6.4, §7, §9.2, §13, §15–16, hợp đồng đầu ra, D15–D36 và D-V2-08. [Master Prompt](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md)
-- ICS-40730 DS-000139 Rev. 1.1, tr. 6 Hình 2/Bảng 4, tr. 7 Hình 3, tr. 11 Hình 8–9, tr. 13 Hình 10–11. INMP441 DS-INMP441-00 Rev. 1.1, tr. 17 Hình 14 và tr. 18. PCM1808 SLES177B, tr. 4 mục 6.3 và tr. 19 Hình 26/Bảng 4. FT-801 Matsuyoshi tr. 1, mục ống Y bằng PVC. Dùng bản PDF local vừa kiểm chữ ký và SHA256, lưu đường dẫn và hash trong manifest. [Nguồn AFE](../../docs/v2/afe/sources.json) · [Nguồn cơ khí](v2_w2-cad-connector.md)
+- Master Prompt §1–3, §6.2–6.4, §7, §9.2, §13, §15–16, hợp đồng đầu ra, D15–D36 và D-V2-08. [Master Prompt](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md)
+- ICS-40730 DS-000139 Rev. 1.1, tr. 6 Hình 2/Bảng 4, tr. 7 Hình 3, tr. 11 Hình 8–9, tr. 13 Hình 10–11. INMP441 DS-INMP441-00 Rev. 1.1, tr. 17 Hình 14 và tr. 18. PCM1808 SLES177B, tr. 4 mục 6.3 và tr. 19 Hình 26/Bảng 4. FT-801 Matsuyoshi tr. 1, mục ống Y bằng PVC. Dùng bản PDF local vừa kiểm chữ ký và SHA256, lưu đường dẫn và hash trong manifest. [Nguồn AFE](../../docs/design/afe/sources.json) · [Nguồn cơ khí](v2_w2-cad-connector.md)
 - Baseline ảnh từ run `20261128T190959Z_V2_VISUAL_QA_review`. Dữ liệu AFE so với `20261128T173812Z_ANA_SIM_release2`. CAD so với `20261128T161533Z_ADAPTERV1_barb5` và `20261128T174618Z_W2-CAD_nominal`. Footprint KiCad ICS-40730 vẽ theo land pattern PROVISIONAL của repository.
 
 ## Commands executed / tool versions
@@ -21,14 +21,14 @@ Chạy từ gốc worktree, đặt `PYTHONIOENCODING=utf-8`. Dùng `$run` và `$
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
 $fc = Join-Path $env:LOCALAPPDATA 'Programs/FreeCAD 1.1/bin/python.exe'
-py -3.10 docs/v2/afe/render_mic_footprint.py "$run/mic-footprint.png"
+py -3.10 docs/design/afe/render_mic_footprint.py "$run/mic-footprint.png"
 & $fc mechanical/adapter_v1_build.py --run "$run/cad1"
 py -3.10 mechanical/adapter_v1_build.py --render "$run/cad1"
 & $fc mechanical/adapter_v2_build.py --run "$run/cad2"
 py -3.10 mechanical/adapter_v2_build.py --render "$run/cad2"
 py -3.10 simulation/python/ana_dsp/digitize.py --output-dir "$run/dsp"
 py -3.10 simulation/python/afe/run.py --label $label
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/regress_v2.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/regress.ps1
 py -3.10 simulation/python/xcheck_afe/compare_c1.py --case replay
 py -3.10 "$run/audit_figures.py" $repeat --verify-package
 ```
@@ -38,14 +38,14 @@ Python 3.10.11, Matplotlib 3.10.8, KiCad 10.0.8, FreeCAD 1.1.4. Phiên bản LTs
 ## Artifacts and evidence paths
 
 - [Manifest chính](E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T191750Z_V2_FIG_FIX/manifest.json) · [manifest lặp](E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T191958Z_V2_FIG_FIX_repeat/manifest.json). Mỗi run có 14 cặp crop trong `crop/before/` và `crop/after/`, kèm SHA256 và đường dẫn tới render đầy đủ.
-- [Preview footprint QA06](../../docs/v2/afe/mic-footprint.png) · [mặt cắt V1](../../mechanical/cross_section.png) · [V2 ICS-40730](../../mechanical/adapter_v2_ics40730_section.png) · [V2 INMP441](../../mechanical/adapter_v2_inmp441_section.png) · [Fig. 3 PNG](../../docs/v2/dsp/ics40730_fig3.png) · [Fig. 3 PDF](../../docs/v2/dsp/ics40730_fig3.pdf) · [manifest đóng gói AFE](../../simulation/ltspice/analog/evidence/package_manifest.json).
+- [Preview footprint QA06](../../docs/design/afe/mic-footprint.png) · [mặt cắt V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/cross_section.png) · [V2 ICS-40730](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/adapter_v2_ics40730_section.png) · [V2 INMP441](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/adapter_v2_inmp441_section.png) · [Fig. 3 PNG](../../docs/design/dsp/ics40730_fig3.png) · [Fig. 3 PDF](../../docs/design/dsp/ics40730_fig3.pdf) · [manifest đóng gói AFE](../../simulation/ltspice/analog/evidence/package_manifest.json).
 
 ## Results
 
 - **PASS về trình bày và đối chiếu SHA256.** 14/14 hình/PDF trùng byte giữa hai lượt. 103/103 tệp dữ liệu SIM (CSV và JSON ca/timing/budget), 5/5 tệp dữ liệu CAD và CSV Fig. 3 trùng byte với baseline. Sáu PNG ngoài nhóm phát hiện sinh từ cùng entry point cũng trùng byte. Ảnh AFE trong gói dùng SHA256 mới ở `package_manifest.json`. Manifest và SHA của run lịch sử tiếp tục ghi bản render lịch sử.
 - **CONDITIONAL về mô phỏng AFE.** `ANA_SIM04_045` và `ANA_SIM04_046` vẫn FAIL tại 110 dB SPL, 1 kHz, lần lượt G = 20 và G = 40. Mốc 1,5 V đỉnh theo 3 Vpp ở VCC = 5 V. Các mốc settling vẽ theo đúng mẫu cuối vượt ±10 mV trong CSV.
 - **PASS đối chiếu Gate C1.** 59/59 mục trong manifest đóng gói khớp SHA256. `compare_c1.py` báo 0 sai lệch trên 8.492 dòng. [Manifest C1 replay](E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T192709Z_V2_W2_C1_replay/manifest.json)
-- **PASS regression V2.** `scripts/regress_v2.ps1` thoát 0 với 11/11 bước đạt. Hai bài kiểm pin đều 54/54. Hai ảnh mặt cắt V2 sinh trong chính lượt regression khớp SHA256 với hai ảnh bàn giao. [Manifest regression](E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T191909Z_REGRESS_V2/manifest.json)
+- **PASS regression V2.** `scripts/regress.ps1` thoát 0 với 11/11 bước đạt. Hai bài kiểm pin đều 54/54. Hai ảnh mặt cắt V2 sinh trong chính lượt regression khớp SHA256 với hai ảnh bàn giao. [Manifest regression](E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T191909Z_REGRESS_V2/manifest.json)
 
 ## Scope of evidence
 
@@ -62,7 +62,7 @@ Mặt cắt V1 dùng cùng dữ liệu FreeCAD và thông số lắp. Gói sửa
 
 ## Open decisions / next step
 
-Đề xuất **D-V2-xx** dùng bộ hình QA06–QA14 cho tài liệu bàn giao, nhận preview footprint có chú thích tại `docs/v2/afe/mic-footprint.png` và truy vết SHA hình AFE hiện hành qua trường `presentation` của package manifest. Giữ các trạng thái `CONDITIONAL` và `PENDING_HARDWARE` ở các gate tương ứng. Coordinator chốt số quyết định và hợp nhất sau review.
+Đề xuất **D-V2-xx** dùng bộ hình QA06–QA14 cho tài liệu bàn giao, nhận preview footprint có chú thích tại `docs/design/afe/mic-footprint.png` và truy vết SHA hình AFE hiện hành qua trường `presentation` của package manifest. Giữ các trạng thái `CONDITIONAL` và `PENDING_HARDWARE` ở các gate tương ứng. Coordinator chốt số quyết định và hợp nhất sau review.
 
 ## Tự kiểm
 

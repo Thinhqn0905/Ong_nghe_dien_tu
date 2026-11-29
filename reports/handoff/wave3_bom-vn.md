@@ -3,7 +3,7 @@
 Ngày 28/11/2026, worktree `E:/PROJECTS/ong_nghe_wt/bom-vn`, branch `wave3/bom-vn`, baseline `8cf7d8a5c3b28f2e470b13f6b2ff7e0de64bde7f`.
 
 - Đã tra bốn kênh Hshop, Thế Giới IC, IC Đây Rồi và Shopee cho 11 mã BOM, gồm TLV803 của Rev.B làm đối chứng, và 9 nhóm thụ động, nút, đầu nối. Bảng có 96 dòng gồm nhà bán dự phòng, giá/tồn quan sát được, trạng thái khớp mã và tìm kiếm `MANUAL_CHECK`. AP2112 trên Shopee có listing nêu đúng mã đích và nguồn do người dùng xác nhận, chi tiết biến thể và tồn kho cần kiểm khi mua. JLC Việt Nam có listing đúng mã MAX809TEUR+T ADI và ESP32-S3-WROOM-1-N8R8. [CSV](../../hardware/handoff/bom_sourcing_vn.csv) · [Tóm tắt mua hàng](../../hardware/handoff/sourcing_vn.md)
-- Schematic chọn MAX809TEUR+T SOT-23-3 active-low push-pull. RESET_N đi qua R1 8,2 kΩ ±1% đến EN, R13 100 kΩ ±1% kéo RESET_N xuống GND theo mạch hãng, C5 100 nF bypass, C6 DNP. SW2 kéo EN xuống sau R1. USB-Serial/JTAG gốc xử lý tự vào download mode, BOOT/RESET tay và UART0 dùng để phục hồi. [Schematic](../../hardware/schematic/stethoscope_v1/README.md) · [Tính R/C và timing](../../hardware/handoff/reference_circuits.md#reset-và-nạp--rst-0103-mcu-01)
+- Schematic chọn MAX809TEUR+T SOT-23-3 active-low push-pull. RESET_N đi qua R1 8,2 kΩ ±1% đến EN, R13 100 kΩ ±1% kéo RESET_N xuống GND theo mạch hãng, C5 100 nF bypass, C6 DNP. SW2 kéo EN xuống sau R1. USB-Serial/JTAG gốc xử lý tự vào download mode, BOOT/RESET tay và UART0 dùng để phục hồi. [Schematic](../../hardware/schematic/main/README.md) · [Tính R/C và timing](../../hardware/handoff/reference_circuits.md#reset-và-nạp--rst-0103-mcu-01)
 - Đã cập nhật BOM, RST-01–03, USB-02, pin map, Q01–Q02 và tiêu chí đo T01. Tham số và corner mô hình push-pull đã bàn giao Codex-C. [Yêu cầu](../../hardware/handoff/requirements.md) · [Tham số model](../../hardware/handoff/max809t_model_params.md) · [Điểm mở](../../hardware/handoff/open_questions.md)
 
 ## Datasheet và truy vết
@@ -19,7 +19,7 @@ Từ root worktree chạy:
 ```powershell
 $ErrorActionPreference = 'Stop'
 $cli = 'C:/Users/ADMIN/AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe'
-$src = 'hardware/schematic/stethoscope_v1'
+$src = 'hardware/schematic/main'
 $sch = "$src/stethoscope_v1.kicad_sch"
 $run = 'E:/PROJECTS/ong_nghe_dien_tu/runs/' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '_HW_SCH_erc_max809'
 New-Item -ItemType Directory -Path $run | Out-Null

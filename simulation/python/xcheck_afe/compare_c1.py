@@ -43,12 +43,12 @@ def compare(main, out, manifest):
         manifest["inputs"].append({"path": str(path), "sha256": actual})
 
     for path in (Path(__file__), Path(model.__file__), Path(a1.__file__),
-                 Path(__file__).with_name("run.py"), ROOT / "docs/v2/afe/design.md",
-                 ROOT / "docs/v2/afe/reference_netlist.md", ROOT / "decisions/DECISIONS.md",
+                 Path(__file__).with_name("run.py"), ROOT / "docs/design/afe/design.md",
+                 ROOT / "docs/design/afe/reference_netlist.md", ROOT / "decisions/DECISIONS.md",
                  ROOT / "simulation/ltspice/analog/a1.cir",
                  ROOT / "simulation/ltspice/analog/opamp_assumed.lib"):
         record(path.resolve())
-    sources = ROOT / "docs/v2/afe/sources.json"
+    sources = ROOT / "docs/design/afe/sources.json"
     record(sources)
     for item in read_json(sources):
         if item["path"].endswith(".pdf") and any(part in item["revision"] for part in

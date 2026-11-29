@@ -14,10 +14,10 @@ Khôi phục dây trực tiếp giữa tám khung sheet main V2 theo cách V1 đ
 
 ## Inputs and source revisions
 
-- `docs/v2/MASTER_PROMPT_V2.md` §1–3, §10, §15–16; brief của owner là phạm vi cụ thể của gói.
+- `docs/design/MASTER_PROMPT_V2.md` §1–3, §10, §15–16; brief của owner là phạm vi cụ thể của gói.
 - Meta đọc từ repo chính: `AGENTS.md`, `STATUS.md`, `SESSION_STATE.md`, `Instruction/Session_Checklist.md`, `Instruction/Evidence_Integrity.md`. Không sửa/commit meta.
 - `decisions/DECISIONS.md`: D28, D31–D36, D-V2-08–11; `docs/02_output_contract.md`, `hardware/HANDOFF_V1.md`, `hardware/handoff/08_pin_map_icd.md` draft 4.
-- Cách V1 đi dây: `5e93dab:hardware/schematic/stethoscope_v1/generate.py`, hàm `root_sheet`; dùng lại helper `track`, sheet pin và junction hiện hành của cùng hàm.
+- Cách V1 đi dây: `5e93dab:hardware/schematic/main/generate.py`, hàm `root_sheet`; dùng lại helper `track`, sheet pin và junction hiện hành của cùng hàm.
 - Nguồn độc lập để so trước/sau: generator và netlist đã commit tại baseline, không dùng chính bảng kết quả mới làm kỳ vọng.
 - Datasheet local ở `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`: WROOM-1 v1.8 Bảng 3-1 tr. 11–12; INMP441 Rev. 1.1 tr. 8; PCM1808 SLES177B tr. 3–4. Hash nằm trong manifest review. Không tải PDF mới, không thay footprint hoặc pinout connector.
 
@@ -27,8 +27,8 @@ Chạy từ gốc worktree, Python 3.10.11, KiCad 10.0.8, Poppler `pdftoppm` 24.
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T184903Z_HW_SCH_v2_main
+py -3.10 hardware/schematic/main/verify.py --case v2_main
+py -3.10 hardware/schematic/main/verify.py --case v2_main --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T184903Z_HW_SCH_v2_main
 py -3.10 E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T185123Z_V2-W2-ROOT-WIRES_review/audit.py
 git diff --check
 ```
@@ -37,8 +37,8 @@ git diff --check
 
 ## Artifacts and evidence paths
 
-- [Generator](../../hardware/schematic/stethoscope_v1/generate.py), [kiểm dây](../../hardware/schematic/stethoscope_v1/check_root_wires.py), [entry point kiểm tra](../../hardware/schematic/stethoscope_v1/verify.py).
-- [Schematic gốc](../../hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_sch), [PDF A3 9 trang đã copy vào source](../../hardware/schematic/stethoscope_v1/stethoscope_v1.pdf), [netlist](../../hardware/schematic/stethoscope_v1/stethoscope_v1.net), [ERC](../../hardware/schematic/stethoscope_v1/erc.rpt), [verification.json](../../hardware/schematic/stethoscope_v1/verification.json).
+- [Generator](../../hardware/schematic/main/generate.py), [kiểm dây](../../hardware/schematic/main/check_root_wires.py), [entry point kiểm tra](../../hardware/schematic/main/verify.py).
+- [Schematic gốc](../../hardware/schematic/main/main.kicad_sch), [PDF A3 9 trang đã copy vào source](../../hardware/schematic/main/main.pdf), [netlist](../../hardware/schematic/main/main.net), [ERC](../../hardware/schematic/main/erc.rpt), [verification.json](../../hardware/schematic/main/verification.json).
 - Run đầu: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T184642Z_HW_SCH_v2_main/`. Tool check PASS; kiểm mắt trang 1 **FAIL trình bày** vì ghi chú sát nhãn GND/khung tên, đã sửa ở run sau. Giữ nguyên run này.
 - Run bản đã chỉnh: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T184903Z_HW_SCH_v2_main/`.
 - Run lặp: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T185042Z_HW_SCH_v2_main/`; `manifest.json`, `metrics.csv`, `root-wires-check.log`, `page-1.png` đến `page-9.png` và source sạch.

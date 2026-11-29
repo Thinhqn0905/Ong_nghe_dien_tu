@@ -10,7 +10,7 @@ Tính độc lập các mốc §6.2–6.3 cho ICS-40730, MCP6022 và PCM1808. Ch
 
 ## Inputs and source revisions · Đầu vào và phiên bản
 
-- [Master prompt](../../docs/v2/MASTER_PROMPT_V2.md) §1–3, §6.2–6.3, §14–16, [quyết định D15–D36 và D-V2-01…07](../../decisions/DECISIONS.md), [hợp đồng xuất kết quả](../../docs/02_output_contract.md), [handoff V1](../../hardware/HANDOFF_V1.md) và file meta tại repo chính.
+- [Master prompt](../../docs/design/MASTER_PROMPT_V2.md) §1–3, §6.2–6.3, §14–16, [quyết định D15–D36 và D-V2-01…07](../../decisions/DECISIONS.md), [hợp đồng xuất kết quả](../../docs/02_output_contract.md), [handoff V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) và file meta tại repo chính.
 - PDF ICS-40730 DS-000139 Rev 1.1 (tr. 3 Bảng 1, tr. 7 Hình 3, tr. 8–9), PCM1808 SLES177B (tr. 4–6, tr. 14–17, tr. 19 Hình 26), MCP6022 DS20001685F (tr. 3–4, tr. 8 Hình 2-8). [Nguồn, URL, ngày truy cập UTC và SHA256](../../simulation/python/xcheck_afe/sources.json).
 
 ## Commands executed / tool versions · Lệnh và phiên bản
@@ -29,8 +29,8 @@ Python 3.10.11, NumPy 2.0.2, SciPy 1.15.3, Matplotlib 3.10.8, MATLAB R2025a Upda
 | Sản phẩm | Đường dẫn |
 |---|---|
 | Mã Python và MATLAB | [run.py](../../simulation/python/xcheck_afe/run.py), [model.py](../../simulation/python/xcheck_afe/model.py), [xcheck_afe_check.m](../../simulation/matlab/xcheck_afe/xcheck_afe_check.m) |
-| Công thức, nguồn theo trang/bảng, điều kiện và kết quả | [Tính đối chứng AFE/ADC](../../docs/v2/xcheck/tinh_doi_chung_afe.md) |
-| Bảng so sánh C | [Đối chiếu với C](../../docs/v2/xcheck/doi_chieu_C.md) |
+| Công thức, nguồn theo trang/bảng, điều kiện và kết quả | [Tính đối chứng AFE/ADC](../../docs/design/xcheck/tinh_doi_chung_afe.md) |
+| Bảng so sánh C | [Đối chiếu với C](../../docs/design/xcheck/doi_chieu_C.md) |
 | Run gốc tại repo chính | `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T173348Z_ANA_XCHECK01_baseline/manifest.json` |
 | Run tái lập tại repo chính | `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T173408Z_ANA_XCHECK01_replay/manifest.json` |
 

@@ -181,8 +181,8 @@ def audit():
 def audit_doc_fixes(inputs, results):
     icd = PACKAGE / "08_pin_map_icd.md"
     wiring = BREADBOARD / "wiring.md"
-    reference = ROOT / "docs/v2/afe/reference_netlist.md"
-    schematic = ROOT / "hardware/schematic/analog_v2"
+    reference = ROOT / "docs/design/afe/reference_netlist.md"
+    schematic = ROOT / "hardware/schematic/cartridge_a1"
     netlist, verification = schematic / "analog_v2.net", schematic / "verification.json"
     defaults = ROOT / "firmware/capture_i2s/sdkconfig.defaults"
     handoff = ROOT / "reports/handoff/v2_w5-doc-fixes.md"

@@ -6,7 +6,7 @@
 
 ## Goal
 
-Chuẩn bị luồng thu và phân tích A-B01/A-B02/A-B03 và A/B G2/G3 cho owner, dùng I2S2, metadata và dữ liệu PCM24. Bàn giao ICD firmware, kiểm thử tổng hợp và regression V1. [Master V2 §3, §8.1, §11, §15–16](../../docs/v2/MASTER_PROMPT_V2.md)
+Chuẩn bị luồng thu và phân tích A-B01/A-B02/A-B03 và A/B G2/G3 cho owner, dùng I2S2, metadata và dữ liệu PCM24. Bàn giao ICD firmware, kiểm thử tổng hợp và regression V1. [Master V2 §3, §8.1, §11, §15–16](../../docs/design/MASTER_PROMPT_V2.md)
 
 ## Inputs and source revisions
 
@@ -31,7 +31,7 @@ Luồng CLI `bench.py capture --wire-file` → `bench.py inspect` được chạ
 
 ## Artifacts and evidence paths
 
-- Hợp đồng I2S2, pin/role/Kconfig, setup/packing, scale, bandwidth và cách lập kế hoạch đo. [ICD capture](../../docs/v2/fw/capture_contract.md)
+- Hợp đồng I2S2, pin/role/Kconfig, setup/packing, scale, bandwidth và cách lập kế hoạch đo. [ICD capture](../../docs/design/fw/capture_contract.md)
 - Entry point phân tích và fixture định lượng. [bench_v2.py](../../experiments/tools/bench_v2.py) · [check_bench_v2.py](../../experiments/tools/check_bench_v2.py) · [bench.py](../../experiments/tools/bench.py)
 - Fixture, plans và kết quả tổng hợp của hai lượt trong repo chính. Hai lượt khớp 12 ca với 1.116 dòng giá trị/trạng thái, SHA256 của 91 file wire và 21 đầu ra WAV/JSON so sánh. [Lượt 1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T173627Z_W3_SYNTH_final1/manifest.json>) · [Lượt 2](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T173627Z_W3_SYNTH_final2/manifest.json>) · [Đối chiếu trên mã bàn giao](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T173838Z_W3_REPLAY_compare/replay-comparison.json>)
 - [Regression Python, lượt 1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T172835Z_TOOL_CHECK_bench_fw/manifest.json>) · [Lượt 2](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T173627Z_TOOL_CHECK_bench_fw/manifest.json>) · [Test pin, lượt 1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T172832Z_W3_REG_battery/manifest.json>) · [Lượt 2](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T173624Z_W3_REG_battery_replay/manifest.json>)
@@ -65,7 +65,7 @@ Diff firmware trống. Đường đọc I2S1/PWR1, định dạng PCM16 của V1
 
 ## Open decisions / next step
 
-**Đề xuất D-V2-10.** Dùng plan và metadata I2S2 của gói này cho Wave 3. Báo delta A/B theo cặp cùng U95, dùng `inconclusive` khi |Δ| ≤ U95 và giữ mốc −12 dB ở 20–60 Hz làm checkpoint provisional cho digital. Chốt calibration, channel và uncertainty budget sau bring-up ADC và kiểm nguồn phantom. Owner chạy A-B01 → A-B02 → A-B03, rồi dùng G2/G3 theo fixture chung. [Quy trình capture và phân tích](../../docs/v2/fw/capture_contract.md)
+**Đề xuất D-V2-10.** Dùng plan và metadata I2S2 của gói này cho Wave 3. Báo delta A/B theo cặp cùng U95, dùng `inconclusive` khi |Δ| ≤ U95 và giữ mốc −12 dB ở 20–60 Hz làm checkpoint provisional cho digital. Chốt calibration, channel và uncertainty budget sau bring-up ADC và kiểm nguồn phantom. Owner chạy A-B01 → A-B02 → A-B03, rồi dùng G2/G3 theo fixture chung. [Quy trình capture và phân tích](../../docs/design/fw/capture_contract.md)
 
 ## Tự kiểm
 

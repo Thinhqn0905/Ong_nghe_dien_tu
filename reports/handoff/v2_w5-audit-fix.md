@@ -7,12 +7,12 @@
 
 ## Goal
 
-Đóng finding thuộc sourcing, ghim bản AN-000012 Rev. 1.4, rà nguồn MCP6002 và chuyển các đề xuất ngoài phạm vi tới owner qua bảng “Còn mở”. [Audit trích dẫn](../../docs/v2/sourcing/citation_audit.md#còn-mở)
+Đóng finding thuộc sourcing, ghim bản AN-000012 Rev. 1.4, rà nguồn MCP6002 và chuyển các đề xuất ngoài phạm vi tới owner qua bảng “Còn mở”. [Audit trích dẫn](../../docs/design/sourcing/citation_audit.md#còn-mở)
 
 ## Inputs and source revisions
 
-- Master §1–3, §5, §13, §15–16, D15–D36 và quyết định V2 hiện hành, quy cách đầu ra, meta và `Instruction/Evidence_Integrity.md` từ repo chính. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Quy cách đầu ra](../../docs/02_output_contract.md)
-- TDK InvenSense AN-000012 Rev. 1.4 ngày 17/07/2020, DS-000139 Rev. 1.1 và AN-1165 Rev. 1.0. TI SLAS831D tr. 136 và Microchip DS20001733L tr. 47 dùng để đối chiếu package. [Kiểm kê nguồn](../../docs/v2/sourcing/source_audit.md)
+- Master §1–3, §5, §13, §15–16, D15–D36 và quyết định V2 hiện hành, quy cách đầu ra, meta và `Instruction/Evidence_Integrity.md` từ repo chính. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md) · [Quy cách đầu ra](../../docs/02_output_contract.md)
+- TDK InvenSense AN-000012 Rev. 1.4 ngày 17/07/2020, DS-000139 Rev. 1.1 và AN-1165 Rev. 1.0. TI SLAS831D tr. 136 và Microchip DS20001733L tr. 47 dùng để đối chiếu package. [Kiểm kê nguồn](../../docs/design/sourcing/source_audit.md)
 
 ## Commands executed / tool versions
 
@@ -20,7 +20,7 @@ Python 3.10.11, PyMuPDF 1.28.2, Git 2.53.0.windows.2. Chạy entry point audit h
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
-py -3.10 docs/v2/sourcing/audit_citations.py --revision 4c8c32c --provenance E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T160043Z_CAD_REUSE_sources/manifest.json
+py -3.10 docs/design/sourcing/audit_citations.py --revision 4c8c32c --provenance E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T160043Z_CAD_REUSE_sources/manifest.json
 git diff --check
 ```
 
@@ -28,7 +28,7 @@ git diff --check
 
 - PDF `references/datasheets/AN-000012_Rev1.4.pdf` và metadata `references/datasheets/AN-000012_Rev1.4.provenance.json` tại repo chính. SHA256 `73e50b5509409381b11e808d680bf4707f77cf24d2a4dc8e71a281fee857978c`. GET ngày 29/11/2026 giờ Bangkok, 28/11/2026 UTC. [Bản hãng qua Mouser](https://www.mouser.cn/datasheet/2/400/AN_000012_v1_4-2307930.pdf)
 - `E:/PROJECTS/ong_nghe_dien_tu/runs/` chứa `20261128T181128Z_V2-W5AF_sources` và `20261128T181440Z_V2-W5AF_sources` với manifest, HTTP log, text và 5 ảnh render. Hai lượt audit `20261128T181419Z_V2-W5A_citations` và `20261128T181442Z_V2-W5A_citations` có manifest và kết quả đầy đủ.
-- [Tờ trình mua](../../docs/v2/sourcing/procurement_decision.md) · [Review provenance](../../docs/v2/sourcing/provenance_review.md) · [CSV nguồn mua](../../docs/v2/sourcing/sourcing_v2.csv) · [Dự toán](../../docs/v2/sourcing/bom_budget.md)
+- [Tờ trình mua](../../docs/design/sourcing/procurement_decision.md) · [Review provenance](../../docs/design/sourcing/provenance_review.md) · [CSV nguồn mua](../../docs/design/sourcing/sourcing_v2.csv) · [Dự toán](../../docs/design/sourcing/bom_budget.md)
 
 ## Results
 
@@ -37,7 +37,7 @@ git diff --check
 | F05 | Đóng ở sourcing. Mirror Mouser trả HTTP 200 ở lượt tải toàn bộ, có `%PDF`, đúng revision, 376.934 byte và trùng SHA256 giữa hai lượt. Cả hai lượt audit ghi `MATCH` và GET 206 có `%PDF`. |
 | F11 | Hai link 404 của MCP6002 đã ra khỏi CSV. Trang Shopee trả 200 và tiêu đề ghi T-E/SN, SOIC-8 cùng nhiều biến thể. Giữ `PENDING_PROCUREMENT` vì SKU chọn được, giá đúng SKU, tồn và giao hàng chưa xác minh. URL combo cân 1 kg/HX711/gá mica trả 200 và được ghi trong bảng đề xuất cho owner cơ khí. |
 | F04, F06–F10 | F04/F06 chuyển owner. F07/F08 đã sửa từ audit trước và hai nguồn hiện hành truy cập được. F09 gắn mốc `40abf84` ở review sourcing. F10 ghi cách đọc brief lịch sử và dẫn đúng tài liệu đã pin cho số liệu kỹ thuật. |
-| Audit | `CONDITIONAL`. Cả hai lượt có 206 đích HTTP và 4 phản hồi 404. `UNVERIFIED` lần lượt 39 và 40. Cả hai xác nhận 30 bản nguồn `MATCH`. [Số liệu và vị trí 404](../../docs/v2/sourcing/citation_audit.md#kết-quả-chạy-lại-sau-audit-fix) |
+| Audit | `CONDITIONAL`. Cả hai lượt có 206 đích HTTP và 4 phản hồi 404. `UNVERIFIED` lần lượt 39 và 40. Cả hai xác nhận 30 bản nguồn `MATCH`. [Số liệu và vị trí 404](../../docs/design/sourcing/citation_audit.md#kết-quả-chạy-lại-sau-audit-fix) |
 
 ## Scope of evidence
 
@@ -53,7 +53,7 @@ Gói cập nhật hồ sơ nguồn. V1 tiếp tục áp dụng D31/D32/D35/D36 v
 
 ## Open decisions / next step
 
-**Đề xuất D-V2-xx, coordinator cấp ID.** Dùng AN-000012 Rev. 1.4 đã ghim làm nguồn flex EV_ICS-40730-FX và yêu cầu G0 xác nhận fit riêng nếu chọn phương án D. Áp dụng D-V2-04 cho MCP6002T-E/SN và giữ `PENDING_PROCUREMENT` đến khi bên bán xác nhận đúng SKU, giá, số lượng và giao hàng. Chuyển các đề xuất còn mở cho owner theo file và dòng. [Bảng đề xuất](../../docs/v2/sourcing/citation_audit.md#còn-mở)
+**Đề xuất D-V2-xx, coordinator cấp ID.** Dùng AN-000012 Rev. 1.4 đã ghim làm nguồn flex EV_ICS-40730-FX và yêu cầu G0 xác nhận fit riêng nếu chọn phương án D. Áp dụng D-V2-04 cho MCP6002T-E/SN và giữ `PENDING_PROCUREMENT` đến khi bên bán xác nhận đúng SKU, giá, số lượng và giao hàng. Chuyển các đề xuất còn mở cho owner theo file và dòng. [Bảng đề xuất](../../docs/design/sourcing/citation_audit.md#còn-mở)
 
 ## Tự kiểm
 

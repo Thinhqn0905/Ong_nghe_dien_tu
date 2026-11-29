@@ -25,7 +25,7 @@
 | JST eXH | Tr.1 pitch 2,50 mm; tr.3–5 circuit 1, header B8B-XH-A, housing XHP-8, terminal |
 | AO3401A Rev.3.1 | Tr.1 P-MOSFET, giới hạn VGS ±12 V; tái dùng symbol/footprint và cấu hình chống đảo cực Q1 cho Q2 |
 
-PDF tái dùng trong `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`, kiểm `%PDF`; không tải tài liệu mới. URL/ngày truy cập có trong `docs/v2/afe/sources.json`, `PCM1808_SLES177B.v2-w1-mech.json`, `JST_XH_eXH.v2-w2-cad-connector.json` và manifest run. Hash PDF đối chiếu:
+PDF tái dùng trong `E:/PROJECTS/ong_nghe_dien_tu/references/datasheets/`, kiểm `%PDF`; không tải tài liệu mới. URL/ngày truy cập có trong `docs/design/afe/sources.json`, `PCM1808_SLES177B.v2-w1-mech.json`, `JST_XH_eXH.v2-w2-cad-connector.json` và manifest run. Hash PDF đối chiếu:
 
 | PDF | SHA-256 |
 |---|---|
@@ -40,11 +40,11 @@ Python 3.10.11, KiCad 10.0.8, PyMuPDF 1.28.2; Poppler/version đầy đủ trong
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case rc_reset
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T183652Z_HW_SCH_v2_main
-py -3.10 hardware/schematic/analog_v2/verify.py
-py -3.10 hardware/schematic/analog_v2/verify.py --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T183653Z_V2-W2C_schematic
+py -3.10 hardware/schematic/main/verify.py --case rc_reset
+py -3.10 hardware/schematic/main/verify.py --case v2_main
+py -3.10 hardware/schematic/main/verify.py --case v2_main --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T183652Z_HW_SCH_v2_main
+py -3.10 hardware/schematic/cartridge_a1/verify.py
+py -3.10 hardware/schematic/cartridge_a1/verify.py --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T183653Z_V2-W2C_schematic
 git diff --check
 ```
 
@@ -54,10 +54,10 @@ Mỗi entry point sinh source sạch trong run mới, gọi ERC `--exit-code-vio
 
 | Artifact source | Nội dung |
 |---|---|
-| [Main V2](../../hardware/schematic/stethoscope_v1/stethoscope_v1.kicad_sch), [PDF](../../hardware/schematic/stethoscope_v1/stethoscope_v1.pdf), [netlist](../../hardware/schematic/stethoscope_v1/stethoscope_v1.net) | Tên project/path giữ tương thích; **9 trang A3**, trang 9 mới J_CART/J6/F1/Q2/TP8/TP9 |
-| [Main verification](../../hardware/schematic/stethoscope_v1/verification.json), [ERC](../../hardware/schematic/stethoscope_v1/erc.rpt) | Metric, run/hash và log xem ảnh |
-| [Analog PDF](../../hardware/schematic/analog_v2/analog_v2.pdf), [netlist](../../hardware/schematic/analog_v2/analog_v2.net), [BOM source](../../hardware/schematic/analog_v2/bom_analog.csv) | 4 trang A3, R7/R8/R9 10 kΩ, 41 vị trí |
-| [Analog verification](../../hardware/schematic/analog_v2/verification.json), [ERC](../../hardware/schematic/analog_v2/erc.rpt) | Metric, run/hash và log xem ảnh |
+| [Main V2](../../hardware/schematic/main/main.kicad_sch), [PDF](../../hardware/schematic/main/main.pdf), [netlist](../../hardware/schematic/main/main.net) | Tên project/path giữ tương thích; **9 trang A3**, trang 9 mới J_CART/J6/F1/Q2/TP8/TP9 |
+| [Main verification](../../hardware/schematic/main/verification.json), [ERC](../../hardware/schematic/main/erc.rpt) | Metric, run/hash và log xem ảnh |
+| [Analog PDF](../../hardware/schematic/cartridge_a1/cartridge_a1.pdf), [netlist](../../hardware/schematic/cartridge_a1/cartridge_a1.net), [BOM source](../../hardware/schematic/cartridge_a1/bom_analog.csv) | 4 trang A3, R7/R8/R9 10 kΩ, 41 vị trí |
+| [Analog verification](../../hardware/schematic/cartridge_a1/verification.json), [ERC](../../hardware/schematic/cartridge_a1/erc.rpt) | Metric, run/hash và log xem ảnh |
 
 Run ở `E:/PROJECTS/ong_nghe_dien_tu/runs/`:
 

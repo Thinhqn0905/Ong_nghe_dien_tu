@@ -10,7 +10,7 @@ Review độc lập đường mẫu I²S INMP441 và PCM1808 qua firmware/parser
 
 ## Inputs and source revisions
 
-- `docs/v2/MASTER_PROMPT_V2.md` §1–3, 10.3, 15–16; D-V2-03; `docs/02_output_contract.md`.
+- `docs/design/MASTER_PROMPT_V2.md` §1–3, 10.3, 15–16; D-V2-03; `docs/02_output_contract.md`.
 - INMP441 DS-INMP441-00 Rev. 1.1 tr. 10–12, SHA256 `ddcc8ac55f9ff15e93760b5d01814bccbef0cebbb3857e0fb3954b2b4973d150`; PCM1808 SLES177B Rev. Aug. 2015 tr. 4, 16–17, SHA256 `4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547`.
 - Firmware/parser/DSP tại baseline trên. Bench tools của D là snapshot worktree chưa commit, HEAD `043d5771bc28138251c138d6d08f8d2d439f1cc1`; hash file ghi trong báo cáo review.
 
@@ -28,7 +28,7 @@ Hai lần chạy pytest ghi log và manifest ở run UTC riêng. Đã mở PDF l
 
 ## Artifacts and evidence paths
 
-- [Báo cáo review](../../docs/v2/dsp/review_scaling.md) với bảng finding, file:line và đề xuất.
+- [Báo cáo review](../../docs/design/dsp/review_scaling.md) với bảng finding, file:line và đề xuất.
 - [Test chéo](../../simulation/python/tests_dsp/test_fw_scaling.py).
 - Run 1 cuối: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T174011Z_W2_SCALING_replay3/manifest.json`.
 - Run 2 cuối: `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T174015Z_W2_SCALING_replay4/manifest.json`. Hai run chuẩn bị trước đó được giữ trong `runs/`.

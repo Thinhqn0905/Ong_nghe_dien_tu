@@ -2,7 +2,7 @@
 
 **Chưa sẵn sàng bàn giao làm đầu vào layout hoặc phát hành chế tạo.** Có **2 blocker, 4 major và 4 minor**. Pinout và kết nối CAD chính khớp yêu cầu. Hai blocker là hành vi reset ở rail thấp và đường nguồn ngoài chưa chốt cách chống cấp ngược. Tài liệu hiện tại đủ để kỹ sư tiếp tục xử lý các mục bên dưới và dựng fixture giới hạn dòng.
 
-Đối tượng review là commit `fbedf0c70d1f9898b208ca2bfcd0a3fa33921403` của `wave3/sch-review`. PDF có SHA-256 `81db010ea259a4bbd9302fa3a3625e6b0d9815839ecaa4ed7f23e987ecc2df5e`. Số trang bên dưới là số in trong khung tên PDF. Run chính `20261128T143813Z_HW_SCH_review_D` và run lặp `20261128T143829Z_HW_SCH_review_D` nằm trong `E:/PROJECTS/ong_nghe_dien_tu/runs/`. Tên PNG và TSV trong bảng tra dưới run chính. [Schematic PDF](../../hardware/schematic/stethoscope_v1/stethoscope_v1.pdf) · [Handoff và lệnh chạy](../handoff/wave3_sch-review.md)
+Đối tượng review là commit `fbedf0c70d1f9898b208ca2bfcd0a3fa33921403` của `wave3/sch-review`. PDF có SHA-256 `81db010ea259a4bbd9302fa3a3625e6b0d9815839ecaa4ed7f23e987ecc2df5e`. Số trang bên dưới là số in trong khung tên PDF. Run chính `20261128T143813Z_HW_SCH_review_D` và run lặp `20261128T143829Z_HW_SCH_review_D` nằm trong `E:/PROJECTS/ong_nghe_dien_tu/runs/`. Tên PNG và TSV trong bảng tra dưới run chính. [Schematic PDF](../../hardware/schematic/main/main.pdf) · [Handoff và lệnh chạy](../handoff/wave3_sch-review.md)
 
 ## Findings
 

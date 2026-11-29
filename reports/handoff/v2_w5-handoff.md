@@ -6,11 +6,11 @@
 
 ## Goal · Mục tiêu
 
-Giao bộ hồ sơ theo §13, đủ đường dẫn từ yêu cầu đến nguồn và việc còn mở. Dùng lại file V1, ghi rõ revision digital, điều kiện thử analog và tiêu chí phát hành §16. [Chỉ mục](../../hardware/handoff/README.md) · [Master](../../docs/v2/MASTER_PROMPT_V2.md)
+Giao bộ hồ sơ theo §13, đủ đường dẫn từ yêu cầu đến nguồn và việc còn mở. Dùng lại file V1, ghi rõ revision digital, điều kiện thử analog và tiêu chí phát hành §16. [Chỉ mục](../../hardware/handoff/README.md) · [Master](../../docs/design/MASTER_PROMPT_V2.md)
 
 ## Inputs and source revisions · Đầu vào
 
-- V1 `42378ba969256e5a70ddf48c8a8b28420fd80c0c`, [D15–D36](../../decisions/DECISIONS.md), [output contract](../../docs/02_output_contract.md), [bàn giao V1](../../hardware/HANDOFF_V1.md) và [checklist kỹ sư](../../hardware/REVIEW_CHECKLIST.md). Đã đọc meta và Evidence Integrity local ở repo chính.
+- V1 `42378ba969256e5a70ddf48c8a8b28420fd80c0c`, [D15–D36](../../decisions/DECISIONS.md), [output contract](../../docs/02_output_contract.md), [bàn giao V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) và [checklist kỹ sư](../../hardware/REVIEW_CHECKLIST.md). Đã đọc meta và Evidence Integrity local ở repo chính.
 - w1-mech `5bf8069` trong baseline V2, firmware w1-fw `31f1265cefdf55f6a07a1e9d4da9dba2abd1cf13` và báo cáo ở worktree D. Sourcing dùng handoff w1-sourcing `85e9ec9b296ed1c32faf5d61cb4be2ba95a2e97f`, với PCN local và manifest nguồn. [Cơ khí](v2_w1-mech.md) · [Firmware](../../hardware/handoff/12_firmware_handoff.md) · [Sourcing](../../hardware/handoff/sourcing_vn.md)
 - Datasheet local INMP441 Rev.1.1, WROOM v1.8, AP2112 Rev.2-2, USBLC6-2 Rev.7, ICS-40730 Rev.1.1/PCN-000772, PCM1808 SLES177B. Hash PDF, đường dẫn và trang render ghi trong manifest W5_VISUAL; hồ sơ nguồn ban đầu ở repo chính. `PENDING_C1` cho phần thiết kế analog.
 
@@ -21,8 +21,8 @@ $env:PYTHONIOENCODING = 'utf-8'
 $env:PYTHONDONTWRITEBYTECODE = '1'
 py -3.10 reports/handoff/check_w5_handoff.py initial
 py -3.10 reports/handoff/check_w5_handoff.py replay
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case rc_reset
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case rc_reset --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T172346Z_HW_SCH_rc_reset
+py -3.10 hardware/schematic/main/verify.py --case rc_reset
+py -3.10 hardware/schematic/main/verify.py --case rc_reset --repeat-of E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T172346Z_HW_SCH_rc_reset
 git diff --cached --check
 ```
 

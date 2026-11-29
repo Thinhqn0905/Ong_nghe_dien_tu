@@ -6,13 +6,13 @@
 
 ## Goal
 
-Đề xuất đúng mã hãng cho C2/C7 và C10/C12/C14 của A1, tính điện áp giữa hai pad, đối chiếu Ceff, cực tính, land và nguồn mua. Phần CR12 về pad test thuộc hồ sơ bàn giao sơ đồ. [Cold-read CR12](../review/v2_cold_read_by_E.md) · [Bảng chọn tụ](../../docs/v2/afe/cap_selection.md)
+Đề xuất đúng mã hãng cho C2/C7 và C10/C12/C14 của A1, tính điện áp giữa hai pad, đối chiếu Ceff, cực tính, land và nguồn mua. Phần CR12 về pad test thuộc hồ sơ bàn giao sơ đồ. [Cold-read CR12](../review/v2_cold_read_by_E.md) · [Bảng chọn tụ](../../docs/design/afe/cap_selection.md)
 
 ## Inputs and source revisions
 
-- Master V2 §1–3, §5.1, §6, §15–16. D-V2-01 quy định hai nhánh cảm biến, D-V2-04 quy định thứ tự nguồn mua, D-V2-08 quy định A1 gain 10× và tụ ghép 2,2 µF với Ceff ≥1,1 µF. [Master](../../docs/v2/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md)
-- A1 hiện hành, BOM KiCad, netlist LTspice và baseline ANA_SIM01–07. [Thiết kế A1](../../docs/v2/afe/design.md) · [BOM KiCad](../../hardware/schematic/analog_v2/bom_analog.csv) · [Netlist](../../simulation/ltspice/analog/a1.cir) · [Baseline phát hành](../../simulation/ltspice/analog/evidence/manifest.json)
-- ICS-40730 DS-000139 Rev. 1.1 tr. 3, bảng Electrical Characteristics (`Output DC Offset`). PCM1808 SLES177B tr. 5–6, H. 26 tr. 19, §10.1.1/10.1.4 tr. 21. TDK đúng MPN, bản 2013-10-30 tr. 1–2, và trang sản phẩm mục Size. Nichicon UWT CAT.8100N tr. 1–2 và Recommended Land Size tr. 1 cho Ø4 mm. URL, ngày và SHA256 nằm trong danh mục tài liệu. [Nguồn IC A1](../../docs/v2/afe/sources.json) · [Nguồn tụ](../../docs/v2/afe/cap_selection.md#tài-liệu-tải-về)
+- Master V2 §1–3, §5.1, §6, §15–16. D-V2-01 quy định hai nhánh cảm biến, D-V2-04 quy định thứ tự nguồn mua, D-V2-08 quy định A1 gain 10× và tụ ghép 2,2 µF với Ceff ≥1,1 µF. [Master](../../docs/design/MASTER_PROMPT_V2.md) · [Quyết định](../../decisions/DECISIONS.md)
+- A1 hiện hành, BOM KiCad, netlist LTspice và baseline ANA_SIM01–07. [Thiết kế A1](../../docs/design/afe/design.md) · [BOM KiCad](../../hardware/schematic/cartridge_a1/bom_analog.csv) · [Netlist](../../simulation/ltspice/analog/a1.cir) · [Baseline phát hành](../../simulation/ltspice/analog/evidence/manifest.json)
+- ICS-40730 DS-000139 Rev. 1.1 tr. 3, bảng Electrical Characteristics (`Output DC Offset`). PCM1808 SLES177B tr. 5–6, H. 26 tr. 19, §10.1.1/10.1.4 tr. 21. TDK đúng MPN, bản 2013-10-30 tr. 1–2, và trang sản phẩm mục Size. Nichicon UWT CAT.8100N tr. 1–2 và Recommended Land Size tr. 1 cho Ø4 mm. URL, ngày và SHA256 nằm trong danh mục tài liệu. [Nguồn IC A1](../../docs/design/afe/sources.json) · [Nguồn tụ](../../docs/design/afe/cap_selection.md#tài-liệu-tải-về)
 
 ## Commands executed / tool versions
 
@@ -30,7 +30,7 @@ Script `.op` gọi `kicad-cli sch export netlist --format kicadxml`, dùng phiê
 
 ## Artifacts and evidence paths
 
-- [Đề xuất tụ A1](../../docs/v2/afe/cap_selection.md). Ba PDF hãng ở `references/datasheets/` repo chính. Bản TDK tải qua Octopart sau khi máy tải trực tiếp nhận HTTP 403.
+- [Đề xuất tụ A1](../../docs/design/afe/cap_selection.md). Ba PDF hãng ở `references/datasheets/` repo chính. Bản TDK tải qua Octopart sau khi máy tải trực tiếp nhận HTTP 403.
 - `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200020Z_V2-W2-CAP-MPN_selection/` chứa `manifest.json`, nhật ký tải và tìm nguồn, các PDF render thành PNG, bản render tài liệu, `tdk_bias_digitized.csv`, `ceff_screen.json` và `operating_point/` với netlist KiCad, năm deck, log, raw và `dc_bias.csv`.
 - `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T200546Z_V2-W2-CAP-MPN_recheck/` chứa kết quả chạy lại `.op`; SHA256 `dc_bias.csv` của cả hai lần là `654fb901a1b50fa697d4648d8a0a534f5374b8580ac5d35553b08f224445c8c0`.
 - `E:/PROJECTS/ong_nghe_dien_tu/runs/20261128T195918Z_ANA_SIM_w2_cap_mpn_baseline/` chứa manifest, 78 ca tái chạy, dữ liệu raw và 11 đồ thị. Hai lần kiểm thử script được lưu ở `op/` và `op_verification/` trong run chính để giữ dấu vết lỗi so sánh BOM toàn tệp và lỗi dấu offset trong phép tính đối chứng.
@@ -69,4 +69,4 @@ Script `.op` gọi `kicad-cli sch export netlist --format kicadxml`, dùng phiê
 
 ## Open decisions / next step
 
-**Đề xuất D-V2-20 (ID tạm)** — Chấp nhận hai MPN ứng viên theo bảng CR12. Trước khi áp vào BOM/schematic, coordinator cần xác nhận nguồn đúng MPN hoặc duyệt ngoại lệ LCSC sau khi kiểm giá, MOQ, tồn và giao về VN. Kỹ sư duyệt land C2/C7 so với hình reflow TDK. Khi có mẫu, đo Ceff C2/C7 với tín hiệu nhỏ tại bias tương ứng, kiểm giới hạn ≥1,1 µF, rồi đối chiếu DC thực, dấu cực và VREF/rail trên A1. [Bảng chọn tụ và nguồn mua](../../docs/v2/afe/cap_selection.md)
+**Đề xuất D-V2-20 (ID tạm)** — Chấp nhận hai MPN ứng viên theo bảng CR12. Trước khi áp vào BOM/schematic, coordinator cần xác nhận nguồn đúng MPN hoặc duyệt ngoại lệ LCSC sau khi kiểm giá, MOQ, tồn và giao về VN. Kỹ sư duyệt land C2/C7 so với hình reflow TDK. Khi có mẫu, đo Ceff C2/C7 với tín hiệu nhỏ tại bias tương ứng, kiểm giới hạn ≥1,1 µF, rồi đối chiếu DC thực, dấu cực và VREF/rail trên A1. [Bảng chọn tụ và nguồn mua](../../docs/design/afe/cap_selection.md)

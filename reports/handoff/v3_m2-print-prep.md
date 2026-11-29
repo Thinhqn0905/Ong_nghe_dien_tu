@@ -4,7 +4,7 @@
 
 ## Mục tiêu và đầu vào
 
-Đo lại STEP/STL, lập khung in và RFQ, ghi gate và điểm mở của một adapter FT-801 với đúng 01 INMP441, 01 ICS-40730 và một main. Dùng spec §0–3, §5, §7, §9, §13, baseline M-W0, D15–D36, D-V2-01…26 và D-V3M-01…09, bốn handoff M-W1. Bản concept M-W1 dùng B1. D-V3M-04 chọn B2 làm thiết kế ưu tiên; giữ B1 để đối chiếu. Phân công mới giao kiểm độc lập và chuẩn bị in cho gói này. Cập nhật phiên tại đây theo phạm vi brief. [Spec](../../docs/v3m/MASTER_PROMPT_MECH_V3.md) · [Quyết định](../../decisions/DECISIONS.md) · [Task graph](../../mechanical/v3/task_graph.md)
+Đo lại STEP/STL, lập khung in và RFQ, ghi gate và điểm mở của một adapter FT-801 với đúng 01 INMP441, 01 ICS-40730 và một main. Dùng spec §0–3, §5, §7, §9, §13, baseline M-W0, D15–D36, D-V2-01…26 và D-V3M-01…09, bốn handoff M-W1. Bản concept M-W1 dùng B1. D-V3M-04 chọn B2 làm thiết kế ưu tiên; giữ B1 để đối chiếu. Phân công mới giao kiểm độc lập và chuẩn bị in cho gói này. Cập nhật phiên tại đây theo phạm vi brief. [Spec](../../docs/design/MASTER_PROMPT_MECH_V3.md) · [Quyết định](../../decisions/DECISIONS.md) · [Task graph](../../mechanical/adapter/task_graph.md)
 
 ## Lệnh
 
@@ -13,14 +13,14 @@ $env:PYTHONIOENCODING = 'utf-8'
 $fc = 'C:/Users/ADMIN/AppData/Local/Programs/FreeCAD 1.1/bin/python.exe'
 $runs = 'E:/PROJECTS/ong_nghe_dien_tu/runs'
 $src = Join-Path $runs '20261129T014101Z_M1_CONCEPT_committed'
-& $fc mechanical/v3/tools/independent_check.py --run $src
+& $fc mechanical/adapter/tools/independent_check.py --run $src
 ```
 
 Để lặp, dùng một giây UTC khác hoặc chỉ định `--out` là thư mục mới cạnh run nguồn. Thay `$src` bằng run CAD M-W2 khi kiểm B2. Script chỉ đọc run nguồn, tìm STEP/STL trùng tên trong các thư mục con, nhận `single_D`, `single_A`, `dual` kiểu M-W1 và `B1`, `B2` kiểu M-W2. Manifest ghi lệnh, version, HEAD, SHA-256 checker và mọi đầu vào đọc, ngưỡng và kết quả. Exit 2 báo có **FAIL**. Xem thêm **BLOCKED/CONDITIONAL** trong JSON khi thiếu bằng chứng.
 
 ## Hiện vật
 
-[Checker](../../mechanical/v3/tools/independent_check.py) · [Đặc tả in](../../mechanical/v3/print_specification.md) · [RFQ](../../mechanical/v3/print_shop_rfq.md) · [Checklist MG0–MG8](../../mechanical/v3/release_checklist.md) · [Điểm mở](../../mechanical/v3/OPEN_ISSUES.md)
+[Checker](../../mechanical/adapter/tools/independent_check.py) · [Đặc tả in](../../mechanical/adapter/print_specification.md) · [RFQ](../../mechanical/adapter/print_shop_rfq.md) · [Checklist MG0–MG8](../../mechanical/adapter/release_checklist.md) · [Điểm mở](../../mechanical/adapter/OPEN_ISSUES.md)
 
 - M-W1 `20261129T014101Z_M1_CONCEPT_committed`, commit CAD `d982126`. Hai lần kiểm `20261129T021834Z_M2_PRINT_PREP_baseline` và `20261129T021834Z_M2_PRINT_PREP_repeat` cho cùng SHA-256 kết quả, 208 PASS và 2 BLOCKED. [Kết quả M-W1](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T021834Z_M2_PRINT_PREP_baseline/results.json>)
 - M-W2 nominal `20261129T021623Z_M2_CAD_render_trial`. Kiểm độc lập 512 PASS, ΔV STL–STEP lớn nhất 0,166%. [Kết quả M-W2](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T021830Z_M2_PRINT_PREP_m2recent_final/results.json>)
@@ -67,7 +67,7 @@ Coordinator cấp ID nếu duyệt. Giữ cặp coupon Ø2,05/Ø2,60 và kiểm 
 | Dòng spec / cách sai | Đối chiếu thực hiện |
 |---|---|
 | §0–3, §5, §13 · Nhầm B1 là B2, cộng mic, nhầm main | Đối chiếu D-V3M-01…09 và danh mục STEP. RFQ đếm một đế, hai cặp gá dùng lại, đúng hai mic. Checklist đủ MG0–MG8 và reviewer. |
-| §5, §7 · Nhầm 4 mm với shaft hoặc đường kính package với lỗ PCB | IFU FT-801 tr.1 ghi Y-05 ID 4 mm; G0 đo shaft/PVC thật. INMP441 DS-INMP441-00 tr.17 Hình 14 và tr.19 Hình 16 ghi lỗ PCB khuyến nghị Ø0,5–1 và port Ø0,25 ±0,025. ICS-40730 DS-000139 tr.11 Hình 8–9 và tr.13 Hình 10 ghi PCB Ø2 khuyến nghị, port Ø1,5 và dung sai chung **±0,10 mm** cho kích thước không có chỉ định riêng. M-W1 dùng ±0,05. M-W2 đã sửa dải. JST eXH tr.1/4/5 phân biệt pitch 2,50, housing D/A 17,3/22,3 và header 17,4/22,4 mm. [Chỉ mục nguồn và hash](../../mechanical/v3/references_v3.md) |
+| §5, §7 · Nhầm 4 mm với shaft hoặc đường kính package với lỗ PCB | IFU FT-801 tr.1 ghi Y-05 ID 4 mm; G0 đo shaft/PVC thật. INMP441 DS-INMP441-00 tr.17 Hình 14 và tr.19 Hình 16 ghi lỗ PCB khuyến nghị Ø0,5–1 và port Ø0,25 ±0,025. ICS-40730 DS-000139 tr.11 Hình 8–9 và tr.13 Hình 10 ghi PCB Ø2 khuyến nghị, port Ø1,5 và dung sai chung **±0,10 mm** cho kích thước không có chỉ định riêng. M-W1 dùng ±0,05. M-W2 đã sửa dải. JST eXH tr.1/4/5 phân biệt pitch 2,50, housing D/A 17,3/22,3 và header 17,4/22,4 mm. [Chỉ mục nguồn và hash](../../mechanical/adapter/source_references.md) |
 | §7 · Nhầm bao B1 hoặc giao đoạn làm tăng V | Tính tay (24 × 3,2 + π × 1,6²) × 1,6 khớp B1 135,748 mm³. Kiểm booleans trên STEP. Phân biệt bao X 27,2 và khoảng tâm 24 mm. |
 | §7 · Đường âm có thể bị che sau ép | Biên lệch 0,20 mm: D +0,0125 mm; A −0,025 mm theo dải cũ M-W1 và **−0,050 mm FAIL** theo port max Ø1,60 mm của Hình 10 với carrier min Ø1,90. M-W2 thử carrier min Ø2,04, dư +0,020 mm ở biên tính. Nén gioăng biên `1 − (0,85 + 0,25)/1,20` cho 8,33% **FAIL** so với cửa sổ 15–25%. Giữ run gốc và [handoff E](v3_m1-concept.md). |
 | §7, §9 · Bbox/đơn vị và mesh có thể sai dù STEP hợp lệ | Kiểm trực tiếp mesh, so từng tọa độ bbox ≤ 0,02 mm và ΔV ≤ 1%. Ca sai số đối chứng 2%, STL scale ×10 và STL hở giữ **FAIL**. |

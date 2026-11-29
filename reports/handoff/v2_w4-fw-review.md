@@ -10,7 +10,7 @@ Review độc lập firmware bypass VBAT FT-2R theo D-V2-17, hợp đồng I2S1�
 
 ## Inputs and source revisions
 
-- [Master V2 §1–3, §8, §15–16](../../docs/v2/MASTER_PROMPT_V2.md), [D26/D31/D32/D35/D36 và D-V2-09/11/17/20](../../decisions/DECISIONS.md), [ICD J_CART](../../hardware/handoff/08_pin_map_icd.md), [handoff bypass](v2_w4-fw-bench-bypass.md), [handoff R27](v2_w4-series-r.md).
+- [Master V2 §1–3, §8, §15–16](../../docs/design/MASTER_PROMPT_V2.md), [D26/D31/D32/D35/D36 và D-V2-09/11/17/20](../../decisions/DECISIONS.md), [ICD J_CART](../../hardware/handoff/08_pin_map_icd.md), [handoff bypass](v2_w4-fw-bench-bypass.md), [handoff R27](v2_w4-series-r.md).
 - PDF local repo chính: `ESP32-S3-WROOM-1.pdf` v1.8 Bảng 3-1 tr. 11; `PCM1808_SLES177B.pdf` tr. 14, 16–17; `INMP441.pdf` tr. 11–12. Cả ba có magic `%PDF`; SHA256 và trang được đối chiếu trong [review](../review/v2_fw_review_by_B.md).
 
 ## Commands executed / tool versions
@@ -22,7 +22,7 @@ powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File firmware
 py -3.10 experiments/tools/check_capture_v2.py <run>
 py -3.10 experiments/tools/check_capture_v2.py <run_moi> --repo-root E:\PROJECTS\ong_nghe_dien_tu
 py -3.10 experiments/tools/check_bench_v2.py --case ft2r --ft2r
-powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/regress_v2.ps1
+powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/regress.ps1
 git diff --check
 ```
 
