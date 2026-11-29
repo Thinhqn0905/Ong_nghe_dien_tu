@@ -18,7 +18,9 @@ from preview_checks import verify_assemblies, verify_exports, verify_sweep, veri
 from preview_drawings import render
 
 TABLE = SOURCE.with_name("parameters.csv")
-REFERENCES = Path("E:/PROJECTS/ong_nghe_dien_tu/references/datasheets")
+import os
+# Datasheet tham chiếu chỉ để ghi hash vào manifest; máy khác đặt STETHO_DATASHEETS hoặc bỏ qua.
+REFERENCES = Path(os.environ.get("STETHO_DATASHEETS", "E:/PROJECTS/ong_nghe_dien_tu/references/datasheets"))
 INPUTS = (
     SOURCE, TABLE, BASELINE, SOURCE.with_name("preview_checks.py"),
     SOURCE.with_name("preview_drawings.py"), ROOT / "docs/design/MASTER_PROMPT_MECH_V3.md",
@@ -355,7 +357,7 @@ def build(run, overrides, nominal_only=False):
         "command": [sys.executable, *sys.argv],
         "freecad_version": app.Version(), "python_version": sys.version,
         "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-        "inputs": [record(path) for path in INPUTS],
+        "inputs": [record(path) if path.exists() else {"path": str(path), "sha256": None, "status": "MISSING_REFERENCE"} for path in INPUTS],
         "overrides": overrides, "nominal_only": nominal_only,
         "limitations": ["G0 và coupon đang chờ", "Spreadsheet là snapshot của CSV",
                         "Outline main/A1, vật liệu và lực cơ khí chờ mẫu thật"],
@@ -363,7 +365,7 @@ def build(run, overrides, nominal_only=False):
     doc = None
     try:
         for path in INPUTS:
-            if path.suffix == ".pdf":
+            if path.suffix == ".pdf" and path.exists():
                 with path.open("rb") as stream:
                     require(stream.read(4) == b"%PDF", f"Chữ ký PDF sai: {path.name}")
         rows, p = load_parameters(overrides)
