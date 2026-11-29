@@ -1,0 +1,88 @@
+{
+  "status": "CONDITIONAL_ELECTRICAL",
+  "din_ana_status": "PROVISIONAL",
+  "sensor_count": {
+    "INMP441": 1,
+    "ICS-40730": 1
+  },
+  "gpio_pad": {
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "8": 12,
+    "9": 17
+  },
+  "ports": {
+    "J_DIG": {
+      "baseline": "J2",
+      "header": "B6B-XH-A(LF)(SN)",
+      "housing": "XHP-6",
+      "terminal": "SXH-001T-P0.6",
+      "pins": [
+        "3V3_MIC",
+        "GND",
+        "BCLK",
+        "WS",
+        "DIN_DIG",
+        "GND_LR"
+      ]
+    },
+    "J_ANA": {
+      "baseline": "J7",
+      "header": "B8B-XH-A(LF)(SN)",
+      "housing": "XHP-8",
+      "terminal": "SXH-001T-P0.6",
+      "pins": [
+        "3V3_MIC",
+        "GND_PWR",
+        "BCLK",
+        "WS",
+        "GND_IO",
+        "DIN_ANA",
+        "MCLK",
+        "5V_ANA"
+      ]
+    }
+  },
+  "clocks": {
+    "BCLK": {
+      "driver": "ESP_MASTER",
+      "gpio": 4,
+      "loads": [
+        "INMP441.SCK",
+        "PCM1808.BCK"
+      ]
+    },
+    "WS": {
+      "driver": "ESP_MASTER",
+      "gpio": 5,
+      "loads": [
+        "INMP441.WS",
+        "PCM1808.LRCK"
+      ]
+    },
+    "MCLK": {
+      "driver": "ESP_MASTER",
+      "gpio": 8,
+      "loads": [
+        "PCM1808.SCKI"
+      ]
+    }
+  },
+  "data": {
+    "DIN_DIG": {
+      "driver": "INMP441.SD",
+      "gpio": 6
+    },
+    "DIN_ANA": {
+      "driver": "PCM1808.DOUT",
+      "gpio": 9
+    }
+  },
+  "fs_hz": 16000,
+  "bclk_multiple": 64,
+  "mclk_multiple": 256,
+  "power_gating": false,
+  "harness_y": false,
+  "analog_1_to_1": true
+}
