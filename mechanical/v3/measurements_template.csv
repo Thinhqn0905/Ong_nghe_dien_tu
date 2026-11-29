@@ -1,0 +1,108 @@
+﻿id,dong,dai_luong,don_vi,dung_cu_goi_y,dung_cu_thuc_te,do_phan_giai,measured_1,measured_2,measured_3,measured_min,measured_max,anh_raw,sha256,sample_lo,ngay_nguoi_do,nguon_revision,cau_hinh_dieu_kien,trang_thai
+M0-01,001,"Mã FT-801, No.801C và dấu nhận biết mặt mở",mã,Ảnh nhãn / quan sát,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-01,002,OD đỉnh gờ shaft theo X,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-01,003,OD đỉnh gờ shaft theo Y,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-01,004,OD chân gờ shaft theo X,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-01,005,OD chân gờ shaft theo Y,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-01,006,Tọa độ vai từ đầu shaft,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-01,007,Chiều dài hữu dụng đến vai,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-01,008,ID shaft theo X,mm,Chốt trơn / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-01,009,ID shaft theo Y,mm,Chốt trơn / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-01,010,Góc hoặc vị trí khóa Bell,°,Thước góc / ảnh chính trục,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-01,011,Góc hoặc vị trí khóa Diaphragm,°,Thước góc / ảnh chính trục,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,012,ID Y-05 theo X,mm,Chốt trơn / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,013,ID Y-05 theo Y,mm,Chốt trơn / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,014,OD Y-05 theo X,mm,Thước cặp lực nhẹ / kính đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,015,OD Y-05 theo Y,mm,Thước cặp lực nhẹ / kính đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,016,Bề dày thành theo X,mm,Thước cặp lực nhẹ / kính đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,017,Bề dày thành theo Y,mm,Thước cặp lực nhẹ / kính đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,018,Ôvan ID,mm,Thước cặp lực nhẹ / kính đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,019,Ôvan OD,mm,Thước cặp lực nhẹ / kính đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,020,Độ ngập đầu shaft,mm,Thước cặp lực nhẹ / kính đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,021,Độ ngập đầu barb,mm,Thước cặp lực nhẹ / kính đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,022,Chiều dài âm tự do,mm,Thước cặp lực nhẹ / kính đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,023,Chiều dài cắt thực,mm,Thước cặp lực nhẹ / kính đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,024,Bán kính uốn nhỏ nhất,mm,Thước cặp lực nhẹ / kính đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,025,Lực cắm shaft,N,Lực kế,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,026,Lực rút shaft,N,Lực kế,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,027,Lực cắm barb,N,Lực kế,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,028,Lực rút barb,N,Lực kế,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,029,Lực bóp tại hành trình ghi trong điều kiện,N,Lực kế,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-02,030,Độ cứng vật liệu Y-05 nếu có mẫu phẳng,Shore A,Durometer trên mẫu phẳng hợp lệ,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,031,Outline PCB theo X,mm,Thước cặp / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,032,Outline PCB theo Y,mm,Thước cặp / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,033,Chiều dày PCB,mm,Thước cặp / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,034,Kích thước và tọa độ từng khuyết,mm,Thước cặp / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,035,Bao header và đầu cắm theo từng trục,mm,Thước cặp / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,036,Đường kính lỗ PCB theo X,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,037,Đường kính lỗ PCB theo Y,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,038,Tâm port X từ mốc PCB,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,039,Tâm port Y từ mốc PCB,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,040,Vành phẳng 360° tại điểm hẹp nhất,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,041,Bao nhô mặt linh kiện gồm header,mm,Thước đo cao / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,042,Bao nhô mặt hàn gồm chân và thiếc,mm,Thước đo cao / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,043,"Bản đồ vùng gối, pad, thiếc và linh kiện hai mặt",ghi nhận,Ảnh có chuẩn / đồng hồ đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-03,044,"Pin map, C/R và hướng L/R",ghi nhận,Ảnh có chuẩn / đồng hồ đo,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-04,045,"MPN, marking 730, date code, lot code, pin 1",mã,Kính hiển vi / ảnh nhãn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-04,046,Dài package trước hàn,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-04,047,Rộng package trước hàn,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-04,048,Cao package trước hàn,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-04,049,Đường kính và diện mạo port package trước hàn,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-04,050,Revision land/stencil và thông lỗ trước/sau reflow,ghi nhận,Kính hiển vi / hồ sơ kỹ sư,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-04,051,Continuity VDD/GND/OUTPUT± theo test map kỹ sư,ghi nhận,Kính hiển vi / hồ sơ kỹ sư,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,052,Outline carrier X,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,053,Outline carrier Y,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,054,Chiều dày carrier,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,055,Lỗ xuyên PCB theo X,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,056,Lỗ xuyên PCB theo Y,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,057,Tâm lỗ X từ mốc carrier,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,058,Tâm lỗ Y từ mốc carrier,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,059,Lệch tâm port package so với lỗ xuyên,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,060,Vành phẳng quanh port tại điểm hẹp nhất,mm,Thước cặp / kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,061,Bao nhô mặt package sau hàn,mm,Thước đo cao / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,062,Bao nhô mặt hàn,mm,Thước đo cao / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,063,Bao phích theo từng trục,mm,Thước đo cao / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,064,Phương pháp kiểm đồng tâm và mức thấy được sau hàn,ghi nhận,Kính đo / ảnh đối sáng,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-05,065,"Vị trí pad, via, gờ, vùng gối/kẹp và hướng dây",ghi nhận,Kính đo / ảnh đối sáng,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,066,"Vật liệu, lô, độ cứng công bố và vị trí gioăng",mã,Phiếu mẫu,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,067,ID tự do,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,068,OD tự do,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,069,ID khi ép,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,070,OD khi ép,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,071,Lệch tâm từng giao diện,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,072,ID sau hồi phục,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,073,OD sau hồi phục,mm,Kính đo có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,074,Dày tự do điểm A,mm,Thước đo dày lực thấp / cữ ép,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,075,Dày tự do điểm B,mm,Thước đo dày lực thấp / cữ ép,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,076,Dày tự do điểm C,mm,Thước đo dày lực thấp / cữ ép,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,077,Dày khi ép,mm,Thước đo dày lực thấp / cữ ép,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,078,Dày sau hồi phục,mm,Thước đo dày lực thấp / cữ ép,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-06,079,"Vết ép 360°, port thông và PCB cong qua từng lượt",ghi nhận,Ảnh đối sáng / thước đo cao,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-07,080,Outline A1 thật theo X,mm,Thước cặp / thước đo cao,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-07,081,Outline A1 thật theo Y,mm,Thước cặp / thước đo cao,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-07,082,Chiều dày PCB A1,mm,Thước cặp / thước đo cao,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-07,083,Cao linh kiện A1 trên mặt +Z,mm,Thước cặp / thước đo cao,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-07,084,Cao linh kiện và thiếc A1 mặt −Z,mm,Thước cặp / thước đo cao,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-07,085,Tâm/đường kính từng lỗ gá A1,mm,Thước cặp / thước đo cao,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-07,086,Bao và trục cắm từng connector A1,mm,Thước cặp / thước đo cao,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-07,087,"Bản đồ mounting và vùng cấm A1, revision xác nhận",ghi nhận,Hồ sơ kỹ sư / kiểm mẫu,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-08,088,Hở nhỏ nhất ở cụm đang lắp,mm,Thước cặp / quan sát lắp khô,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-08,089,Độ trượt ống sau lắp,mm,Thước cặp / quan sát lắp khô,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-08,090,"Thông đường âm, rò thô, gập và tháo lắp theo cấu hình",ghi nhận,Ảnh / kiểm rò thô với đối chứng,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-09,091,"Outline main, mốc tọa độ, mounting, keep-out và revision xác nhận",ghi nhận,Bản vẽ có revision do kỹ sư ký,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-09,092,Bao main từng trục kể cả linh kiện hai mặt,mm,Bản vẽ kỹ sư / kiểm mẫu thật,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-09,093,Vị trí X/Y/Z mỗi cổng J_DIG/J_ANA,mm,Bản vẽ kỹ sư / kiểm mẫu thật,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-09,094,Bao từng đầu nối khi ghép theo từng trục,mm,Bản vẽ kỹ sư / kiểm mẫu thật,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-09,095,Hành trình cắm/rút mỗi cổng,mm,Bản vẽ kỹ sư / kiểm mẫu thật,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-09,096,Hở thao tác tới chi tiết cứng gần nhất,mm,Bản vẽ kỹ sư / kiểm mẫu thật,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-09,097,"MPN, hướng và pin 1 mỗi cổng",ghi nhận,Ảnh / dữ liệu kỹ sư,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-10,098,OD cách điện,mm,Thước cặp lực nhẹ / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-10,099,Bao X từng bó và bao chung khi lắp B,mm,Thước cặp lực nhẹ / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-10,100,Bao Z từng bó và bao chung khi lắp B,mm,Thước cặp lực nhẹ / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-10,101,Bán kính uốn nhỏ nhất từng bó,mm,Thước cặp lực nhẹ / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-10,102,Chiều dài dây và phần chùng hữu dụng,mm,Thước cặp lực nhẹ / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-10,103,Hành trình thao tác khi cả hai phích lắp,mm,Thước cặp lực nhẹ / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-10,104,Lực kéo thử từng bó theo tải đã thống nhất,N,Lực kế / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-10,105,Trượt bó tại tai strain relief,mm,Thước cặp / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-10,106,"Khe hở bó tới kẹp, vít, port và gioăng",mm,Thước cặp / ảnh có chuẩn,,,,,,,,,,,,,,PENDING_HARDWARE
+M0-10,107,Continuity và đánh dấu phích trước/sau thử kéo,ghi nhận,Đồng hồ đo / ảnh,,,,,,,,,,,,,,PENDING_HARDWARE
