@@ -130,7 +130,7 @@ void app_main(void)
     }
     ESP_ERROR_CHECK(battery_adc_init());
     vTaskDelay(pdMS_TO_TICKS(CONFIG_CAPTURE_VBAT_SETTLE_MS) + 1);
-    const usb_serial_jtag_driver_config_t usb = {.tx_buffer_size = USB_TX_BYTES, .rx_buffer_size = USB_RX_BYTES};
+    usb_serial_jtag_driver_config_t usb = {.tx_buffer_size = USB_TX_BYTES, .rx_buffer_size = USB_RX_BYTES};
     ESP_ERROR_CHECK(usb_serial_jtag_driver_install(&usb));
     ESP_LOGI(tag, "V3 DIN2 GPIO21. Cho S (dual), D (digital) hoac A (analog).");
     uint32_t epoch = esp_random();

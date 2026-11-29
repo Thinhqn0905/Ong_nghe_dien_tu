@@ -29,6 +29,7 @@ foreach ($source in $sourceFiles) {
 }
 $commit = git -C $repo rev-parse HEAD
 $outcome = 'FAIL'
+$failure = $null
 
 function Invoke-Logged($program, $log, $arguments) {
     $ErrorActionPreference = 'Continue'
@@ -138,6 +139,9 @@ function Invoke-Gate {
 try {
     Invoke-Gate
     $outcome = 'PASS'
+} catch {
+    $failure = $_.Exception.Message
+    throw
 } finally {
     $outputs = [ordered]@{}
     $patterns = 'commands.txt','*-version.log','idf-commit.log','pcm1808-pin-map.json',
@@ -145,13 +149,13 @@ try {
         '*/build/config/sdkconfig.h','*/battery_state.csv','*/capture_fixture.bin',
         'dual/encoder-fixture*.log','dual/encoder-fixture.wire','dual/dual-host*','dual/backend-symbols.log'
     foreach ($pattern in $patterns) {
-        foreach ($file in Get-ChildItem -Path "$runPath/$pattern" -File | Sort-Object FullName) {
+        foreach ($file in Get-ChildItem -Path "$runPath/$pattern" -File -ErrorAction SilentlyContinue | Sort-Object FullName) {
             $relative = $file.FullName.Substring($runPath.Length + 1).Replace('\', '/')
             $outputs[$relative] = (Get-FileHash -LiteralPath $file.FullName).Hash.ToLowerInvariant()
         }
     }
     $versions = [ordered]@{}
-    foreach ($file in Get-ChildItem -Path "$runPath/*-version.log","$runPath/idf-commit.log" -File) {
+    foreach ($file in Get-ChildItem -Path "$runPath/*-version.log","$runPath/idf-commit.log" -File -ErrorAction SilentlyContinue) {
         $versions[$file.BaseName] = @(Get-Content -LiteralPath $file.FullName)[0]
     }
     [ordered]@{
@@ -165,9 +169,11 @@ try {
         inputs = $inputs
         parameters = [ordered]@{ target = 'esp32s3'; presets = @('inmp441','pcm1808','bench_ft2r','dual');
             din2_gpio = 21; nominal_fs_hz = 16000; nominal_bclk_hz = 1024000; nominal_mclk_hz = 4096000;
-            samples_per_frame = 256 }
+            samples_per_frame = 256; build_jobs = $env:IDF_PY_BUILD_JOBS; ccache_basedir = $env:CCACHE_BASEDIR;
+            ccache_nohashdir = $env:CCACHE_NOHASHDIR }
         outputs = $outputs
         outcome = $outcome
+        failure = $failure
         limitations = 'PENDING_HARDWARE: GPIO, clocks, power, DMA, USB and alignment require bench capture.'
     } | ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 "$runPath/manifest.json"
 }
