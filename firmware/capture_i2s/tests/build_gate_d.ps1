@@ -47,6 +47,47 @@ function Invoke-Gate {
     Invoke-Logged gcc "$runPath/gcc-version.log" @('--version')
     Invoke-Logged git "$runPath/idf-commit.log" @('-C', $env:IDF_PATH, 'rev-parse', 'HEAD')
 
+    Write-Host 'Gate D - dual USB'
+    $case = "$runPath/dual"
+    New-Item -ItemType Directory -Path $case | Out-Null
+    $build = "$case/build"
+    $common = @($idf, '-C', $fw, '-B', $build, '-D', "SDKCONFIG=$case/sdkconfig",
+        '-D', "SDKCONFIG_DEFAULTS=$fw/sdkconfig.defaults;$fw/sdkconfig.defaults.dual")
+    Invoke-Logged python "$case/set-target.log" ($common + @('set-target', 'esp32s3'))
+    Invoke-Logged python "$case/build.log" ($common + @('build'))
+    $config = Get-Content -LiteralPath "$build/config/sdkconfig.h" -Raw
+    foreach ($macro in @('CAPTURE_BACKEND_DUAL 1', 'CAPTURE_BCLK_GPIO 4', 'CAPTURE_WS_GPIO 5',
+            'CAPTURE_SD_GPIO 6', 'CAPTURE_PCM1808_MCLK_GPIO 8', 'CAPTURE_PCM1808_CHANNEL 0',
+            'CAPTURE_DUAL_DIN2_GPIO 21', 'ESP_CONSOLE_UART_NUM 0', 'ESP_CONSOLE_SECONDARY_NONE 1',
+            'ESP_BROWNOUT_DET 1')) {
+        if ($config -notmatch "(?m)^#define CONFIG_$macro\r?$") {
+            throw "Thieu CONFIG_$macro trong preset dual"
+        }
+    }
+    $defaults = Get-Content -LiteralPath "$fw/sdkconfig.defaults.dual" -Raw
+    $din = [regex]::Match($defaults, '(?m)^CONFIG_CAPTURE_DUAL_DIN2_GPIO=(\d+)\r?$')
+    if (!$din.Success -or $config -notmatch "(?m)^#define CONFIG_CAPTURE_DUAL_DIN2_GPIO $($din.Groups[1].Value)\r?$" -or
+            $config -match '(?m)^#define CONFIG_CAPTURE_(VBAT_BENCH_BYPASS|BACKEND_INMP441|BACKEND_ICS40730) 1\r?$') {
+        throw 'Kconfig dual khong khop preset hoac chon backend V2'
+    }
+    Invoke-Logged python "$case/image-info.log" @('-m', 'esptool', '--chip', 'esp32s3', 'image-info',
+        "$build/capture_i2s.bin")
+    Invoke-Logged xtensa-esp-elf-nm "$case/backend-symbols.log" @('--defined-only', "$build/capture_i2s.elf")
+    $symbols = Get-Content -LiteralPath "$case/backend-symbols.log" -Raw
+    foreach ($name in @('capture_dual_start', 'capture_dual_read', 'capture_dual_close',
+            'capture_dual_encode', 'usb_serial_jtag_write_bytes')) {
+        if ($symbols -notmatch "(?m) T $name\r?$") {
+            throw "Thieu $name trong ELF firmware"
+        }
+    }
+    $components = "$env:IDF_PATH/components"
+    Invoke-Logged gcc "$case/encoder-fixture-build.log" @('-std=c11', '-Wall', '-Wextra', '-Werror', '-pedantic',
+        '-I', "$fw/main", '-I', "$build/config", '-I', "$components/esp_common/include",
+        '-I', "$components/esp_rom/include", "$fw/main/capture_dual_wire.c",
+        "$fw/tests/dual_wire_fixture.c", '-o', "$case/dual_wire_fixture.exe")
+    Invoke-Logged "$case/dual_wire_fixture.exe" "$case/encoder-fixture.log" @("$case/encoder-fixture.wire")
+    Invoke-Logged python "$case/dual-host.log" @("$repo/experiments/tools/check_dual_capture.py", $case)
+
     foreach ($backend in @('inmp441', 'pcm1808', 'bench_ft2r')) {
         Write-Host "Gate D - $backend"
         $case = "$runPath/$backend"
@@ -92,46 +133,6 @@ function Invoke-Gate {
         "$fw/../../hardware/handoff/08_pin_map_icd.md", "$fw/sdkconfig.defaults.pcm1808",
         "$runPath/pcm1808/sdkconfig")
 
-    Write-Host 'Gate D - dual USB'
-    $case = "$runPath/dual"
-    New-Item -ItemType Directory -Path $case | Out-Null
-    $build = "$case/build"
-    $common = @($idf, '-C', $fw, '-B', $build, '-D', "SDKCONFIG=$case/sdkconfig",
-        '-D', "SDKCONFIG_DEFAULTS=$fw/sdkconfig.defaults;$fw/sdkconfig.defaults.dual")
-    Invoke-Logged python "$case/set-target.log" ($common + @('set-target', 'esp32s3'))
-    Invoke-Logged python "$case/build.log" ($common + @('build'))
-    $config = Get-Content -LiteralPath "$build/config/sdkconfig.h" -Raw
-    foreach ($macro in @('CAPTURE_BACKEND_DUAL 1', 'CAPTURE_BCLK_GPIO 4', 'CAPTURE_WS_GPIO 5',
-            'CAPTURE_SD_GPIO 6', 'CAPTURE_PCM1808_MCLK_GPIO 8', 'CAPTURE_PCM1808_CHANNEL 0',
-            'CAPTURE_DUAL_DIN2_GPIO 21', 'ESP_CONSOLE_UART_NUM 0', 'ESP_CONSOLE_SECONDARY_NONE 1',
-            'ESP_BROWNOUT_DET 1')) {
-        if ($config -notmatch "(?m)^#define CONFIG_$macro\r?$") {
-            throw "Thieu CONFIG_$macro trong preset dual"
-        }
-    }
-    $defaults = Get-Content -LiteralPath "$fw/sdkconfig.defaults.dual" -Raw
-    $din = [regex]::Match($defaults, '(?m)^CONFIG_CAPTURE_DUAL_DIN2_GPIO=(\d+)\r?$')
-    if (!$din.Success -or $config -notmatch "(?m)^#define CONFIG_CAPTURE_DUAL_DIN2_GPIO $($din.Groups[1].Value)\r?$" -or
-            $config -match '(?m)^#define CONFIG_CAPTURE_(VBAT_BENCH_BYPASS|BACKEND_INMP441|BACKEND_ICS40730) 1\r?$') {
-        throw 'Kconfig dual khong khop preset hoac chon backend V2'
-    }
-    Invoke-Logged python "$case/image-info.log" @('-m', 'esptool', '--chip', 'esp32s3', 'image-info',
-        "$build/capture_i2s.bin")
-    Invoke-Logged xtensa-esp-elf-nm "$case/backend-symbols.log" @('--defined-only', "$build/capture_i2s.elf")
-    $symbols = Get-Content -LiteralPath "$case/backend-symbols.log" -Raw
-    foreach ($name in @('capture_dual_start', 'capture_dual_read', 'capture_dual_close',
-            'capture_dual_encode', 'usb_serial_jtag_write_bytes')) {
-        if ($symbols -notmatch "(?m) T $name\r?$") {
-            throw "Thieu $name trong ELF firmware"
-        }
-    }
-    $components = "$env:IDF_PATH/components"
-    Invoke-Logged gcc "$case/encoder-fixture-build.log" @('-std=c11', '-Wall', '-Wextra', '-Werror', '-pedantic',
-        '-I', "$fw/main", '-I', "$build/config", '-I', "$components/esp_common/include",
-        '-I', "$components/esp_rom/include", "$fw/main/capture_dual_wire.c",
-        "$fw/tests/dual_wire_fixture.c", '-o', "$case/dual_wire_fixture.exe")
-    Invoke-Logged "$case/dual_wire_fixture.exe" "$case/encoder-fixture.log" @("$case/encoder-fixture.wire")
-    Invoke-Logged python "$case/dual-host.log" @("$repo/experiments/tools/check_dual_capture.py", $case)
 }
 
 try {

@@ -1,9 +1,14 @@
 if(CONFIG_CAPTURE_BACKEND_DUAL)
     set(capture_sources "capture_dual.c" "capture_dual_app.c" "capture_dual_wire.c"
                         "battery_adc.c" "battery_state.c")
-    set(capture_sink esp_driver_usb_serial_jtag)
 else()
     set(capture_sources "capture.c" "capture_backend.c" "capture_profile.c" "battery_adc.c" "battery_state.c")
+endif()
+
+idf_build_get_property(capture_target IDF_TARGET)
+if(capture_target STREQUAL "esp32s3")
+    # IDF thu phu thuoc truoc khi nap Kconfig.
+    set(capture_sink esp_driver_usb_serial_jtag)
 endif()
 
 idf_component_register(SRCS ${capture_sources} INCLUDE_DIRS "."

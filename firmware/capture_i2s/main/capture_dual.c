@@ -197,6 +197,7 @@ esp_err_t capture_dual_read(capture_dual_stream_t stream, capture_dual_block_t *
     block->metadata = capture_dual_snapshot(stream);
     capture_dual_metadata_t *meta = &block->metadata;
     meta->read_done_us = esp_timer_get_time();
+    meta->sample_count = 0;
     meta->counters.dma_timeouts += err == ESP_ERR_TIMEOUT;
     meta->counters.short_reads += bytes != sizeof(stereo);
     const unsigned warmup = stream == CAPTURE_DUAL_ANALOG ? ANALOG_WARMUP : 32;
