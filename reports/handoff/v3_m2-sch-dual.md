@@ -46,7 +46,7 @@ Run sạch dùng snapshot inputs của verifier; artifact đã kiểm được c
 | Legacy V2, so9 sheet baseline | [20261129T020721Z_HW_SCH_v2_main](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T020721Z_HW_SCH_v2_main/manifest.json>) |
 | Audit delta độc lập | [manifest](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T021852Z_M2_SCH_DUAL_netdiff/manifest.json>), [netdiff.json](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T021852Z_M2_SCH_DUAL_netdiff/netdiff.json>) |
 | ICD/BOM/reference | [55checks](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T021618Z_M1_DUAL_ICD_baseline/manifest.json>), [BOM07](../../hardware/handoff/07_bom.csv), [ICD08](../../hardware/handoff/08_pin_map_icd.md), [constraints10](../../hardware/handoff/10_pcb_constraints.md), [connector11](../../hardware/handoff/11_connector_mechanical.md) |
-| Regression đầy đủ | [20261129T021455Z_REGRESS_V2](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T021455Z_REGRESS_V2/manifest.json>) — chờ kết quả cuối |
+| Regression đầy đủ | Lượt codex-C `20261129T021455Z_REGRESS_V2` chạy trên source chưa commit. Coordinator chạy lại trên commit `b12ece1`: [20261129T024239Z_REGRESS_V2](<E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T024239Z_REGRESS_V2/manifest.json>) **PASS 13/13** (gồm schematic_v1/v2/v3_dual/analog, fw hai preset, CAD V2) |
 
 ## Results — kết quả và diff trước/sau
 
@@ -111,7 +111,7 @@ Coordinator cấp số nếu cần: ghi nhận thực hiện D-V3M-06/07 trên c
 | J7/A1 giữ 8P 1:1, 5 V pin8/pin3 BCLK | Checker 8 đường, A1 pinout TI tr.3/JST tr.3–5 | PASS |
 | Hai harness/strain relief, bỏ cấm J2+J7 V3 | ICD08/connector11, sơ đồ gốc/trang9; JST tr.1/3–5 | PASS tài liệu; G0 PENDING_HARDWARE |
 | BOM/ICD legacy/constraints/checker đủ phạm vi | 55 checks + git diff; bảng V3 và legacy tách rõ | PASS |
-| ERC/main+A1 và regression V2 | Manifest run tương ứng | Chờ kết quả regression |
+| ERC/main+A1 và regression V2 | Manifest run tương ứng | PASS 13/13 (`20261129T024239Z_REGRESS_V2`); verify v3_dual/v2_main/rc_reset PASS; check_dual 55/55 |
 | PDF/render/xem từng trang | 9 ảnh 150 dpi run021512Z, trang1/4/5/9 thay đổi; xem đủ1–9, nhãn không chồng/nội dung trong khung | PASS kiểm mắt; 9 PNG lặp khớp |
 | Chạy lại entry point | Run021620Z so021512Z; ICD022218Z so021618Z | PASS source/net/9 PNG; 55 checks + 5 negative controls khớp |
 | Giữ gate | CONDITIONAL_ELECTRICAL, G0/PENDING_HARDWARE | PASS |
@@ -124,3 +124,6 @@ Các cách kết quả có thể sai và phép kiểm:
 4. TP analog gắn nhầm TP7: `missing_din_tp` bị từ chối; TP10 nằm phía MCU sau R28, đã xem trực tiếp PDF trang4.
 5. Giao source/PDF cũ hoặc generator làm hỏng V2/A1: so 9 sheet/net/hash PDF với run đã kiểm; 9 PNG lặp khớp byte; so 9 sheet legacy với git baseline, kiểm A1 riêng trong regression.
 6. Netlist đúng nhưng runtime có hai nguồn phát clock hoặc timing fail: ERC không bắt được. Giữ CONDITIONAL_ELECTRICAL và checklist trace BCLK/WS/SCKI/DIN tại hai đầu ở M-W3/bench, không tuyên bố đồng bộ mẫu.
+
+
+> Ghi chú coordinator: codex-C hết hạn mức trước khi commit; coordinator kiểm lại và commit. MAIN.R28 (main) khác A1.R28 (cartridge), luôn ghi kèm tiền tố board.
