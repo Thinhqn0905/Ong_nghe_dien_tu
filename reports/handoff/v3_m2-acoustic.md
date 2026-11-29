@@ -22,7 +22,7 @@ Bảng kết quả ở [README](../../mechanical/v3/acoustic_model/README.md). C
 MODEL_SIM sàng lọc. Tự kiểm 11/11 PASS (giới hạn tần thấp nguồn áp suất = 1; compliance tổng ở giới hạn không nhớt, phần dư tỷ lệ √η; ống rộng so cos(kL)). MATLAB R2025a viết lại độc lập vật lý, 100/100 điểm, sai lệch tối đa 1,7e-15.
 
 ## Limitations
-Trở kháng nguồn chestpiece, khoang trước màng mic, rò thật đều chưa biết (sweep proxy). Nguồn áp suất lý tưởng phóng đại Q. B2 dùng phác T của M-W1. Không gồm mic/AFE. Xem [assumptions](../../mechanical/v3/acoustic_model/assumptions.md).
+Trở kháng nguồn chestpiece, khoang trước màng mic, rò thật đều chưa biết (sweep proxy). Nguồn áp suất lý tưởng phóng đại Q. Đoạn khuỷu (elbow) và junction dùng tiết diện tròn tương đương; rãnh lateral dùng chu vi chữ nhật thật. Không gồm mic/AFE. Xem [assumptions](../../mechanical/v3/acoustic_model/assumptions.md).
 
 ## Ảnh hưởng V2
 Không sửa file V2.
@@ -35,7 +35,7 @@ Không có (không phát sinh chi phí, linh kiện chính hay phạm vi).
 - D-V3M-xx: test rò từng port là điều kiện MG5/MG7.
 
 ## Tự kiểm
-1. Đồ thị đã render và tự xem (4 khung, nhãn/đơn vị đọc được; đường B1 bị B2 che ở khung 2 vì trùng nhau — đúng kết quả).
+1. Đồ thị đã render và tự xem (4 khung, nhãn/đơn vị đọc được; lượt M-W1 đường B1 bị B2 che vì trùng nhau; lượt M-W2 hai đường tách rõ, tiêu đề ghi tên run hình học).
 2. Spec §8: L/A/V từ CAD ✓, M/C/Z ✓ (dạng TL tổng quát chứa lumped), song song ✓, TL + tổn hao nhớt-nhiệt ✓, rò ✓, sweep PVC 15/30/60 ✓, tone 10 mốc ✓, magnitude/phase/rel 100 Hz/lệch nhánh/trễ ✓, không chuẩn hóa bỏ suy hao chung (có so tuyệt đối B/A) ✓, tách mic/AFE ✓, MATLAB ✓. K(100) tuyệt đối: không làm vì chưa hiệu chuẩn.
 3. Chạy lại: SHA256 `sweep.csv` trùng.
 4. Cách có thể sai đã kiểm: (a) compliance sai do đẳng nhiệt — phát hiện qua tự kiểm, chứng minh phần dư ∝ √η; (b) lỗi ghép nhánh song song — MATLAB viết lại khớp 1e-15; (c) giới hạn tần thấp nguồn áp suất phải = 1 — PASS; (d) ống rộng phải về cos(kL) — 0,43 %.
