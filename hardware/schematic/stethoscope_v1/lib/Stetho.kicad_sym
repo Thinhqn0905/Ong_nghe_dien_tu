@@ -786,8 +786,8 @@
 				)
 			)
 			(pin bidirectional line
-				(at -19.0500 -5.08 0)
-				(length 6.3500)
+				(at -15.24 -5.08 0)
+				(length 2.54)
 				(name "IO9"
 					(effects
 						(font

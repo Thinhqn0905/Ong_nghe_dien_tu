@@ -1,6 +1,8 @@
 # Delta điện tối thiểu giao kỹ sư — M-W1
 
-**CONDITIONAL_ELECTRICAL. Ưu tiên GPIO9/pad17 cho DIN_ANA (PROVISIONAL), GPIO6 cho DIN_DIG.** Một main revision mới dùng cho cả A-D, A-A và B. Điểm vào: [dual_icd.md](dual_icd.md), [pin_resource.md](pin_resource.md), [power_dual.md](power_dual.md); [reference máy đọc](dual_reference.json), [checker](check_dual.py). Chưa sửa schematic V2, chưa có ERC/netlist V3 sản xuất.
+**M-W2 · CONDITIONAL_ELECTRICAL. GPIO9/pad17 DIN_ANA vẫn PROVISIONAL đến M-W3 codex-D; GPIO6 DIN_DIG.** Đã sửa duy nhất source main hiện hành `stethoscope_v1` theo D-V3M-06/07; không tạo main thứ hai, không sửa A1/firmware. [Handoff M-W2](../../../reports/handoff/v3_m2-sch-dual.md) ghi ERC/netlist/PDF/regression; không là bằng chứng sản xuất hoặc đo phần cứng. Điểm vào: [dual_icd.md](dual_icd.md), [pin_resource.md](pin_resource.md), [power_dual.md](power_dual.md); [reference máy đọc](dual_reference.json), [checker](check_dual.py).
+
+E01–E05/E09 đã phản ánh trong schematic: J7.6 → MAIN.R28.2 / R28.1 → U1.17 và TP10; R28 0 Ω/0603/0603WAF0000T5E. `DIN_ANA_GPIO=9` là hằng chọn chân trong generator; checker giữ pad17 độc lập để bắt lỗi, đổi chân phải cập nhật ICD/checker sau M-W3. J2 đổi XH6P theo E03; fan-out giữ R2/R3 chung trước điểm rẽ, chưa thêm R nhánh khi không có trace. Các hàng E06–E10 vẫn cần review hệ/firmware/bench; không coi schematic PASS đóng MG4/MG7.
 
 ## 1. Việc bắt buộc trên main revision mới
 
@@ -21,7 +23,7 @@ Không cần thêm nguồn clock, mux dữ liệu, load switch hoặc buffer m�
 
 ## 2. Topology và contract review W3
 
-Reference JSON mô tả **đề xuất logic**, không phải netlist KiCad và không có giá trị ERC. Checker đối chiếu chân connector với bảng Markdown, pin NC với netlist thật V2, nguồn clock duy nhất/two DIN, ngân sách và ca lỗi có chủ đích. Gói này không sửa schematic/block CAD nên không chạy ERC V3; kỹ sư phải tạo netlist/ERC của revision mới trước fabrication.
+Reference JSON mô tả **đề xuất logic**, không thay netlist KiCad/ERC. Checker M-W2 đối chiếu bảng connector, netlist V3 lưu trong repo (hai DIN/R28/TP10/fan-out), các ứng viên còn NC, nguồn clock/reference, budget và ca lỗi có chủ đích. `verify.py --case v3_dual` kiểm ERC/netlist sinh mới; kỹ sư vẫn phải duyệt trước fabrication.
 
 Codex-D cần chứng minh một master phát GPIO4/5/8, RX thứ hai input-only nhận lại GPIO4/5 qua matrix và DIN GPIO9; init/enable/disable không chuyển GPIO4/5 sang input-only hoặc ghi output thứ hai. Khi B chọn DIGITAL_ONLY nhưng analog còn gắn, giữ A1 đủ hai rail; khi chọn ANALOG_ONLY vẫn cấp INMP441 vì WS/SCK chung còn chạy. ADC và mic có group delay khác nhau; clock chung chưa chứng minh alignment tuyệt đối. Phải lưu epoch/counter/timestamp/drop/overflow/native24-bit riêng và đo marker/ADC delay/drift. Trên main V2 cũ chỉ thử một cartridge.
 
@@ -42,12 +44,12 @@ Payload hai PCM16@16k=64.000 B/s; raw hai int32@16k=128.000 B/s chưa header, ca
 | §6.6 DC/peak/inrush/nhiệt | WROOM tr.27–29; INMP441 tr.4; ICS tr.3; MCP tr.3; TI tr.6; AP2112 tr.3/8 | power_dual §1–2; checker tính lại, measured chưa có |
 | §6.6 FT-2R30 mA, reverse-current | D-V2-25/26, FT-2Rr2 | FAIL giữ nguyên; CC không chặn tụ nguồn, LM66100 chưa duyệt |
 | §6.6 ripple/return/pin analog | TI tr.21 §9/10; PWR_SIM02/03 V2 | power_dual §4; chưa freeze pin/threshold analog/dual |
-| §6.7 reference kiểm bằng script | dual_reference.json / main+A1 netlist V2 | TOOL_CHECK logic và negative controls, không thay ERC |
+| §6.7 reference kiểm bằng script | dual_reference.json / main V3+A1 netlist | TOOL_CHECK logic, netlist, negative controls; ERC riêng ở verify.py |
 | §6.10 cross-review và delta kỹ sư | Task graph M-W3 C↔D | E01–E10; W3 review PENDING, không giả chữ ký/đã review |
 
 ## 4. Mâu thuẫn, giới hạn và điều kiện đóng
 
-Prompt yêu cầu reuse J2 và connector chống nhầm: J2 thật V2 là header trần2,54 mm nên chỉ reuse ref/pinout/net, phải đổi connector/footprint trên main mới. Không dùng prompt để gọi J2 hiện tại là JST XH. M-W0/ICD V2 ghi main30net; đọc file main hiện hành cho **31net**, gồm MCLK_MCU và MCLK tách bởi R27; A1 thực21net. Dùng kết nối từ file đã hash làm căn cứ, không sửa baseline/handoff V2 ngoài phạm vi.
+Prompt yêu cầu reuse J2 và connector chống nhầm: J2 **V2** là header trần2,54 mm, M-W2 reuse ref/pinout/net và đổi sang JST XH6P2,50 mm. M-W0/ICD V2 ghi main30net nhưng baseline V2 thực có **31net**, gồm MCLK_MCU/MCLK tách bởi R27. Main V3 hiện hành có **33net** sau thêm DIN_ANA/DIN_ANA_MCU; A1 vẫn21net. Dùng file đã hash làm căn cứ; legacy V2 được tái tạo bằng case v2_main, chỉ các bảng handoff08/10/11 được bổ sung V3 trong phạm vi M-W2.
 
 Quy tắc meta repo chính còn mô tả baseline một INMP441 và electret nếu G2; D-V2-01/D-V3M-02 và brief owner hiện hành quy định đúng INMP441+ICS-40730, nên gói này theo quyết định mới. Meta yêu cầu cập nhật STATUS/SESSION_STATE cuối phiên nhưng brief chỉ cho đọc meta repo chính; trạng thái được ghi trong handoff, không sửa meta. Spec tổng có thuật ngữ gate in mạnh hơn; gói này chỉ dùng trạng thái evidence cho phép trong brief.
 

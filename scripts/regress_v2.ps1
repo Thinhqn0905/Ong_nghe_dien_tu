@@ -286,6 +286,12 @@ try {
             ForEach-Object { "$mainRepo/references/datasheets/$_.pdf" })
         Invoke-Verifier 'hardware/schematic/stethoscope_v1/verify.py' 'HW_SCH' @('--case', 'rc_reset')
     }
+    Invoke-Step 'schematic_v2' 'TOOL_CHECK' {
+        Invoke-Verifier 'hardware/schematic/stethoscope_v1/verify.py' 'HW_SCH' @('--case', 'v2_main')
+    }
+    Invoke-Step 'schematic_v3_dual' 'TOOL_CHECK' {
+        Invoke-Verifier 'hardware/schematic/stethoscope_v1/verify.py' 'HW_SCH' @('--case', 'v3_dual')
+    }
     Invoke-Step 'schematic_analog' 'DESIGN_ASSUMPTION' {
         $script = 'hardware/schematic/analog_v2/verify.py'
         Require-Input @($script, 'docs/v2/afe/sources.json', "$mainRepo/references/datasheets/JST_XH_eXH.pdf")

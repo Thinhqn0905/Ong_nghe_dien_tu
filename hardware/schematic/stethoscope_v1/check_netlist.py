@@ -63,6 +63,14 @@ V2_EXPECTED.update({
 })
 V2_NC = NC - {"U1:12"}
 
+# D-V3M-06/07: chỉ tách DIN analog; clock và nguồn giữ nguyên.
+DUAL_EXPECTED = V2_EXPECTED | {
+    "I2S_SD": EXPECTED["I2S_SD"],
+    "DIN_ANA": "J7:6 R28:2",
+    "DIN_ANA_MCU": "R28:1 U1:17 TP10:1",
+}
+DUAL_NC = V2_NC - {"U1:17"}
+
 
 VALUES = {
     "R6": "5.1k", "R7": "5.1k", "R10": "10k", "R11": "160k 1%", "R12": "51k 1%",
@@ -112,11 +120,18 @@ def read_netlist(path: Path) -> tuple[dict[str, set[str]], set[str]]:
     return nets, nc
 
 
-def check(path: Path, case: str = "v2_main") -> None:
+def check(path: Path, case: str = "v3_dual") -> None:
     nets, nc = read_netlist(path)
-    table, wanted_nc = (V2_EXPECTED, V2_NC) if case == "v2_main" else (EXPECTED, NC)
-    values = VALUES | (V2_VALUES if case == "v2_main" else {})
-    footprints = FOOTPRINTS | (V2_FOOTPRINTS if case == "v2_main" else {})
+    table, wanted_nc = {"v1": (EXPECTED, NC), "v2_main": (V2_EXPECTED, V2_NC),
+                        "v3_dual": (DUAL_EXPECTED, DUAL_NC)}[case]
+    values = VALUES | (V2_VALUES if case != "v1" else {})
+    footprints = FOOTPRINTS | (V2_FOOTPRINTS if case != "v1" else {})
+    mpns = dict(V2_MPNS)
+    if case == "v3_dual":
+        values.update(R28="0Ω", TP10="TP_DIN_ANA")
+        footprints.update(J2="Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical",
+                          R28="Resistor_SMD:R_0603_1608Metric", TP10="TestPoint:TestPoint_Pad_D1.5mm")
+        mpns.update(J2="B6B-XH-A(LF)(SN)", R28="0603WAF0000T5E")
     expected = {name: set(pins.split()) for name, pins in table.items()}
     failures = []
     for name in sorted(nets.keys() | expected.keys()):
@@ -133,8 +148,8 @@ def check(path: Path, case: str = "v2_main") -> None:
     for ref, wanted in footprints.items():
         if f'(footprint "{wanted}")' not in parts.get(ref, ""):
             failures.append(f"{ref}: kỳ vọng footprint {wanted!r}")
-    if case == "v2_main":
-        for ref, wanted in V2_MPNS.items():
+    if case != "v1":
+        for ref, wanted in mpns.items():
             if not re.search(rf'\(field\s+\(name "MPN"\)\s+"{re.escape(wanted)}"\)', parts.get(ref, "")):
                 failures.append(f"{ref}: kỳ vọng MPN {wanted!r}")
     dnp = {ref for ref, part in parts.items() if '(name "dnp")' in part}
@@ -149,6 +164,6 @@ def check(path: Path, case: str = "v2_main") -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("netlist", type=Path)
-    parser.add_argument("--case", choices=("v1", "v2_main"), default="v2_main")
+    parser.add_argument("--case", choices=("v1", "v2_main", "v3_dual"), default="v3_dual")
     args = parser.parse_args()
     check(args.netlist, args.case)

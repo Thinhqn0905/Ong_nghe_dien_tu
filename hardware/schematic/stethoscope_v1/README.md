@@ -1,8 +1,10 @@
-# Schematic main V2, kế thừa V1
+# Schematic main V3 dual, kế thừa V1/V2
 
-Mở `stethoscope_v1.kicad_pro` bằng KiCad 10 hoặc đọc [PDF A3, 9 trang](stethoscope_v1.pdf). Giữ tên project/path để tương thích, source hiện hành là main V2. Trang gốc nối trực tiếp tám sheet con bằng dây qua 43 chân phân cấp / 13 net, gồm 3V3_MIC và MCLK của cartridge; chấm là nút nối, giao không chấm không nối. `generate.py --case v1 --output-dir <thu-muc-moi>` tái tạo baseline V1 tám trang; `--case v2_main` là mặc định.
+Mở `stethoscope_v1.kicad_pro` bằng KiCad 10 hoặc đọc [PDF A3, 9 trang](stethoscope_v1.pdf). Giữ cùng tên project/path theo D-V3M-06, **CONDITIONAL_ELECTRICAL**. Mặc định `--case v3_dual`: J2 digital XH6P, J7 analog XH8P, hai DIN độc lập, một nguồn clock. Trang gốc có44 chân phân cấp/14net nối bằng dây thật. `--case v1` (8trang) và `--case v2_main` (9trang) tái tạo legacy vào run riêng để hồi quy, không tạo main PCB thứ hai.
 
-J_CART JST XH 8 chân theo ICD08: **3V3_MIC, GND, BCLK, WS, GND, DIN, MCLK GPIO8, 5V_ANA**. `3V3_MIC` là tên net V1 giữ nguyên, tương ứng 3V3_CART trên cartridge. MCLK nối U1 pad 12 tới J_CART.7 và TP8; TP9 đo 5V_ANA. Giữ J2 fixture V1; **chỉ gắn J2 hoặc J_CART**, một nguồn phát DIN, thay khi đã ngắt mọi nguồn.
+J7 giữ 8P1:1 A1.J1: **3V3_MIC, GND, BCLK, WS, GND, DIN_ANA, MCLK GPIO8, 5V_ANA**. J7.6 → R28(0Ω) → GPIO9/pad17 + TP10; **GPIO9 PROVISIONAL đến M-W3 codex-D**, đổi tại một hằng `DIN_ANA_GPIO` trong `generate.py` (checker có kỳ vọng pad độc lập cần review cùng ICD). J2.5 → GPIO6/R4/TP7 giữ net `I2S_SD` (DIN_DIG). MAIN.R28 khác A1.R28; cùng MPN0603WAF0000T5E như R2/R3/R27. BCLK/WS GPIO4/5 qua R2/R3 trước fan-out hai cổng; MCLK chỉ J7.7/TP8. TP9 đo5V_ANA. J2 đổi sang B6B-XH-A(LF)(SN)/pitch2,50mm, không drop-in header2,54mm cũ.
+
+V3 được gắn J2+J7 với đúng01 INMP441+01 ICS-40730 dùng chung bộ A/B. Hai harness riêng, cấm SD/DOUT nối chung, harness Y và hot-swap. Legacy V2 vẫn cấm J2+J7 vì chung GPIO6. Analog V2/GPIO6 không dùng cho analog V3/GPIO9. USB dual raw, UART single regression; gói này không sửa firmware. [ICD V3/legacy](../../handoff/08_pin_map_icd.md) · [Delta và nguồn](../../../docs/v3m/electrical/main_delta_for_engineer.md).
 
 J6 nhận CH2 5,00 V / 30 mA qua F1 Bourns MF-NSMF020X-2 (PTC 1206, giữ 200 mA tại 23 °C) và Q2 AO3401A chống đảo cực tới J_CART.8, chung GND. CH2 giới hạn dòng khi chập. Giữ rail này cách ly khỏi VBAT/USB_VBUS/3V3/GPIO. Đo rail và trình tự nguồn trước clock, chỉ cấp 5 V từ J6. Nguồn mua và đo R/inrush còn PENDING_PROCUREMENT / PENDING_HARDWARE theo [D-V2-16](../../../docs/v2/power/f1_selection.md). Q2 không bảo vệ quá áp hoặc backfeed từ cartridge. Nguồn 3V3 vẫn qua AP2112/R5 của V1, chưa thêm đầu inject lab 3,30 V; fixture cấp thẳng 3,30 V theo D-V2-10 cần cách ly đầu ra LDO trước khi nối. Pin/boost analog và ngưỡng dừng analog còn CONDITIONAL.
 
@@ -12,12 +14,13 @@ Chạy từ gốc worktree trên Windows với Python 3.10, KiCad 10 và `pdftop
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
+py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v3_dual
+py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v3_dual --repeat-of <duong-dan-run-truoc>
 py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main
-py -3.10 hardware/schematic/stethoscope_v1/verify.py --case v2_main --repeat-of <duong-dan-run-truoc>
 py -3.10 hardware/schematic/stethoscope_v1/verify.py --case rc_reset
 ```
 
-`verify.py` tạo run trong repo chính, sinh source sạch, kiểm tính liên tục của dây trang gốc bằng `check_root_wires.py` (bỏ qua nhãn/ký hiệu nguồn), chạy ERC, xuất netlist/PDF và render 150 dpi. Case `v2_main` kiểm 31 net/28 NC, gồm `MCLK_MCU` từ GPIO8 tới R27 và `MCLK` từ R27 tới TP8/J7.7 theo D-V2-20. Checker giữ đủ đầu chân 25 net V1, kiểm footprint và từ chối ba lỗi cố ý (GPIO MCLK, 5 V lên clock, sai chân bảo vệ). Case `rc_reset` kiểm đúng 25 net/29 NC V1. Manifest ghi lệnh, phiên bản và SHA-256. `--repeat-of` so source/net/PNG. Checker độc lập có `--case v1|v2_main`, mặc định V2.
+`verify.py` sinh source sạch, kiểm dây gốc (không dựa nhãn), ERC0/0, mọi footprint, netlist, PDF và PNG150dpi. V3:33net/27NC, giữ25net V1;6negative controls (ba ca V2 + nối chung DIN/sai pad analog/mất TP10), lưu net FAIL và log. V2:31net/28NC,3negative; `rc_reset`:25net/29NC. Manifest ghi command/version/commit/hash nguồn; `--repeat-of` so source/net/PNG. `scripts/regress_v2.ps1` kiểm cả ba main và A1.
 
 ## Các mục cần duyệt trước PCB
 

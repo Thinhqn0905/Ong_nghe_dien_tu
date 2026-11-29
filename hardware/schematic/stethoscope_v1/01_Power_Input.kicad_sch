@@ -1,6 +1,6 @@
 (kicad_sch (version 20250114) (generator "codex")
   (uuid "975b5e35-c6a9-50c3-9e55-093f23f57b96") (paper "A3")
-  (title_block (title "Ống nghe điện tử V2 – 01_Power_Input") (rev "PROVISIONAL")
+  (title_block (title "Ống nghe điện tử V3 dual – 01_Power_Input") (rev "PROVISIONAL")
     (comment 1 "Schematic tham chiếu | Chuẩn bị review phần cứng"))
   (lib_symbols (symbol "Stetho:Battery"
       (pin_names (offset 0.508)) (in_bom yes) (on_board yes)

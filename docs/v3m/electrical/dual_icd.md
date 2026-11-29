@@ -1,6 +1,6 @@
 # Dual ICD main V3 — hai harness độc lập
 
-**Ưu tiên W3: GPIO6 DIN_DIG; GPIO9/pad17 DIN_ANA — PROVISIONAL.** `CONDITIONAL_ELECTRICAL`, main revision mới; main V2 chưa hỗ trợ B. Căn cứ [spec §6.1–3/5–7/10](../MASTER_PROMPT_MECH_V3.md), [D-V3M-01…03](../../../mechanical/v3/design_decisions.md), [pin/resource](pin_resource.md). Bảng chân dưới là đề xuất điện, chưa phải schematic hoặc ERC V3.
+**M-W2: source main hiện hành đã sửa cho dual; GPIO6 DIN_DIG; GPIO9/pad17 DIN_ANA — PROVISIONAL đến M-W3 codex-D.** `CONDITIONAL_ELECTRICAL`; main V2 legacy chưa hỗ trợ B. Căn cứ [spec §6.1–3/5–7/10](../MASTER_PROMPT_MECH_V3.md), D-V3M-06/07 và [pin/resource](pin_resource.md). [Source/PDF main](../../../hardware/schematic/stethoscope_v1/) giữ cùng project, A1 không đổi; ERC/netlist và run trong [handoff M-W2](../../../reports/handoff/v3_m2-sch-dual.md).
 
 ## Hai cổng và pinout
 
@@ -48,7 +48,7 @@ Rà ngày 29/11/2026: [IC Đây Rồi 6P](https://icdayroi.com/6p-xh2-54 mm-conn
 | WS | Cùng master GPIO5 | INMP441 WS + PCM1808 LRCK; RX slave qua matrix | MAIN.R3 0 Ω sát nguồn; thử 22/33 Ω |
 | MCLK | Cùng master GPIO8 | Chỉ PCM1808 SCKI | MAIN.R27 0 Ω sát nguồn; thử 22/33 Ω |
 | DIN_DIG | Chỉ INMP441 SD | GPIO6 input, R4 100 kΩ xuống GND | Giữ pull-down riêng digital; đo tải breakout |
-| DIN_ANA | Chỉ PCM1808 DOUT | GPIO9 input | A1.R28 0 Ω sát PCM1808; thử 22/33 Ω |
+| DIN_ANA | Chỉ PCM1808 DOUT | GPIO9 input | A1.R28 0 Ω sát PCM1808 để damping; MAIN.R28 0 Ω tại MCU để cách ly; TP10 phía GPIO9 |
 
 `Fs=16000 Hz`, 2×32-bit slot → `BCLK=64Fs=1,024 MHz`; `MCLK=256Fs=4,096 MHz`, MCLK/BCLK=4. MD1/MD0/FMT=000 qua ba điện trở 10 kΩ A1, **PCM1808 slave**. INMP441 slave. Controller thứ hai của ESP chỉ RX slave; cấm bật output clock thứ hai lên cùng net. Fan-out thực hiện trên main, hai harness riêng, **không harness Y, không nối chung SD/DOUT**, kể cả chọn trái/phải. PCM1808 có dữ liệu cả hai slot nên không dùng tính tri-state của mic để ghép SD.
 
