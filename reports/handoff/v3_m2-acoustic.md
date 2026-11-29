@@ -9,12 +9,12 @@ Mô hình lumped/1D có tổn hao cho A-D, A-A, B1, B2 từ L/A/V CAD; so sánh 
 Run CAD M-W1 `runs/20261129T014101Z_M1_CONCEPT_committed/results.json` (SHA256 trong manifest), `mechanical/v3/parameters.csv`, D-V3M-04 (owner ưu tiên B2).
 
 ## Commands
-Xem [README](../../mechanical/v3/acoustic_model/README.md). Run: `runs/20261129T021046Z_M2_ACOUSTIC_w1geom/` (sweep.csv 6.000 dòng, summary.json, manifest.json, acoustic_overview.png, xcheck_*). Run lặp `20261129T021006Z_M2_ACOUSTIC_dev2` cho `sweep.csv` trùng SHA256.
+Xem [README](../../mechanical/v3/acoustic_model/README.md). Run: `runs/20261129T021046Z_M2_ACOUSTIC_w1geom/` (sweep.csv 6.000 dòng, summary.json, manifest.json, acoustic_overview.png, xcheck_*). Run lặp `20261129T021006Z_M2_ACOUSTIC_dev2` cho `sweep.csv` trùng SHA256. Hình học M-W2: `20261129T022800Z_M2_ACOUSTIC_m2geom` + lặp `20261129T023240Z_M2_ACOUSTIC_m2geom_repeat` (SHA256 trùng), MATLAB 80/80 sai lệch 9,4e-16.
 
 ## Results
-Bảng kết quả ở [README](../../mechanical/v3/acoustic_model/README.md). Kết luận cho thiết kế:
-1. **B1 và B2 tương đương về âm học** (≤ 0,35 dB đến 1 kHz, lệch nhánh ≤ 0,2 dB). Theo D-V3M-04 giữ **B2**; chỉ chuyển B1 nếu M-W2 CAD chứng minh B2 khó in/khó làm sạch rõ rệt.
-2. **B thêm ~157 mm³ khí** → suy hao chung −0,3 đến −2,3 dB ở 100 Hz và kéo cộng hưởng ống xuống 1,0–1,6 kHz (trong dải phổi). Đề xuất PROPOSED: **PVC tự do ≤ 30 mm, ưu tiên ~15 mm**; giảm thể tích rãnh B (tiết diện nhánh nhỏ hơn hoặc PortSpacing ngắn hơn nếu gá cho phép) khi M-W2 dựng B2.
+Bảng kết quả ở [README](../../mechanical/v3/acoustic_model/README.md). Chạy hai lần: hình học M-W1 (B2 phác) và hình học CAD M-W2 (B2 đầy đủ, run `20261129T022800Z_M2_ACOUSTIC_m2geom`). Kết luận cho thiết kế theo hình học M-W2:
+1. **B2 tốt hơn B1**: ít hơn ~51 mm³ khí, suy hao chung 100 Hz −0,22…−1,65 dB (B1 −0,33…−2,30), đỉnh cộng hưởng cao hơn ~150 Hz. Khớp D-V3M-04, **giữ B2**. (Với B2 phác M-W1 hai phương án gần như trùng; khác biệt đến từ rãnh B2 2,15 × 1,45 mm của M-W2.)
+2. **B thêm khí** → kéo cộng hưởng ống xuống 1,07–1,77 kHz (trong dải phổi). Đề xuất PROPOSED: **PVC tự do ≤ 30 mm, ưu tiên ~15 mm**.
 3. **Rò là rủi ro lớn nhất ở tần thấp**: lỗ rò tương đương Ø0,2 mm mất 5–9 dB tại 20 Hz, Ø0,3 mm mất 18–23 dB. B có hai mối kín → test rò từng port là bắt buộc trong G0/coupon.
 4. **A dùng top một cổng**, không dùng B + blank (blank gần như không giảm suy hao chung).
 
@@ -31,7 +31,7 @@ Không sửa file V2.
 Không có (không phát sinh chi phí, linh kiện chính hay phạm vi).
 
 ## Đề xuất quyết định
-- D-V3M-xx: giữ B2 (âm học không phân biệt B1/B2). PVC tự do ≤ 30 mm, mục tiêu 15 mm, chốt sau G0. A dùng top một cổng.
+- D-V3M-xx: giữ B2 (âm học M-W2 tốt hơn B1). PVC tự do ≤ 30 mm, mục tiêu 15 mm, chốt sau G0. A dùng top một cổng.
 - D-V3M-xx: test rò từng port là điều kiện MG5/MG7.
 
 ## Tự kiểm

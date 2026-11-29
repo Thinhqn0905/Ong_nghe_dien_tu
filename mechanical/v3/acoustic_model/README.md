@@ -24,7 +24,23 @@ py -3.10 mechanical/v3/acoustic_model/xcheck.py --geometry $geo --out $out   # M
 | `plots.py` | Đồ thị dense 20–2000 Hz |
 | `xcheck.py`, `xcheck_tl.m` | Viết lại vật lý trong MATLAB, so số phức từng tone |
 
-## Kết quả trên hình học M-W1 · run `20261129T021046Z_M2_ACOUSTIC_w1geom`
+## Kết quả trên hình học CAD M-W2 (B2 đầy đủ) · run `20261129T022800Z_M2_ACOUSTIC_m2geom`
+
+Geometry `runs/20261129T022008Z_M2_CAD_nominal` (schema `ft801.v3.cad/2`). Lặp `20261129T023240Z_M2_ACOUSTIC_m2geom_repeat` cho `sweep.csv` trùng SHA256.
+
+| Câu hỏi | Kết quả mô hình |
+|---|---|
+| Tự kiểm | PASS. MATLAB 80/80 điểm, sai lệch tối đa 9,4e-16 |
+| Thể tích khí (PVC 30 mm) | A-D 446,8 · A-A 451,7 · **B1 606,4 · B2 555,1 mm³**. B2 ít hơn B1 ~51 mm³ |
+| Suy hao chung B so A tại 100 Hz (nguồn thể tích) | **B2 −0,22 đến −1,65 dB**; B1 −0,33 đến −2,30 dB. PVC 30 mm, V_cp 1 cm³: B2 −0,65 / B1 −0,93 dB |
+| Cộng hưởng ống đầu tiên (nguồn áp suất) | PVC 15/30/60 mm: A ≈ 3,1–3,2 / 2,2–2,3 / 1,27 kHz; **B2 ≈ 1,77 / 1,52 / 1,07 kHz**; B1 ≈ 1,59 / 1,37 / 1,00 kHz |
+| Lệch nhánh D/A trong B (≤ 2 kHz) | B2 ≤ 0,31 dB, ≤ 0,8°; B1 ≤ 0,19 dB, ≤ 0,9° |
+| B1 so B2 | ≤ 0,67 dB đến 500 Hz; khác biệt lớn quanh 1–2 kHz do đỉnh B2 cao hơn ~150 Hz |
+| Rò ở gioăng | Ø0,2 mm: −5,5 dB (A-D) / −9,8 dB (B2) tại 20 Hz. Ø0,3 mm: −18,2 / −23,4 dB |
+
+**Kết luận:** B2 tốt hơn B1 về âm học (ít khí hơn, suy hao chung nhỏ hơn, đỉnh cộng hưởng cao hơn) → khớp D-V3M-04, **giữ B2**. PVC tự do ≤ 30 mm, mục tiêu ~15 mm (PROPOSED). Test rò từng port bắt buộc.
+
+## Lần chạy trước trên hình học M-W1 · run `20261129T021046Z_M2_ACOUSTIC_w1geom`
 
 | Câu hỏi | Kết quả mô hình |
 |---|---|

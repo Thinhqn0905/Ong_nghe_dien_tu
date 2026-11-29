@@ -42,7 +42,36 @@ def mic_stack(g, p, s, branch_L_mm, leak_d, tol=None):
     return out
 
 
+def build_v2(g, p, config, Lf_mm, vfront_mm3, leak_d=0.0, tol=None):
+    """Schema CAD M-W2 (`ft801.v3.cad/2`): mỗi cấu hình có shared_segments + branches[s] = list đoạn."""
+    tol = tol or {}
+    c = g[config]
+    lat_P = {"B1": 2 * (p["PlenumW"] + p["PlenumH"]), "B2": 2 * (p["B2Width"] + p["B2Depth"])}.get(config)
+
+    def segs_of(lst, s=None):
+        out = []
+        for x in lst:
+            L, A = x["length_mm"], x["area_mm2"]
+            if x["name"] == "lateral":
+                L += tol.get(f"dL_{s}", 0.0)
+            if x["name"] == "carrier" and f"hole_{s}" in tol:
+                A = np.pi * (np.sqrt(4 * A / np.pi) + tol[f"hole_{s}"]) ** 2 / 4
+            seg = dict(kind="tube", L=L * MM, A=A * MM2)
+            if x["name"] == "lateral" and lat_P:
+                seg["P"] = lat_P * MM
+            out.append(seg)
+            if x["name"] == "seal" and leak_d > 0:
+                out.append(dict(kind="leak", d=leak_d * MM))
+        return out
+
+    up = [dict(kind="tube", L=Lf_mm * MM, A=circ(p["TubeFit"]))] + segs_of(c["shared_segments"])
+    arms = {s: dict(segs=segs_of(lst, s), term_V=vfront_mm3 * MM3) for s, lst in c["branches"].items()}
+    return dict(up=up, arms=arms)
+
+
 def build(g, p, config, Lf_mm, vfront_mm3, leak_d=0.0, tol=None):
+    if "A-D" in g:
+        return build_v2(g, p, config, Lf_mm, vfront_mm3, leak_d, tol)
     tol = tol or {}
     up = [dict(kind="tube", L=Lf_mm * MM, A=circ(p["TubeFit"])),
           dict(kind="tube", L=g["inlet_length_mm"] * MM, A=g["inlet_area_mm2"] * MM2)]
@@ -140,6 +169,8 @@ def main():
     g, p = load_geometry(a.geometry)
 
     configs = ["A-D", "A-A", "B1", "B2", "B1-blankA", "B1-blankD", "B2-blankA", "B2-blankD"]
+    if "A-D" in g:  # schema M-W2 không xuất cấu hình blank (A dùng top một cổng)
+        configs = [c for c in configs if c in g]
     sources = ["pressure", "0.3", "1", "3"]
     rows, cases = [], []
 
@@ -187,6 +218,8 @@ def main():
                 for s in ("D", "A"):
                     a_ = pick(sweep="base", config=f"A-{s}", sensor=s, Lf_mm=Lf, source=src, Vfront_mm3=vf, f_Hz=100)[0]
                     for b in ("B1", "B2", f"B1-blank{'A' if s == 'D' else 'D'}", f"B2-blank{'A' if s == 'D' else 'D'}"):
+                        if b not in configs:
+                            continue
                         r = pick(sweep="base", config=b, sensor=s, Lf_mm=Lf, source=src, Vfront_mm3=vf, f_Hz=100)[0]
                         common.append(dict(Lf_mm=Lf, Vcp_cm3=src, Vfront_mm3=vf, sensor=s, config=b,
                                            delta_vs_A_dB=r["mag_dB"] - a_["mag_dB"]))

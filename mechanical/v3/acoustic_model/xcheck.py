@@ -22,6 +22,8 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--geometry", required=True); ap.add_argument("--out", required=True)
     a = ap.parse_args(); out = Path(a.out); g, p = run.load_geometry(a.geometry)
     cases, py = [], {}
+    global CASES
+    CASES = [x for x in CASES if "A-D" not in g or x[0] in g]
     for i, (c, Lf, src) in enumerate(CASES):
         cfg, H = run.resp(g, p, c, Lf, 1.0, src)
         cases.append(dict(id=i, config=c, Lf=Lf, source=src, Vcp=0.0 if src == "pressure" else float(src) * 1e-6,
