@@ -321,7 +321,7 @@ try {
         if ($code -ne 0 -or $m.outcome -ne 'PASS') { throw 'Build CAD adapter không đạt. Xem build.log.' }
         if ($m.commit -ne $baseline) { throw "Manifest CAD sai commit nguồn: $($m.commit)" }
         Invoke-Checked $py 'render.log' @('-3.10', $script, '--render', $cadRun)
-        Invoke-Checked $py 'independent.log' @('-3.10', $check, '--run', $cadRun, '--out', "$stageDir/independent")
+        Invoke-Checked $freecad 'independent.log' @($check, '--run', $cadRun, '--out', "$stageDir/independent")
         $step.child_outcome = 'PASS'
         $step.detail = 'CAD adapter A-D/A-A/B2 PASS + kiểm độc lập PASS; MG2 CAD_PREVIEW_READY, G0 PENDING_HARDWARE'
     }
