@@ -12,12 +12,20 @@ python scripts/check_workspace.py
 
 Dòng `TOOL_CHECK` xác nhận phần cấu trúc và hash mà script kiểm. Dòng `OPEN` cho biết catalog hoặc môi trường còn điểm mở. Đối chiếu nguồn bổ sung ở handoff mới vì catalog kiểm tra theo trạng thái đã đăng ký. [Log thiết lập](../reports/evidence/setup_20261128/README.md) · [Quy cách đầu ra](../docs/02_output_contract.md)
 
-## Hồi quy V2
+## Hồi quy
 
-Chạy từ gốc worktree V2 bằng Windows PowerShell 5.1. Dự trù khoảng 15 phút, có thể hơn 20 phút tùy máy và thời gian build. Giữ `HEAD` cố định trong suốt lượt chạy. Runner kiểm commit nguồn trong các manifest con và so lại `HEAD` khi kết thúc. [regress_v2.ps1](regress.ps1) · [Thời gian các lượt tham chiếu](../reports/handoff/v2_w5-regress-all.md)
+Chạy từ gốc repo bằng Windows PowerShell 5.1, khoảng 15–20 phút. Giữ `HEAD` cố định trong lượt chạy; runner kiểm commit nguồn trong manifest con và so lại `HEAD` khi kết thúc. [regress.ps1](regress.ps1)
 
 ```powershell
-powershell.exe -NoProfile -File .\scripts\regress_v2.ps1
+powershell.exe -NoProfile -File .\scriptsegress.ps1
 ```
 
-Run mới ở `E:/PROJECTS/ong_nghe_dien_tu/runs/<UTC>_REGRESS_V2/`. Xem `summary.csv` để tra trạng thái và thời gian từng bước. `manifest.json` lưu SHA nguồn, log, hash và đường dẫn manifest con. Mã thoát `0` cho `PASS`, `1` cho `FAIL`, `2` cho `BLOCKED`. Với `-SkipAdapter`, nếu các bước còn lại đạt, kết quả là `CONDITIONAL` với mã `0`. [Chi tiết hồi quy](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/docs/v2/00_baseline_and_scope.md#regression-một-lệnh)
+| Bước | Kiểm |
+|---|---|
+| `dsp`, `bench_v1`, `bench_v2` | DSP tổng hợp, công cụ bench host |
+| `esp_idf`, `fw_inmp441`, `fw_pcm1808`, `battery_*` | Build ESP-IDF hai preset, logic VBAT 54/54 |
+| `schematic_v1`, `schematic_v2` | Hồi quy generator (case `rc_reset`, `v2_main`) |
+| `schematic_v3_dual`, `schematic_analog` | Main dual hiện hành và cartridge A1: ERC, netlist, PDF |
+| `adapter` | CAD adapter A-D/A-A/B2 + kiểm độc lập |
+
+Run mới ở `E:/PROJECTS/ong_nghe_dien_tu/runs/<UTC>_REGRESS/`, xem `summary.csv` và `manifest.json`. Mã thoát `0` PASS, `1` FAIL, `2` BLOCKED. `-SkipAdapter` cho kết quả `CONDITIONAL` nếu các bước còn lại đạt.

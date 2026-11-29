@@ -18,4 +18,4 @@ Self-check là `TOOL_CHECK`. DSP01–07 có `MODEL_SIM`, SIM01–05 có `CIRCUIT
 
 - LTspice mô phỏng AFE analog A1 theo ma trận ANA_SIM01–07 và nguồn V2 qua các netlist `power_v2`. [Analog A1](ltspice/analog/README.md) · [Netlist power_v2](ltspice/power_v2/) · [Cách chạy nguồn](../docs/design/power/README.md)
 - Python đối chứng độc lập AFE và rail 5 V. [xcheck_afe](python/xcheck_afe/README.md) · [xcheck_5v](python/xcheck_5v/run.py) · [Đối chứng 5 V](../docs/design/xcheck/5v_ana.md)
-- `regress_all.py` kiểm DSP bằng tín hiệu tổng hợp. `regress_v2.ps1` chạy bộ hồi quy V2, gồm kiểm DSP, bench tổng hợp, build và CAD. [Runner DSP](python/regress_all.py) · [Runner V2](../scripts/regress.ps1) · [Cách chạy](../scripts/README.md#hồi-quy-v2)
+- `regress_all.py` kiểm DSP bằng tín hiệu tổng hợp. `scripts/regress.ps1` chạy hồi quy toàn bộ, gồm DSP, bench tổng hợp, build và CAD. [Runner DSP](python/regress_all.py) · [Runner](../scripts/regress.ps1) · [Cách chạy](../scripts/README.md#hồi-quy)

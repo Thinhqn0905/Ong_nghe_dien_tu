@@ -1,4 +1,20 @@
-# Changelog V1 → V2
+# Changelog
+
+Phiên bản cũ đọc nguyên trạng qua tag: [`v1-handoff`](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/tree/v1-handoff) (`cbcb494`) · [`v2-handoff`](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/tree/v2-handoff) (`263ed2e`). Bản hiện hành chỉ giữ thiết kế V3. [Quyết định](decisions/DECISIONS.md) · [Bàn giao phần cứng](hardware/HANDOFF.md)
+
+## V2 → V3 · main dual, adapter A/B
+
+| Nhóm | Thay đổi và trạng thái | Quyết định | Merge |
+|---|---|---|---|
+| Cấu hình lắp | Một main, ba cấu hình cơ khí loại trừ nhau: A-D (INMP441), A-A (ICS-40730/A1), B (cả hai mic trên manifold B2). Thiết bị đúng 01 INMP441 + 01 ICS-40730. Không hot-swap | D-V3M-01/02/05 | `0e0b388`, `e95a61d` |
+| Main schematic | Sửa chính project main: J2 = J_DIG JST B6B-XH-A (pitch 2,50 mm) → DIN_DIG GPIO6; J7 = J_ANA B8B-XH-A, J7.6 → MAIN.R28 0 Ω → **GPIO21/pad23** + TP10. BCLK/WS GPIO4/5 fan-out tới J2 và J7, MCLK GPIO8 chỉ tới J7. ERC 0/0, 33 net / 27 NC. `CONDITIONAL_ELECTRICAL` | D-V3M-06/07/10 | `7f08f8e`, `0e54e60` |
+| Firmware dual | Ba chế độ DIGITAL_ONLY / ANALOG_ONLY / DUAL_CAPTURE. I²S0 RX master phát BCLK/WS/MCLK, I²S1 RX slave đọc lại qua GPIO matrix. Raw hai luồng riêng qua USB CDC-ACM (I2S5) có sequence/CRC/drop counter; UART giữ cho single. Gate D 4/4 preset, host 13/13. Timing/alignment `PENDING_HARDWARE` | D-V3M-08/10 | `1acc26e`, `cc03e13` |
+| Adapter cơ khí | CAD tham số mới (`mechanical/adapter/`): đế chung, top A một cổng, manifold **B2** (rãnh 2,15 × 1,45 mm), hai gá dùng chung, gioăng, coupon. 18 cặp STEP/STL, 512/512 kiểm độc lập, 11 ca lỗi chủ đích bị bắt. MG2 `CAD_PREVIEW_READY`; G0/coupon chờ | D-V3M-03/04/05/11 | `4df7ccb`, `79fdee6` |
+| Âm học | Mô hình 1D Zwikker–Kosten + MATLAB đối chiếu: B2 ít khí hơn B1 (555/606 mm³), suy hao chung −0,22…−1,65 dB, đỉnh cộng hưởng 1,52 kHz (PVC 30 mm). Đề xuất PVC tự do ≤ 30 mm; rò Ø0,2 mm mất ~10 dB ở 20 Hz → test rò từng port. `MODEL_SIM` | D-V3M-11 | `791e3c3`, `5bd7cc5` |
+| G0, in, mua | Phiếu G0 107 dòng, RFQ xưởng (chỉ hỏi giá), 6 xưởng FDM, nguồn gioăng và hàn LGA. Dự toán cơ khí 363–588 nghìn đ | D-V3M-09 | `4dec50b`, `993c9e7`, `91dfd5c` |
+| Cấu trúc repo | Thư mục theo chức năng: `hardware/schematic/main`, `hardware/schematic/cartridge_a1`, `docs/design`, `mechanical/adapter`. CAD/OpenSCAD V1/V2 và tài liệu legacy bỏ khỏi bản hiện hành, link cũ trỏ về tag `v2-handoff`. Hồi quy `scripts/regress.ps1` | D-V3M-12 | `eccbdf5` |
+
+## V1 → V2 · dual-path
 
 **Mốc đối chiếu** V1 `42378ba` → V2 tại `2d0d721`, 29/11/2026. Các SHA trong cột cuối dẫn về thay đổi trên nhánh tích hợp. [Quyết định hiện hành](decisions/DECISIONS.md) · [Bàn giao V1](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/HANDOFF_V1.md) · [Trang vào V2 cho kỹ sư](hardware/HANDOFF.md)
 
