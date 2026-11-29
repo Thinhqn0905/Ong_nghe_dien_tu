@@ -58,7 +58,7 @@ def main():
         x.grid(True, which="both", alpha=.3); x.set_xlabel("Tần số (Hz)"); x.set_ylabel("dB"); x.legend(fontsize=7)
         for fb in (20, 500, 2000):
             x.axvline(fb, color="#999", lw=.6)
-    fig.suptitle("Mô hình âm học 1D adapter V3 · MODEL_SIM sàng lọc · hình học M-W1", fontsize=12)
+    fig.suptitle(f"Mô hình âm học 1D adapter V3 · MODEL_SIM sàng lọc · hình học {Path(a.geometry).name}", fontsize=12)
     fig.savefig(out / "acoustic_overview.png", dpi=150)
     print(out / "acoustic_overview.png")
 
