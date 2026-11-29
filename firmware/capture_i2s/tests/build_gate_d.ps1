@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$Run
+    [string]$Run,
+    [switch]$Dual
 )
 
 $ErrorActionPreference = 'Stop'
@@ -73,3 +74,37 @@ foreach ($backend in @('inmp441', 'pcm1808', 'bench_ft2r')) {
 Invoke-Logged python "$runPath/pcm1808-pin-map.json" @("$fw/../../experiments/tools/check_pcm1808_pins.py",
     "$fw/../../hardware/handoff/08_pin_map_icd.md", "$fw/sdkconfig.defaults.pcm1808",
     "$runPath/pcm1808/sdkconfig")
+
+if ($Dual) {
+    Write-Host 'Gate D - dual (build only)'
+    $case = "$runPath/dual"
+    New-Item -ItemType Directory -Path $case | Out-Null
+    $build = "$case/build"
+    $common = @($idf, '-C', $fw, '-B', $build, '-D', "SDKCONFIG=$case/sdkconfig",
+        '-D', "SDKCONFIG_DEFAULTS=$fw/sdkconfig.defaults;$fw/sdkconfig.defaults.dual")
+    Invoke-Logged python "$case/set-target.log" ($common + @('set-target', 'esp32s3'))
+    Invoke-Logged python "$case/build.log" ($common + @('build'))
+    $config = Get-Content -LiteralPath "$build/config/sdkconfig.h" -Raw
+    foreach ($macro in @('CAPTURE_BACKEND_DUAL 1', 'CAPTURE_BCLK_GPIO 4', 'CAPTURE_WS_GPIO 5',
+            'CAPTURE_SD_GPIO 6', 'CAPTURE_PCM1808_MCLK_GPIO 8', 'CAPTURE_PCM1808_CHANNEL 0',
+            'ESP_CONSOLE_UART_NUM 0', 'ESP_BROWNOUT_DET 1')) {
+        if ($config -notmatch "(?m)^#define CONFIG_$macro\r?$") {
+            throw "Thieu CONFIG_$macro trong preset dual"
+        }
+    }
+    $defaults = Get-Content -LiteralPath "$fw/sdkconfig.defaults.dual" -Raw
+    $din = [regex]::Match($defaults, '(?m)^CONFIG_CAPTURE_DUAL_DIN2_GPIO=(\d+)\r?$')
+    if (!$din.Success -or $config -notmatch "(?m)^#define CONFIG_CAPTURE_DUAL_DIN2_GPIO $($din.Groups[1].Value)\r?$" -or
+            $config -match '(?m)^#define CONFIG_CAPTURE_(VBAT_BENCH_BYPASS|BACKEND_INMP441|BACKEND_ICS40730) 1\r?$') {
+        throw 'Kconfig dual khong khop preset hoac chon backend V2'
+    }
+    Invoke-Logged python "$case/image-info.log" @('-m', 'esptool', '--chip', 'esp32s3', 'image-info',
+        "$build/capture_i2s.bin")
+    Invoke-Logged xtensa-esp-elf-nm "$case/backend-symbols.log" @('--defined-only', "$build/esp-idf/main/libmain.a")
+    $symbols = Get-Content -LiteralPath "$case/backend-symbols.log" -Raw
+    foreach ($name in @('capture_dual_start', 'capture_dual_read', 'capture_dual_close')) {
+        if ($symbols -notmatch "(?m) T $name\r?$") {
+            throw "Thieu $name trong archive firmware"
+        }
+    }
+}
