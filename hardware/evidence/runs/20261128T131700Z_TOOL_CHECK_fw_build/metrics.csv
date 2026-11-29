@@ -1,9 +1,0 @@
-metric,case,value,unit,limit,status,source_file
-idf_target,fw_build,esp32s3,,= esp32s3,PASS,E:\PROJECTS\ong_nghe_dien_tu\runs\20261128T131700Z_TOOL_CHECK_fw_build\build\project_description.json
-binary_size,capture_i2s.bin,225648,byte,> 0,PASS,E:\PROJECTS\ong_nghe_dien_tu\runs\20261128T131700Z_TOOL_CHECK_fw_build\build\capture_i2s.bin
-binary_sha256,capture_i2s.bin,ac550a790586f591128ebf6b0ee5141a9044f7a6d49253605ad1bee187f5bfe3,,SHA256,RECORDED,E:\PROJECTS\ong_nghe_dien_tu\runs\20261128T131700Z_TOOL_CHECK_fw_build\build\capture_i2s.bin
-binary_size,bootloader.bin,20656,byte,> 0,PASS,E:\PROJECTS\ong_nghe_dien_tu\runs\20261128T131700Z_TOOL_CHECK_fw_build\build\bootloader\bootloader.bin
-binary_sha256,bootloader.bin,e70b6255872056990bd2ce45d88ca29a2bab31392094285225b2580790f6ee95,,SHA256,RECORDED,E:\PROJECTS\ong_nghe_dien_tu\runs\20261128T131700Z_TOOL_CHECK_fw_build\build\bootloader\bootloader.bin
-binary_size,partition-table.bin,3072,byte,> 0,PASS,E:\PROJECTS\ong_nghe_dien_tu\runs\20261128T131700Z_TOOL_CHECK_fw_build\build\partition_table\partition-table.bin
-binary_sha256,partition-table.bin,7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820,,SHA256,RECORDED,E:\PROJECTS\ong_nghe_dien_tu\runs\20261128T131700Z_TOOL_CHECK_fw_build\build\partition_table\partition-table.bin
-image_info_exit_code,capture_i2s.bin,0,,= 0,PASS,E:\PROJECTS\ong_nghe_dien_tu\runs\20261128T131700Z_TOOL_CHECK_fw_build\image-info.log

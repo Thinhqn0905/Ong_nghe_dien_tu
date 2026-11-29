@@ -1,3 +1,0 @@
-state,ocv_v,total_r_ohm,load_a,vin_v,rail_v,evidence_level
-boot,3.9,3.1,0.4,2.6597519999999997,2.3910853333333333,MODEL_SIM
-after_reset,3.9,3.1,0.005,3.884252,3.299835,MODEL_SIM

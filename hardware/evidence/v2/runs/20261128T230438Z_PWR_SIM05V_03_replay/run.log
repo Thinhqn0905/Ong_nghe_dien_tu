@@ -1,5 +1,0 @@
-{
-  "cases": 8,
-  "fail_metrics": 4,
-  "self_checks": "PASS; giữ FAIL F1 cũ, lỗi cố ý và đảo cực khi tụ tích điện"
-}

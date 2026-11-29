@@ -1,7 +1,0 @@
-{
-  "cap_node_membership": "PASS · kiểm các ref/chân và loại VMID/VREF khỏi C trực tiếp",
-  "dc_kvl_and_threshold": "PASS · mốc tính tay, VGS lấy tại TP9, góc 15 Ω đổi trạng thái",
-  "pulse_time_and_total_load": "PASS · 14→20 mA, mốc ngắn/dài và giới hạn DC",
-  "inrush_energy_and_limit": "PASS · bảo toàn ½CV² cho ca RC, kiểm đỉnh và thời gian có CC",
-  "reverse_polarity_and_precharge": "PASS · diode D→S, kiểm dấu VGS theo trạng thái tụ"
-}
