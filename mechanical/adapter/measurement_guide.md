@@ -1,6 +1,6 @@
 # G0 · Hướng dẫn đo và chụp ảnh
 
-Dùng [checklist G0](../measurement_checklist.md#g0-mechanical-v3--pending_hardware) và [CSV để trống](measurements_template.csv). Ghi mã mẫu/lô, ngày, người đo, cấu hình, revision và điều kiện lắp. Ghi model dụng cụ, độ phân giải thực và tình trạng kiểm chuẩn trước khi đo.
+Dùng [checklist G0](../measurement_checklist.md) và [CSV để trống](measurements_template.csv). Ghi mã mẫu/lô, ngày, người đo, cấu hình, revision và điều kiện lắp. Ghi model dụng cụ, độ phân giải thực và tình trạng kiểm chuẩn trước khi đo.
 
 1. **Đặt mốc trước khi chụp.** Đánh dấu +Y về phía lối dây tham chiếu, X ngang qua hai gối, +Z về mặt linh kiện. Gốc lắp tại tâm cổng âm trên mặt ghép. Khi đo tọa độ cổng, chọn hai mép PCB hoặc fiducial cố định và ghi mốc trên ảnh. Ghi rõ mặt đang nhìn và chiều trục, đặc biệt khi lật mặt −Z. Với main và A1, dùng mốc trên bản vẽ của kỹ sư.
 2. **Đặt thước cùng mặt phẳng đo.** Kê chuẩn mm sát mẫu và ngang cao độ với chi tiết. Đặt máy vuông góc, tránh ống kính góc rộng, chụp đủ vạch chuẩn quanh vùng đo và lấy nét vào cổng, mép hay dấu ngập. Dùng kính đo có thang chuẩn cho cổng nhỏ. Ảnh toàn cảnh gồm nhãn mẫu. Ảnh cận gồm chuẩn ảnh, mốc, điểm đọc và mặt nhìn.

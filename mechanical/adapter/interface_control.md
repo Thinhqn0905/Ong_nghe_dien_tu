@@ -1,4 +1,4 @@
-# Interface cơ khí V3 · FT-801 A/B
+# Giao diện cơ khí · FT-801 A/B
 
 **M-W2 · PROVISIONAL.** Đơn vị mm. `parameters.csv` là nguồn kích thước của builder, Spreadsheet trong FCStd lưu snapshot của run. Các biên PROVISIONAL là cửa sổ khảo sát và cần thỏa guard theo tổ hợp. Dung sai chế tạo và giới hạn chấp nhận thực chờ G0/coupon.
 
@@ -34,13 +34,12 @@ Material concept là PETG, gioăng silicone tấm, ốc kim loại rời. Giữ 
 
 | Cấu hình | Cơ khí | Main/capture |
 |---|---|---|
-| A-D | Đế V3 + top một cổng + một gá HS1271V tại X=0 | Main revision chung, cổng digital, DIGITAL_ONLY |
-| A-A | Đế V3 + cùng top + một gá ICS-40730 tại X=0; giữ A1 | Cùng main, cổng analog, ANALOG_ONLY, PENDING_HARDWARE |
-| B | Đế V3 + B2, 2 gá và 2 bó riêng; 01 INMP441 + 01 ICS-40730, 1 A1. B1 dùng đối chứng | Cùng main revision; hai DIN riêng, DIGITAL_ONLY / ANALOG_ONLY / DUAL_CAPTURE, CONDITIONAL_ELECTRICAL |
-| Legacy V2 | Đế V2 + một mount V2. Barb V3 kế thừa profile PVC; pattern face-seal và gá V3 là giao diện mới, không hoán đổi trực tiếp top/mount giữa revision | Main V2 J_CART, tắt nguồn khi đổi cartridge; cấm gắn đồng thời J2/J7 |
+| A-D | Đế chung + top một cổng + một gá HS1271V tại X=0 | Main dùng chung, cổng digital, DIN_DIG GPIO6, DIGITAL_ONLY |
+| A-A | Đế chung + cùng top + một gá ICS-40730 tại X=0; giữ A1 | Cùng main, cổng analog, DIN_ANA GPIO21, ANALOG_ONLY, PENDING_HARDWARE |
+| B | Đế chung + B2, 2 gá và 2 bó riêng; 01 INMP441 + 01 ICS-40730, 1 A1. B1 dùng đối chứng | Cùng main, hai DIN riêng theo D-V3M-10, DIGITAL_ONLY / ANALOG_ONLY / DUAL_CAPTURE, CONDITIONAL_ELECTRICAL |
 
-A-D, A-A và B dùng chung chính hai mic của thiết bị. Giữ D-V3M-01, D-V2-02/14/15/25 và 26 theo phạm vi revision. Xem [hướng dẫn lắp](assembly_guide.md) và [sweep CAD](verification_matrix.csv). Outline main, A1 và gá thật đang chờ.
+A-D, A-A và B dùng chung chính hai mic của thiết bị. Tắt nguồn và chờ rail xả khi đổi phần cứng. Mỗi bó nối 1:1 theo ICD điện. Giữ biện pháp bench 5 V theo D-V2-25/26. Xem [hướng dẫn lắp](assembly_guide.md) và [sweep CAD](verification_matrix.csv). Outline main, A1 và gá thật đang chờ.
 
-[Tham số và guard](parameters.csv) · [Decisions V3](design_decisions.md) · [ICD V2/11](../../hardware/handoff/11_connector_mechanical.md)
+[Tham số và guard](parameters.csv) · [Quyết định repo](../../decisions/DECISIONS.md) · [Hồ sơ quyết định M-W0](../../reports/handoff/v3_process/design_decisions.md)
 
 [Nguồn FT-801 tr.1](https://www.matsuyoshi.co.jp/assets/pdf/att/att_00115788.pdf) · [INMP441 tr.17, 19](https://product.tdk.cn/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/inmp441.pdf) · [ICS-40730 tr.11, 13](https://product.tdk.com/system/files/dam/doc/product/sw_piezo/mic/mems-mic/data_sheet/ics-40730-datasheet.pdf) · [JST eXH tr.1, 4–5](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf)

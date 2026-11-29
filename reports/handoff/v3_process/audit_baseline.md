@@ -1,6 +1,8 @@
 # M-W0 · Audit baseline Mechanical V3
 
-**29/11/2026 · coordinator (Claude).** Spec: [MASTER_PROMPT_MECH_V3](../../docs/design/MASTER_PROMPT_MECH_V3.md).
+**29/11/2026 · coordinator (Claude).** Spec: [MASTER_PROMPT_MECH_V3](../../../docs/design/MASTER_PROMPT_MECH_V3.md).
+
+Hồ sơ M-W0 ghi hiện trạng lúc audit. D-V3M-12 sau đó chuyển CAD V1/V2 về tag và đặt thiết kế hiện hành tại [adapter](../../../mechanical/adapter/README.md).
 
 ## Baseline
 
@@ -14,7 +16,7 @@
 
 ## Regression CAD V2
 
-Lệnh theo `mechanical/README.md` vào run `runs/20261129T012925Z_M0_V2_recheck`: build exit 0, render exit 0, xuất 3 cặp STEP/STL + FCStd + 4 hình.
+Lệnh theo [README cơ khí tại baseline](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/README.md) vào run `runs/20261129T012925Z_M0_V2_recheck`: build exit 0, render exit 0, xuất 3 cặp STEP/STL + FCStd + 4 hình.
 
 So `results.json` với run V2 gần nhất `20261128T184310Z_W5-REVIEW-BENCH_cad-repeat`: **184/184 khóa, 0 sai khác** (thể tích STEP/STL, overlap từng cặp = 0 mm³, đường dò âm 1 solid, khe dây, hở rút phích 3,2 mm, thành barb min 0,625 mm). Mức `TOOL_CHECK`, không phải fit/rò âm đã đo.
 

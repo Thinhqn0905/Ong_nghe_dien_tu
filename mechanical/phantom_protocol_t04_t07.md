@@ -1,11 +1,11 @@
 # Protocol phantom T04–T07 và G2 r1
 
-Các mức kích, dung sai và tiêu chí thao tác bổ sung dưới đây là **PROVISIONAL**, dùng để duyệt trước đợt đo. Mức cảnh báo 12 dB và mục tiêu SNR 10 dB theo [Phase 1](../docs/01_phase1_sensor_simulation.md) và Wave 3 (`flow/wave3/WAVE3_BRIEF.md`, local). Thử trên phantom theo §1.2 [đề bài](../ong_nghe_dien_tu.md). Payload INMP441 24 bit ở slot trái của I²S Philips, Fs 16 kHz. Phân tích G2 trên bản raw đã unpack và bỏ DC, giữ gain chung, tắt AGC và mọi bù EQ trên đường thu. Lọc băng khi tính metric T05/T06.
+Các mức kích, dung sai và tiêu chí thao tác bổ sung dưới đây là **PROVISIONAL**, dùng để duyệt trước đợt đo. Mức cảnh báo 12 dB và mục tiêu SNR 10 dB theo [Phase 1](../docs/01_phase1_sensor_simulation.md) và Wave 3 (`flow/wave3/WAVE3_BRIEF.md`, local). Thử trên phantom theo §1.2 [đề bài](../ong_nghe_dien_tu.md). Với INMP441, kiểm payload 24 bit ở slot trái của I²S Philips, Fs 16 kHz. Cấu hình và ma trận thu A-D, A-A, B2 theo [protocol adapter](acoustic_test_protocol.md). Phân tích G2 trên bản raw đã unpack và bỏ DC, giữ gain chung, tắt AGC và mọi bù EQ trên đường thu. Lọc băng khi tính metric T05/T06.
 
 ## Chuẩn bị bàn đo
 
-1. Có G0, T01–T03 hợp lệ, FT-801, mic và adapter đã qua [checklist](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/mechanical/ft801_inmp441.md). Chọn mic A cho ma trận chính. Chụp ảnh bộ gá với tọa độ và lực, ghi serial PCB, firmware, quy cách bit, và mã của từng phần cơ khí.
-2. Gá r1 dùng mặt mềm khoảng 120 × 120 × 20 mm trên tấm kích cứng khoảng 100 × 100 × 3 mm, exciter bắt bên dưới, đế có đệm giảm truyền rung. Ghi kích thước đo, vật liệu/lô, độ cứng nếu có, bọt khí, nhiệt độ, ngày đúc, cách ghép và cao độ. Đánh dấu tâm FT-801, điểm reference sát vành, hướng dây và góc đầu nghe. Cân kiểm lực tổng lên bề mặt bằng cân/load cell, sau khi tì kẹp và đặt dây. Pilot 1/2/3 N, mặc định 2,0 ± 0,1 N ở ma trận chính nếu ổn định. Tắt BLE, đặt dây có vòng chùng và cố định trên khung.
+1. Có G0, T01–T03 hợp lệ, FT-801, mic và adapter đã qua [checklist G0](measurement_checklist.md). Chọn cặp so theo protocol adapter. Chụp ảnh bộ gá với tọa độ và lực, ghi serial PCB, firmware, quy cách bit, và mã của từng phần cơ khí.
+2. Gá r1 dùng mặt mềm khoảng 120 × 120 × 20 mm trên tấm kích cứng khoảng 100 × 100 × 3 mm, exciter bắt bên dưới, đế có đệm giảm truyền rung. Ghi kích thước đo, vật liệu/lô, độ cứng nếu có, bọt khí, nhiệt độ, ngày đúc, cách ghép và cao độ. Đánh dấu tâm FT-801, điểm reference sát vành, hướng dây và góc đầu nghe. Cân kiểm lực tổng lên bề mặt bằng cân/load cell, sau khi tì kẹp và đặt dây. Pilot 1/2/3 N, mặc định 2,0 ± 0,1 N ở ma trận chính nếu ổn định. Đặt dây có vòng chùng và cố định trên khung.
 3. Drive WAV → interface → ampli cố định gain → exciter. Reference chính là gia tốc pháp tuyến ở cạnh vành bằng accelerometer nhẹ có đáp tuyến tương đối đã biết trong 20–2000 Hz, hoặc vibrometer quy đổi vận tốc tone sang gia tốc bằng `2πf·v_rms`. Đo pilot ở tâm và điểm cạnh vành, dùng cùng drive và vị trí đã đánh dấu, kiểm ảnh hưởng khi gá FT-801 (tâm trống chỉ dùng lập bản đồ khi không tải). Khi thay lực/nguồn hoặc đo lại, kiểm sai khác vị trí và tải. Nếu điểm cạnh vướng mode/nút dao động, đổi vị trí hoặc tấm kích và đo lại. Khi thiếu reference bề mặt có dải/độ bất định đã biết, G2 `BLOCKED`.
 4. Thu đồng thời mic/raw, reference và loopback drive an toàn nếu có. Dùng trigger chung hoặc burst đánh dấu đầu/cuối ngoại cửa sổ phân tích. Với hai clock, fit offset và tỷ lệ thời gian từ hai marker, ghi phần dư khi đối chiếu các marker bổ sung; cần ≤10 ms cho đánh giá thời điểm T05/T06. Ghi gain, Fs, bộ lọc phía interface, hiệu chuẩn/serial và tình trạng clipping/dropout. Giữ gain ở đường thu và cấu hình ampli, ghi mức file phát từng tone.
 
@@ -43,7 +43,7 @@ Cắt ổn định ON/OFF cùng độ dài, loại cửa sổ chuyển trạng t
 
 | Phép so | Ca và đối chứng | Giữ cố định |
 |---|---|---|
-| Kín/rò | L30, nút đặc ↔ nút có lỗ đo được. OFF nguồn phantom, loa ngoài OFF rồi ON để định lượng đường nhiễu lọt. Có thể đo thêm OFF với line/amp bypass khi truy nền kỹ thuật. | Hình học nút và mối lắp, lực chọn, mức/phổ và vị trí loa. Đo reference mic tại phantom, cất khỏi tấm, ghi mức và điều kiện khi loa ngoài ON. |
+| Kín/rò | L30, nút đặc ↔ nút có lỗ đo được trên tee ngoài. Với B2, thử rò từng port theo protocol adapter. OFF nguồn phantom, loa ngoài OFF rồi ON để định lượng đường nhiễu lọt. Có thể đo thêm OFF với line/amp bypass khi truy nền kỹ thuật. | Hình học nút và mối lắp, lực chọn, mức/phổ và vị trí loa. Đo reference mic tại phantom, cất khỏi tấm, ghi mức và điều kiện khi loa ngoài ON. |
 | Chiều dài | L15/L30/L60 với nút đặc. Kiểm ảnh vết lắp, đoạn tự do thật và gập ống. | Cùng vật liệu, ID, barb, mic và lực. |
 | Lực tiếp xúc | 1/2/3 N với L30 kín, tối thiểu ghi lực đầu/cuối. Lặp lại ở cấu hình dự kiến chọn nếu khác L30. | Cùng điểm, góc, ống, reference, vị trí dây. |
 
@@ -58,8 +58,8 @@ Tại mỗi checkpoint 20, 30, 40, 60 Hz, báo từng lần gá và trung bình 
 | Thiếu source/reference, mốc 100 Hz lỗi, dữ liệu mất/clip hoặc độ bất định thiếu | `BLOCKED` theo nguyên nhân. Khắc phục rồi đo lại. |
 | Có checkpoint với cận trên `mean + U < −12 dB` | Cảnh báo suy hao rõ. Kiểm nguồn, lực, rò/lỗ âm, I²S, rồi đo lại T04–T06. |
 | Khoảng chạm/cắt −12 dB | `PROVISIONAL`, thử tăng số lượt gá, giảm bất định hoặc đo lại nguồn trước khi đóng gate. |
-| Cả bốn điểm có cận dưới `mean − U > −12 dB`, T05/T06 đạt lặp và SNR | Đề xuất đóng G2 theo cấu hình đã đo và giữ một INMP441. |
-| Cảnh báo T04 hoặc T05/T06 không đạt lặp lại sau kiểm tra và retest hợp lệ | Báo G2 mở, trình coordinator kết quả theo từng ID để xét nhánh electret + AFE theo D18. |
+| Cả bốn điểm có cận dưới `mean − U > −12 dB`, T05/T06 đạt lặp và SNR | Đề xuất đóng G2 cho cấu hình đã đo, kèm độ bất định và giới hạn áp dụng. |
+| Cảnh báo T04 hoặc T05/T06 không đạt lặp lại sau kiểm tra và retest hợp lệ | Báo G2 mở, trình coordinator kết quả theo từng ID và giữ đúng bộ INMP441 + ICS-40730. |
 
 Ghi mức kích danh định và thực của mọi ca, khác biệt giữa nguồn/phần cứng, và cách xác định cận. Dùng kết quả bench trên phantom để ra quyết định kỹ thuật nội bộ.
 

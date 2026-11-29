@@ -4,7 +4,7 @@ Mỗi gói một worktree `E:/PROJECTS/ong_nghe_wt/<gói>`, branch `m3w/<gói>` 
 
 | Wave | Gói | Profile | Đầu ra | Phụ thuộc |
 |---|---|---|---|---|
-| M-W0 | — | Claude | audit_baseline, task_graph, D-V3M-01…03, regression CAD V2 | — |
+| M-W0 | — | Claude | [Audit](audit_baseline.md), task graph, [D-V3M-01…03](design_decisions.md), regression CAD V2 | — |
 | M-W1 | `m1-source` | A | Nguồn/license, sourcing vật tư cơ khí VN, phiếu G0 M0-01…10 + CSV + hướng dẫn ảnh, kiểm lead robotbit | M-W0 |
 | M-W1 | `m1-concept` | E | concept_tradeoff B1/B2, interface_control, parameters.csv, builder V3 dựng part nominal | M-W0 |
 | M-W1 | `m1-dual-icd` | C | Dual ICD provisional, GPIO/resource, connector J_DIG/J_ANA MPN, budget nguồn dual, delta main cho kỹ sư | M-W0 |

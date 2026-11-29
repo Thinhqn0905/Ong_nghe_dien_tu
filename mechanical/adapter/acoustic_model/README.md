@@ -1,6 +1,6 @@
-# Mô hình âm học 1D adapter V3 · MODEL_SIM
+# Mô hình âm học 1D adapter · MODEL_SIM
 
-Sàng lọc hình học A-D / A-A / B1 / B2 (spec §8). Không phải đo âm, không phải resonance thật của FT-801. Giả định và giới hạn: [assumptions.md](assumptions.md).
+Mô hình sàng lọc hình học A-D, A-A, B1 và B2 theo spec §8. Phép đo cộng hưởng và độ rò của FT-801 đang chờ mẫu thật. [Giả định và giới hạn](assumptions.md)
 
 ![Tổng quan](plots/acoustic_overview.png)
 
@@ -8,14 +8,14 @@ Sàng lọc hình học A-D / A-A / B1 / B2 (spec §8). Không phải đo âm, k
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
-$geo = 'E:/PROJECTS/ong_nghe_dien_tu/runs/20261129T014101Z_M1_CONCEPT_committed'   # run CAD có results.json
-$out = 'E:/PROJECTS/ong_nghe_dien_tu/runs/' + ((Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')) + '_M2_ACOUSTIC_<nhan>'
-py -3.10 mechanical/adapter/acoustic_model/run.py    --geometry $geo --out $out   # sweep 344 ca, summary, tự kiểm, manifest
+$geo = 'mechanical/adapter'   # thư mục chứa results.json hiện hành
+$out = 'E:/PROJECTS/ong_nghe_dien_tu/runs/' + ((Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')) + '_M4_ACOUSTIC_nominal'
+py -3.10 mechanical/adapter/acoustic_model/run.py    --geometry $geo --out $out   # sweep, summary, tự kiểm, manifest
 py -3.10 mechanical/adapter/acoustic_model/plots.py  --geometry $geo --out $out   # acoustic_overview.png
 py -3.10 mechanical/adapter/acoustic_model/xcheck.py --geometry $geo --out $out   # MATLAB R2025a đối chiếu độc lập
 ```
 
-Đổi `$geo` sang run CAD M-W2 (B2 đầy đủ) để chạy lại với L/A/V mới; code đọc `acoustic_geometry` và `parameters` trong `results.json`.
+Chạy từ gốc worktree. Đặt `$geo` thành thư mục run CAD mới khi cần kiểm hình học khác. Mô hình đọc `acoustic_geometry` và `parameters` trong [results.json](../results.json).
 
 | Tệp | Vai trò |
 |---|---|
@@ -38,7 +38,7 @@ Geometry `runs/20261129T022008Z_M2_CAD_nominal` (schema `ft801.v3.cad/2`). Lặp
 | B1 so B2 | ≤ 0,67 dB đến 500 Hz; khác biệt lớn quanh 1–2 kHz do đỉnh B2 cao hơn ~150 Hz |
 | Rò ở gioăng | Ø0,2 mm: −5,5 dB (A-D) / −9,8 dB (B2) tại 20 Hz. Ø0,3 mm: −18,2 / −23,4 dB |
 
-**Kết luận:** B2 tốt hơn B1 về âm học (ít khí hơn, suy hao chung nhỏ hơn, đỉnh cộng hưởng cao hơn) → khớp D-V3M-04, **giữ B2**. PVC tự do ≤ 30 mm, mục tiêu ~15 mm (PROPOSED). Test rò từng port bắt buộc.
+D-V3M-11 chọn B2 dựa trên thể tích khí, suy hao chung và vị trí đỉnh cộng hưởng của mô hình. Đề xuất PVC tự do ≤ 30 mm, mục tiêu khoảng 15 mm. Thử rò từng port ở MG5/MG7.
 
 ## Lần chạy trước trên hình học M-W1 · run `20261129T021046Z_M2_ACOUSTIC_w1geom`
 
