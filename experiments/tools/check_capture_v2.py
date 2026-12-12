@@ -99,13 +99,14 @@ def check_bypass(template, size):
     assert rejected["crc_errors"] == 1 and rejected["vbat_mv"] == 125 and raw == template[size:]
     reboot, _ = replay(frames[0] + boot + frames[1], 2)
     assert reboot["sample_count"] == 256 and "khởi động lại" in reboot["stream_error"]
-    digital = bytearray(template)
-    digital[20] = 1
-    struct.pack_into("<8si", digital, 24, b"INMP441", 0)
-    struct.pack_into("<I", digital, 56, 0)
-    stats, raw = replay(frame(digital, 0), 1)
-    assert raw == template[size:] and stats["stream_metadata"]["backend_id"] == "INMP441_I2S"
-    assert stats["stream_metadata"]["settling_discarded_samples"] is None
+    for backend_id, adc_bytes, expected_name in ((1, b"INMP441", "INMP441_I2S"), (3, b"ICS43434", "ICS43434_I2S")):
+        digital = bytearray(template)
+        digital[20] = backend_id
+        struct.pack_into("<8si", digital, 24, adc_bytes, 0)
+        struct.pack_into("<I", digital, 56, 0)
+        stats, raw = replay(frame(digital, 0), 1)
+        assert raw == template[size:] and stats["stream_metadata"]["backend_id"] == expected_name
+        assert stats["stream_metadata"]["settling_discarded_samples"] is None
 
 
 def check_pcm1808_timing(left, right):
@@ -208,9 +209,10 @@ def check(root, config, backend, adc, gain, settling=None, bypass=0):
     elapsed = time.perf_counter() - started
     assert stats["sample_count"] == 480000 and stats["dropped_frames"] == 0
     assert stats["source_dropped_packets_since_boot"] == 0 and stats["stream_error"] is None
+    backend_names = {1: "INMP441_I2S", 2: "ICS40730_ADC_I2S", 3: "ICS43434_I2S"}
     assert stats["stream_metadata"] == {
-        "wire_version": version, "backend_id": ("INMP441_I2S", "ICS40730_ADC_I2S")[backend - 1],
-        "adc_mpn": adc.decode("ascii"), "fs_hz": 16000,
+        "wire_version": version, "backend_id": backend_names[backend],
+        "adc_mpn": adc.rstrip(b"\0").decode("ascii"), "fs_hz": 16000,
         "frame_format": "philips_s24_slot32_stereo", "channel": "left",
         "representation": "dma_i32le", "gain_mdb": gain, "calibration_id": None,
         "settling_discarded_samples": settling, "vbat_bypass": bypass,
@@ -275,6 +277,8 @@ def main():
         "pcm1808": check(args.run, "pcm1808", 2, b"PCM1808", 20000, 56064),
         "bench_ft2r": check(args.run, "bench_ft2r", 2, b"PCM1808", 20000, 56064, bypass=1),
     }
+    if (args.run / "ics43434" / "capture_fixture.bin").exists():
+        results["ics43434"] = check(args.run, "ics43434", 3, b"ICS43434", 0)
     for backend, result in results.items():
         result["bench_cli"] = check_bench_cli(args.run, args.repo_root, backend, result["metadata"])
     wire_bps = results["inmp441"]["wire_bytes"] / 30

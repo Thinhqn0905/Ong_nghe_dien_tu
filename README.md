@@ -1,6 +1,6 @@
 # Ống nghe điện tử
 
-Thu âm tim (20–500 Hz) và âm phổi (50–2.000 Hz) qua đầu nghe ALPK2 FT-801, adapter kín và hai cảm biến: **INMP441** (I²S số) và **ICS-40730** (analog, AFE MCP6022 + ADC PCM1808 trên cartridge A1). ESP32-S3-WROOM-1-N8R8 thu raw 16 kHz, DSP tạo WAV. BLE và ứng dụng di động thuộc phase cuối. [Đề bài](ong_nghe_dien_tu.md) · [Quyết định](decisions/DECISIONS.md) · [Changelog](CHANGELOG.md)
+Thu âm tim (20–500 Hz) và âm phổi (50–2.000 Hz) qua đầu nghe ALPK2 FT-801, adapter kín và hai cảm biến: **ICS-43434** (I²S số, cập nhật V4 theo `D-V4-01`; giữ tương thích legacy **INMP441**) và **ICS-40730** (analog, AFE MCP6022 + ADC PCM1808 trên cartridge A1). ESP32-S3-WROOM-1-N8R8 thu raw 16 kHz (UART/USB CDC) và truyền BLE GATT (`57E70001..0004`) tới ứng dụng .NET 8 MAUI `StethoMonitor` (nhánh/worktree `firmware` và `app` theo `D-V4-02`). [Đề bài](ong_nghe_dien_tu.md) · [Quyết định](decisions/DECISIONS.md) · [Changelog](CHANGELOG.md)
 
 **Trạng thái:** `HANDOFF_DRAFT` — chờ kỹ sư nhận hồ sơ (phiếu 16). Mọi phép đo phần cứng `PENDING_HARDWARE`. Phiên bản cũ: tag `v1-handoff`, `v2-handoff`.
 

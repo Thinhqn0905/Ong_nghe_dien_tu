@@ -26,13 +26,17 @@ def main(run):
     frames = [wire[i:i + length] for i in range(0, 4 * length, length)]
     ends = [wire[i:i + 128] for i in range(4 * length, len(wire), 128)]
     assert len(ends) == 2
+    digital_id = None
     for chunk_size in (1, 3, 127, 128, 509, 4096):
         decoder = Decoder()
         decoded = [record for i in range(0, len(wire), chunk_size)
                    for record in decoder.feed(wire[i:i + chunk_size])]
         assert len(decoded) == 6 and not any(decoder.finish().values()), chunk_size
         assert [h["wire_byte_offset"] for h, _ in decoded] == [0, 1152, 2304, 3456, 4608, 4736]
-        assert [h["sensor_id"] for h, _ in decoded] == [1, 2, 1, 2, 1, 2]
+        if digital_id is None:
+            digital_id = decoded[0][0]["sensor_id"]
+            assert digital_id in (1, 3), digital_id
+        assert [h["sensor_id"] for h, _ in decoded] == [digital_id, 2, digital_id, 2, digital_id, 2]
 
     corrupt = bytearray(frames[0])
     corrupt[-1] ^= 1
@@ -70,7 +74,8 @@ def main(run):
         assert (target / "capture.wire").read_bytes() == data
         results[name] = {"expected": expected, "actual": report["status"], "streams": report["streams"],
                          "wire_errors": report["wire_errors"]}
-    for stream, sensor in enumerate(("INMP441", "ICS-40730")):
+    digital_name = "ICS-43434" if digital_id == 3 else "INMP441"
+    for stream, sensor in enumerate((digital_name, "ICS-40730")):
         raw = (run / "test_valid" / f"0000002d_{sensor}.bin").read_bytes()
         prefix = struct.pack("<3I", 0x800000a5, 0x7fffff5a, 0x12000000 | stream)
         assert raw == prefix + bytes(1012) + prefix[:8] + struct.pack("<I", 0x12000100 | stream) + bytes(1012)

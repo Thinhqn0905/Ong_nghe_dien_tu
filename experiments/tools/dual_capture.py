@@ -16,8 +16,16 @@ MAGIC = b"I2S5"
 HEADER = struct.Struct("<4sHHIIIIQQqqqIIBBBBiI8s9I")
 BLOCK = 256
 SETTLING, END, FAILED = 1, 2, 4
-SENSORS = {1: ("INMP441", b"INMP441\0"), 2: ("ICS-40730", b"PCM1808\0")}
-MODES = {"dual": (b"S", (1, 2)), "digital": (b"D", (1,)), "analog": (b"A", (2,))}
+SENSORS = {
+    1: ("INMP441", b"INMP441\0"),
+    2: ("ICS-40730", b"PCM1808\0"),
+    3: ("ICS-43434", b"ICS43434"),
+}
+MODES = {
+    "dual": (b"S", ((1, 3), (2,))),
+    "digital": (b"D", ((1, 3),)),
+    "analog": (b"A", ((2,),)),
+}
 FIELDS = (
     "magic version header_bytes epoch fs_hz bclk_hz mclk_hz sequence first_stream_sample "
     "master_enable_before_us master_enable_after_us read_done_us sample_count flags sensor_id "
@@ -114,18 +122,30 @@ class Capture:
                 self.streams[key] = Stream(self.directory, self.resources, *key)
             self.streams[key].append(h, payload)
 
-    def complete(self, sensors):
-        return any(all((epoch, sensor) in self.streams and self.streams[epoch, sensor].ended
-                       for sensor in sensors) for epoch, _ in self.streams)
+    def complete(self, sensor_groups):
+        return any(
+            all(
+                any((epoch, s) in self.streams and self.streams[epoch, s].ended for s in group)
+                for group in sensor_groups
+            )
+            for epoch, _ in self.streams
+        )
 
-    def summary(self, sensors):
+    def summary(self, sensor_groups):
         epochs = {epoch for epoch, _ in self.streams}
         starts = {(s.first["master_enable_before_us"], s.first["master_enable_after_us"])
                   for s in self.streams.values()}
         results = [s.summary() for s in self.streams.values()]
         errors = self.decoder.finish()
+        found = {sensor for _, sensor in self.streams}
+        allowed = {s for group in sensor_groups for s in group}
+        sensors_ok = (
+            len(found) == len(sensor_groups)
+            and found.issubset(allowed)
+            and all(len(found.intersection(group)) == 1 for group in sensor_groups)
+        )
         ok = (len(epochs) == len(starts) == 1
-              and {sensor for _, sensor in self.streams} == set(sensors)
+              and sensors_ok
               and not any(errors.values()) and all(s["status"] == "PASS" for s in results))
         return {"status": "PASS" if ok else "FAIL", "wire_errors": errors, "streams": results}
 

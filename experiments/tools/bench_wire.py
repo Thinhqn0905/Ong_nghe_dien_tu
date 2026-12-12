@@ -26,7 +26,11 @@ COUNTER_NAMES = (
     "dma_overflow_events_since_boot", "dma_timeouts_since_boot",
     "source_dropped_packets_since_boot", "short_reads_since_boot",
 )
-BACKENDS = {1: ("INMP441_I2S", b"INMP441\0"), 2: ("ICS40730_ADC_I2S", b"PCM1808\0")}
+BACKENDS = {
+    1: ("INMP441_I2S", b"INMP441\0"),
+    2: ("ICS40730_ADC_I2S", b"PCM1808\0"),
+    3: ("ICS43434_I2S", b"ICS43434"),
+}
 LEGACY_METADATA = {
     "wire_version": 1, "backend_id": "INMP441_I2S", "adc_mpn": "INMP441",
     "fs_hz": FS, "frame_format": "philips_s24_slot32_stereo", "channel": "left",
@@ -42,11 +46,11 @@ def audio_metadata(magic, version, header_size, fs, backend, fmt, slot, represen
         return None
     if backend not in BACKENDS or adc != BACKENDS[backend][1] or slot not in (0, 1):
         return None
-    if (backend == 1 and (slot != 0 or gain != 0)) or not -100001 <= gain <= 100000:
+    if (backend in (1, 3) and (slot != 0 or gain != 0)) or not -100001 <= gain <= 100000:
         return None
     if version == 4 and bypass != 1:
         return None
-    if version == 4 and backend == 1:
+    if version == 4 and backend in (1, 3):
         if settling != 0:
             return None
         settling = None
@@ -55,7 +59,7 @@ def audio_metadata(magic, version, header_size, fs, backend, fmt, slot, represen
         return None
     return {
         **LEGACY_METADATA, "wire_version": version, "backend_id": BACKENDS[backend][0],
-        "adc_mpn": adc[:-1].decode("ascii"), "channel": ("left", "right")[slot],
+        "adc_mpn": adc.rstrip(b"\0").decode("ascii"), "channel": ("left", "right")[slot],
         "gain_mdb": None if gain == -100001 else gain,
         "calibration_id": None if calibration == 0 else calibration,
         "settling_discarded_samples": settling,
