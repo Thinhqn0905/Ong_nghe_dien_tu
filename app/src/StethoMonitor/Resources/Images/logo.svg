@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- Electronic Stethoscope Binaurals & Acoustic Tubing (#0284C7) -->
+  <path d="M16 10V24C16 31.732 22.268 38 30 38C37.732 38 44 31.732 44 24V10"
+        stroke="#0284C7"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+  <circle cx="16" cy="10" r="2.6" fill="#0284C7"/>
+  <circle cx="44" cy="10" r="2.6" fill="#0284C7"/>
+  <path d="M30 38V47C30 52.523 34.477 57 40 57C45.523 57 50 52.523 50 47V37"
+        stroke="#0284C7"
+        stroke-width="3.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- Heart Acoustic Pulse Wave (#E11D48) -->
+  <path d="M11 23H21L24.5 16L29.5 30L34.5 19L38 23H48"
+        stroke="#E11D48"
+        stroke-width="2.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- Electronic Chestpiece Sensor Ring & Active Indicator (#16A34A) -->
+  <circle cx="50" cy="31" r="7.5"
+          stroke="#0284C7"
+          stroke-width="3"
+          fill="#FFFFFF"/>
+  <circle cx="50" cy="31" r="3.4"
+          fill="#16A34A"/>
+</svg>

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:StethoMonitor.Views"
+    xmlns:vm="clr-namespace:StethoMonitor.ViewModels"
+    x:Class="StethoMonitor.Views.MainPage"
+    x:DataType="vm:MainViewModel"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="{StaticResource PageBackground}"
+    Title="StethoMonitor">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" BackgroundColor="{StaticResource PageBackground}">
+
+        <!-- 1. Top Clinical Medical Header (Pure White + Crisp Bottom Divider) -->
+        <Border
+            Grid.Row="0"
+            BackgroundColor="{StaticResource SurfaceWhite}"
+            StrokeThickness="0"
+            Padding="14,10">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" VerticalOptions="Center">
+                <!-- Brand Logo + Title -->
+                <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="Center">
+                    <Image
+                        Source="logo.png"
+                        WidthRequest="32"
+                        HeightRequest="32"
+                        Aspect="AspectFit"
+                        VerticalOptions="Center" />
+                    <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                        <Label Text="StethoMonitor" Style="{StaticResource PageTitleLabel}" />
+                        <Label Text="Ống nghe điện tử ESP32-S3 · BLE / USB" Style="{StaticResource CaptionLabel}" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <!-- Telemetry Pills: Sensor (Blue), Battery (Green/Red), Connection (Green/Red) -->
+                <HorizontalStackLayout
+                    Grid.Column="1"
+                    Spacing="8"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center">
+
+                    <!-- Transport Pill -->
+                    <Border
+                        Style="{StaticResource StatusPillBorder}"
+                        BackgroundColor="{StaticResource SurfaceCard}"
+                        Stroke="{StaticResource BorderDefault}">
+                        <Label
+                            Text="{Binding TransportBadgeText}"
+                            FontSize="11"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource TextSecondary}" />
+                    </Border>
+
+                    <!-- Sensor Badge (Blue) -->
+                    <Border
+                        Style="{StaticResource StatusPillBorder}"
+                        BackgroundColor="{StaticResource AccentBlueSoft}"
+                        Stroke="{StaticResource AccentBlueBorder}">
+                        <Label
+                            Text="{Binding SensorBadgeText}"
+                            FontSize="11"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource AccentBlue}" />
+                    </Border>
+
+                    <!-- Battery Pill (Green > 4.1V / Red WARN-STOP) -->
+                    <Border
+                        Style="{StaticResource StatusPillBorder}"
+                        BackgroundColor="{Binding BatteryPillBg}"
+                        Stroke="{Binding BatteryPillBorder}">
+                        <Label
+                            Text="{Binding BatteryText}"
+                            FontSize="11"
+                            FontAttributes="Bold"
+                            TextColor="{Binding BatteryTextColor}" />
+                    </Border>
+
+                    <!-- Connection Status Pill (Green Connected / Red Disconnected) -->
+                    <Border
+                        Style="{StaticResource StatusPillBorder}"
+                        BackgroundColor="{Binding ConnectionPillBg}"
+                        Stroke="{Binding ConnectionPillBorder}">
+                        <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                            <Ellipse
+                                WidthRequest="8"
+                                HeightRequest="8"
+                                Fill="{Binding ConnectionDotColor}"
+                                VerticalOptions="Center" />
+                            <Label
+                                Text="{Binding ConnectionStatusText}"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                TextColor="{Binding ConnectionTextColor}" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </HorizontalStackLayout>
+
+                <!-- Settings Button -->
+                <Button
+                    Grid.Column="2"
+                    Text="Cài đặt"
+                    Style="{StaticResource OutlinePillButton}"
+                    Command="{Binding OpenSettingsCommand}"
+                    VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <!-- 2. Segmented 3-Tab Switcher Bar -->
+        <Border
+            Grid.Row="1"
+            BackgroundColor="{StaticResource SurfaceCard}"
+            Stroke="{StaticResource BorderDefault}"
+            StrokeThickness="1"
+            Padding="14,8">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button
+                    Grid.Column="0"
+                    Text="Nghe trực tiếp"
+                    BackgroundColor="{StaticResource SurfaceWhite}"
+                    BorderColor="{StaticResource BorderDefault}"
+                    TextColor="{StaticResource TextSecondary}"
+                    Command="{Binding SelectTabCommand}"
+                    CommandParameter="0">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsAuscultationTab}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AccentBlue}" />
+                            <Setter Property="BorderColor" Value="{StaticResource AccentBlue}" />
+                            <Setter Property="TextColor" Value="{StaticResource TextOnAccent}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+
+                <Button
+                    Grid.Column="1"
+                    Text="Phổ tần FFT"
+                    BackgroundColor="{StaticResource SurfaceWhite}"
+                    BorderColor="{StaticResource BorderDefault}"
+                    TextColor="{StaticResource TextSecondary}"
+                    Command="{Binding SelectTabCommand}"
+                    CommandParameter="1">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsSpectrumTab}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AccentBlue}" />
+                            <Setter Property="BorderColor" Value="{StaticResource AccentBlue}" />
+                            <Setter Property="TextColor" Value="{StaticResource TextOnAccent}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+
+                <Button
+                    Grid.Column="2"
+                    Text="Bản ghi"
+                    BackgroundColor="{StaticResource SurfaceWhite}"
+                    BorderColor="{StaticResource BorderDefault}"
+                    TextColor="{StaticResource TextSecondary}"
+                    Command="{Binding SelectTabCommand}"
+                    CommandParameter="2">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsRecordingsTab}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AccentBlue}" />
+                            <Setter Property="BorderColor" Value="{StaticResource AccentBlue}" />
+                            <Setter Property="TextColor" Value="{StaticResource TextOnAccent}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- 3. Active Tab Content Host -->
+        <Grid Grid.Row="2" BackgroundColor="{StaticResource PageBackground}">
+            <Grid IsVisible="{Binding IsAuscultationTab}">
+                <views:AuscultationView BindingContext="{Binding Auscultation}" />
+            </Grid>
+
+            <Grid IsVisible="{Binding IsSpectrumTab}">
+                <views:SpectrumView BindingContext="{Binding Spectrum}" />
+            </Grid>
+
+            <Grid IsVisible="{Binding IsRecordingsTab}">
+                <views:RecordingsView BindingContext="{Binding Recordings}" />
+            </Grid>
+        </Grid>
+
+        <!-- 4. Compact Bottom Clinical Action Bar (Blue Connect | Red REC | Green Export WAV) -->
+        <Border
+            Grid.Row="3"
+            BackgroundColor="{StaticResource SurfaceWhite}"
+            Stroke="{StaticResource BorderDefault}"
+            StrokeThickness="1"
+            Padding="14,10">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                <!-- Primary Blue: Connect / Disconnect -->
+                <Button
+                    Grid.Column="0"
+                    Text="{Binding ConnectButtonText}"
+                    Style="{StaticResource PrimaryBlueButton}"
+                    Command="{Binding ToggleConnectCommand}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsConnected}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AccentBlueSoft}" />
+                            <Setter Property="BorderColor" Value="{StaticResource AccentBlue}" />
+                            <Setter Property="TextColor" Value="{StaticResource AccentBlue}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+
+                <!-- Primary Red: Start / Stop REC -->
+                <Button
+                    Grid.Column="1"
+                    Text="{Binding Auscultation.RecButtonText}"
+                    BackgroundColor="{StaticResource AccentRedSoft}"
+                    BorderColor="{StaticResource AccentRedBorder}"
+                    TextColor="{StaticResource AccentRed}"
+                    Command="{Binding ToggleRecordingCommand}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding Auscultation.IsRecording}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AccentRed}" />
+                            <Setter Property="BorderColor" Value="{StaticResource AccentRed}" />
+                            <Setter Property="TextColor" Value="{StaticResource TextOnAccent}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+
+                <!-- Primary Green: Export WAV -->
+                <Button
+                    Grid.Column="2"
+                    Text="Xuất WAV"
+                    Style="{StaticResource PrimaryGreenButton}"
+                    Command="{Binding ExportWavCommand}" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

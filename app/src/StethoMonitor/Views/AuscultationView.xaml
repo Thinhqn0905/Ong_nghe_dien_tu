@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:StethoMonitor.Views.Controls"
+    xmlns:vm="clr-namespace:StethoMonitor.ViewModels"
+    x:Class="StethoMonitor.Views.AuscultationView"
+    x:DataType="vm:AuscultationViewModel"
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="14,10" Spacing="12">
+
+            <!-- Mode & Sensor Control Strip -->
+            <Border Style="{StaticResource ClinicalCard}" Padding="12,10">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="16" RowDefinitions="Auto,Auto" RowSpacing="8">
+                    <!-- Auscultation Mode Selector -->
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="6">
+                        <Label Text="CHẾ ĐỘ LỌC ÂM THANH (DSP)" Style="{StaticResource CardTitleLabel}" />
+                        <HorizontalStackLayout Spacing="6">
+                            <Button
+                                Text="Tim (20–500 Hz)"
+                                Style="{StaticResource OutlinePillButton}"
+                                Command="{Binding SelectModeCommand}"
+                                CommandParameter="Heart">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsHeartMode}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource AccentRed}" />
+                                        <Setter Property="BorderColor" Value="{StaticResource AccentRed}" />
+                                        <Setter Property="TextColor" Value="{StaticResource TextOnAccent}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+
+                            <Button
+                                Text="Phổi (50–2000 Hz)"
+                                Style="{StaticResource OutlinePillButton}"
+                                Command="{Binding SelectModeCommand}"
+                                CommandParameter="Lung">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsLungMode}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource AccentBlue}" />
+                                        <Setter Property="BorderColor" Value="{StaticResource AccentBlue}" />
+                                        <Setter Property="TextColor" Value="{StaticResource TextOnAccent}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+
+                            <Button
+                                Text="Raw"
+                                Style="{StaticResource OutlinePillButton}"
+                                Command="{Binding SelectModeCommand}"
+                                CommandParameter="Raw">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsRawMode}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource TextPrimary}" />
+                                        <Setter Property="BorderColor" Value="{StaticResource TextPrimary}" />
+                                        <Setter Property="TextColor" Value="{StaticResource TextOnAccent}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <!-- Sensor Channel Selector -->
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="6">
+                        <Label Text="KÊNH CẢM BIẾN MEMS" Style="{StaticResource CardTitleLabel}" />
+                        <HorizontalStackLayout Spacing="6">
+                            <Button
+                                Text="ICS-43434 (Số)"
+                                Style="{StaticResource OutlinePillButton}"
+                                Command="{Binding SelectSensorCommand}"
+                                CommandParameter="ICS43434">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsIcs43434Selected}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource AccentBlue}" />
+                                        <Setter Property="BorderColor" Value="{StaticResource AccentBlue}" />
+                                        <Setter Property="TextColor" Value="{StaticResource TextOnAccent}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+
+                            <Button
+                                Text="ICS-40730 (Analog)"
+                                Style="{StaticResource OutlinePillButton}"
+                                Command="{Binding SelectSensorCommand}"
+                                CommandParameter="ICS40730">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsIcs40730Selected}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource AccentGreen}" />
+                                        <Setter Property="BorderColor" Value="{StaticResource AccentGreen}" />
+                                        <Setter Property="TextColor" Value="{StaticResource TextOnAccent}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+
+                            <Button
+                                Text="Dual So sánh"
+                                Style="{StaticResource OutlinePillButton}"
+                                Command="{Binding SelectSensorCommand}"
+                                CommandParameter="Dual">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsDualSelected}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource AccentGreen}" />
+                                        <Setter Property="BorderColor" Value="{StaticResource AccentGreen}" />
+                                        <Setter Property="TextColor" Value="{StaticResource TextOnAccent}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <!-- Display Gain Slider -->
+                    <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10" VerticalOptions="Center">
+                        <Label Grid.Column="0" Text="Khuếch đại hiển thị:" Style="{StaticResource CardTitleLabel}" VerticalOptions="Center" />
+                        <Slider
+                            Grid.Column="1"
+                            Minimum="0.5"
+                            Maximum="8.0"
+                            Value="{Binding DisplayGain}"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Column="2"
+                            Text="{Binding DisplayGainLabel}"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource AccentBlue}"
+                            VerticalOptions="Center"
+                            WidthRequest="42" />
+                        <Label
+                            Grid.Column="3"
+                            Text="{Binding ModeDescription}"
+                            Style="{StaticResource CaptionLabel}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- 60 FPS Clinical Waveform Canvas (Pure White #FFFFFF) -->
+            <Border Style="{StaticResource WhiteCanvasCard}" HeightRequest="290">
+                <controls:AcousticWaveformView
+                    PrimaryBuffer="{Binding PrimaryBuffer}"
+                    SecondaryBuffer="{Binding SecondaryBuffer}"
+                    Mode="{Binding SelectedMode}"
+                    Sensor="{Binding SelectedSensor}"
+                    SampleRateHz="{Binding SampleRateHz}"
+                    DisplayGain="{Binding DisplayGain}"
+                    IsLive="{Binding IsLive}"
+                    WindowSeconds="3.0" />
+            </Border>
+
+            <!-- 3 Clinical Metric Cards: Red (BPM), Green (SNR/Quality), Red/Slate (REC & Export) -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                <!-- Card 1: Heart Rate BPM (Red Accent) -->
+                <Border Grid.Column="0" Style="{StaticResource RedMetricCard}">
+                    <VerticalStackLayout Spacing="4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="NHỊP TIM (PCG)" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource AccentRedDark}" />
+                            <Label Grid.Column="1" Text="S1 / S2" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource AccentRed}" />
+                        </Grid>
+                        <HorizontalStackLayout Spacing="6" VerticalOptions="End">
+                            <Label Text="{Binding BpmDisplay}" FontSize="32" FontAttributes="Bold" TextColor="{StaticResource AccentRed}" />
+                            <Label Text="BPM" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource AccentRedDark}" VerticalOptions="End" Margin="0,0,0,5" />
+                        </HorizontalStackLayout>
+                        <Label Text="{Binding BpmSubtext}" FontSize="11" TextColor="{StaticResource TextSecondary}" LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Card 2: Signal Quality & SNR (Green Accent when Good) -->
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="{Binding QualityBgColor}"
+                    Stroke="{Binding QualityBorderColor}"
+                    StrokeThickness="1"
+                    Padding="12"
+                    StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="CHẤT LƯỢNG TÍN HIỆU" Style="{StaticResource CardTitleLabel}" />
+                            <Label Grid.Column="1" Text="{Binding RmsDisplay}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                        </Grid>
+                        <HorizontalStackLayout Spacing="6" VerticalOptions="End">
+                            <Label Text="{Binding SnrDisplay}" FontSize="26" FontAttributes="Bold" TextColor="{Binding QualityTextColor}" />
+                            <Label Text="SNR" FontSize="12" FontAttributes="Bold" TextColor="{Binding QualityTextColor}" VerticalOptions="End" Margin="0,0,0,4" />
+                        </HorizontalStackLayout>
+                        <Label Text="{Binding QualityLabel}" FontSize="11" FontAttributes="Bold" TextColor="{Binding QualityTextColor}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Card 3: Session Recording Timer & Quick Actions -->
+                <Border Grid.Column="2" Style="{StaticResource ClinicalCard}">
+                    <VerticalStackLayout Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="PHIÊN GHI ÂM" Style="{StaticResource CardTitleLabel}" />
+                            <Border
+                                Grid.Column="1"
+                                Padding="8,2"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 10"
+                                BackgroundColor="{StaticResource SurfaceWhite}"
+                                Stroke="{StaticResource BorderDefault}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsRecording}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource AccentRed}" />
+                                        <Setter Property="Stroke" Value="{StaticResource AccentRed}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Label Text="{Binding RecStatusText}" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsRecording}" Value="True">
+                                            <Setter Property="TextColor" Value="{StaticResource TextOnAccent}" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </Border>
+                        </Grid>
+
+                        <Label Text="{Binding RecordingTimerText}" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsRecording}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource AccentRed}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+
+                        <HorizontalStackLayout Spacing="6">
+                            <Button
+                                Text="CSV"
+                                FontSize="11"
+                                Padding="10,4"
+                                MinimumHeightRequest="28"
+                                Command="{Binding ExportCsvCommand}" />
+                            <Button
+                                Text="Gửi Email"
+                                FontSize="11"
+                                Padding="10,4"
+                                MinimumHeightRequest="28"
+                                BackgroundColor="{StaticResource AccentBlueSoft}"
+                                BorderColor="{StaticResource AccentBlueBorder}"
+                                TextColor="{StaticResource AccentBlue}"
+                                Command="{Binding SendEmailCommand}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Session Notes & Export Feedback -->
+            <Border Style="{StaticResource ClinicalCard}" Padding="12,8">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" VerticalOptions="Center">
+                    <Label Grid.Column="0" Text="Ghi chú lâm sàng:" Style="{StaticResource CardTitleLabel}" VerticalOptions="Center" />
+                    <Entry
+                        Grid.Column="1"
+                        Placeholder="VD: Vị trí van hai lá (Apex), phantom thử nghiệm, khoảng cách 2 cm..."
+                        Text="{Binding SessionNotes}" />
+                    <Label
+                        Grid.Column="2"
+                        Text="{Binding ExportFeedback}"
+                        FontSize="11"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource AccentGreen}"
+                        VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Compact Diagnostic Event Log -->
+            <Border Style="{StaticResource ClinicalCard}" Padding="12,10">
+                <VerticalStackLayout Spacing="6">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="NHẬT KÝ CHẨN ĐOÁN &amp; GIAO THỨC" Style="{StaticResource CardTitleLabel}" VerticalOptions="Center" />
+                        <Button
+                            Grid.Column="1"
+                            Text="Xóa log"
+                            FontSize="11"
+                            Padding="10,3"
+                            MinimumHeightRequest="26"
+                            Command="{Binding ClearLogsCommand}" />
+                    </Grid>
+
+                    <CollectionView ItemsSource="{Binding DiagnosticLogs}" HeightRequest="96">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label
+                                    Text="{Binding .}"
+                                    FontSize="11"
+                                    TextColor="{StaticResource TextSecondary}"
+                                    Margin="0,1" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

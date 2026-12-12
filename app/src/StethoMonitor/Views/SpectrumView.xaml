@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:StethoMonitor.Views.Controls"
+    xmlns:vm="clr-namespace:StethoMonitor.ViewModels"
+    x:Class="StethoMonitor.Views.SpectrumView"
+    x:DataType="vm:SpectrumViewModel"
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="14,10" Spacing="12">
+
+            <!-- Real-Time Log-Frequency FFT Spectrum Canvas (Pure White #FFFFFF) -->
+            <Border Style="{StaticResource WhiteCanvasCard}" HeightRequest="300">
+                <controls:AcousticSpectrumView Snapshot="{Binding CurrentSnapshot}" />
+            </Border>
+
+            <!-- 3 Band Energy Cards: Red (20-60 Hz), Blue (60-500 Hz), Green (500-2000 Hz) -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                <!-- Sub-Low 20-60 Hz (Red Accent) -->
+                <Border Grid.Column="0" Style="{StaticResource RedMetricCard}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="20–60 Hz · SIÊU TRẦM" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource AccentRedDark}" />
+                        <Label Text="{Binding SubLowBandText}" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource AccentRed}" />
+                        <Label Text="S1 / S3 / S4 · Vùng roll-off ICS-43434" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Heart 60-500 Hz (Blue Accent) -->
+                <Border Grid.Column="1" Style="{StaticResource BlueMetricCard}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="60–500 Hz · VÙNG TIM" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource AccentBlueDark}" />
+                        <Label Text="{Binding HeartBandText}" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" />
+                        <Label Text="Âm tim chính S1/S2 &amp; tiếng thổi" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Lung 500-2000 Hz (Green Accent) -->
+                <Border Grid.Column="2" Style="{StaticResource GreenMetricCard}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="500–2000 Hz · VÙNG PHỔI" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource AccentGreenDark}" />
+                        <Label Text="{Binding LungBandText}" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource AccentGreen}" />
+                        <Label Text="Rì rào phế nang, ran rít, ran nổ" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Spectral & Telemetry KPI Strip -->
+            <Border Style="{StaticResource ClinicalCard}">
+                <Grid ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="10">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label Text="TẦN SỐ ĐỈNH" Style="{StaticResource CardTitleLabel}" />
+                        <Label Text="{Binding PeakFrequencyText}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource AccentGreen}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <Label Text="MỨC RMS" Style="{StaticResource CardTitleLabel}" />
+                        <Label Text="{Binding RmsDbFsText}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="2" Spacing="2">
+                        <Label Text="ĐỈNH PEAK" Style="{StaticResource CardTitleLabel}" />
+                        <Label Text="{Binding PeakDbFsText}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="3" Spacing="2">
+                        <Label Text="CLIPPING" Style="{StaticResource CardTitleLabel}" />
+                        <Label Text="{Binding ClipCountText}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource AccentRed}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="4" Spacing="2">
+                        <Label Text="GÓI RỚT" Style="{StaticResource CardTitleLabel}" />
+                        <Label Text="{Binding PacketDropsText}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="5" Spacing="2">
+                        <Label Text="BLE MTU" Style="{StaticResource CardTitleLabel}" />
+                        <Label Text="{Binding MtuText}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- ICS-43434 vs ICS-40730 Technical Comparison Card -->
+            <Border Style="{StaticResource BlueMetricCard}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="THÔNG SỐ CẢM BIẾN &amp; PHÂN TÍCH ĐÁP ỨNG TẦN SỐ" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource AccentBlueDark}" />
+                    <Label Text="{Binding ActiveSensorSpecText}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="{Binding SensorComparisonNote}" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

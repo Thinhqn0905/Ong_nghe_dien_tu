@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Clinical Pure White Neutral Palette -->
+    <Color x:Key="PageBackground">#FFFFFF</Color>
+    <Color x:Key="SurfaceWhite">#FFFFFF</Color>
+    <Color x:Key="SurfaceCard">#F8FAFC</Color>
+    <Color x:Key="SurfaceSubtle">#F1F5F9</Color>
+    <Color x:Key="BorderDefault">#E2E8F0</Color>
+    <Color x:Key="BorderStrong">#CBD5E1</Color>
+
+    <!-- Clinical Typography Neutrals -->
+    <Color x:Key="TextPrimary">#0F172A</Color>
+    <Color x:Key="TextSecondary">#475569</Color>
+    <Color x:Key="TextMuted">#64748B</Color>
+    <Color x:Key="TextOnAccent">#FFFFFF</Color>
+
+    <!-- Accent 1: Clinical Red (Heart 20-500 Hz, BPM, Active REC, Low Battery Alert) -->
+    <Color x:Key="AccentRed">#E11D48</Color>
+    <Color x:Key="AccentRedDark">#BE123C</Color>
+    <Color x:Key="AccentRedSoft">#FFF1F2</Color>
+    <Color x:Key="AccentRedBorder">#FECDD3</Color>
+
+    <!-- Accent 2: Clinical Blue (Lung 50-2000 Hz, FFT Spectrum, Connect/Nav, ICS-43434) -->
+    <Color x:Key="AccentBlue">#0284C7</Color>
+    <Color x:Key="AccentBlueDark">#0369A1</Color>
+    <Color x:Key="AccentBlueSoft">#F0F9FF</Color>
+    <Color x:Key="AccentBlueBorder">#BAE6FD</Color>
+
+    <!-- Accent 3: Clinical Green (Connected, Healthy Battery, Good SNR, Export WAV, ICS-40730 Dual) -->
+    <Color x:Key="AccentGreen">#16A34A</Color>
+    <Color x:Key="AccentGreenDark">#15803D</Color>
+    <Color x:Key="AccentGreenSoft">#F0FDF4</Color>
+    <Color x:Key="AccentGreenBorder">#BBF7D0</Color>
+
+    <!-- Solid Brushes -->
+    <SolidColorBrush x:Key="PageBackgroundBrush" Color="{StaticResource PageBackground}" />
+    <SolidColorBrush x:Key="SurfaceCardBrush" Color="{StaticResource SurfaceCard}" />
+    <SolidColorBrush x:Key="BorderDefaultBrush" Color="{StaticResource BorderDefault}" />
+    <SolidColorBrush x:Key="AccentRedBrush" Color="{StaticResource AccentRed}" />
+    <SolidColorBrush x:Key="AccentBlueBrush" Color="{StaticResource AccentBlue}" />
+    <SolidColorBrush x:Key="AccentGreenBrush" Color="{StaticResource AccentGreen}" />
+
+</ResourceDictionary>

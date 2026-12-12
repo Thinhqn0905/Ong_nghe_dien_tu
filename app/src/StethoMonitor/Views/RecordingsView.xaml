@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:StethoMonitor.ViewModels"
+    x:Class="StethoMonitor.Views.RecordingsView"
+    x:DataType="vm:RecordingsViewModel"
+    BackgroundColor="{StaticResource PageBackground}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="14,10" RowSpacing="10">
+
+        <!-- Header Bar -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Thư viện bản ghi WAV + JSON" Style="{StaticResource SectionHeaderLabel}" />
+                <Label Text="{Binding StatusMessage}" Style="{StaticResource CaptionLabel}" />
+            </VerticalStackLayout>
+            <Button
+                Grid.Column="1"
+                Text="Làm mới"
+                Style="{StaticResource PrimaryBlueButton}"
+                Command="{Binding RefreshCommand}" />
+        </Grid>
+
+        <!-- Master-Detail Split: Recordings List + Metadata Inspector -->
+        <Grid Grid.Row="1" ColumnDefinitions="1.3*,*" ColumnSpacing="12">
+
+            <!-- Saved Recordings List -->
+            <Border Grid.Column="0" Style="{StaticResource ClinicalCard}" Padding="8">
+                <CollectionView
+                    ItemsSource="{Binding Recordings}"
+                    SelectionMode="Single"
+                    SelectedItem="{Binding SelectedRecording}">
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="6" Padding="20">
+                            <Label Text="Chưa có bản ghi nào" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" HorizontalTextAlignment="Center" />
+                            <Label Text="Nhấn Ghi âm REC ở tab Nghe trực tiếp để lưu WAV + JSON." Style="{StaticResource CaptionLabel}" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:RecordingListItem">
+                            <Border
+                                BackgroundColor="{StaticResource SurfaceWhite}"
+                                Stroke="{StaticResource BorderDefault}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="10,8"
+                                Margin="0,0,0,8">
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="4">
+                                    <Label Grid.Row="0" Grid.Column="0" Text="{Binding SessionId}" FontAttributes="Bold" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                                    <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="6">
+                                        <Border BackgroundColor="{StaticResource AccentBlueSoft}" Stroke="{StaticResource AccentBlueBorder}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="6,2">
+                                            <Label Text="{Binding SensorBadge}" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" />
+                                        </Border>
+                                        <Border BackgroundColor="{StaticResource AccentRedSoft}" Stroke="{StaticResource AccentRedBorder}" StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="6,2">
+                                            <Label Text="{Binding ModeBadge}" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource AccentRed}" />
+                                        </Border>
+                                    </HorizontalStackLayout>
+
+                                    <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="2" Spacing="12">
+                                        <Label Text="{Binding TimestampText}" Style="{StaticResource CaptionLabel}" />
+                                        <Label Text="{Binding DurationText}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                                        <Label Text="{Binding BpmText}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource AccentRed}" />
+                                        <Label Text="{Binding FileSizeText}" Style="{StaticResource CaptionLabel}" />
+                                        <Label Text="{Binding HasMetadataText}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource AccentGreen}" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+
+            <!-- Selected Recording Metadata Inspector & Actions -->
+            <Border Grid.Column="1" Style="{StaticResource ClinicalCard}">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
+                    <Label Grid.Row="0" Text="CHI TIẾT METADATA (JSON)" Style="{StaticResource CardTitleLabel}" />
+
+                    <ScrollView Grid.Row="1">
+                        <Border
+                            BackgroundColor="{StaticResource SurfaceWhite}"
+                            Stroke="{StaticResource BorderDefault}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="10">
+                            <Label
+                                Text="{Binding SelectedMetadataJson}"
+                                FontFamily="Consolas"
+                                FontSize="11"
+                                TextColor="{StaticResource TextPrimary}" />
+                        </Border>
+                    </ScrollView>
+
+                    <HorizontalStackLayout Grid.Row="2" Spacing="8" IsVisible="{Binding HasSelection}">
+                        <Button
+                            Text="Xuất WAV"
+                            Style="{StaticResource PrimaryGreenButton}"
+                            Command="{Binding ExportRecordingCommand}"
+                            CommandParameter="{Binding SelectedRecording}" />
+                        <Button
+                            Text="Gửi Email"
+                            Style="{StaticResource PrimaryBlueButton}"
+                            Command="{Binding EmailRecordingCommand}"
+                            CommandParameter="{Binding SelectedRecording}" />
+                        <Button
+                            Text="Xóa"
+                            BackgroundColor="{StaticResource AccentRedSoft}"
+                            BorderColor="{StaticResource AccentRedBorder}"
+                            TextColor="{StaticResource AccentRed}"
+                            Command="{Binding DeleteRecordingCommand}"
+                            CommandParameter="{Binding SelectedRecording}" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Busy Indicator -->
+        <ActivityIndicator
+            Grid.Row="2"
+            IsRunning="{Binding IsBusy}"
+            IsVisible="{Binding IsBusy}"
+            Color="{StaticResource AccentBlue}"
+            HorizontalOptions="Center" />
+    </Grid>
+</ContentView>
