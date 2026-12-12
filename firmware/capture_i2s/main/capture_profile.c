@@ -1,6 +1,6 @@
 #include "capture_format.h"
 
-#ifdef CONFIG_CAPTURE_BACKEND_ICS40730
+#if defined(CONFIG_CAPTURE_BACKEND_ICS40730)
 #define BACKEND_ID CAPTURE_ICS40730
 #define BACKEND_ADC_MPN "PCM1808"
 #define BACKEND_SLOT CONFIG_CAPTURE_PCM1808_CHANNEL
@@ -10,6 +10,13 @@ const int capture_backend_mclk_gpio = CONFIG_CAPTURE_PCM1808_MCLK_GPIO;
 const unsigned capture_backend_warmup_packets =
     (CONFIG_CAPTURE_PCM1808_SETTLING_MS * (CAPTURE_FS_HZ / 1000) + CAPTURE_PACKET_SAMPLES - 1)
     / CAPTURE_PACKET_SAMPLES;
+#elif defined(CONFIG_CAPTURE_BACKEND_ICS43434)
+#define BACKEND_ID CAPTURE_ICS43434
+#define BACKEND_ADC_MPN {'I', 'C', 'S', '4', '3', '4', '3', '4'}
+#define BACKEND_SLOT CAPTURE_LEFT
+#define BACKEND_GAIN 0
+const int capture_backend_mclk_gpio = -1;
+const unsigned capture_backend_warmup_packets = CONFIG_CAPTURE_ICS43434_WARMUP_BLOCKS;
 #else
 #define BACKEND_ID CAPTURE_INMP441
 #define BACKEND_ADC_MPN "INMP441"

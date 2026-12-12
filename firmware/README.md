@@ -1,21 +1,116 @@
-# Firmware thu I²S V2
+# Firmware thu âm ống nghe điện tử (`capture_i2s`, ESP32-S3)
 
 | Tệp hoặc thư mục | Vai trò |
 |---|---|
-| [`capture_i2s/`](capture_i2s) | Dự án ESP-IDF đích `esp32s3` |
-| [`capture.c`](capture_i2s/main/capture.c), [`capture_backend.c`](capture_i2s/main/capture_backend.c), [`capture_profile.c`](capture_i2s/main/capture_profile.c) | Giám sát pin, gửi frame UART1 và chạy vòng đời driver cho backend được chọn khi build |
-| [`battery_adc.c`](capture_i2s/main/battery_adc.c), [`battery_state.c`](capture_i2s/main/battery_state.c) | Đọc VIN qua ADC và quyết định cảnh báo/dừng thu |
-| [`tests/check_battery_state.c`](capture_i2s/tests/check_battery_state.c) | Kiểm trạng thái pin phía host |
+| [`capture_i2s/`](capture_i2s) | Dự án ESP-IDF v6.1.1 đích `esp32s3` |
+| [`capture.c`](capture_i2s/main/capture.c), [`capture_backend.c`](capture_i2s/main/capture_backend.c), [`capture_profile.c`](capture_i2s/main/capture_profile.c) | Giám sát VBAT, phát frame UART1 (`I2S2`/`I2S3`/`I2S4`/`PWR1`) cho các backend đơn (`ics43434`, `inmp441`, `pcm1808`, `bench_ft2r`) |
+| [`capture_dual.c`](capture_i2s/main/capture_dual.c), [`capture_dual_app.c`](capture_i2s/main/capture_dual_app.c), [`capture_dual_wire.c`](capture_i2s/main/capture_dual_wire.c) | Thu song song V3 (I2S0 Master + I2S1 Slave, DIN2 GPIO21) và xuất frame `I2S5` qua USB Serial-JTAG |
+| [`capture_ble_app.c`](capture_i2s/main/capture_ble_app.c), [`ble_stetho.c`](capture_i2s/main/ble_stetho.c), [`dsp_sos.c`](capture_i2s/main/dsp_sos.c) | Backend BLE thời gian thực trên ESP32-S3 (NimBLE GATT server + bộ lọc IIR SOS Butterworth + decimate 8 kHz + khóa an toàn VBAT) |
+| [`battery_adc.c`](capture_i2s/main/battery_adc.c), [`battery_state.c`](capture_i2s/main/battery_state.c) | Đọc VBAT qua ADC1_CH0 (GPIO1, cầu chia 160/51 kΩ) và máy trạng thái `NORMAL`/`WARN`/`STOP`/`BYPASS` |
+| [`tests/build_gate_d.ps1`](capture_i2s/tests/build_gate_d.ps1) | Script Gate D build toàn bộ 6 preset ESP32-S3, kiểm tra Kconfig/ELF và chạy toàn bộ test C phía host (chạy độc lập trong worktree firmware hoặc đầy đủ trên nhánh `main`) |
+| [`tests/check_dsp_sos.c`](capture_i2s/tests/check_dsp_sos.c), [`tests/check_battery_state.c`](capture_i2s/tests/check_battery_state.c), [`tests/capture_fixture.c`](capture_i2s/tests/capture_fixture.c), [`tests/dual_wire_fixture.c`](capture_i2s/tests/dual_wire_fixture.c) | Bộ test đơn vị và sinh fixture chuẩn C11 phía host |
 
-## Build và kiểm thử
+## Cảm biến mặc định: TDK InvenSense ICS-43434 (DS-000069)
 
-Chạy từ gốc worktree trong PowerShell. Dùng ESP-IDF v6.1.1 và Python 3.10 cho các script host. Script đặt build và `sdkconfig` riêng cho ba preset, chạy test VBAT và sinh fixture từ header C của từng cấu hình. Gate D đối chiếu GPIO trong `sdkconfig.defaults.pcm1808` và `sdkconfig` đã build với bảng J_CART. Kết quả nằm trong `pcm1808-pin-map.json` của run. [Handoff FT-2R](../reports/handoff/v2_w4-fw-bench-bypass.md) · [ICD 08](../hardware/handoff/08_pin_map_icd.md)
+Firmware sử dụng **ICS-43434** làm micro MEMS số I²S mặc định (thay cho INMP441, vẫn giữ nhánh legacy `INMP441` để tương thích ngược):
+
+- **Định dạng I²S**: Philips tiêu chuẩn, 24-bit bù hai căn trái trong khung 32-bit stereo (`64 × Fs` BCLK/WS), chân `L/R` nối `GND` (kênh trái, `slot = 0`).
+- **Tần số lấy mẫu**: 16 kHz → `BCLK = 1,024 MHz`, tự động vào chế độ **Low-Power Mode** của ICS-43434 (`230 µA` điển hình, `64 dBA` SNR, thời gian thức dậy `< 20 ms` theo DS-000069).
+- **Khởi động (warm-up)**: Bỏ `CONFIG_CAPTURE_ICS43434_WARMUP_BLOCKS` block đầu tiên (mặc định `16` block × 256 mẫu = `256 ms`, dư biên an toàn so với `< 20 ms` wake-up).
+- **Chân I²S mặc định (ESP32-S3)**: `BCLK = GPIO4`, `WS = GPIO5`, `SD/DIN = GPIO6` (không cần MCLK).
+
+## Danh sách 6 preset cấu hình (`sdkconfig.defaults.*`)
+
+Chọn preset qua `-D SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.<preset>` hoặc cấu hình tương tác trong `idf.py menuconfig` → **Bench capture** → **Capture backend**.
+
+| Preset | Tệp defaults | Backend Kconfig | Giao thức xuất | Cảm biến & cấu hình chính |
+|---|---|---|---|---|
+| `ics43434` *(mặc định)* | [`sdkconfig.defaults.ics43434`](capture_i2s/sdkconfig.defaults.ics43434) | `CAPTURE_BACKEND_ICS43434` | UART1 921600 (`I2S2`, `PWR1`) | ICS-43434 (`backend=3`, `adc_mpn="ICS43434"`), GPIO4/5/6, warmup 16 block (256 ms), BT tắt |
+| `inmp441` *(legacy)* | [`sdkconfig.defaults.inmp441`](capture_i2s/sdkconfig.defaults.inmp441) | `CAPTURE_BACKEND_INMP441` | UART1 921600 (`I2S2`, `PWR1`) | INMP441 (`backend=1`, `adc_mpn="INMP441"`), GPIO4/5/6, warmup 32 block (512 ms), BT tắt |
+| `pcm1808` | [`sdkconfig.defaults.pcm1808`](capture_i2s/sdkconfig.defaults.pcm1808) | `CAPTURE_BACKEND_ICS40730` | UART1 921600 (`I2S3`, `PWR1`) | ICS-40730 + AFE + PCM1808 (`backend=2`, `adc_mpn="PCM1808"`), GPIO4/5/6 + `MCLK = GPIO8` (4,096 MHz), settling ≥ 3,5 s (219 block), gain metadata mặc định 20000 mB (10×) |
+| `bench_ft2r` | [`sdkconfig.defaults.bench_ft2r`](capture_i2s/sdkconfig.defaults.bench_ft2r) | `CAPTURE_BACKEND_ICS40730` + `CAPTURE_VBAT_BENCH_BYPASS` | UART1 921600 (`I2S4`, `PWR1`) | Như `pcm1808` nhưng bật bypass khóa VBAT **chỉ dùng cho fixture FT-2R cấp 3,30 V giới hạn dòng tại TP2** (pin và VOUT U2 đã cách ly); vẫn giữ brownout 2,98 V |
+| `dual` | [`sdkconfig.defaults.dual`](capture_i2s/sdkconfig.defaults.dual) | `CAPTURE_BACKEND_DUAL` + `CAPTURE_DUAL_DIGITAL_ICS43434` | USB Serial-JTAG (`I2S5`) | Thu song song digital (mặc định ICS-43434 trên DIN1 GPIO6; có tùy chọn legacy INMP441) + analog PCM1808 trên DIN2 GPIO21 (MCLK GPIO8); lệnh USB `S` (dual), `D` (digital), `A` (analog), `Q` (dừng) |
+| `ble` | [`sdkconfig.defaults.ble`](capture_i2s/sdkconfig.defaults.ble) | `CAPTURE_BACKEND_BLE` + `BT_ENABLED` + `BT_NIMBLE_ENABLED` | BLE GATT (NimBLE) | ICS-43434 trên GPIO4/5/6, bộ lọc SOS IIR thời gian thực (`raw`/`heart`/`lung`), 16 kHz hoặc decimate 8 kHz, tên thiết bị `StethoMonitor-S3`, `ATT_PREFERRED_MTU=247`, bảo vệ VBAT chủ động |
+
+## Giao thức BLE GATT (`ble` preset)
+
+Dịch vụ GATT 128-bit cho ESP32-S3 (NimBLE, `MAX_CONNECTIONS=1`, quảng bá UUID dịch vụ trong gói chính và tên thiết bị trong scan response):
+
+| Thành phần | UUID 128-bit | Thuộc tính | Định dạng dữ liệu |
+|---|---|---|---|
+| **Service** | `57E70001-0000-1000-8000-00805F9B34FB` | Primary Service | Dịch vụ ống nghe điện tử (`StethoMonitor-S3`) |
+| **Control** | `57E70002-0000-1000-8000-00805F9B34FB` | Write / Write No Response | Lệnh 1–4 byte: `0x01` START `[0x01, mode, rate, sensor]`, `0x02` STOP, `0x03` SET_MODE `[0x03, mode]`, `0x04` SET_GAIN `[0x04, gain_db_i8]`, `0x05` REQ_STATUS |
+| **Audio** | `57E70003-0000-1000-8000-00805F9B34FB` | Notify | `[seq_u32_le (4B)][sample_index_u32_le (4B)][PCM16_LE[]]`, tự động chia mảnh `<= (ATT_MTU - 3 - 8)` byte chẵn |
+| **Status** | `57E70004-0000-1000-8000-00805F9B34FB` | Read / Notify | UTF-8 JSON phát định kỳ mỗi 1 s và khi đổi trạng thái: `{"sensor":"ICS43434","mode":"heart","fs":16000,"enc":"pcm16","vbat_mv":...,"vbat_state":"NORMAL","seq":...,"drops":...,"clip":...,"mtu":...}` |
+
+Tham số lệnh Control:
+- `mode`: `0` = `raw` (DC blocker `r = 0.996`), `1` = `heart` (Butterworth bandpass bậc 2: 20–500 Hz), `2` = `lung` (Butterworth bandpass bậc 2: 50–2000 Hz).
+- `rate`: `0` = 16 kHz, `1` = 8 kHz (lọc chống aliasing Butterworth LPF bậc 4 @ 3400 Hz trước khi decimate 2:1).
+- `gain_db`: số nguyên có dấu `int8_t`, tự động kẹp trong `[-12, +24]` dB, bão hòa đối xứng PCM16 kèm bộ đếm `clip`.
+- `sensor`: `0` = `ICS43434` (mặc định trên backend BLE).
+
+## Build và kiểm thử độc lập (Windows PowerShell 5.1)
+
+Dùng ESP-IDF v6.1.1, GCC (MinGW/MSYS2) cho unit test C11 phía host và Python 3.10. Luôn đặt thư mục build / run ngoài cây nguồn Git để giữ worktree sạch.
+
+### 1. Chạy Gate D đầy đủ (tất cả 6 preset + toàn bộ test C phía host)
 
 ```powershell
 $env:PYTHONIOENCODING = 'utf-8'
-$run = 'E:/PROJECTS/ong_nghe_dien_tu/runs/' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '_D_GATE_fw'
-New-Item -ItemType Directory $run | Out-Null
+$run = Join-Path $env:TEMP ('fw_gate_d_' + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ'))
+New-Item -ItemType Directory -Path $run | Out-Null
 powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File firmware/capture_i2s/tests/build_gate_d.ps1 -Run $run
+```
+
+Để chỉ build một nhóm preset (ví dụ 3 preset chính `ics43434`, `dual`, `ble`):
+
+```powershell
+powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File firmware/capture_i2s/tests/build_gate_d.ps1 -Run $run -Presets ics43434,dual,ble
+```
+
+Khi chạy trong worktree `firmware` độc lập (không có `experiments/tools/` hoặc `hardware/handoff/`), script tự động bỏ qua bước kiểm tra script ngoài repo và ghi chú vào log; khi gộp vào nhánh `main` đầy đủ, script tự động chạy cả `check_dual_capture.py` và `check_pcm1808_pins.py`.
+
+### 2. Chạy riêng các unit test C11 phía host
+
+```powershell
+$tmp = Join-Path $env:TEMP 'fw_host_tests'
+New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+$fw = 'firmware/capture_i2s'
+
+# 1) Bộ lọc DSP SOS (không phụ thuộc ESP-IDF)
+gcc -std=c11 -Wall -Wextra -Werror -pedantic -I "$fw/main" "$fw/main/dsp_sos.c" "$fw/tests/check_dsp_sos.c" -o "$tmp/check_dsp_sos.exe" -lm
+& "$tmp/check_dsp_sos.exe"
+
+# 2) Máy trạng thái pin VBAT (dùng sdkconfig.h của preset đã build)
+gcc -std=c11 -Wall -Wextra -Werror -pedantic -I "$fw/main" -I "$run/ics43434/build/config" "$fw/main/battery_state.c" "$fw/tests/check_battery_state.c" -o "$tmp/battery_state.exe"
+& "$tmp/battery_state.exe"
+
+# 3) Fixture header/slot UART1 (ics43434 hoặc inmp441)
+gcc -std=c11 -Wall -Wextra -Werror -pedantic -I "$fw/main" -I "$run/ics43434/build/config" "$fw/main/capture_profile.c" "$fw/tests/capture_fixture.c" -o "$tmp/capture_fixture.exe"
+& "$tmp/capture_fixture.exe" "$tmp/capture_fixture.bin"
+
+# 4) Fixture encoder I2S5 dual-capture
+$idfComp = 'E:/Espressif/esp-idf-v6.1.1/components'
+gcc -std=c11 -Wall -Wextra -Werror -pedantic -I "$fw/main" -I "$run/dual/build/config" -I "$idfComp/esp_common/include" -I "$idfComp/esp_rom/include" "$fw/main/capture_dual_wire.c" "$fw/tests/dual_wire_fixture.c" -o "$tmp/dual_wire_fixture.exe"
+& "$tmp/dual_wire_fixture.exe" "$tmp/encoder-fixture.wire"
+```
+
+### 3. Build một preset riêng lẻ hoặc cấu hình tương tác
+
+```powershell
+$env:IDF_TOOLS_PATH = 'E:\Espressif\tools'
+$env:PIP_CONFIG_FILE = 'nul'
+. E:\Espressif\esp-idf-v6.1.1\export.ps1
+
+$fw = (Resolve-Path 'firmware/capture_i2s').Path
+$out = Join-Path $env:TEMP 'build_ble'
+idf.py -C $fw -B "$out/build" -D "SDKCONFIG=$out/sdkconfig" -D "SDKCONFIG_DEFAULTS=$fw/sdkconfig.defaults;$fw/sdkconfig.defaults.ble" set-target esp32s3
+idf.py -C $fw -B "$out/build" -D "SDKCONFIG=$out/sdkconfig" -D "SDKCONFIG_DEFAULTS=$fw/sdkconfig.defaults;$fw/sdkconfig.defaults.ble" build
+```
+
+Để build trên nhánh `main` đầy đủ kèm bộ kiểm thử Python:
+
+```powershell
 py -3.10 experiments/tools/check_capture_v2.py $run
 py -3.10 experiments/tools/check_bench.py
 py -3.10 experiments/tools/check_bench_v2.py --case pcm1808
@@ -23,55 +118,23 @@ py -3.10 experiments/tools/check_bench_v2.py --case ft2r --ft2r
 py -3.10 simulation/python/regress_all.py
 ```
 
-## Giao diện backend
+## Stream UART1 và an toàn nguồn (các preset đơn)
 
-Chọn lúc build trong `idf.py menuconfig` → **Bench capture** → **Capture backend**. Trong `sdkconfig`, `CONFIG_CAPTURE_BACKEND_INMP441=y` chọn `INMP441_I2S`, còn `CONFIG_CAPTURE_BACKEND_ICS40730=y` chọn `ICS40730_ADC_I2S (PCM1808, provisional)`. Gate D dùng preset chuẩn của từng backend. [INMP441](capture_i2s/sdkconfig.defaults.inmp441) · [PCM1808](capture_i2s/sdkconfig.defaults.pcm1808) · [Kconfig](capture_i2s/main/Kconfig.projbuild)
+Dùng GPIO17 TX và GND chung với USB–TTL mức 3,3 V, 921600 baud 8N1. UART0 dùng cho log và mã nguyên nhân reset. Các preset đơn chỉ khởi động phiên thu khi ESP-IDF báo bật nguồn (`ESP_RST_POWERON`) hoặc reset ngoài (`ESP_RST_EXT`). Ngưỡng VBAT theo D31 (`STOP < 4000 mV`, `WARN <= 4100 mV`, hồi phục `>= 4150 mV`, debounce 3 lần đọc), cầu chia 160/51 kΩ theo D32, settle ≥ 30 ms theo D36 và brownout phần cứng 2,98 V theo D35.
 
-Để chọn và build tương tác, chạy trong PowerShell riêng rồi chọn backend ở `menuconfig`.
-
-```powershell
-$env:IDF_TOOLS_PATH = 'E:\Espressif\tools'
-$env:PIP_CONFIG_FILE = 'nul'
-. E:/Espressif/esp-idf-v6.1.1/export.ps1
-Set-Location firmware/capture_i2s
-idf.py set-target esp32s3
-idf.py menuconfig
-idf.py build
-```
-
-| Thuộc tính | `INMP441_I2S` (mặc định) | `ICS40730_ADC_I2S` (Gate C1) |
-|---|---|---|
-| Vai trò | ESP32-S3 master, INMP441 slave | ESP32-S3 master, PCM1808 slave với MD1 = MD0 = FMT = 0 |
-| I²S | Philips, 16 kHz, BCLK 1,024 MHz, 2 slot × 32 bit, 24 bit có nghĩa | Cùng định dạng Philips, lấy dữ liệu PCM1808 qua DOUT |
-| GPIO từ ESP32-S3 | 4 BCLK, 5 WS, 6 DIN | 4 BCLK, 5 LRCK, 6 DIN, 8 MCLK cố định theo D-V2-09 |
-| Kênh | Trái, L/R của mic nối GND | Trái, AFE nối VINL theo D-V2-08 |
-| Khởi động | Bỏ 32 block đủ 256 mẫu, 512 ms | Phát MCLK trước, bật RX sau khoảng ngắn rồi bỏ tối thiểu 3,5 s theo block |
-
-GPIO8 → SCKI cấp 4,096 MHz (256 Fs). Trong Kconfig, `CAPTURE_PCM1808_SETTLING_MS` mặc định 3500, làm tròn lên thành 219 block hay 56.064 mẫu. Gain AFE mặc định 20000 milli-dB (10×), có thể ghi đè cùng ID hiệu chuẩn. Các trường này dùng cho metadata. Tắt nguồn trước khi thay cartridge. [Kconfig](capture_i2s/main/Kconfig.projbuild) · [Trình tự cấp nguồn và clock ADC](../docs/design/fw/capture_contract.md)
-
-Preset [bench_ft2r](capture_i2s/sdkconfig.defaults.bench_ft2r) chọn PCM1808 và bật `CAPTURE_VBAT_BENCH_BYPASS` chỉ cho fixture cấp thẳng 3,30 V vào TP2 từ nguồn lab có giới hạn dòng, với pin và VOUT U2 đã cách ly. Firmware ghi cảnh báo trên UART0, tiếp tục đọc ADC và giữ brownout 2,98 V. Dùng preset chuẩn khi chạy pin. [Lệnh build FT-2R](../hardware/breadboard/fixture_two_rail.md#firmware-thu-cho-ft-2r)
-
-## Stream UART1
-
-Dùng GPIO17 TX và GND chung với USB–TTL mức 3,3 V, 921600 baud 8N1. UART0 dùng cho log và mã nguyên nhân reset. Firmware chỉ khởi động phiên thu khi ESP-IDF báo bật nguồn hoặc reset ngoài. Ngưỡng VBAT theo D31, cầu chia 160/51 kΩ theo D32, settle ≥30 ms theo D36 và mức brownout danh định 2,98 V theo D35 ở cấu hình mặc định.
-
-`I2S2` (INMP441) và `I2S3` (PCM1808) mang 256 từ DMA 32 bit mono mỗi frame, little-endian. Header lặp ở mỗi frame để có thể bắt đầu giữa luồng.
+`I2S2` (ICS-43434 / INMP441) và `I2S3` (PCM1808) mang 256 từ DMA 32-bit mono mỗi frame, little-endian. Header lặp ở mỗi frame để có thể đồng bộ giữa luồng.
 
 | Byte offset | Trường |
 |---:|---|
 | 0 | Bốn byte magic ASCII `I2S2` hoặc `I2S3` |
 | 4 | Version u16 = 2/3, độ dài header u16 = 60/64 |
-| 8 | Sequence u32, số mẫu u32, Fs u32 |
-| 20 | Bốn byte: backend (1 INMP441, 2 ICS-40730), format (1 Philips 24/32 stereo), channel (0 trái, 1 phải), representation (1 DMA i32 little-endian) |
-| 24 | Mã ADC ASCII 8 byte gồm NUL cuối (`INMP441` có ADC tích hợp, `PCM1808` là ADC rời) |
-| 32 | i32 gain milli-dB (0 dB gain thêm ở INMP441, −100001 là chưa xác định), u32 calibration ID (0 nếu chưa hiệu chuẩn) |
-| 40 | Bốn u32 tích lũy: overflow hàng đợi DMA, timeout DMA, block bỏ tại nguồn, short-read |
-| 56 (I2S3) | u32 `settling_discarded_samples`, số mẫu startup trong các block đọc thành công đã bỏ |
+| 8 | Sequence u32, số mẫu u32 (`256`), Fs u32 (`16000`) |
+| 20 | Bốn byte: `backend` (`1` = INMP441, `2` = ICS-40730/PCM1808, `3` = ICS-43434), `format` (`1` = Philips 24/32 stereo), `channel` (`0` = trái, `1` = phải), `representation` (`1` = DMA i32 little-endian) |
+| 24 | Mã ADC ASCII 8 byte (`ICS43434` đủ 8 ký tự, `INMP441\0`, `PCM1808\0`) |
+| 32 | `i32 gain_mdb` (`0` ở mic số, `-100001` chưa xác định), `u32 calibration_id` (`0` chưa hiệu chuẩn) |
+| 40 | Bốn `u32` tích lũy: overflow hàng đợi DMA, timeout DMA, block bỏ tại nguồn, short-read |
+| 56 (`I2S3`) | `u32 settling_discarded_samples`, số mẫu startup đã bỏ |
 | 56 / 60 | CRC32 tương thích zlib của toàn bộ header trước CRC nối tiếp payload |
-| 60 / 64 | 1024 byte từ DMA, lưu cả byte đệm |
+| 60 / 64 | 1024 byte từ DMA (256 × 4 byte, giữ nguyên byte đệm) |
 
-Khi bật bypass, firmware phát `I2S4` với header 72 byte, giữ offset 0–55 và trường settling ở offset 56 (0 cho INMP441). Offset 60 chứa u32 `vbat_bypass=1`, offset 64 chứa u32 `vbat_mv`, CRC ở offset 68 và payload ở offset 72. `vbat_mv` là giá trị sense gần nhất qua cầu chia, có thể gần 0 tại FT-2R và dùng `0xffffffff` khi ADC lỗi. JSON ghi giá trị của frame hợp lệ cuối trong cửa sổ, dùng `null` cho giá trị không hợp lệ. `.wire` giữ từng lần cập nhật. Tốc độ I2S4 là 68.500 byte/s trước bản ghi nguồn. Parser đọc cả I2S1, I2S2 và I2S3, với `vbat_bypass=0` và `vbat_mv=null` ở header audio cũ.
-
-Timeout có thể đồng thời là short-read. Firmware bỏ cả block lỗi, tăng sequence sau warm-up và báo bộ đếm trong frame hợp lệ kế tiếp. Overflow ghi theo sự kiện driver, sample loss chưa xác định. Gap phía host có thể chứa block đã đếm tại nguồn. `PWR1` dùng mã trạng thái 3 với bit boot cho BYPASS. JSON `power_events` lưu trạng thái và số đo khởi động nếu host nhận được gói này.
-
-Dùng `bench.py capture` để lưu `.wire`, raw DMA và JSON, rồi `bench.py inspect` với proof LA của cùng capture. Shift 8 là dự kiến ở cả hai backend. V2 xuất PCM24 để phân tích và PCM16 để nghe, dùng hệ số 32768 phía âm và 32767 phía dương, làm tròn đến mã gần nhất với điểm giữa về mã chẵn. Mặc định dither tắt. [Hợp đồng capture](../docs/design/fw/capture_contract.md) · [Quy trình thu V2](../experiments/README.md#bench-v2)
+Khi bật bypass (`bench_ft2r`), firmware phát `I2S4` với header 72 byte: giữ offset 0–55, `settling_discarded_samples` ở offset 56, `vbat_bypass = 1` ở offset 60, `vbat_mv` ở offset 64 (`0xffffffff` khi ADC lỗi), CRC32 ở offset 68 và payload ở offset 72. Gói nguồn `PWR1` (20 byte) báo trạng thái pin khi khởi động và khi chuyển trạng thái (`0` = NORMAL, `1` = WARN, `2` = STOP, `3` = BYPASS; bit 8 là cờ boot).

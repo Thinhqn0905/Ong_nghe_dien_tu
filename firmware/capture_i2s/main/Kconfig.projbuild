@@ -2,10 +2,18 @@ menu "Bench capture"
 
 choice CAPTURE_BACKEND
     prompt "Capture backend"
-    default CAPTURE_BACKEND_INMP441
+    default CAPTURE_BACKEND_ICS43434
+
+config CAPTURE_BACKEND_ICS43434
+    bool "ICS43434_I2S (TDK digital MEMS, default)"
+    help
+        TDK InvenSense ICS-43434 digital I2S MEMS microphone (DS-000069).
+        Philips 24-bit in 32-bit stereo slot (64 BCLK/WS), L/R to GND (left).
+        At 16 kHz (BCLK = 1.024 MHz), enters Low-Power Mode automatically
+        (230 uA typ, 64 dBA SNR, wake-up < 20 ms).
 
 config CAPTURE_BACKEND_INMP441
-    bool "INMP441_I2S"
+    bool "INMP441_I2S (legacy)"
 
 config CAPTURE_BACKEND_ICS40730
     bool "ICS40730_ADC_I2S (PCM1808)"
@@ -17,7 +25,27 @@ config CAPTURE_BACKEND_DUAL
         Capture only on the V3 main with separate DIN nets and
         qualified power rails. USB commands start and stop each epoch.
 
+config CAPTURE_BACKEND_BLE
+    bool "BLE_STETHO (ESP32-S3 NimBLE + SOS DSP)"
+    depends on IDF_TARGET_ESP32S3
+    help
+        Real-time BLE stethoscope streaming on ESP32-S3 using NimBLE and
+        SOS IIR filtering.
+
 endchoice
+
+if CAPTURE_BACKEND_ICS43434 || CAPTURE_BACKEND_DUAL || CAPTURE_BACKEND_BLE
+
+config CAPTURE_ICS43434_WARMUP_BLOCKS
+    int "ICS-43434 startup discard blocks (256 samples/block)"
+    range 2 64
+    default 16
+    help
+        ICS-43434 wake-up time is < 20 ms (DS-000069). At 16 kHz and
+        256 samples per DMA block (16 ms/block), 16 blocks = 256 ms
+        provides a safe margin over wake-up settling.
+
+endif
 
 if CAPTURE_BACKEND_ICS40730 || CAPTURE_BACKEND_DUAL
 
@@ -52,6 +80,18 @@ endif
 
 if CAPTURE_BACKEND_DUAL
 
+choice CAPTURE_DUAL_DIGITAL_SENSOR
+    prompt "Dual-capture digital MEMS sensor"
+    default CAPTURE_DUAL_DIGITAL_ICS43434
+
+config CAPTURE_DUAL_DIGITAL_ICS43434
+    bool "ICS-43434 (TDK digital MEMS, default)"
+
+config CAPTURE_DUAL_DIGITAL_INMP441
+    bool "INMP441 (legacy)"
+
+endchoice
+
 config CAPTURE_DUAL_DIN2_GPIO
     int "V3 PCM1808 DOUT input GPIO (D-V3M-07)"
     range 21 21
@@ -63,6 +103,18 @@ config CAPTURE_DUAL_ANALOG_CALIBRATION_ID
     int "ICS-40730/A1 calibration ID (0 = uncalibrated)"
     range 0 2147483647
     default 0
+
+endif
+
+if CAPTURE_BACKEND_BLE
+
+config CAPTURE_BLE_DEVICE_NAME
+    string "BLE GAP device name"
+    default "StethoMonitor-S3"
+
+config CAPTURE_BLE_DIGITAL_ICS43434
+    bool "Use ICS-43434 digital MEMS on BLE backend"
+    default y
 
 endif
 
