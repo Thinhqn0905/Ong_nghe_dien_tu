@@ -2,101 +2,115 @@
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
     xmlns:vm="clr-namespace:StethoMonitor.ViewModels"
     x:Class="StethoMonitor.Views.SettingsPage"
     x:DataType="vm:SettingsViewModel"
+    ios:Page.UseSafeArea="True"
     BackgroundColor="{StaticResource PageBackground}"
     Title="Cài đặt StethoMonitor">
 
     <Grid RowDefinitions="*,Auto" BackgroundColor="{StaticResource PageBackground}">
         <ScrollView Grid.Row="0">
-            <VerticalStackLayout Padding="16,12" Spacing="14" MaximumWidthRequest="760">
+            <VerticalStackLayout Padding="14,12" Spacing="12" MaximumWidthRequest="680">
 
-                <!-- Device & Transport Section -->
-                <Border Style="{StaticResource ClinicalCard}">
+                <!-- Mobile-First Stacked Device & BLE Settings Card -->
+                <Border Style="{StaticResource ClinicalCard}" Padding="12">
                     <VerticalStackLayout Spacing="10">
-                        <Label Text="KẾT NỐI &amp; PHẦN CỨNG ESP32-S3" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource AccentBlue}" />
+                        <Label Text="KẾT NỐI BLE &amp; CẢM BIẾN ESP32-S3" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource AccentBlue}" />
 
-                        <Grid ColumnDefinitions="180,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10" ColumnSpacing="12">
-                            <Label Grid.Row="0" Grid.Column="0" Text="Giao thức truyền" VerticalOptions="Center" />
-                            <Picker
-                                Grid.Row="0"
-                                Grid.Column="1"
-                                ItemsSource="{Binding TransportOptions}"
-                                SelectedItem="{Binding TransportType}" />
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Giao thức kết nối (Android/iOS dùng Ble hoặc Simulated)" Style="{StaticResource CaptionLabel}" />
+                            <Picker ItemsSource="{Binding TransportOptions}" SelectedItem="{Binding TransportType}" />
+                        </VerticalStackLayout>
 
-                            <Label Grid.Row="1" Grid.Column="0" Text="Tên thiết bị BLE" VerticalOptions="Center" />
-                            <Entry
-                                Grid.Row="1"
-                                Grid.Column="1"
-                                Placeholder="StethoMonitor-S3"
-                                Text="{Binding BleDeviceName}" />
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Tên thiết bị BLE GATT" Style="{StaticResource CaptionLabel}" />
+                            <Entry Placeholder="StethoMonitor-S3" Text="{Binding BleDeviceName}" />
+                        </VerticalStackLayout>
 
-                            <Label Grid.Row="2" Grid.Column="0" Text="Cổng USB Serial (Windows)" VerticalOptions="Center" />
-                            <Entry
-                                Grid.Row="2"
-                                Grid.Column="1"
-                                Placeholder="COM5"
-                                Text="{Binding SerialPort}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="Tần số lấy mẫu (Hz)" Style="{StaticResource CaptionLabel}" />
+                                <Picker ItemsSource="{Binding SampleRateOptions}" SelectedItem="{Binding DefaultSampleRateHz}" />
+                            </VerticalStackLayout>
 
-                            <Label Grid.Row="3" Grid.Column="0" Text="Tốc độ Baud UART" VerticalOptions="Center" />
-                            <Entry
-                                Grid.Row="3"
-                                Grid.Column="1"
-                                Keyboard="Numeric"
-                                Placeholder="921600"
-                                Text="{Binding SerialBaudText}" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Cảm biến mặc định" Style="{StaticResource CaptionLabel}" />
+                                <Picker ItemsSource="{Binding SensorOptions}" SelectedItem="{Binding DefaultSensor}" />
+                            </VerticalStackLayout>
+                        </Grid>
 
-                            <Label Grid.Row="4" Grid.Column="0" Text="Tần số lấy mẫu (Hz)" VerticalOptions="Center" />
-                            <Picker
-                                Grid.Row="4"
-                                Grid.Column="1"
-                                ItemsSource="{Binding SampleRateOptions}"
-                                SelectedItem="{Binding DefaultSampleRateHz}" />
-
-                            <Label Grid.Row="5" Grid.Column="0" Text="Cảm biến mặc định" VerticalOptions="Center" />
-                            <Picker
-                                Grid.Row="5"
-                                Grid.Column="1"
-                                ItemsSource="{Binding SensorOptions}"
-                                SelectedItem="{Binding DefaultSensor}" />
-
-                            <Label Grid.Row="6" Grid.Column="0" Text="Khuếch đại hiển thị" VerticalOptions="Center" />
-                            <Grid Grid.Row="6" Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="10">
-                                <Slider Minimum="0.5" Maximum="8.0" Value="{Binding DisplayGain}" />
-                                <Label Grid.Column="1" Text="{Binding DisplayGainText}" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" VerticalOptions="Center" />
+                        <VerticalStackLayout Spacing="2">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="Khuếch đại hiển thị mặc định" Style="{StaticResource CaptionLabel}" />
+                                <Label Grid.Column="1" Text="{Binding DisplayGainText}" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" />
                             </Grid>
+                            <Slider Minimum="0.5" Maximum="8.0" Value="{Binding DisplayGain}" />
+                        </VerticalStackLayout>
 
-                            <Label Grid.Row="7" Grid.Column="0" Text="Tự động REC khi kết nối" VerticalOptions="Center" />
-                            <Switch Grid.Row="7" Grid.Column="1" IsToggled="{Binding AutoRecordOnConnect}" HorizontalOptions="Start" />
+                        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                            <Label Text="Tự động ghi âm REC khi kết nối" VerticalOptions="Center" />
+                            <Switch Grid.Column="1" IsToggled="{Binding AutoRecordOnConnect}" />
                         </Grid>
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- SMTP Email Export Section -->
-                <Border Style="{StaticResource ClinicalCard}">
+                <!-- Desktop Bench USB Serial (Windows optional) -->
+                <Border Style="{StaticResource ClinicalCard}" Padding="12">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="USB SERIAL BENCH (TÙY CHỌN TRÊN WINDOWS)" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource TextSecondary}" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Entry Grid.Column="0" Placeholder="COM5" Text="{Binding SerialPort}" />
+                            <Button
+                                Grid.Column="1"
+                                Text="Quét COM"
+                                Style="{StaticResource OutlinePillButton}"
+                                Command="{Binding ScanComPortsCommand}" />
+                        </Grid>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Tốc độ Baud UART" Style="{StaticResource CaptionLabel}" />
+                            <Entry Keyboard="Numeric" Placeholder="921600" Text="{Binding SerialBaudText}" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- SMTP Email Export Card -->
+                <Border Style="{StaticResource ClinicalCard}" Padding="12">
                     <VerticalStackLayout Spacing="10">
                         <Label Text="CẤU HÌNH EMAIL SMTP (XUẤT WAV + JSON)" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource AccentGreen}" />
 
-                        <Grid ColumnDefinitions="180,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10" ColumnSpacing="12">
-                            <Label Grid.Row="0" Grid.Column="0" Text="SMTP Host" VerticalOptions="Center" />
-                            <Entry Grid.Row="0" Grid.Column="1" Placeholder="smtp.gmail.com" Text="{Binding SmtpHost}" />
+                        <Grid ColumnDefinitions="2*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="SMTP Host" Style="{StaticResource CaptionLabel}" />
+                                <Entry Placeholder="smtp.gmail.com" Text="{Binding SmtpHost}" />
+                            </VerticalStackLayout>
 
-                            <Label Grid.Row="1" Grid.Column="0" Text="SMTP Port" VerticalOptions="Center" />
-                            <Entry Grid.Row="1" Grid.Column="1" Keyboard="Numeric" Placeholder="587" Text="{Binding SmtpPortText}" />
-
-                            <Label Grid.Row="2" Grid.Column="0" Text="Dùng SSL/TLS" VerticalOptions="Center" />
-                            <Switch Grid.Row="2" Grid.Column="1" IsToggled="{Binding SmtpUseSsl}" HorizontalOptions="Start" />
-
-                            <Label Grid.Row="3" Grid.Column="0" Text="Tài khoản gửi" VerticalOptions="Center" />
-                            <Entry Grid.Row="3" Grid.Column="1" Placeholder="doctor@example.com" Keyboard="Email" Text="{Binding SmtpUser}" />
-
-                            <Label Grid.Row="4" Grid.Column="0" Text="Mật khẩu ứng dụng" VerticalOptions="Center" />
-                            <Entry Grid.Row="4" Grid.Column="1" IsPassword="True" Placeholder="App Password" Text="{Binding SmtpPassword}" />
-
-                            <Label Grid.Row="5" Grid.Column="0" Text="Email người nhận" VerticalOptions="Center" />
-                            <Entry Grid.Row="5" Grid.Column="1" Placeholder="clinic@example.com" Keyboard="Email" Text="{Binding RecipientEmail}" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Port" Style="{StaticResource CaptionLabel}" />
+                                <Entry Keyboard="Numeric" Placeholder="587" Text="{Binding SmtpPortText}" />
+                            </VerticalStackLayout>
                         </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                            <Label Text="Bảo mật SSL / TLS" VerticalOptions="Center" />
+                            <Switch Grid.Column="1" IsToggled="{Binding SmtpUseSsl}" />
+                        </Grid>
+
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Tài khoản gửi" Style="{StaticResource CaptionLabel}" />
+                            <Entry Placeholder="doctor@example.com" Keyboard="Email" Text="{Binding SmtpUser}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Mật khẩu ứng dụng (App Password)" Style="{StaticResource CaptionLabel}" />
+                            <Entry IsPassword="True" Placeholder="App Password" Text="{Binding SmtpPassword}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Email người nhận" Style="{StaticResource CaptionLabel}" />
+                            <Entry Placeholder="clinic@example.com" Keyboard="Email" Text="{Binding RecipientEmail}" />
+                        </VerticalStackLayout>
                     </VerticalStackLayout>
                 </Border>
 
@@ -104,29 +118,32 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <!-- Bottom Action Bar -->
+        <!-- Bottom Action Bar (Touch-Friendly 44pt) -->
         <Border
             Grid.Row="1"
             BackgroundColor="{StaticResource SurfaceWhite}"
             Stroke="{StaticResource BorderDefault}"
             StrokeThickness="1"
-            Padding="16,10">
-            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+            Padding="12,8">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
                 <Button
                     Grid.Column="0"
                     Text="Mặc định"
-                    BackgroundColor="{StaticResource AccentRedSoft}"
-                    BorderColor="{StaticResource AccentRedBorder}"
-                    TextColor="{StaticResource AccentRed}"
+                    MinimumHeightRequest="44"
+                    BackgroundColor="{StaticResource AccentNavySoft}"
+                    BorderColor="{StaticResource AccentNavyBorder}"
+                    TextColor="{StaticResource TextSecondary}"
                     Command="{Binding ResetDefaultsCommand}" />
                 <Button
-                    Grid.Column="2"
+                    Grid.Column="1"
                     Text="Hủy"
+                    MinimumHeightRequest="44"
                     Command="{Binding CancelCommand}" />
                 <Button
-                    Grid.Column="3"
+                    Grid.Column="2"
                     Text="Lưu cài đặt"
                     Style="{StaticResource PrimaryGreenButton}"
+                    MinimumHeightRequest="44"
                     Command="{Binding SaveCommand}" />
             </Grid>
         </Border>

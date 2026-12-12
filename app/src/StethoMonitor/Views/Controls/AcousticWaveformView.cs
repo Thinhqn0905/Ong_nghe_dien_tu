@@ -9,8 +9,8 @@ namespace StethoMonitor.Views.Controls;
 
 /// <summary>
 /// 60 fps clinical waveform canvas on pure White (#FFFFFF) paper grid.
-/// Renders Heart mode in Red (#E11D48), Lung/Raw mode in Blue (#0284C7),
-/// and optional secondary Dual-sensor trace (ICS-40730) in Green (#16A34A).
+/// Renders Heart mode in Clinical Blue (#0284C7), Lung mode in Vital Green (#16A34A),
+/// Raw mode in Deep Navy (#1E293B), and secondary Dual-sensor trace (ICS-40730) in contrasting Green/Teal.
 /// </summary>
 public sealed class AcousticWaveformView : SKCanvasView
 {
@@ -20,9 +20,10 @@ public sealed class AcousticWaveformView : SKCanvasView
     private static readonly SKColor CenterLine = SKColor.Parse("#CBD5E1");
     private static readonly SKColor TextDark = SKColor.Parse("#0F172A");
     private static readonly SKColor TextMuted = SKColor.Parse("#64748B");
-    private static readonly SKColor AccentRed = SKColor.Parse("#E11D48");
+    private static readonly SKColor AccentNavy = SKColor.Parse("#1E293B");
     private static readonly SKColor AccentBlue = SKColor.Parse("#0284C7");
     private static readonly SKColor AccentGreen = SKColor.Parse("#16A34A");
+    private static readonly SKColor AccentTeal = SKColor.Parse("#0369A1");
     private static readonly SKColor BadgeBg = SKColor.Parse("#F8FAFC");
     private static readonly SKColor BadgeBorder = SKColor.Parse("#E2E8F0");
 
@@ -268,12 +269,18 @@ public sealed class AcousticWaveformView : SKCanvasView
         float effectiveGain = (float)Math.Clamp(DisplayGain, 0.25, 16.0);
         float verticalScale = (0.42f * plotRect.Height) / Math.Max(_smoothedPeak / effectiveGain, 0.04f);
 
-        SKColor primaryColor = Mode == AuscultationMode.Heart ? AccentRed : AccentBlue;
+        SKColor primaryColor = Mode switch
+        {
+            AuscultationMode.Heart => AccentBlue,
+            AuscultationMode.Lung => AccentGreen,
+            _ => AccentNavy
+        };
+        SKColor secondaryColor = Mode == AuscultationMode.Lung ? AccentTeal : AccentGreen;
 
         if (showDual)
         {
-            // Draw ICS-40730 analog comparison trace in Green behind/alongside primary
-            DrawTrace(canvas, plotRect, _secondaryScratch.AsSpan(0, secondaryCount), windowSamples, verticalScale, AccentGreen.WithAlpha(210), 1.6f * scale);
+            // Draw ICS-40730 analog comparison trace in contrasting Green/Teal alongside primary
+            DrawTrace(canvas, plotRect, _secondaryScratch.AsSpan(0, secondaryCount), windowSamples, verticalScale, secondaryColor.WithAlpha(210), 1.6f * scale);
         }
 
         if (primaryCount > 1)
@@ -478,38 +485,42 @@ public sealed class AcousticWaveformView : SKCanvasView
         float topY = 18f * scale;
         float cursorX = plotRect.Left;
 
+        bool isCompact = plotRect.Width < 520f * scale;
+
         // Primary sensor dot & legend
         string primaryLabel = Sensor switch
         {
-            SensorChannel.Ics40730Analog => "ICS-40730 (Analog)",
-            SensorChannel.Inmp441Legacy => "INMP441 (Legacy)",
-            SensorChannel.Dual => "ICS-43434 (Digital)",
-            _ => "ICS-43434 (Digital)"
+            SensorChannel.Ics40730Analog => isCompact ? "ICS-40730" : "ICS-40730 (Analog)",
+            SensorChannel.Inmp441Legacy => isCompact ? "INMP441" : "INMP441 (Legacy)",
+            SensorChannel.Dual => isCompact ? "ICS-43434" : "ICS-43434 (Digital)",
+            _ => isCompact ? "ICS-43434" : "ICS-43434 (Digital)"
         };
 
         dotPaint.Color = primaryColor;
         canvas.DrawCircle(cursorX + 5f * scale, topY - 4f * scale, 4f * scale, dotPaint);
         cursorX += 13f * scale;
         canvas.DrawText(primaryLabel, cursorX, topY, SKTextAlign.Left, labelFont, labelPaint);
-        cursorX += labelFont.MeasureText(primaryLabel) + 14f * scale;
+        cursorX += labelFont.MeasureText(primaryLabel) + (isCompact ? 8f : 14f) * scale;
 
         if (showDual)
         {
             dotPaint.Color = AccentGreen;
             canvas.DrawCircle(cursorX + 5f * scale, topY - 4f * scale, 4f * scale, dotPaint);
             cursorX += 13f * scale;
-            const string secondaryLabel = "ICS-40730 (Analog)";
+            string secondaryLabel = isCompact ? "ICS-40730" : "ICS-40730 (Analog)";
             canvas.DrawText(secondaryLabel, cursorX, topY, SKTextAlign.Left, labelFont, labelPaint);
         }
 
         // Right HUD pill: Mode | Gain | FPS
         string modeText = Mode switch
         {
-            AuscultationMode.Heart => "TIM 20–500 Hz",
-            AuscultationMode.Lung => "PHỔI 50–2000 Hz",
-            _ => "RAW DC-Block"
+            AuscultationMode.Heart => isCompact ? "TIM" : "TIM 20–500 Hz",
+            AuscultationMode.Lung => isCompact ? "PHỔI" : "PHỔI 50–2000 Hz",
+            _ => "RAW"
         };
-        string rightText = $"{modeText}  |  x{gain:F1}  |  {(IsLive ? $"{_currentFps:F0} FPS" : "IDLE")}";
+        string rightText = isCompact
+            ? $"{modeText} | x{gain:F1}"
+            : $"{modeText}  |  x{gain:F1}  |  {(IsLive ? $"{_currentFps:F0} FPS" : "IDLE")}";
         float rightWidth = mutedFont.MeasureText(rightText);
         SKRect pillRect = new(
             plotRect.Right - rightWidth - 14f * scale,

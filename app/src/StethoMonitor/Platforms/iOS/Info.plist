@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleDevelopmentRegion</key>
-  <string>en</string>
+  <string>vi</string>
   <key>CFBundleDisplayName</key>
   <string>StethoMonitor</string>
   <key>CFBundleIdentifier</key>
@@ -25,10 +25,24 @@
     <integer>1</integer>
     <integer>2</integer>
   </array>
-
+  <key>UISupportedInterfaceOrientations</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+  <key>UIBackgroundModes</key>
+  <array>
+    <string>bluetooth-central</string>
+    <string>audio</string>
+  </array>
   <key>NSBluetoothAlwaysUsageDescription</key>
-  <string>StethoMonitor uses Bluetooth to receive electronic stethoscope auscultation audio from the ESP32-S3 device.</string>
+  <string>StethoMonitor sử dụng Bluetooth LE để thu tín hiệu âm tim/âm phổi từ ống nghe điện tử ESP32-S3.</string>
   <key>NSBluetoothPeripheralUsageDescription</key>
-  <string>StethoMonitor needs Bluetooth peripheral access to connect to the StethoMonitor-S3 BLE stream.</string>
+  <string>StethoMonitor cần quyền Bluetooth để kết nối thiết bị StethoMonitor-S3.</string>
+  <key>UIFileSharingEnabled</key>
+  <true/>
+  <key>LSSupportsOpeningDocumentsInPlace</key>
+  <true/>
 </dict>
 </plist>

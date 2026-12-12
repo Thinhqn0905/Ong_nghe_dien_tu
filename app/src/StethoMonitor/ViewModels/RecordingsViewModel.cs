@@ -2,7 +2,9 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Maui.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using StethoMonitor.Core.Audio;
 using StethoMonitor.Core.Models;
+using StethoMonitor.Services.Audio;
 using StethoMonitor.Services.Export;
 
 namespace StethoMonitor.ViewModels;
@@ -33,11 +35,18 @@ public partial class RecordingsViewModel : ObservableObject
 {
     private readonly IFileSaver _fileSaver;
     private readonly EmailExporter _emailExporter;
+    private readonly IAudioPlaybackService _playbackService;
+    private IDispatcherTimer? _playbackTimer;
 
-    public RecordingsViewModel(IFileSaver fileSaver, EmailExporter emailExporter)
+    public RecordingsViewModel(
+        IFileSaver fileSaver,
+        EmailExporter emailExporter,
+        IAudioPlaybackService playbackService)
     {
         _fileSaver = fileSaver;
         _emailExporter = emailExporter;
+        _playbackService = playbackService;
+        _playbackService.PlaybackStateChanged += OnPlaybackStateChanged;
         Refresh();
     }
 
@@ -46,7 +55,21 @@ public partial class RecordingsViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSelection))]
     [NotifyPropertyChangedFor(nameof(SelectedMetadataJson))]
+    [NotifyPropertyChangedFor(nameof(SelectedModeName))]
     private RecordingListItem? _selectedRecording;
+
+    [ObservableProperty]
+    private float[]? _previewSamples;
+
+    [ObservableProperty]
+    private double _playbackProgress;
+
+    [ObservableProperty]
+    private string _playbackTimeText = "00:00 / 00:00";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PlayButtonText))]
+    private bool _isPlaying;
 
     [ObservableProperty]
     private bool _isEmpty = true;
@@ -59,9 +82,132 @@ public partial class RecordingsViewModel : ObservableObject
 
     public bool HasSelection => SelectedRecording is not null;
 
+    public string SelectedModeName => SelectedRecording?.Info.Metadata.Mode ?? "Heart";
+
+    public string PlayButtonText => IsPlaying ? "Dừng phát" : "Nghe lại WAV";
+
     public string SelectedMetadataJson => SelectedRecording is not null
         ? SessionExporter.SerializeMetadataJson(SelectedRecording.Info.Metadata)
         : string.Empty;
+
+    partial void OnSelectedRecordingChanged(RecordingListItem? value)
+    {
+        _ = StopPlaybackAsync();
+        LoadPreview(value);
+    }
+
+    private void LoadPreview(RecordingListItem? item)
+    {
+        PlaybackProgress = 0.0;
+
+        if (item is null || !File.Exists(item.Info.WavPath))
+        {
+            PreviewSamples = null;
+            PlaybackTimeText = "00:00 / 00:00";
+            return;
+        }
+
+        try
+        {
+            (float[] samples, int fs) = WavFileWriter.ReadWavFile(item.Info.WavPath);
+            PreviewSamples = samples;
+            TimeSpan total = fs > 0 ? TimeSpan.FromSeconds((double)samples.Length / fs) : TimeSpan.Zero;
+            PlaybackTimeText = $"00:00 / {total:mm\\:ss}";
+        }
+        catch (Exception ex)
+        {
+            PreviewSamples = null;
+            PlaybackTimeText = "00:00 / 00:00";
+            StatusMessage = $"Không thể đọc xem trước WAV: {ex.Message}";
+        }
+    }
+
+    private void OnPlaybackStateChanged(object? sender, bool playing)
+    {
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            IsPlaying = playing;
+            if (playing)
+            {
+                EnsurePlaybackTimerStarted();
+            }
+            else
+            {
+                _playbackTimer?.Stop();
+                PlaybackProgress = 0.0;
+                if (SelectedRecording is not null)
+                {
+                    TimeSpan dur = TimeSpan.FromSeconds(Math.Max(0, SelectedRecording.Info.Metadata.DurationSeconds));
+                    PlaybackTimeText = $"00:00 / {dur:mm\\:ss}";
+                }
+            }
+        });
+    }
+
+    private void EnsurePlaybackTimerStarted()
+    {
+        if (_playbackTimer is null && Application.Current?.Dispatcher is not null)
+        {
+            _playbackTimer = Application.Current.Dispatcher.CreateTimer();
+            _playbackTimer.Interval = TimeSpan.FromMilliseconds(50);
+            _playbackTimer.IsRepeating = true;
+            _playbackTimer.Tick += (_, _) =>
+            {
+                if (!_playbackService.IsPlaying)
+                {
+                    return;
+                }
+
+                TimeSpan pos = _playbackService.Position;
+                TimeSpan dur = _playbackService.Duration;
+                PlaybackProgress = dur.TotalSeconds > 0 ? Math.Clamp(pos.TotalSeconds / dur.TotalSeconds, 0.0, 1.0) : 0.0;
+                PlaybackTimeText = $"{pos:mm\\:ss} / {dur:mm\\:ss}";
+            };
+        }
+
+        if (_playbackTimer is not null && !_playbackTimer.IsRunning)
+        {
+            _playbackTimer.Start();
+        }
+    }
+
+    [RelayCommand]
+    private async Task TogglePlayAsync(RecordingListItem? item)
+    {
+        RecordingListItem? target = item ?? SelectedRecording;
+        if (target is null)
+        {
+            return;
+        }
+
+        if (IsPlaying)
+        {
+            await StopPlaybackAsync();
+            StatusMessage = "Đã dừng phát bản ghi.";
+            return;
+        }
+
+        try
+        {
+            await _playbackService.PlayAsync(target.Info.WavPath);
+            StatusMessage = $"Đang phát lại: {target.SessionId}.wav";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Lỗi phát lại WAV: {ex.Message}";
+        }
+    }
+
+    private async Task StopPlaybackAsync()
+    {
+        try
+        {
+            await _playbackService.StopAsync();
+        }
+        catch
+        {
+        }
+    }
 
     [RelayCommand]
     public void Refresh()
@@ -169,7 +315,7 @@ public partial class RecordingsViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void DeleteRecording(RecordingListItem? item)
+    private async Task DeleteRecordingAsync(RecordingListItem? item)
     {
         RecordingListItem? target = item ?? SelectedRecording;
         if (target is null)
@@ -177,6 +323,7 @@ public partial class RecordingsViewModel : ObservableObject
             return;
         }
 
+        await StopPlaybackAsync();
         SessionExporter.DeleteRecording(target.Info.WavPath);
         StatusMessage = $"Đã xóa bản ghi {target.SessionId}.";
         Refresh();

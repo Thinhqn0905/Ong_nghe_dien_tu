@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
@@ -86,7 +87,7 @@ public sealed class EmailExporter
 
     await smtpClient.ConnectAsync(_settings.Host, _settings.Port, socketOptions, cancellationToken).ConfigureAwait(false);
     await smtpClient.AuthenticateAsync(_settings.User, _settings.Password, cancellationToken).ConfigureAwait(false);
-    await smtpClient.SendAsync(message, cancellationToken).ConfigureAwait(false);
+    await smtpClient.SendAsync(new SendRequest(message), cancellationToken).ConfigureAwait(false);
     await smtpClient.DisconnectAsync(true, cancellationToken).ConfigureAwait(false);
   }
 

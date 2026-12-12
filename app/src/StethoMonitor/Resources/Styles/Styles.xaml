@@ -75,9 +75,9 @@
         </Setter>
     </Style>
 
-    <Style x:Key="RedMetricCard" TargetType="Border">
-        <Setter Property="BackgroundColor" Value="{StaticResource AccentRedSoft}" />
-        <Setter Property="Stroke" Value="{StaticResource AccentRedBorder}" />
+    <Style x:Key="NavyMetricCard" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{StaticResource AccentNavySoft}" />
+        <Setter Property="Stroke" Value="{StaticResource AccentNavyBorder}" />
         <Setter Property="StrokeThickness" Value="1" />
         <Setter Property="Padding" Value="12" />
         <Setter Property="StrokeShape">
@@ -147,10 +147,10 @@
         <Setter Property="MinimumHeightRequest" Value="38" />
     </Style>
 
-    <Style x:Key="PrimaryRedButton" TargetType="Button">
-        <Setter Property="BackgroundColor" Value="{StaticResource AccentRed}" />
+    <Style x:Key="PrimaryNavyButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource AccentNavy}" />
         <Setter Property="TextColor" Value="{StaticResource TextOnAccent}" />
-        <Setter Property="BorderColor" Value="{StaticResource AccentRed}" />
+        <Setter Property="BorderColor" Value="{StaticResource AccentNavy}" />
         <Setter Property="BorderWidth" Value="1" />
         <Setter Property="CornerRadius" Value="10" />
         <Setter Property="FontAttributes" Value="Bold" />

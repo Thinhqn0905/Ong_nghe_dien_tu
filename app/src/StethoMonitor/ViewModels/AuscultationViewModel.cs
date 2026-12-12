@@ -616,9 +616,9 @@ public partial class AuscultationViewModel : ObservableObject
         else if (string.Equals(label, "Clipping", StringComparison.OrdinalIgnoreCase))
         {
             QualityLabel = "Quá biên độ (Clipping)";
-            QualityBgColor = Color.FromArgb("#FFF1F2");
-            QualityBorderColor = Color.FromArgb("#FECDD3");
-            QualityTextColor = Color.FromArgb("#E11D48");
+            QualityBgColor = Color.FromArgb("#F1F5F9");
+            QualityBorderColor = Color.FromArgb("#94A3B8");
+            QualityTextColor = Color.FromArgb("#0F172A");
         }
         else
         {

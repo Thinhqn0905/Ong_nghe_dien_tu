@@ -9,80 +9,77 @@
     BackgroundColor="{StaticResource PageBackground}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="14,10" Spacing="12">
+        <VerticalStackLayout Padding="12,10" Spacing="10">
 
             <!-- Real-Time Log-Frequency FFT Spectrum Canvas (Pure White #FFFFFF) -->
-            <Border Style="{StaticResource WhiteCanvasCard}" HeightRequest="300">
+            <Border Style="{StaticResource WhiteCanvasCard}" HeightRequest="240">
                 <controls:AcousticSpectrumView Snapshot="{Binding CurrentSnapshot}" />
             </Border>
 
-            <!-- 3 Band Energy Cards: Red (20-60 Hz), Blue (60-500 Hz), Green (500-2000 Hz) -->
-            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
-                <!-- Sub-Low 20-60 Hz (Red Accent) -->
-                <Border Grid.Column="0" Style="{StaticResource RedMetricCard}">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="20–60 Hz · SIÊU TRẦM" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource AccentRedDark}" />
-                        <Label Text="{Binding SubLowBandText}" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource AccentRed}" />
-                        <Label Text="S1 / S3 / S4 · Vùng roll-off ICS-43434" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+            <!-- 3 Band Energy Cards: Compact Mobile-Friendly 3-Col Grid (Slate / Blue / Green) -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Border Grid.Column="0" Style="{StaticResource NavyMetricCard}" Padding="8">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="20–60 Hz" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding SubLowBandText}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource AccentNavy}" LineBreakMode="TailTruncation" />
+                        <Label Text="Siêu trầm · Roll-off" FontSize="9.5" TextColor="{StaticResource TextSecondary}" LineBreakMode="TailTruncation" />
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- Heart 60-500 Hz (Blue Accent) -->
-                <Border Grid.Column="1" Style="{StaticResource BlueMetricCard}">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="60–500 Hz · VÙNG TIM" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource AccentBlueDark}" />
-                        <Label Text="{Binding HeartBandText}" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" />
-                        <Label Text="Âm tim chính S1/S2 &amp; tiếng thổi" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                <Border Grid.Column="1" Style="{StaticResource BlueMetricCard}" Padding="8">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="60–500 Hz" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource AccentBlueDark}" />
+                        <Label Text="{Binding HeartBandText}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" LineBreakMode="TailTruncation" />
+                        <Label Text="Vùng tim S1/S2" FontSize="9.5" TextColor="{StaticResource TextSecondary}" LineBreakMode="TailTruncation" />
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- Lung 500-2000 Hz (Green Accent) -->
-                <Border Grid.Column="2" Style="{StaticResource GreenMetricCard}">
-                    <VerticalStackLayout Spacing="4">
-                        <Label Text="500–2000 Hz · VÙNG PHỔI" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource AccentGreenDark}" />
-                        <Label Text="{Binding LungBandText}" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource AccentGreen}" />
-                        <Label Text="Rì rào phế nang, ran rít, ran nổ" FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                <Border Grid.Column="2" Style="{StaticResource GreenMetricCard}" Padding="8">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="500–2k Hz" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource AccentGreenDark}" />
+                        <Label Text="{Binding LungBandText}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource AccentGreen}" LineBreakMode="TailTruncation" />
+                        <Label Text="Vùng phổi · Ran" FontSize="9.5" TextColor="{StaticResource TextSecondary}" LineBreakMode="TailTruncation" />
                     </VerticalStackLayout>
                 </Border>
             </Grid>
 
-            <!-- Spectral & Telemetry KPI Strip -->
-            <Border Style="{StaticResource ClinicalCard}">
-                <Grid ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="10">
-                    <VerticalStackLayout Grid.Column="0" Spacing="2">
-                        <Label Text="TẦN SỐ ĐỈNH" Style="{StaticResource CardTitleLabel}" />
-                        <Label Text="{Binding PeakFrequencyText}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource AccentGreen}" />
+            <!-- Mobile-Friendly 2x3 Spectral & Telemetry KPI Grid -->
+            <Border Style="{StaticResource ClinicalCard}" Padding="10">
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*,*" RowSpacing="10" ColumnSpacing="8">
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                        <Label Text="TẦN SỐ ĐỈNH" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding PeakFrequencyText}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource AccentGreen}" />
                     </VerticalStackLayout>
 
-                    <VerticalStackLayout Grid.Column="1" Spacing="2">
-                        <Label Text="MỨC RMS" Style="{StaticResource CardTitleLabel}" />
-                        <Label Text="{Binding RmsDbFsText}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" />
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2">
+                        <Label Text="MỨC RMS" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding RmsDbFsText}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" />
                     </VerticalStackLayout>
 
-                    <VerticalStackLayout Grid.Column="2" Spacing="2">
-                        <Label Text="ĐỈNH PEAK" Style="{StaticResource CardTitleLabel}" />
-                        <Label Text="{Binding PeakDbFsText}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="2" Spacing="2">
+                        <Label Text="ĐỈNH PEAK" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding PeakDbFsText}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
                     </VerticalStackLayout>
 
-                    <VerticalStackLayout Grid.Column="3" Spacing="2">
-                        <Label Text="CLIPPING" Style="{StaticResource CardTitleLabel}" />
-                        <Label Text="{Binding ClipCountText}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource AccentRed}" />
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2">
+                        <Label Text="CLIPPING" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding ClipCountText}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource AccentNavy}" />
                     </VerticalStackLayout>
 
-                    <VerticalStackLayout Grid.Column="4" Spacing="2">
-                        <Label Text="GÓI RỚT" Style="{StaticResource CardTitleLabel}" />
-                        <Label Text="{Binding PacketDropsText}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                        <Label Text="GÓI RỚT" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding PacketDropsText}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
                     </VerticalStackLayout>
 
-                    <VerticalStackLayout Grid.Column="5" Spacing="2">
-                        <Label Text="BLE MTU" Style="{StaticResource CardTitleLabel}" />
-                        <Label Text="{Binding MtuText}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" />
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="2" Spacing="2">
+                        <Label Text="BLE MTU" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource TextSecondary}" />
+                        <Label Text="{Binding MtuText}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource AccentBlue}" />
                     </VerticalStackLayout>
                 </Grid>
             </Border>
 
             <!-- ICS-43434 vs ICS-40730 Technical Comparison Card -->
-            <Border Style="{StaticResource BlueMetricCard}">
+            <Border Style="{StaticResource BlueMetricCard}" Padding="10">
                 <VerticalStackLayout Spacing="4">
                     <Label Text="THÔNG SỐ CẢM BIẾN &amp; PHÂN TÍCH ĐÁP ỨNG TẦN SỐ" Style="{StaticResource CardTitleLabel}" TextColor="{StaticResource AccentBlueDark}" />
                     <Label Text="{Binding ActiveSensorSpecText}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />

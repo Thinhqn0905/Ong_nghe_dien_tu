@@ -7,9 +7,9 @@ namespace StethoMonitor.Views.Controls;
 
 /// <summary>
 /// Clinical logarithmic FFT spectrum view (20 Hz to 2000 Hz) on pure White (#FFFFFF).
-/// Highlights the critical 20-60 Hz sub-low band (ICS-43434 roll-off zone) in soft Red (#14E11D48),
+/// Highlights the critical 20-60 Hz sub-low band (ICS-43434 roll-off zone) in soft Slate (#14475569),
 /// fills the spectrum area in soft Blue (#220284C7) with crisp Blue (#0284C7) stroke,
-/// and marks the dominant peak frequency in Green (#16A34A).
+/// and marks the dominant peak frequency in Vital Green (#16A34A).
 /// </summary>
 public sealed class AcousticSpectrumView : SKCanvasView
 {
@@ -27,8 +27,8 @@ public sealed class AcousticSpectrumView : SKCanvasView
     private static readonly SKColor TextDark = SKColor.Parse("#0F172A");
     private static readonly SKColor TextMuted = SKColor.Parse("#64748B");
 
-    private static readonly SKColor SubLowTint = SKColor.Parse("#14E11D48");
-    private static readonly SKColor AccentRed = SKColor.Parse("#E11D48");
+    private static readonly SKColor SubLowTint = SKColor.Parse("#14475569");
+    private static readonly SKColor AccentSlate = SKColor.Parse("#475569");
     private static readonly SKColor SpectrumFill = SKColor.Parse("#220284C7");
     private static readonly SKColor AccentBlue = SKColor.Parse("#0284C7");
     private static readonly SKColor AccentGreen = SKColor.Parse("#16A34A");
@@ -124,10 +124,10 @@ public sealed class AcousticSpectrumView : SKCanvasView
         using SKPaint subLowPaint = new() { Color = SubLowTint, Style = SKPaintStyle.Fill };
         canvas.DrawRect(subLowRect, subLowPaint);
 
-        // Band boundary lines at 60 Hz (Red) and 500 Hz (Blue)
+        // Band boundary lines at 60 Hz (Slate) and 500 Hz (Blue)
         using SKPaint boundary60 = new()
         {
-            Color = AccentRed.WithAlpha(150),
+            Color = AccentSlate.WithAlpha(150),
             StrokeWidth = 1.2f * scale,
             Style = SKPaintStyle.Stroke,
             PathEffect = SKPathEffect.CreateDash([4f * scale, 4f * scale], 0)
@@ -147,9 +147,9 @@ public sealed class AcousticSpectrumView : SKCanvasView
         using SKFont zoneBoldFont = new() { Size = 9.5f * scale, Embolden = true };
         using SKFont zoneRegFont = new() { Size = 9.5f * scale };
 
-        using SKPaint redLabel = new() { Color = AccentRed, IsAntialias = true };
-        canvas.DrawText("20–60 Hz", (x20 + x60) * 0.5f, rect.Top + 13f * scale, SKTextAlign.Center, zoneBoldFont, redLabel);
-        canvas.DrawText("Roll-off", (x20 + x60) * 0.5f, rect.Top + 24f * scale, SKTextAlign.Center, zoneRegFont, redLabel);
+        using SKPaint slateLabel = new() { Color = AccentSlate, IsAntialias = true };
+        canvas.DrawText("20–60 Hz", (x20 + x60) * 0.5f, rect.Top + 13f * scale, SKTextAlign.Center, zoneBoldFont, slateLabel);
+        canvas.DrawText("Roll-off", (x20 + x60) * 0.5f, rect.Top + 24f * scale, SKTextAlign.Center, zoneRegFont, slateLabel);
 
         using SKPaint blueLabel = new() { Color = AccentBlue, IsAntialias = true };
         canvas.DrawText("60–500 Hz (Tim)", (x60 + x500) * 0.5f, rect.Top + 13f * scale, SKTextAlign.Center, zoneBoldFont, blueLabel);

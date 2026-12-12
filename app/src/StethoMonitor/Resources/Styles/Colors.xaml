@@ -18,30 +18,30 @@
     <Color x:Key="TextMuted">#64748B</Color>
     <Color x:Key="TextOnAccent">#FFFFFF</Color>
 
-    <!-- Accent 1: Clinical Red (Heart 20-500 Hz, BPM, Active REC, Low Battery Alert) -->
-    <Color x:Key="AccentRed">#E11D48</Color>
-    <Color x:Key="AccentRedDark">#BE123C</Color>
-    <Color x:Key="AccentRedSoft">#FFF1F2</Color>
-    <Color x:Key="AccentRedBorder">#FECDD3</Color>
-
-    <!-- Accent 2: Clinical Blue (Lung 50-2000 Hz, FFT Spectrum, Connect/Nav, ICS-43434) -->
+    <!-- Primary Accent 1: Clinical Blue (Heart 20-500 Hz, Navigation, BLE/Connect, FFT Curve, ICS-43434) -->
     <Color x:Key="AccentBlue">#0284C7</Color>
     <Color x:Key="AccentBlueDark">#0369A1</Color>
     <Color x:Key="AccentBlueSoft">#F0F9FF</Color>
     <Color x:Key="AccentBlueBorder">#BAE6FD</Color>
 
-    <!-- Accent 3: Clinical Green (Connected, Healthy Battery, Good SNR, Export WAV, ICS-40730 Dual) -->
+    <!-- Primary Accent 2: Vital Emerald Green (Lung 50-2000 Hz, Connected, Healthy Battery, Good SNR, Export WAV, ICS-40730 Dual) -->
     <Color x:Key="AccentGreen">#16A34A</Color>
     <Color x:Key="AccentGreenDark">#15803D</Color>
     <Color x:Key="AccentGreenSoft">#F0FDF4</Color>
     <Color x:Key="AccentGreenBorder">#BBF7D0</Color>
 
+    <!-- Supporting Clinical Navy/Slate (Active REC, Roll-off Reference Zone, Secondary Actions — Zero Red) -->
+    <Color x:Key="AccentNavy">#0F172A</Color>
+    <Color x:Key="AccentNavyDark">#1E293B</Color>
+    <Color x:Key="AccentNavySoft">#F1F5F9</Color>
+    <Color x:Key="AccentNavyBorder">#CBD5E1</Color>
+
     <!-- Solid Brushes -->
     <SolidColorBrush x:Key="PageBackgroundBrush" Color="{StaticResource PageBackground}" />
     <SolidColorBrush x:Key="SurfaceCardBrush" Color="{StaticResource SurfaceCard}" />
     <SolidColorBrush x:Key="BorderDefaultBrush" Color="{StaticResource BorderDefault}" />
-    <SolidColorBrush x:Key="AccentRedBrush" Color="{StaticResource AccentRed}" />
     <SolidColorBrush x:Key="AccentBlueBrush" Color="{StaticResource AccentBlue}" />
     <SolidColorBrush x:Key="AccentGreenBrush" Color="{StaticResource AccentGreen}" />
+    <SolidColorBrush x:Key="AccentNavyBrush" Color="{StaticResource AccentNavy}" />
 
 </ResourceDictionary>

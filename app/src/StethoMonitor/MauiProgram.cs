@@ -2,6 +2,7 @@ using CommunityToolkit.Maui;
 using CommunityToolkit.Maui.Storage;
 using SkiaSharp.Views.Maui.Controls.Hosting;
 using StethoMonitor.Config;
+using StethoMonitor.Services.Audio;
 using StethoMonitor.Services.Export;
 using StethoMonitor.Services.Transport;
 using StethoMonitor.ViewModels;
@@ -26,6 +27,7 @@ public static class MauiProgram
 
         // Platform & application services
         builder.Services.AddSingleton<IFileSaver>(_ => FileSaver.Default);
+        builder.Services.AddSingleton<IAudioPlaybackService, WavAudioPlaybackService>();
         builder.Services.AddSingleton(sp =>
             new StethoConnectionManager(sp.GetRequiredService<StethoMonitorSettings>().Device));
         builder.Services.AddSingleton(sp =>

@@ -52,7 +52,7 @@ public partial class SpectrumViewModel : ObservableObject
 
     [ObservableProperty]
     private string _sensorComparisonNote =
-        "Lưu ý kỹ thuật: Vùng tô đỏ 20–60 Hz là vùng suy giảm tự nhiên của mic số ICS-43434; chuyển sang ICS-40730 hoặc Dual để so sánh dải siêu trầm S1/S3/S4.";
+        "Lưu ý kỹ thuật: Vùng tô xám 20–60 Hz là vùng suy giảm tự nhiên của mic số ICS-43434; chuyển sang ICS-40730 hoặc Dual để so sánh dải siêu trầm S1/S3/S4.";
 
     public void IngestProcessedFrame(
         float[] samples,
@@ -97,7 +97,7 @@ public partial class SpectrumViewModel : ObservableObject
             ? "Chế độ Dual đang hoạt động: Phổ FFT hiển thị kênh chính (ICS-43434), so sánh trực quan biên độ siêu trầm 20–60 Hz với đường xanh lá ICS-40730 ở tab Nghe trực tiếp."
             : channel == SensorChannel.Ics40730Analog
                 ? "Kênh Analog ICS-40730 bảo toàn năng lượng vùng 20–60 Hz (đỉnh S1/S3/S4 rõ nét hơn so với mic số ICS-43434)."
-                : "Vùng tô đỏ 20–60 Hz là vùng suy giảm tự nhiên của mic số ICS-43434; chuyển sang ICS-40730 hoặc Dual để đánh giá dải siêu trầm.";
+                : "Vùng tô xám 20–60 Hz là vùng suy giảm tự nhiên của mic số ICS-43434; chuyển sang ICS-40730 hoặc Dual để đánh giá dải siêu trầm.";
 
         MainThread.BeginInvokeOnMainThread(() =>
         {

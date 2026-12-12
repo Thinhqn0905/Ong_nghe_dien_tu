@@ -91,10 +91,10 @@ public partial class MainViewModel : ObservableObject
 
     public string ConnectionStatusText => IsConnected ? "Đã kết nối" : "Chưa kết nối";
 
-    public Color ConnectionPillBg => IsConnected ? Color.FromArgb("#F0FDF4") : Color.FromArgb("#FFF1F2");
-    public Color ConnectionPillBorder => IsConnected ? Color.FromArgb("#BBF7D0") : Color.FromArgb("#FECDD3");
-    public Color ConnectionTextColor => IsConnected ? Color.FromArgb("#16A34A") : Color.FromArgb("#E11D48");
-    public Color ConnectionDotColor => IsConnected ? Color.FromArgb("#16A34A") : Color.FromArgb("#E11D48");
+    public Color ConnectionPillBg => IsConnected ? Color.FromArgb("#F0FDF4") : Color.FromArgb("#F1F5F9");
+    public Color ConnectionPillBorder => IsConnected ? Color.FromArgb("#BBF7D0") : Color.FromArgb("#CBD5E1");
+    public Color ConnectionTextColor => IsConnected ? Color.FromArgb("#16A34A") : Color.FromArgb("#475569");
+    public Color ConnectionDotColor => IsConnected ? Color.FromArgb("#16A34A") : Color.FromArgb("#94A3B8");
 
     [RelayCommand]
     private void SelectTab(string tabIndexStr)
@@ -135,6 +135,17 @@ public partial class MainViewModel : ObservableObject
         {
             _connectionManager.UpdateSettings(_settings.Device);
             ConnectionTransportType transportType = _settings.Device.GetTransportTypeEnum();
+
+            if (transportType == ConnectionTransportType.Ble)
+            {
+                bool granted = await EnsureBlePermissionsAsync();
+                if (!granted)
+                {
+                    IsConnected = false;
+                    return;
+                }
+            }
+
             TransportBadgeText = transportType.ToString();
             SensorBadgeText = Auscultation.SensorLabel;
 
@@ -160,6 +171,69 @@ public partial class MainViewModel : ObservableObject
             OnPropertyChanged(nameof(ConnectButtonText));
         }
     }
+
+    [RelayCommand]
+    private async Task CycleTransportAsync()
+    {
+        if (IsConnecting)
+        {
+            return;
+        }
+
+        if (IsConnected)
+        {
+            await _connectionManager.DisconnectAsync();
+            Spectrum.Reset();
+        }
+
+        ConnectionTransportType current = _settings.Device.GetTransportTypeEnum();
+#if WINDOWS
+        ConnectionTransportType next = current switch
+        {
+            ConnectionTransportType.Simulated => ConnectionTransportType.Ble,
+            ConnectionTransportType.Ble => ConnectionTransportType.Serial,
+            _ => ConnectionTransportType.Simulated
+        };
+#else
+        ConnectionTransportType next = current == ConnectionTransportType.Simulated
+            ? ConnectionTransportType.Ble
+            : ConnectionTransportType.Simulated;
+#endif
+        _settings.Device.TransportType = next.ToString();
+        PreferencesSettingsStore.Save(_settings);
+        _connectionManager.UpdateSettings(_settings.Device);
+        TransportBadgeText = next.ToString();
+        Auscultation.AddLog($"Đã chuyển giao thức kết nối sang: {next}");
+    }
+
+#if ANDROID || IOS
+    private async Task<bool> EnsureBlePermissionsAsync()
+    {
+        PermissionStatus btStatus = await MainThread.InvokeOnMainThreadAsync(
+            () => Permissions.RequestAsync<Permissions.Bluetooth>());
+        if (btStatus != PermissionStatus.Granted)
+        {
+            Auscultation.AddLog("Chưa được cấp quyền Bluetooth để quét ESP32-S3.");
+            return false;
+        }
+
+#if ANDROID
+        if (!OperatingSystem.IsAndroidVersionAtLeast(31))
+        {
+            PermissionStatus locStatus = await MainThread.InvokeOnMainThreadAsync(
+                () => Permissions.RequestAsync<Permissions.LocationWhenInUse>());
+            if (locStatus != PermissionStatus.Granted)
+            {
+                Auscultation.AddLog("Android <= 11 cần quyền Vị trí để quét thiết bị BLE.");
+                return false;
+            }
+        }
+#endif
+        return true;
+    }
+#else
+    private Task<bool> EnsureBlePermissionsAsync() => Task.FromResult(true);
+#endif
 
     private async Task OnSensorSwitchRequestedAsync(SensorChannel newChannel)
     {
@@ -230,9 +304,9 @@ public partial class MainViewModel : ObservableObject
                     !status.VbatState.Equals("STOP", StringComparison.OrdinalIgnoreCase);
 
                 BatteryText = isHealthy ? $"{volts:F2} V" : $"{volts:F2} V ({status.VbatState})";
-                BatteryPillBg = isHealthy ? Color.FromArgb("#F0FDF4") : Color.FromArgb("#FFF1F2");
-                BatteryPillBorder = isHealthy ? Color.FromArgb("#BBF7D0") : Color.FromArgb("#FECDD3");
-                BatteryTextColor = isHealthy ? Color.FromArgb("#16A34A") : Color.FromArgb("#E11D48");
+                BatteryPillBg = isHealthy ? Color.FromArgb("#F0FDF4") : Color.FromArgb("#F1F5F9");
+                BatteryPillBorder = isHealthy ? Color.FromArgb("#BBF7D0") : Color.FromArgb("#94A3B8");
+                BatteryTextColor = isHealthy ? Color.FromArgb("#16A34A") : Color.FromArgb("#0F172A");
             }
             else
             {

@@ -130,6 +130,32 @@ public partial class SettingsViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void ScanComPorts()
+    {
+#if WINDOWS
+        try
+        {
+            string[] ports = System.IO.Ports.SerialPort.GetPortNames();
+            if (ports.Length == 0)
+            {
+                StatusMessage = "Không phát hiện cổng USB Serial/COM nào đang kết nối.";
+                return;
+            }
+
+            Array.Sort(ports, StringComparer.OrdinalIgnoreCase);
+            SerialPort = ports[0];
+            StatusMessage = $"Phát hiện cổng COM: {string.Join(", ", ports)} (đã chọn {ports[0]}).";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Lỗi quét cổng COM: {ex.Message}";
+        }
+#else
+        StatusMessage = "Quét cổng USB Serial chỉ hỗ trợ trên Windows.";
+#endif
+    }
+
+    [RelayCommand]
     private void ResetDefaults()
     {
         PreferencesSettingsStore.ResetToDefaults();
