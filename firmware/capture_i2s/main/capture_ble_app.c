@@ -407,8 +407,7 @@ void app_main(void)
 
     for (;;) {
         app_evt_t evt;
-        const TickType_t wait_ticks = streaming ? 0 : pdMS_TO_TICKS(50);
-        while (xQueueReceive(s_evt_queue, &evt, wait_ticks) == pdTRUE) {
+        while (xQueueReceive(s_evt_queue, &evt, streaming ? 0 : pdMS_TO_TICKS(50)) == pdTRUE) {
             switch (evt.type) {
             case APP_EVT_START:
                 if (battery.status == BATTERY_STOP) {
