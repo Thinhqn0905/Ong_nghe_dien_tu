@@ -3,7 +3,7 @@
 | Tệp hoặc thư mục | Vai trò |
 |---|---|
 | [`capture_i2s/`](capture_i2s) | Dự án ESP-IDF v6.1.1 đích `esp32s3` |
-| [`capture.c`](capture_i2s/main/capture.c), [`capture_backend.c`](capture_i2s/main/capture_backend.c), [`capture_profile.c`](capture_i2s/main/capture_profile.c) | Giám sát VBAT, phát frame UART1 (`I2S2`/`I2S3`/`I2S4`/`PWR1`) cho các backend đơn (`ics43434`, `inmp441`, `pcm1808`, `bench_ft2r`) |
+| [`capture.c`](capture_i2s/main/capture.c), [`capture_backend.c`](capture_i2s/main/capture_backend.c), [`capture_profile.c`](capture_i2s/main/capture_profile.c) | Giám sát VBAT, phát frame (`I2S2`/`I2S3`/`I2S4`/`PWR1`) qua USB Serial-JTAG (mặc định, PCB v1) hoặc UART1 GPIO17 (breadboard) cho các backend đơn (`ics43434`, `inmp441`, `pcm1808`, `bench_ft2r`) |
 | [`capture_dual.c`](capture_i2s/main/capture_dual.c), [`capture_dual_app.c`](capture_i2s/main/capture_dual_app.c), [`capture_dual_wire.c`](capture_i2s/main/capture_dual_wire.c) | Thu song song V3 (I2S0 Master + I2S1 Slave, DIN2 GPIO21) và xuất frame `I2S5` qua USB Serial-JTAG |
 | [`capture_ble_app.c`](capture_i2s/main/capture_ble_app.c), [`ble_stetho.c`](capture_i2s/main/ble_stetho.c), [`dsp_sos.c`](capture_i2s/main/dsp_sos.c) | Backend BLE thời gian thực trên ESP32-S3 (NimBLE GATT server + bộ lọc IIR SOS Butterworth + decimate 8 kHz + khóa an toàn VBAT) |
 | [`battery_adc.c`](capture_i2s/main/battery_adc.c), [`battery_state.c`](capture_i2s/main/battery_state.c) | Đọc VBAT qua ADC1_CH0 (GPIO1, cầu chia 160/51 kΩ) và máy trạng thái `NORMAL`/`WARN`/`STOP`/`BYPASS` |
@@ -25,12 +25,19 @@ Chọn preset qua `-D SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.defaults.<
 
 | Preset | Tệp defaults | Backend Kconfig | Giao thức xuất | Cảm biến & cấu hình chính |
 |---|---|---|---|---|
-| `ics43434` *(mặc định)* | [`sdkconfig.defaults.ics43434`](capture_i2s/sdkconfig.defaults.ics43434) | `CAPTURE_BACKEND_ICS43434` | UART1 921600 (`I2S2`, `PWR1`) | ICS-43434 (`backend=3`, `adc_mpn="ICS43434"`), GPIO4/5/6, warmup 16 block (256 ms), BT tắt |
-| `inmp441` *(legacy)* | [`sdkconfig.defaults.inmp441`](capture_i2s/sdkconfig.defaults.inmp441) | `CAPTURE_BACKEND_INMP441` | UART1 921600 (`I2S2`, `PWR1`) | INMP441 (`backend=1`, `adc_mpn="INMP441"`), GPIO4/5/6, warmup 32 block (512 ms), BT tắt |
-| `pcm1808` | [`sdkconfig.defaults.pcm1808`](capture_i2s/sdkconfig.defaults.pcm1808) | `CAPTURE_BACKEND_ICS40730` | UART1 921600 (`I2S3`, `PWR1`) | ICS-40730 + AFE + PCM1808 (`backend=2`, `adc_mpn="PCM1808"`), GPIO4/5/6 + `MCLK = GPIO8` (4,096 MHz), settling ≥ 3,5 s (219 block), gain metadata mặc định 20000 mB (10×) |
-| `bench_ft2r` | [`sdkconfig.defaults.bench_ft2r`](capture_i2s/sdkconfig.defaults.bench_ft2r) | `CAPTURE_BACKEND_ICS40730` + `CAPTURE_VBAT_BENCH_BYPASS` | UART1 921600 (`I2S4`, `PWR1`) | Như `pcm1808` nhưng bật bypass khóa VBAT **chỉ dùng cho fixture FT-2R cấp 3,30 V giới hạn dòng tại TP2** (pin và VOUT U2 đã cách ly); vẫn giữ brownout 2,98 V |
+| `ics43434` *(mặc định)* | [`sdkconfig.defaults.ics43434`](capture_i2s/sdkconfig.defaults.ics43434) | `CAPTURE_BACKEND_ICS43434` | USB Serial-JTAG (`I2S2`, `PWR1`) | ICS-43434 (`backend=3`, `adc_mpn="ICS43434"`), GPIO4/5/6, warmup 16 block (256 ms), BT tắt |
+| `inmp441` *(legacy)* | [`sdkconfig.defaults.inmp441`](capture_i2s/sdkconfig.defaults.inmp441) | `CAPTURE_BACKEND_INMP441` | USB Serial-JTAG (`I2S2`, `PWR1`) | INMP441 (`backend=1`, `adc_mpn="INMP441"`), GPIO4/5/6, warmup 32 block (512 ms), BT tắt |
+| `pcm1808` | [`sdkconfig.defaults.pcm1808`](capture_i2s/sdkconfig.defaults.pcm1808) | `CAPTURE_BACKEND_ICS40730` | USB Serial-JTAG (`I2S3`, `PWR1`) | ICS-40730 + AFE + PCM1808 (`backend=2`, `adc_mpn="PCM1808"`), BCLK/WS GPIO4/5, DOUT PCM1808 → **GPIO21** (`CAPTURE_PCM1808_DIN_GPIO`, net `DIN_ANA` qua R7) + `MCLK = GPIO8` (4,096 MHz), settling ≥ 3,5 s (219 block), gain metadata mặc định 20000 mB (10×) |
+| `bench_ft2r` | [`sdkconfig.defaults.bench_ft2r`](capture_i2s/sdkconfig.defaults.bench_ft2r) | `CAPTURE_BACKEND_ICS40730` + `CAPTURE_VBAT_BENCH_BYPASS` | USB Serial-JTAG (`I2S4`, `PWR1`) | Như `pcm1808` nhưng bật bypass khóa VBAT **chỉ dùng cho fixture FT-2R cấp 3,30 V giới hạn dòng tại TP2** (pin và VOUT U2 đã cách ly); vẫn giữ brownout 2,98 V |
 | `dual` | [`sdkconfig.defaults.dual`](capture_i2s/sdkconfig.defaults.dual) | `CAPTURE_BACKEND_DUAL` + `CAPTURE_DUAL_DIGITAL_ICS43434` | USB Serial-JTAG (`I2S5`) | Thu song song digital (mặc định ICS-43434 trên DIN1 GPIO6; có tùy chọn legacy INMP441) + analog PCM1808 trên DIN2 GPIO21 (MCLK GPIO8); lệnh USB `S` (dual), `D` (digital), `A` (analog), `Q` (dừng) |
 | `ble` | [`sdkconfig.defaults.ble`](capture_i2s/sdkconfig.defaults.ble) | `CAPTURE_BACKEND_BLE` + `BT_ENABLED` + `BT_NIMBLE_ENABLED` | BLE GATT (NimBLE) | ICS-43434 trên GPIO4/5/6, bộ lọc SOS IIR thời gian thực (`raw`/`heart`/`lung`), 16 kHz hoặc decimate 8 kHz, tên thiết bị `StethoMonitor-S3`, `ATT_PREFERRED_MTU=247`, bảo vệ VBAT chủ động |
+
+## Khớp phần cứng PCB v1 (`hardware/pcb_v1/Main_board`, 2026-12-16)
+
+- PCB v1 chỉ đưa USB native (GPIO19/20) ra USB-C. GPIO17 (UART1 TX) và UART0 (GPIO43/44) không ra chân. Vì vậy backend đơn mặc định stream qua **USB Serial-JTAG** (`CAPTURE_STREAM_USB_SERIAL_JTAG`), console giữ ở UART0 để log không lẫn vào luồng nhị phân. Công cụ host mở cổng COM USB như cũ, baud bị bỏ qua. Chọn `CAPTURE_STREAM_UART1` khi dùng devkit/breadboard có USB-UART ở GPIO17.
+- Không có host đọc USB thì gói bị bỏ sau 250 ms (tăng `dropped_packets`). `PWR1` không gửi được chỉ ghi cảnh báo, không reset chip.
+- PCM1808 DOUT nối GPIO21 (`DIN_ANA`, R7 0R). GPIO6 là SD của ICS-43434 trên đầu nối U3.
+- Pin map đã đối chiếu netlist: BCLK GPIO4, WS GPIO5, SD GPIO6, MCLK GPIO8, DIN_ANA GPIO21, VBAT GPIO1 (160k/51k), BOOT GPIO0, EN RC.
 
 ## Giao thức BLE GATT (`ble` preset)
 

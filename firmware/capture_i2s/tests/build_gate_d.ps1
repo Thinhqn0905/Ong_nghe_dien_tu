@@ -174,8 +174,9 @@ function Invoke-Gate {
         Test-BatteryHost $case $build $false
     }
 
-    $uartBackends = @('ics43434', 'inmp441', 'pcm1808', 'bench_ft2r')
-    foreach ($backend in $uartBackends) {
+    # PCB v1: backend đơn stream qua USB Serial-JTAG (GPIO17/UART1 không ra chân).
+    $singleBackends = @('ics43434', 'inmp441', 'pcm1808', 'bench_ft2r')
+    foreach ($backend in $singleBackends) {
         if ($Presets -notcontains $backend) {
             continue
         }
@@ -197,12 +198,16 @@ function Invoke-Gate {
             'inmp441'  { 'CAPTURE_BACKEND_INMP441 1' }
             default    { 'CAPTURE_BACKEND_ICS40730 1' }
         }
-        $requiredMacros = @($expectedBackendMacro, 'ESP_CONSOLE_UART_NUM 0', 'ESP_BROWNOUT_DET 1',
+        $requiredMacros = @($expectedBackendMacro, 'CAPTURE_STREAM_USB_SERIAL_JTAG 1',
+            'ESP_CONSOLE_UART_NUM 0', 'ESP_CONSOLE_SECONDARY_NONE 1', 'ESP_BROWNOUT_DET 1',
             'ESP_BROWNOUT_DET_LVL_SEL_3 1', 'CAPTURE_VBAT_GPIO 1', 'CAPTURE_VBAT_R_TOP_KOHM 160',
             'CAPTURE_VBAT_R_BOTTOM_KOHM 51', 'CAPTURE_VBAT_SETTLE_MS 30', 'CAPTURE_VBAT_STOP_MV 4000',
             'CAPTURE_VBAT_WARN_MV 4100')
         if ($backend -eq 'ics43434') {
             $requiredMacros += 'CAPTURE_ICS43434_WARMUP_BLOCKS 16'
+        }
+        if ($backend -in @('pcm1808', 'bench_ft2r')) {
+            $requiredMacros += 'CAPTURE_PCM1808_DIN_GPIO 21', 'CAPTURE_PCM1808_MCLK_GPIO 8'
         }
         foreach ($macro in $requiredMacros) {
             if ($config -notmatch "(?m)^#define CONFIG_$macro\r?$") {
@@ -214,6 +219,11 @@ function Invoke-Gate {
         }
         Invoke-Logged python "$case/image-info.log" @('-m', 'esptool', '--chip', 'esp32s3', 'image-info',
             "$build/capture_i2s.bin")
+        Invoke-Logged xtensa-esp-elf-nm "$case/backend-symbols.log" @('--defined-only', "$build/capture_i2s.elf")
+        $symbols = Get-Content -LiteralPath "$case/backend-symbols.log" -Raw
+        if ($symbols -notmatch '(?m) T usb_serial_jtag_write_bytes\r?$' -or $symbols -match '(?m) T uart_driver_install\r?$') {
+            throw "Backend $backend khong stream qua USB Serial-JTAG"
+        }
         Test-BatteryHost $case $build $bypass
         Invoke-Logged gcc "$case/capture-fixture-build.log" @('-std=c11', '-Wall', '-Wextra', '-Werror', '-pedantic',
             '-I', "$fw/main", '-I', "$build/config", "$fw/main/capture_profile.c",
@@ -242,7 +252,7 @@ try {
         '*/set-target.log','*/build.log','*/image-info.log','*/build/capture_i2s.bin',
         '*/build/config/sdkconfig.h','*/battery_state.csv','*/capture_fixture.bin',
         'dual/encoder-fixture*.log','dual/encoder-fixture.wire','dual/dual-host*',
-        'dual/backend-symbols.log','ble/backend-symbols.log'
+        '*/backend-symbols.log'
     foreach ($pattern in $patterns) {
         foreach ($file in Get-ChildItem -Path "$runPath/$pattern" -File -ErrorAction SilentlyContinue | Sort-Object FullName) {
             $relative = $file.FullName.Substring($runPath.Length + 1).Replace('\', '/')

@@ -3,6 +3,9 @@
 
 #include "driver/gpio.h"
 #include "driver/uart.h"
+#ifdef CONFIG_CAPTURE_STREAM_USB_SERIAL_JTAG
+#include "driver/usb_serial_jtag.h"
+#endif
 #include "esp_err.h"
 #include "esp_log.h"
 #include "esp_rom_crc.h"
@@ -20,11 +23,26 @@ enum {
     STREAM_UART = UART_NUM_1,
     STREAM_BAUD = 921600,
     POWER_BOOT = 1 << 8,
+    USB_TX_BYTES = 8192,
 };
+
+#ifdef CONFIG_CAPTURE_BACKEND_ICS40730
+#define DATA_IN_GPIO CONFIG_CAPTURE_PCM1808_DIN_GPIO
+#else
+#define DATA_IN_GPIO CONFIG_CAPTURE_SD_GPIO
+#endif
+#ifdef CONFIG_CAPTURE_STREAM_USB_SERIAL_JTAG
+#define STREAM_TX_GPIO (-1)
+#else
+#define STREAM_TX_GPIO CONFIG_CAPTURE_UART_TX_GPIO
+#endif
 
 _Static_assert(CONFIG_CAPTURE_VBAT_STOP_MV < CONFIG_CAPTURE_VBAT_WARN_MV, "VBAT threshold order");
 #ifdef CONFIG_ESP_CONSOLE_UART_NUM
 _Static_assert(CONFIG_ESP_CONSOLE_UART_NUM != STREAM_UART, "Keep console off the audio UART");
+#endif
+#if defined(CONFIG_CAPTURE_STREAM_USB_SERIAL_JTAG) && (CONFIG_ESP_CONSOLE_UART_NUM != 0 || !defined(CONFIG_ESP_CONSOLE_SECONDARY_NONE))
+#error "USB stream requires the console on UART0 only"
 #endif
 #ifdef CONFIG_CAPTURE_VBAT_BENCH_BYPASS
 #ifndef CONFIG_ESP_CONSOLE_UART_NUM
@@ -54,6 +72,25 @@ static const battery_limits_t battery_limits = {
 #endif
 };
 
+static int stream_write(const void *data, size_t bytes)
+{
+#ifdef CONFIG_CAPTURE_STREAM_USB_SERIAL_JTAG
+    // Không có host đọc USB thì bỏ gói sau 250 ms thay vì treo vòng thu.
+    return usb_serial_jtag_write_bytes(data, bytes, pdMS_TO_TICKS(250) + 1);
+#else
+    return uart_write_bytes(STREAM_UART, data, bytes);
+#endif
+}
+
+static esp_err_t stream_flush(void)
+{
+#ifdef CONFIG_CAPTURE_STREAM_USB_SERIAL_JTAG
+    return usb_serial_jtag_wait_tx_done(pdMS_TO_TICKS(100));
+#else
+    return uart_wait_tx_done(STREAM_UART, pdMS_TO_TICKS(100));
+#endif
+}
+
 static void send_power_status(battery_status_t status, uint32_t mv, bool boot)
 {
     power_packet_t frame = {
@@ -63,12 +100,13 @@ static void send_power_status(battery_status_t status, uint32_t mv, bool boot)
         .status = (uint32_t)status | (boot ? POWER_BOOT : 0),
     };
     frame.crc = esp_rom_crc32_le(0, (const uint8_t *)&frame, offsetof(power_packet_t, crc));
-    const int sent = uart_write_bytes(STREAM_UART, &frame, sizeof(frame));
-    ESP_ERROR_CHECK(sent == (int)sizeof(frame) ? ESP_OK : ESP_FAIL);
+    if (stream_write(&frame, sizeof(frame)) != (int)sizeof(frame)) {
+        ESP_LOGW("vbat", "Khong gui duoc PWR1 (host chua doc stream?)");
+    }
     if (status == BATTERY_STOP) {
-        const esp_err_t err = uart_wait_tx_done(STREAM_UART, pdMS_TO_TICKS(100));
+        const esp_err_t err = stream_flush();
         if (err != ESP_OK) {
-            ESP_LOGE("vbat", "Loi gui STOP qua UART: %s", esp_err_to_name(err));
+            ESP_LOGE("vbat", "Loi gui STOP qua stream: %s", esp_err_to_name(err));
         }
     }
 }
@@ -110,10 +148,10 @@ void app_main(void)
     }
 
     const int pins[] = {CONFIG_CAPTURE_BCLK_GPIO, CONFIG_CAPTURE_WS_GPIO,
-                        CONFIG_CAPTURE_SD_GPIO, CONFIG_CAPTURE_UART_TX_GPIO, CONFIG_CAPTURE_VBAT_GPIO,
+                        DATA_IN_GPIO, STREAM_TX_GPIO, CONFIG_CAPTURE_VBAT_GPIO,
                         capture_backend_mclk_gpio};
     for (size_t i = 0; i < sizeof(pins) / sizeof(pins[0]); ++i) {
-        if (i == 5 && pins[i] == -1) {
+        if ((i == 3 || i == 5) && pins[i] == -1) {
             continue;
         }
         const bool valid = (i == 2 || i == 4) ? GPIO_IS_VALID_GPIO(pins[i]) : GPIO_IS_VALID_OUTPUT_GPIO(pins[i]);
@@ -123,6 +161,10 @@ void app_main(void)
         }
     }
 
+#ifdef CONFIG_CAPTURE_STREAM_USB_SERIAL_JTAG
+    usb_serial_jtag_driver_config_t usb = {.tx_buffer_size = USB_TX_BYTES, .rx_buffer_size = 256};
+    ESP_ERROR_CHECK(usb_serial_jtag_driver_install(&usb));
+#else
     const uart_config_t uart_config = {
         .baud_rate = STREAM_BAUD,
         .data_bits = UART_DATA_8_BITS,
@@ -135,6 +177,7 @@ void app_main(void)
     ESP_ERROR_CHECK(uart_param_config(STREAM_UART, &uart_config));
     ESP_ERROR_CHECK(uart_set_pin(STREAM_UART, CONFIG_CAPTURE_UART_TX_GPIO,
                                  UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE));
+#endif
 
     const esp_err_t adc_err = battery_adc_init();
     if (adc_err != ESP_OK) {
@@ -210,7 +253,7 @@ void app_main(void)
         const uint32_t head_crc = esp_rom_crc32_le(0, (const uint8_t *)&packet.header,
                                                   offsetof(capture_header_t, crc));
         packet.header.crc = esp_rom_crc32_le(head_crc, (const uint8_t *)packet.samples, sizeof(packet.samples));
-        const int sent = uart_write_bytes(STREAM_UART, &packet, sizeof(packet));
+        const int sent = stream_write(&packet, sizeof(packet));
         packet.header.counters.dropped_packets += sent != (int)sizeof(packet);
         ++packet.header.sequence;
     }

@@ -54,6 +54,16 @@ config CAPTURE_PCM1808_MCLK_GPIO
     range 8 8
     default 8
 
+config CAPTURE_PCM1808_DIN_GPIO
+    int "PCM1808 DOUT -> ESP32-S3 input GPIO (single backend)"
+    depends on CAPTURE_BACKEND_ICS40730
+    range 0 48
+    default 21
+    help
+        PCB v1 Main_board: PCM1808 DOUT arrives on net DIN_ANA through
+        R7 0R at WROOM-1 pad 23 (GPIO21); GPIO6 carries ICS-43434 SD.
+        Use 6 only on the old breadboard fixture.
+
 config CAPTURE_PCM1808_CHANNEL
     int "PCM1808 capture slot (0 = VINL, D-V2-08)"
     range 0 0
@@ -143,6 +153,22 @@ config CAPTURE_SD_GPIO
     range 6 6 if CAPTURE_BACKEND_ICS40730 || CAPTURE_BACKEND_DUAL
     range 0 48
     default 6
+
+choice CAPTURE_STREAM
+    prompt "Single-backend stream transport"
+    depends on !CAPTURE_BACKEND_DUAL && !CAPTURE_BACKEND_BLE
+    default CAPTURE_STREAM_USB_SERIAL_JTAG
+
+config CAPTURE_STREAM_USB_SERIAL_JTAG
+    bool "USB Serial-JTAG (PCB v1 USB-C, GPIO19/20)"
+    help
+        PCB v1 Main_board routes only the native USB to USB-C; GPIO17
+        (UART1 TX) is not connected. Console stays on UART0.
+
+config CAPTURE_STREAM_UART1
+    bool "UART1 TX 921600 baud (breadboard / devkit with USB-UART)"
+
+endchoice
 
 config CAPTURE_UART_TX_GPIO
     int "UART1 TX GPIO (921600 baud)"

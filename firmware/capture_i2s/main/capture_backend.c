@@ -42,7 +42,11 @@ esp_err_t capture_backend_init(void)
             .bclk = CONFIG_CAPTURE_BCLK_GPIO,
             .ws = CONFIG_CAPTURE_WS_GPIO,
             .dout = I2S_GPIO_UNUSED,
+#ifdef CONFIG_CAPTURE_BACKEND_ICS40730
+            .din = CONFIG_CAPTURE_PCM1808_DIN_GPIO,
+#else
             .din = CONFIG_CAPTURE_SD_GPIO,
+#endif
         },
     };
     err = i2s_channel_init_std_mode(rx, &config);
