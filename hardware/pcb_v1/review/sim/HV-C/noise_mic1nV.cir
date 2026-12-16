@@ -1,0 +1,80 @@
+* noise_mic1nV
+
+* MCP6022 macro-model (DS20001685F): SR ~7V/us (clamp I=110mA / Cx), x kep trong ray bang diode; Aol 110dB, GBW 10MHz, PM 65deg, PSRR 90dB(DC), en 8.7nV/rtHz, Vos param, swing VSS+15mV..VDD-20mV
+.model DM D(Is=1e-12 n=1)
+.subckt MCP6022 inp inn out vdd vss params: vos=0
+Rn inp ip 4.57k
+Bvs ip ip2 V = {vos} + (V(vdd,vss)-5)/31623
+Bd d 0 V = 1000*V(ip2,inn)
+Bg 0 x I = 1m*(V(d)>110 ? 110 : (V(d)<-110 ? -110 : V(d)))
+Rx x 0 316k
+Cx x 0 15.9n
+Bcp cp 0 V = V(vdd)+0.3
+Bcn cn 0 V = V(vss)-0.3
+D1 x cp DM
+D2 cn x DM
+By y 0 V = V(x)>V(vdd)-0.02 ? V(vdd)-0.02 : (V(x)<V(vss)+0.015 ? V(vss)+0.015 : V(x))
+Rp y z 1k
+Cp z 0 7.43p
+Eb w 0 z 0 1
+Ro w out 100
+.ends
+
+* ICS-40730 OUTPUT+ (single-ended): offset 0.72V, Zout 180R, sens -38dBV@94dBSPL, LF -3dB 20Hz (DS-000139 Rev1.1)
+* sig = EMF acoustic (V). Rnm tao nhiem nhieu trang (density = sqrt(4kT*rnm)).
+.subckt ICS40730_SE vdd gnd out sig params: fhp=20 rnm=1
+Chp sig h 1u
+Rhp h gnd {1/(6.2832*fhp*1u)}
+Vz nz gnd 0
+Rnm nz nzb {rnm}
+Bo mo gnd V = 0.72*min(V(vdd,gnd)/3.3,1) + V(h,gnd) + V(nzb,gnd)
+Rs mo out 180
+.ends
+
+* PCM1808 analog input: VREF=0.5*VCC behind Rref (ASSUMPTION), Zin 60k (DS table), noise cua R noi bo tat (tinh rieng)
+.subckt PCM1808_AIN vcc vref vinl vinr params: rref=2.5k
+Bref rin 0 V = 0.5*V(vcc)
+Rref rin vref {rref} noisy=0
+Rinl vinl vref 60k noisy=0
+Rinr vinr vref 60k noisy=0
+.ends
+
+Vana vana 0 DC 5
+V33 v33 0 DC 3.3
+Vsig sig 0 DC 0 AC 1
+XU1 v33 0 mic_p sig ICS40730_SE params: fhp=20 rnm=60.4
+C1 v33 0 100n
+C10 v33 0 10u
+C11 v33 0 100n
+C2 mic_p afe_in 22u
+R1 vbias afe_in 100k
+XU2A afe_in fb amp_out vana 0 MCP6022 params: vos=0
+R5 amp_out fb 9k
+R6 fb vbias 1k
+XU2B vmid vbias vbias vana 0 MCP6022 params: vos=0
+R2 vana vmid 10k
+R3 vmid 0 10k
+C5 vmid 0 47u
+C15 vmid 0 100n
+C3 vana 0 100n
+C4 vana 0 10u
+C8 vana 0 10u
+C9 vana 0 100n
+R4 amp_out aa 100
+C6 aa 0 10n
+C7 aa adc_l 2.2u
+C14 adc_r 0 2.2u
+XU3 vana vref adc_l adc_r PCM1808_AIN params: rref=2.5k
+C12 vref 0 10u
+C13 vref 0 100n
+
+Badc adcd 0 V = V(adc_l)-V(vref)
+
+.options reltol=1e-4 vntol=1e-9 abstol=1e-12 gmin=1e-13
+.control
+noise v(adc_l,vref) Vsig dec 40 10 10Meg
+setplot noise1
+wrdata E:/PROJECTS/ongnghe/temp/scratch/HV-C/noise_mic1nV.dat onoise_spectrum
+
+.endc
+.end

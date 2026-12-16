@@ -1,0 +1,11 @@
+Info: Output directory '/run/media/hoangtan/New Volume/Kicad/HCMUS/Ong_nghe_dien_tu/Cartridge_board/Gerber' created.
+Plotted to '/run/media/hoangtan/New Volume/Kicad/HCMUS/Ong_nghe_dien_tu/Cartridge_board/Gerber/Cartridge_board-F_Cu.gbr'.
+Plotted to '/run/media/hoangtan/New Volume/Kicad/HCMUS/Ong_nghe_dien_tu/Cartridge_board/Gerber/Cartridge_board-B_Cu.gbr'.
+Plotted to '/run/media/hoangtan/New Volume/Kicad/HCMUS/Ong_nghe_dien_tu/Cartridge_board/Gerber/Cartridge_board-F_Silkscreen.gbr'.
+Plotted to '/run/media/hoangtan/New Volume/Kicad/HCMUS/Ong_nghe_dien_tu/Cartridge_board/Gerber/Cartridge_board-B_Silkscreen.gbr'.
+Plotted to '/run/media/hoangtan/New Volume/Kicad/HCMUS/Ong_nghe_dien_tu/Cartridge_board/Gerber/Cartridge_board-F_Mask.gbr'.
+Plotted to '/run/media/hoangtan/New Volume/Kicad/HCMUS/Ong_nghe_dien_tu/Cartridge_board/Gerber/Cartridge_board-B_Mask.gbr'.
+Plotted to '/run/media/hoangtan/New Volume/Kicad/HCMUS/Ong_nghe_dien_tu/Cartridge_board/Gerber/Cartridge_board-Edge_Cuts.gbr'.
+Created Gerber job file '/run/media/hoangtan/New Volume/Kicad/HCMUS/Ong_nghe_dien_tu/Cartridge_board/Gerber/Cartridge_board-job.gbrjob'.
+Info: Done.
+Info: Done.

@@ -7,6 +7,7 @@
 | Thứ tự đọc, điều kiện tiếp nhận và việc giao kỹ sư | [Bàn giao phần cứng](HANDOFF.md) |
 | Kiến trúc, yêu cầu, pin map, nguồn và bằng chứng | [Chỉ mục hồ sơ](handoff/README.md) |
 | Schematic, PDF và kiểm ERC/netlist | [Main](schematic/main/README.md), [cartridge A1](schematic/cartridge_a1/README.md) |
+| PCB v1 của kỹ sư (KiCad 10, Main_board + Cartridge_board, Gerber) và báo cáo kiểm chứng 2026-12-16 | [Tổng hợp review](pcb_v1/review/SUMMARY.md) |
 | Đấu dây thử từng khối | [Bench](breadboard/README.md) |
 | Manifold B2, gá, hai bó dây và G0 | [Adapter FT-801](../mechanical/adapter/README.md) |
 

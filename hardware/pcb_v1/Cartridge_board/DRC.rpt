@@ -1,0 +1,300 @@
+** Drc report for Cartridge_board.kicad_pcb **
+** Created on 2026-12-16T15:51:59+0700 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 73 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(82.2110 mm, 61.2100 mm): Segment of C6 on F.Silkscreen
+    @(84.7930 mm, 61.1810 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(82.2110 mm, 61.2100 mm): Segment of C6 on F.Silkscreen
+    @(83.0332 mm, 61.9810 mm): Arc of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(82.2110 mm, 61.2100 mm): Segment of C6 on F.Silkscreen
+    @(83.9528 mm, 61.9810 mm): Arc of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.0512 mm, 60.4100 mm): Arc of C6 on F.Silkscreen
+    @(84.7930 mm, 61.1810 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.0512 mm, 60.4100 mm): Arc of C6 on F.Silkscreen
+    @(83.0332 mm, 61.9810 mm): Arc of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.9708 mm, 60.4100 mm): Arc of C6 on F.Silkscreen
+    @(84.7930 mm, 61.1810 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.9708 mm, 60.4100 mm): Arc of C6 on F.Silkscreen
+    @(85.0400 mm, 59.5000 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.9708 mm, 60.4100 mm): Arc of C6 on F.Silkscreen
+    @(83.9528 mm, 61.9810 mm): Arc of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.9708 mm, 60.4100 mm): Arc of C6 on F.Silkscreen
+    @(85.5000 mm, 60.5800 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.9708 mm, 60.4100 mm): Arc of C6 on F.Silkscreen
+    @(85.0400 mm, 60.5800 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.9528 mm, 61.9810 mm): Arc of C7 on F.Silkscreen
+    @(85.1200 mm, 62.0600 mm): Circle of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(82.7020 mm, 62.7610 mm): Segment of R4 on F.Silkscreen
+    @(82.1930 mm, 62.7810 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(87.1640 mm, 64.1970 mm): Segment of R5 on F.Silkscreen
+    @(85.5640 mm, 64.1200 mm): Segment of R6 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(86.0458 mm, 50.3800 mm): Arc of C1 on F.Silkscreen
+    @(87.0930 mm, 50.8520 mm): Circle of U1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(84.7660 mm, 57.2160 mm): Segment of C3 on F.Silkscreen
+    @(82.1660 mm, 57.2660 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.0062 mm, 56.4660 mm): Arc of C4 on F.Silkscreen
+    @(84.7660 mm, 57.2160 mm): Segment of C3 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(84.7660 mm, 57.2160 mm): Segment of C3 on F.Silkscreen
+    @(83.9258 mm, 56.4660 mm): Arc of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(82.1660 mm, 57.2660 mm): Segment of C4 on F.Silkscreen
+    @(83.0062 mm, 58.0160 mm): Arc of C3 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.0062 mm, 56.4660 mm): Arc of C4 on F.Silkscreen
+    @(83.0062 mm, 58.0160 mm): Arc of C3 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.9258 mm, 58.0160 mm): Arc of C3 on F.Silkscreen
+    @(85.0400 mm, 58.6100 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.9258 mm, 58.0160 mm): Arc of C3 on F.Silkscreen
+    @(82.1660 mm, 57.2660 mm): Segment of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.9258 mm, 58.0160 mm): Arc of C3 on F.Silkscreen
+    @(83.9258 mm, 56.4660 mm): Arc of C4 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.9258 mm, 58.0160 mm): Arc of C3 on F.Silkscreen
+    @(85.0400 mm, 57.5400 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(85.5000 mm, 57.5400 mm): Segment of U2 on F.Silkscreen
+    @(83.9258 mm, 58.0160 mm): Arc of C3 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(85.0400 mm, 59.0500 mm): Arc of U2 on F.Silkscreen
+    @(83.9258 mm, 58.0160 mm): Arc of C3 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(90.1570 mm, 58.3320 mm): Segment of R3 on F.Silkscreen
+    @(85.0400 mm, 57.5400 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(94.5530 mm, 51.5650 mm): Segment of C14 on F.Silkscreen
+    @(94.4480 mm, 51.0740 mm): Segment of R10 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(91.5570 mm, 56.7320 mm): Segment of R3 on F.Silkscreen
+    @(91.4900 mm, 58.3200 mm): Segment of R2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(94.7610 mm, 61.1362 mm): Arc of C13 on F.Silkscreen
+    @(95.5270 mm, 60.2960 mm): Segment of C9 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(96.3270 mm, 61.1362 mm): Arc of C9 on F.Silkscreen
+    @(94.7610 mm, 61.1362 mm): Arc of C13 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(90.1570 mm, 58.3320 mm): Segment of R3 on F.Silkscreen
+    @(90.1000 mm, 57.5400 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(90.1570 mm, 58.3320 mm): Segment of R3 on F.Silkscreen
+    @(90.1000 mm, 57.5400 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(84.8220 mm, 53.1700 mm): Segment of R1 on F.Silkscreen
+    @(84.2860 mm, 53.0610 mm): Segment of C2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5200 mm, 57.7955 mm): Segment of C10 on F.Silkscreen
+    @(108.5300 mm, 63.1900 mm): Segment of C8 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5200 mm, 57.7955 mm): Segment of C10 on F.Silkscreen
+    @(108.5400 mm, 60.5200 mm): Segment of C8 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5200 mm, 50.8900 mm): Segment of C12 on F.Silkscreen
+    @(108.5300 mm, 56.3455 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5300 mm, 56.3455 mm): Segment of C10 on F.Silkscreen
+    @(108.5400 mm, 53.5300 mm): Segment of C12 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5200 mm, 50.8900 mm): Segment of C12 on F.Silkscreen
+    @(108.5400 mm, 53.6755 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5400 mm, 53.5300 mm): Segment of C12 on F.Silkscreen
+    @(108.5400 mm, 53.6755 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5400 mm, 53.6755 mm): Segment of C10 on F.Silkscreen
+    @(103.1800 mm, 53.5300 mm): Segment of C12 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(103.1800 mm, 60.5200 mm): Segment of C8 on F.Silkscreen
+    @(108.5400 mm, 60.4355 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5400 mm, 60.4355 mm): Segment of C10 on F.Silkscreen
+    @(108.5300 mm, 63.1900 mm): Segment of C8 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5400 mm, 60.4355 mm): Segment of C10 on F.Silkscreen
+    @(108.5400 mm, 60.5200 mm): Segment of C8 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(108.5400 mm, 53.5300 mm): Segment of C12 on F.Silkscreen
+    @(103.1800 mm, 53.6755 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(103.1800 mm, 60.5200 mm): Segment of C8 on F.Silkscreen
+    @(103.1800 mm, 60.4355 mm): Segment of C10 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(103.1800 mm, 60.4355 mm): Segment of C10 on F.Silkscreen
+    @(108.5400 mm, 60.5200 mm): Segment of C8 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(103.1800 mm, 53.6755 mm): Segment of C10 on F.Silkscreen
+    @(103.1800 mm, 53.5300 mm): Segment of C12 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(95.5270 mm, 60.2960 mm): Segment of C9 on F.Silkscreen
+    @(95.5610 mm, 62.8960 mm): Segment of C13 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(95.5270 mm, 60.2960 mm): Segment of C9 on F.Silkscreen
+    @(94.7610 mm, 62.0558 mm): Arc of C13 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(97.0930 mm, 60.2960 mm): Segment of C11 on F.Silkscreen
+    @(97.1270 mm, 62.8960 mm): Segment of C9 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(97.1270 mm, 62.8960 mm): Segment of C9 on F.Silkscreen
+    @(97.8930 mm, 61.1362 mm): Arc of C11 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(97.1270 mm, 62.8960 mm): Segment of C9 on F.Silkscreen
+    @(97.8930 mm, 62.0558 mm): Arc of C11 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(97.0930 mm, 60.2960 mm): Segment of C11 on F.Silkscreen
+    @(96.3270 mm, 61.1362 mm): Arc of C9 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(96.3270 mm, 61.1362 mm): Arc of C9 on F.Silkscreen
+    @(97.8930 mm, 61.1362 mm): Arc of C11 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(96.3270 mm, 61.1362 mm): Arc of C9 on F.Silkscreen
+    @(95.5610 mm, 62.8960 mm): Segment of C13 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(97.0930 mm, 60.2960 mm): Segment of C11 on F.Silkscreen
+    @(96.3270 mm, 62.0558 mm): Arc of C9 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(96.3270 mm, 62.0558 mm): Arc of C9 on F.Silkscreen
+    @(97.8930 mm, 62.0558 mm): Arc of C11 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(96.3270 mm, 62.0558 mm): Arc of C9 on F.Silkscreen
+    @(95.5610 mm, 62.8960 mm): Segment of C13 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(96.3270 mm, 62.0558 mm): Arc of C9 on F.Silkscreen
+    @(94.7610 mm, 62.0558 mm): Arc of C13 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(78.5460 mm, 48.0550 mm): Segment of CN3 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(94.7740 mm, 58.7260 mm): Circle of U3 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(92.0000 mm, 58.2257 mm): Circle of TP3 on B.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(92.0010 mm, 61.0000 mm): Circle of TP8 on B.Silkscreen
+[lib_footprint_mismatch]: Footprint 'CAP-SMD_BD6.3-L6.6-W6.6-FD' does not match copy in library 'EasyEDA'.
+    Local override; warning
+    @(105.1600 mm, 57.0555 mm): Footprint C10
+[lib_footprint_mismatch]: Footprint 'MIC-SMD_L4.72-W3.76_ICS-40730' does not match copy in library 'EasyEDA'.
+    Local override; warning
+    @(89.9730 mm, 52.2720 mm): Footprint U1
+[lib_footprint_mismatch]: Footprint 'CAP-SMD_BD6.3-L6.6-W6.6-FD' does not match copy in library 'EasyEDA'.
+    Local override; warning
+    @(105.1600 mm, 63.9000 mm): Footprint C8
+[lib_footprint_mismatch]: Footprint 'CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD' does not match copy in library 'EasyEDA'.
+    Local override; warning
+    @(79.8317 mm, 52.2867 mm): Footprint C5
+[lib_footprint_mismatch]: Footprint 'CONN-TH_B8B-XH-A-LF-SN' does not match copy in library 'EasyEDA'.
+    Local override; warning
+    @(89.7660 mm, 44.6550 mm): Footprint CN3
+[lib_footprint_mismatch]: Footprint 'CAP-SMD_BD6.3-L6.6-W6.6-FD' does not match copy in library 'EasyEDA'.
+    Local override; warning
+    @(105.1600 mm, 50.1500 mm): Footprint C12
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'TestPoint'.
+    Local override; warning
+    @(92.0000 mm, 58.2257 mm): Footprint TP3
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'TestPoint'.
+    Local override; warning
+    @(92.0010 mm, 61.0000 mm): Footprint TP8
+[lib_footprint_mismatch]: Footprint 'TestPoint_Pad_D1.5mm' does not match copy in library 'TestPoint'.
+    Local override; warning
+    @(85.7420 mm, 53.5000 mm): Footprint TP11
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(77.6200 mm, 41.6000 mm): Segment on Edge.Cuts
+    @(108.3100 mm, 41.2300 mm): Reference field of REF**
+
+** Found 0 unconnected pads **
+
+** Found 3 Footprint errors **
+[duplicate_footprints]: Duplicate footprints
+    Local override; warning
+    @(108.3100 mm, 44.1800 mm): Footprint REF**
+    @(78.5600 mm, 65.0800 mm): Footprint REF**
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(78.5600 mm, 65.0800 mm): Footprint REF**
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(108.3100 mm, 44.1800 mm): Footprint REF**
+
+** End of Report **
