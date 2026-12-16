@@ -1,0 +1,31 @@
+[Warning: The model name 'afe_sim2m' is shadowing another name in the MATLAB workspace or path. Type "which -all afe_sim2m" at the command line to find the other uses of this name.
+You should change the name of the model to avoid problems.] 
+[> In build_afe (line 7)
+In sanity (line 3)] 
+CVS PS input port = RConn1
+Elapsed time is 9.129880 seconds.
+        4368           7
+
+col1: t=0.5 0.0468  t=3 2.4999
+col2: t=0.5 2.3545  t=3 2.5000
+col3: t=0.5 2.4929  t=3 2.5000
+col4: t=0.5 0.8809  t=3 2.5000
+col5: t=0.5 2.2002  t=3 2.5000
+col6: t=0.5 2.2002  t=3 2.5000
+col7: t=0.5 0.0470  t=3 2.4999
+nsteps=4368
+t=0.001: [4.9185 4.8885 0.053575 0.7187 0.074089 0.0053003 4.9104]
+t=0.01: [4.9205 4.6013 0.84 0.71613 0.09884 0.09884 4.9142]
+t=1: [0.049155 2.4964 2.4998 1.1856 2.4641 2.4641 0.049161]
+t=2: [0.0495 2.5 2.5 1.6624 2.4995 2.4995 0.0495]
+t=4: [0.049505 2.5 2.5 2.162 2.5 2.5 0.049505]
+t=6: [1.1358 2.5908 2.5037 2.3636 2.5 2.5 1.1357]
+t=8: [1.9494 2.5366 2.5015 2.4449 2.5 2.5 1.9494]
+t=10: [2.2778 2.5148 2.5006 2.4778 2.5 2.5 2.2777]
+t=14: [2.4637 2.5024 2.5001 2.4964 2.5 2.5 2.4637]
+t=20: [2.4975 2.5002 2.5 2.4998 2.5 2.5 2.4975]
+t=30: [2.4999 2.5 2.5 2.5 2.5 2.5 2.4999]
+
+real	2m14.115s
+user	0m0.030s
+sys	0m0.123s

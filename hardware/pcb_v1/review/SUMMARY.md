@@ -37,6 +37,31 @@ Có **1 BUG chức năng** ở cartridge (thời gian ổn định AFE) và **2 
 | 14 | NOTE | Tụ 0603 22µF/10µF | BOM thiếu định mức. Mất điện dung do DC bias | X5R ≥ 10 V, ghi vào BOM | HV-D, HV-E |
 | 15 | NOTE | `04_INMP441.kicad_sch` | Sheet mồ côi, không thuộc hierarchy | Xóa hoặc chuyển vào `temp/superseded` khi designer chốt | HV-B, HV-D |
 
+## Mô phỏng sát thực tế, vòng 2 (2026-12-16/17)
+
+Các model và công cụ đã dùng:
+- LTspice 24.0.12 và ngspice-46 chạy cùng một deck. Model hãng chỉ có MCP6021; AP2112, AO3401A và USBLC6 là behavioral hiệu chỉnh theo datasheet, vì không tải được model hãng (BLOCKED).
+- Ký sinh PCB trích từ `.kicad_pcb`, tụ MLCC có suy giảm DC-bias.
+- MATLAB R2025a với Simscape Electrical, Simulink và Stateflow.
+
+Mức bằng chứng là CIRCUIT_SIM / MODEL_SIM. Chưa có số đo bench.
+
+| Chủ đề | Kết quả | Nguồn |
+|---|---|---|
+| Settling AFE, R1 = 10k | Analog \|VINL−VREF\| < 5 mV worst-case: 2.75 s (ngspice + model Microchip) và 2.80 s (Simscape). Tính thêm bộ lọc thông cao của PCM1808 thì 4.1 s. Firmware chọn **5000 ms**. Với R1 = 100k cần 17.5–18 s | [SIM2-A](SIM2-A_afe_realistic.md), [SIM2-M](SIM2-M_simscape_crosscheck.md) |
+| Cắm nóng USB (#3) | **Nâng mức.** Đỉnh VIN của U1 vượt 6.5 V trong 98 % mẫu Monte Carlo (trung vị 7.5 V), nhất là với cáp Type-A→C. TVS SMF5.0A không có tác dụng. Hai cách hiệu quả: thêm R nối tiếp 0.5–1 Ω sau D1 và tăng C1 lên ≥ 4.7 µF, hoặc thêm tụ bulk 47 µF có ESR ~0.5 Ω. Tụ 22 µF C5 nằm cách U1 tới 33.8 mm | [SIM2-P](SIM2-P_power_realistic.md) |
+| J1 nối cả 3 chân (#2) | **Nặng hơn đánh giá cũ.** Dòng nạp ngược vào alkaline đã dùng 0.6–0.96 A. Nếu thêm pin cắm ngược thì 7.4–10 A qua Q1, vượt mức tối đa 4 A. Nên thay J1 bằng công tắc SPDT | SIM2-P, [SIM3-PWR](SIM3-PWR_system_power.md) |
+| Nhiệt U1 (#5) | **Hạ xuống NOTE** khi firmware chỉ chạy BLE: Tj ≤ 54–82 °C. Chỉ còn rủi ro nếu bật Wi-Fi TX liên tục | SIM2-P, SIM3-PWR |
+| 3V3 tối thiểu, EN | NOTE. P(3V3 < 3.0 V) = 0 %. Không có ca brownout nào trước STOP (0/400). EN lên sau 47–68 ms | SIM2-P, SIM3-PWR |
+| **Thời gian chạy pin (mới)** | Stream BLE với 3×AA chỉ chạy được trung vị 2.3 h, vì ngưỡng STOP 4.0 V (D31) bị kích bởi sụt áp ~0.09 V lúc phát BLE. Lúc đó pin còn ~90 % dung lượng. Hạ STOP xuống 3.8 V vẫn còn biên 13.4 h trước khi LDO mất ổn áp. **Owner cần quyết định** | SIM3-PWR |
+| FSM pin | `battery_state.c` khớp MATLAB và Stateflow: 0 bước lệch trên 58.932 + 4.800 bước. Nhánh BYPASS chưa kiểm | SIM3-PWR |
+| DSP firmware | `dsp_sos.c` so với Simulink: 0 LSB lệch trên 2.3 triệu mẫu. DSP dùng `double`, mà ESP32-S3 không có FPU double, nên tải CPU cần đo | [SIM3-SIG](SIM3-SIG_signal_chain.md) |
+| BLE | 16 kHz không mất mẫu chỉ khi CI = 7.5 ms, hoặc CI = 15 ms với ≥ 3 gói mỗi event. CI = 50 ms mất 36–70 % mẫu. 8 kHz không mất khi CI ≤ 15 ms. Nên mặc định 8 kHz, gain +12 dB, và app xin CI ngắn | SIM3-SIG |
+| SNR toàn hệ | Tim (S1 ~90 dB SPL): trung vị ~31–32 dB, P(SNR > 20 dB) ≈ 0.92 ở cả đường số lẫn analog. Phổi bị giới hạn bởi nhiễu tiếp xúc và nhiễu phòng. Python, MATLAB và Simulink khớp nhau trong ±0.3 dB | [SIM2-S](SIM2-S_end_to_end.md), SIM3-SIG |
+| Crosstalk clock → analog | Làm SNR giảm < 0.1 dB, không đáng kể | SIM2-A |
+
+Hạn chế khi chạy mô phỏng: LTspice bị kẹt (`Time step too small` tại t ≈ 4.67 s) đúng lúc model op-amp hãng thoát bão hòa. Các ca đó chuyển sang ngspice. Những ca vượt timeout 120 s được ghi FAIL trong manifest.
+
 ## Firmware khớp phần cứng (nhánh `fw/pcb-v1-match`, worktree `E:/PROJECTS/ongnghe/ong_nghe_wt/fw-pcbv1`)
 
 | Lệch | Sửa |
