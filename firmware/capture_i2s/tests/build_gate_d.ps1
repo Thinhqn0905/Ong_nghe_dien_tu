@@ -99,7 +99,7 @@ function Invoke-Gate {
         foreach ($macro in @('CAPTURE_BACKEND_DUAL 1', 'CAPTURE_DUAL_DIGITAL_ICS43434 1',
                 'CAPTURE_ICS43434_WARMUP_BLOCKS 16', 'CAPTURE_BCLK_GPIO 4', 'CAPTURE_WS_GPIO 5',
                 'CAPTURE_SD_GPIO 6', 'CAPTURE_PCM1808_MCLK_GPIO 8', 'CAPTURE_PCM1808_CHANNEL 0',
-                'CAPTURE_DUAL_DIN2_GPIO 21', 'CAPTURE_PCM1808_SETTLING_MS 14000', 'ESP_CONSOLE_UART_NUM 0', 'ESP_CONSOLE_SECONDARY_NONE 1',
+                'CAPTURE_DUAL_DIN2_GPIO 21', 'CAPTURE_PCM1808_SETTLING_MS 5000', 'ESP_CONSOLE_UART_NUM 0', 'ESP_CONSOLE_SECONDARY_NONE 1',
                 'ESP_BROWNOUT_DET 1')) {
             if ($config -notmatch "(?m)^#define CONFIG_$macro\r?$") {
                 throw "Thieu CONFIG_$macro trong preset dual"
@@ -210,8 +210,8 @@ function Invoke-Gate {
             $requiredMacros += 'CAPTURE_PCM1808_DIN_GPIO 21', 'CAPTURE_PCM1808_MCLK_GPIO 8'
         }
         if ($backend -eq 'pcm1808') {
-            # PCB v1: bù R1*C2 = 2.2 s của cartridge.
-            $requiredMacros += 'CAPTURE_PCM1808_SETTLING_MS 14000'
+            # PCB v1 (R1 = 10k): settling 5 s theo SIM2-A.
+            $requiredMacros += 'CAPTURE_PCM1808_SETTLING_MS 5000'
         }
         foreach ($macro in $requiredMacros) {
             if ($config -notmatch "(?m)^#define CONFIG_$macro\r?$") {
