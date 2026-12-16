@@ -21,7 +21,7 @@ Có **1 BUG chức năng** ở cartridge (thời gian ổn định AFE) và **2 
 
 | # | Mức | Board / ref | Vấn đề | Đề xuất | Nguồn |
 |---|---|---|---|---|---|
-| 1 | BUG | Cart R1 100k / C2 22µF (AFE_IN) | τ = R1·C2 = 2.2 s. AMP_OUT bão hòa tới 4.7 s và còn lệch > 50 mV tới 13.3 s. Firmware chỉ bỏ 3.5 s đầu | **Tạm thời (owner 2026-12-16):** firmware bỏ 14 s đầu (`CAPTURE_PCM1808_SETTLING_MS=14000` ở preset `pcm1808`/`dual`, nhánh `firmware`). Lần sửa board tới: R1 → 10k (hết clip 0.8 s, < 50 mV sau 1.9 s, HPF 0.72 Hz, gain −0.14 dB) rồi trả về 3500 | HV-C F1 |
+| 1 | BUG | Cart R1 100k / C2 22µF (AFE_IN) | τ = R1·C2 = 2.2 s. AMP_OUT bão hòa tới 4.7 s và còn lệch > 50 mV tới 13.3 s. Firmware chỉ bỏ 3.5 s đầu | **Đã chốt (owner 2026-12-16): R1 → 10k.** Firmware bỏ 5 s đầu (`CAPTURE_PCM1808_SETTLING_MS=5000` ở preset `pcm1808`/`dual`, nhánh `firmware`), theo SIM2-A: \|VINL−VREF\| < 5 mV sau tối đa 4.1 s (Monte Carlo + HPF PCM1808). Schematic/PCB/BOM ở `E:/PROJECTS/ongnghe/Hardware` vẫn ghi 100k, cần cập nhật. Nếu board lắp R1 100k thì firmware phải dùng 18000 | HV-C F1, SIM2-A |
 | 2 | RISK | Main J1 / Q1 | Jumper 3 chân bị nối cả hai phía (pin + USB) làm 5V đổ ngược vào pin: sim cho 1.15 A với Li-ion, 0.10 A với 3×AA | Công tắc SPDT hoặc ideal diode (LM66100), ghi rõ trên silk | HV-A A1 |
 | 3 | RISK | Main VBUS → U1, C1 1µF | Hot-plug USB đẩy đỉnh lên 6.7–9.7 V (sim, L cáp 0.5–2 µH), vượt mức tối đa 6.5 V của AP2112 | TVS 5V trên VBUS và/hoặc tụ vào ≥ 10 µF; đo bằng scope | HV-A A2 |
 | 4 | RISK | Main Q2 / F1 → 5V_ANA | Q2 chỉ chặn ngược cực, nguồn lab quá áp đi thẳng sang cartridge. Gate Q2 nối GND cố định, firmware không cắt được | Zener/TVS ~6 V; ghi giới hạn nguồn lab | HV-A A3, HV-E R-05 |
