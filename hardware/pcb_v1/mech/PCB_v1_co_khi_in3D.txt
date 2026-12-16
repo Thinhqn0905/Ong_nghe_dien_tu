@@ -1,0 +1,251 @@
+================================================================================
+ THÔNG SỐ CƠ KHÍ PCB v1 CHO THIẾT KẾ VÀ IN 3D (vỏ, gá, adapter âm học)
+ Ống nghe điện tử: Main_board + Cartridge_board
+================================================================================
+Phiên bản    : 1.0 (2026-12-16)
+Nguồn số liệu: hardware/pcb_v1/Main_board/Main_board.kicad_pcb        (sha256 58a9e3c3b50618ea...)
+               hardware/pcb_v1/Cartridge_board/Cartridge_board.kicad_pcb (sha256 e213a4e40d03e3cc...)
+Cách trích   : hardware/pcb_v1/review/sim/MECH/extract_mech.py (pcbnew, KiCad 10.0.8)
+File 3D      : mech/Main_board_v1_outline_partial.step
+               mech/Cartridge_board_v1_outline_partial.step
+               Các file STEP này có outline, độ dày và lỗ đúng. Phần lớn model linh
+               kiện bị thiếu vì máy xuất không có thư viện EasyEDA/PCM. Xin kỹ sư
+               PCB xuất STEP đầy đủ từ máy của họ (KiCad: File > Export > STEP).
+
+MỨC TIN CẬY CỦA SỐ LIỆU
+  [PCB]  lấy thẳng từ file PCB, chính xác (dung sai chế tạo PCB ±0,1–0,2 mm)
+  [DS]   lấy từ datasheet có trong repo (references/datasheets)
+  [TẠM]  ước lượng / linh kiện chưa có mã cụ thể -> PHẢI ĐO MẪU THẬT trước khi in bản cuối
+
+QUY ƯỚC TOẠ ĐỘ (dùng cho toàn bộ file)
+  - Đơn vị mm.
+  - Gốc (0,0) = góc dưới-trái của khung bao board, nhìn từ MẶT TRÊN (mặt F, mặt
+    linh kiện chính).
+  - X tăng sang phải, Y tăng lên trên.
+  - "Mặt F" = mặt trên, "mặt B" = mặt dưới.
+  - Khi nhìn từ mặt B thì trục X bị lật: x_nhìn_từ_B = (chiều rộng board) - x.
+  - Toạ độ linh kiện là TÂM linh kiện, hoặc tâm lỗ/chân nếu ghi rõ.
+
+
+--------------------------------------------------------------------------------
+ 1. TRÌNH TỰ CÔNG VIỆC CHO NGƯỜI LÀM CƠ KHÍ
+--------------------------------------------------------------------------------
+ B1. Đọc hết file này. Mở 2 file STEP để lấy outline board.
+ B2. Dựng vỏ quanh hai board.
+     - Khe hở board-vỏ: 0,3–0,5 mm mỗi phía (máy FDM).
+     - Gờ đỡ chỉ đặt ở các đoạn mép trống (mục 2.6 và 3.6).
+     - Có đường cáp giữa hai board (mục 4).
+ B3. Mở cửa cho: cổng USB-C, 2 nút nhấn, jumper J1, vùng anten ESP32
+     (không có kim loại, không thành dày), đường âm tới lỗ mic cartridge.
+ B4. In coupon nhỏ bằng PLA trước:
+     (a) chốt/vít M1.6 vào lỗ Ø2,1
+     (b) ô cửa USB-C
+     (c) mặt ép gioăng quanh lỗ âm Ø1,5 (sẽ thành Ø2,0 ở board sau)
+     Lắp thử với BOARD THẬT.
+ B5. Đo trên board thật các giá trị [TẠM] (mục 5): chiều cao JST XH, nút nhấn,
+     tụ hóa, board mic ICS-43434. Ghi vào bảng ở mục 5, sửa CAD.
+ B6. In bản vỏ đầy đủ bằng PLA, lắp board, cắm cáp, bấm nút, cắm USB, đóng vỏ.
+     Kiểm: không ép lên linh kiện, board không cong, cáp không gập gắt.
+ B7. In bản PETG (vật liệu dùng thật, giống quy định adapter RM-11).
+     Thử kín khí đường âm theo mechanical/acoustic_test_protocol.md.
+ B8. Ghi số đo thực tế và phiên bản STL đã in vào phiếu đo của nhóm cơ khí.
+
+
+--------------------------------------------------------------------------------
+ 2. MAIN_BOARD (ESP32-S3, nguồn, USB-C, đầu nối)
+--------------------------------------------------------------------------------
+ 2.1 Kích thước board                                                       [PCB]
+     Khung bao        : 43,03 (X) x 41,65 (Y) mm
+     Độ dày PCB       : 1,6 mm, 2 lớp đồng
+     Bo góc           : R1,8 ở cả 4 góc
+     Rãnh mép trên    : đoạn x = 14,36 -> 31,53, mép trên lõm xuống y = 39,86
+                        (sâu 1,77 mm so với y = 41,63), hai đầu bo cung R1,8.
+                        Đây là chỗ ăng-ten module ESP32 nhô ra.
+
+ 2.2 Lỗ bắt vít / định vị (chỉ có 2 lỗ, đặt chéo nhau)                      [PCB]
+     #  Tâm (x, y)        Lỗ              Ghi chú
+     M1 ( 2,27 , 20,26)   NPTH Ø2,10      footprint standoff Würth WA-SMSI M1.6 H1.0
+     M2 (39,87 ,  3,25)   NPTH Ø2,10      (mã 9774010633)
+     Lưu ý:
+       - Standoff Würth chưa có trong BOM (rủi ro trong review HV-D). Hỏi người
+         lắp mạch: có hàn standoff không? Nếu không, dùng vít M2 tự ren hoặc chốt
+         in Ø1,9 xuyên lỗ.
+       - Chỉ 2 lỗ thì board vẫn xoay hoặc vênh được. Vỏ cần thêm gờ đỡ ở các đoạn
+         mép trống (2.6) hoặc ngàm kẹp mép.
+
+ 2.3 Module ESP32-S3-WROOM-1 (U2) và VÙNG ANTEN — QUAN TRỌNG
+     Tâm module       : (23,34 , 33,72), mặt F                                [PCB]
+     Thân module      : 18,0 x 25,5 x 3,1 mm (cao 3,1 tính từ mặt PCB)         [DS]
+     Vùng chiếm chỗ   : x 13,55 -> 33,14 ; y 20,17 -> 46,76                    [PCB]
+                        Đầu anten nhô RA NGOÀI mép trên board khoảng 5,1 mm (tới y ≈ 46,8).
+     Yêu cầu vỏ:
+       - Chừa khoang cho phần module nhô ra.
+       - Trong vùng x 11 -> 36, y 40 -> 52: không có kim loại (vít, đai ốc, lá chắn, pin).
+       - Thành nhựa ở vùng anten mỏng (≤ 2 mm), không phủ sơn kim loại.
+       - Pin 3xAA và cáp đặt cách đầu anten ≥ 15 mm nếu được.
+
+ 2.4 Linh kiện cần mở cửa / truy cập từ ngoài vỏ
+     Ref   Chức năng                 Tâm (x, y)          Mặt  Kích thước / ghi chú
+     USB1  Cổng USB-C (cắm cáp)      (23,27 ,  3,61)     F    Ở mép dưới, ổ cắm nhô ra ngoài mép board ~1,4 mm. [PCB]
+                                                              Thân ổ rộng 8,94 mm, cao 3,31 mm trên mặt PCB.    [DS GCT USB4105]
+                                                              Cửa vỏ nên ≥ 12,5 x 7,0 mm (vừa đầu cáp có vỏ bọc), tâm cửa
+                                                              ở x = 23,27, cao tâm = 1,6 (PCB) + 1,65.
+     SW1   Nút RESET (EN)            (12,59 , 13,96)     F    Nút nhấn 6x6 xuyên lỗ, 4 chân lỗ Ø1,1. Cao [TẠM] 4,3–9,5 mm
+                                                              tùy mã (BOM chỉ ghi "SW_Push"). Làm nút bấm nối dài hoặc lỗ Ø4.
+     SW2   Nút BOOT (GPIO0)          (31,69 , 13,96)     F    Như SW1. Chỉ cần khi nạp firmware (lỗ kim Ø2 cũng được).
+     J1    Jumper chọn nguồn         chân (11,11 / 13,65 / 16,19 ; 3,25)  F
+                                                              Header 1x3 bước 2,54. Cao ≈ 8,5 mm trên PCB, cộng nắp jumper [TẠM].
+                                                              Chân 1-2 = PIN, chân 2-3 = USB. CẦN TRUY CẬP được (nắp mở hoặc cửa sổ).
+                                                              Không được nối cả 3 chân (5 V USB sẽ dồn ngược vào pin).
+
+ 2.5 Đầu nối dây (JST XH bước 2,50) — cần chừa chỗ cắm và đường đi cáp
+     Ref  Loại        Mặt  Toạ độ chân                       Hướng cắm               Nối tới
+     CN1  B2B-XH-A    F    chân1 (6,31 ; 4,05) chân2 (3,81 ; 4,05)  từ trên xuống mặt F  Hộp pin 3xAA (chân 1 = +)
+     CN2  B2B-XH-A    F    chân1 (33,84 ; 4,03) chân2 (31,34 ; 4,03) từ trên xuống mặt F  Nguồn 5 V lab (cấp cho cartridge)
+     CN3  B8B-XH-A    B    x = 38,58 ; chân1 y = 38,88 ... chân8 y = 21,38 (bước 2,5)
+                                                                    từ DƯỚI lên mặt B   Cartridge (cáp 8 sợi)
+     U3   B6B-XH-A    B    x = 4,31 ; chân1 y = 25,74 ... chân6 y = 38,24 (bước 2,5)
+                                                                    từ DƯỚI lên mặt B   Board mic số ICS-43434 (cáp 6 sợi)
+     Kích thước header XH:
+       - Thân sâu 5,75 mm vuông góc dãy chân. Dài = (số chân - 1) x 2,5 + 4,9.  [PCB courtyard]
+       - Cao thân header ≈ 7,0 mm. Khi cắm đầu cái XHP thì tổng cao ≈ 10–12 mm. [TẠM, đo]
+     => Mặt B có 2 header cao (CN3, U3). Khoang dưới board phải sâu ≥ 13 mm cộng
+        bán kính uốn cáp (≥ 5 mm), hoặc mở khe cho cáp đi ra ngang.
+
+ 2.6 Đoạn mép board trống để làm gờ đỡ                                     [PCB]
+     Tiêu chí: không có linh kiện trong khoảng 1,5 mm từ mép.
+     Gờ đỡ rộng ≤ 1,2 mm, đỡ dưới mặt B.
+       Mép dưới (y = 0)      : x 1,8 -> 9,3   và   x 27,8 -> 37,6
+       Mép trên (y = 41,6)   : x 7,0 -> 36,2 phía mặt B (phía mặt F bị ESP32 chiếm)
+       Mép trái (x = 0)      : y 7,5 -> 18,0
+       Mép phải (x = 43,0)   : y 5,5 -> 18,9
+     Ngàm kẹp từ mặt F chỉ đặt ở: mép dưới x 1,8 -> 9,3 và x 27,8 -> 37,6;
+     mép trái y 7,5 -> 18,0; mép phải y 5,5 -> 18,9.
+
+ 2.7 Chiều cao linh kiện mặt F (không được để vỏ đè lên)
+     ESP32 module 3,1 [DS] | USB-C 3,31 [DS] | JST CN1/CN2 ≈ 7 (+ đầu cắm) [TẠM]
+     Nút SW1/SW2 4,3–9,5 [TẠM] | Header J1 ≈ 8,5 [TẠM]
+     IC SOT-23 ≤ 1,45 | tụ, điện trở 0603 ≤ 0,95 | cầu chì F1 1206 0,6 [PCB model]
+     Khoảng trống tối thiểu từ mặt PCB tới nắp vỏ: ≥ 12 mm.
+     Nếu nút được bấm qua nắp thì tính lại theo chiều cao nút đo thật.
+     Mặt B: chân hàn xuyên lỗ nhô 1,5–3 mm (cắt chân còn ≤ 1,5 mm). Đáy vỏ chừa ≥ 3 mm
+     ngoài vùng CN3/U3.
+
+ 2.8 Nhiệt
+     IC ổn áp U1 AP2112K ở (22,49 ; 17,25) nóng khi tải cao.
+     - Không ép nhựa lên U1.
+     - Chừa ≥ 2 mm khí phía trên U1.
+     - Nên có vài khe thoáng trên nắp gần vị trí này.
+
+
+--------------------------------------------------------------------------------
+ 3. CARTRIDGE_BOARD (mic analog ICS-40730 + khuếch đại + ADC PCM1808)
+--------------------------------------------------------------------------------
+ 3.1 Kích thước board                                                       [PCB]
+     Khung bao  : 35,14 (X) x 26,29 (Y) mm, chữ nhật bo góc R1,8 (không có rãnh)
+     Độ dày     : 1,6 mm, 2 lớp
+
+ 3.2 Lỗ bắt vít / định vị                                                    [PCB]
+     M1 ( 2,77 ,  2,79)  NPTH Ø2,10   standoff Würth WA-SMSI M1.6 H1.0 (như Main)
+     M2 (32,52 , 23,69)  NPTH Ø2,10
+
+ 3.3 MIC VÀ LỖ ÂM — QUAN TRỌNG NHẤT CHO ADAPTER ÂM HỌC
+     Mic U1 ICS-40730 (cổng âm ở đáy) hàn ở mặt F, tâm thân (14,18 ; 15,59).  [PCB]
+       Thân 4,72 x 3,76 mm [PCB model]. Cao ≈ 1,0 mm [TẠM].
+     LỖ ÂM xuyên PCB (NPTH):
+       Toạ độ nhìn từ mặt F : tâm (14,70 ; 15,59)                            [PCB]
+       Toạ độ nhìn từ mặt B : x_B = 35,14 - 14,70 = 20,44 ; y = 15,59
+       Đường kính hiện tại  : Ø1,50
+       Board sau đề xuất Ø2,0 theo datasheet (review HV-C F4, HV-D). Thiết kế
+       gioăng và chỗ lõm cho Ø2,0. Với Ø1,5 thì dùng được nhưng không được thu nhỏ.
+     ÂM ĐI VÀO TỪ MẶT B: adapter / chestpiece ép kín vào MẶT B của cartridge,
+     đồng tâm với lỗ âm.
+     Mặt B của cartridge phẳng: chỉ có các test pad (pad đồng tròn Ø1,5) và chân
+     hàn của CN3. Test pad gần lỗ âm:
+         TP14 (ADC_L)    cách tâm lỗ 3,21 mm
+         TP7  (ADC_DOUT) cách tâm lỗ 3,28 mm
+         TP11 (MIC_P)    4,91 mm
+         TP3  (ADC_VREF) 6,14 mm
+         TP13 (VMID)     6,29 mm
+     => GIOĂNG mặt B: đường kính ngoài ≤ 4,4 mm (bán kính ≤ 2,2 mm), để cách
+        mép pad TP14/TP7 ≥ 0,2 mm. Nếu cần gioăng to hơn, xin dời TP7/TP14 ở
+        board sau, hoặc dán băng cách điện lên 2 pad này.
+     Lực ép gioăng truyền vào PCB phải có gờ đỡ phía đối diện (mặt F) tránh vùng
+     linh kiện.
+     Vùng mặt F quanh mic có tụ, điện trở 0603 (cao ≤ 0,95). Không đặt gờ đỡ
+     trong vòng 3 mm quanh U1; đỡ ở các đoạn mép trống (3.6).
+
+ 3.4 Linh kiện cao mặt F (tụ hóa SMD Ø6,3)                     [PCB vị trí / TẠM chiều cao]
+     C5  47 µF 35 V   tâm ( 4,04 ; 15,58)   Ø6,3, cao 5,4–7,7 mm (đo thật)
+     C8  10 µF 50 V   tâm (29,37 ;  3,97)   Ø6,3, cao 5,4–7,7 mm
+     C10 10 µF 50 V   tâm (29,37 ; 10,81)   Ø6,3, cao 5,4–7,7 mm
+     C12 10 µF 50 V   tâm (29,37 ; 17,72)   Ø6,3, cao 5,4–7,7 mm
+     Khác: op-amp U2 SOIC-8 cao 1,7 (tâm 11,78 ; 8,81) | ADC U3 TSSOP-14 cao 1,0
+           (tâm 21,01 ; 11,76) | 0603 ≤ 0,95
+     Khoảng trống tối thiểu mặt F tới nắp: ≥ 9 mm, hoặc ≥ 13 mm nếu tính cả đầu cắm CN3.
+
+ 3.5 Đầu nối CN3 (sang Main)                                                 [PCB]
+     B8B-XH-A, mặt F, dọc mép trên. Chân1 (5,22 ; 23,21) ... chân8 (22,72 ; 23,21),
+     bước 2,5. Cắm từ trên xuống mặt F. Thân header chiếm y 19,77 -> 25,61.
+
+ 3.6 Đoạn mép trống để làm gờ đỡ / ngàm (≥ 1,5 mm không có linh kiện)       [PCB]
+     Mặt B (phẳng, đỡ tốt): mép dưới x 5,1 -> 33,3 | mép trái y 5,1 -> 24,5 |
+                            mép phải y 1,8 -> 21,4 | mép trên x 25,2 -> 30,2
+     Mặt F (ngàm kẹp)     : mép dưới x 5,1 -> 26,0 | mép trái y 5,1 -> 12,2 và
+                            18,9 -> 24,5 | mép phải y 1,8 -> 21,4 | mép trên x 25,2 -> 30,2
+
+
+--------------------------------------------------------------------------------
+ 4. LIÊN KẾT HAI BOARD, CÁP VÀ PIN
+--------------------------------------------------------------------------------
+ 4.1 Cáp Main CN3 <-> Cartridge CN3: 8 sợi, hai đầu là vỏ cái JST XHP-8, nối
+     THẲNG chân 1 -> chân 1 ... chân 8 -> chân 8.
+     - Hai board KHÔNG cắm trực tiếp mặt đối mặt được (sẽ đảo chân).
+     - Sợi AWG26–28. Chiều dài theo bố trí vỏ, đề xuất ≤ 100 mm vì cáp mang
+       clock MCLK 4 MHz.
+     - Chức năng chân: 1 = 3V3, 2 = GND, 3 = BCLK, 4 = WS, 5 = GND,
+       6 = DATA (về Main), 7 = MCLK, 8 = 5V_ANA.
+     - Đầu Main cắm từ mặt B, đầu cartridge cắm từ mặt F: vỏ cần đường cáp vòng
+       qua mép board.
+ 4.2 Cáp Main U3 <-> board mic ICS-43434: 6 sợi XHP-6.
+     Board mic số KHÔNG có trong bộ file này. Cần kích thước, vị trí lỗ âm và
+     cách gá của board mic đó (hỏi owner). Theo yêu cầu cơ khí RM-10, hai bó
+     dây mic số và mic analog đi riêng, không gộp một khe.
+ 4.3 Pin: 3 viên AA (D17), cắm vào CN1 qua cáp XHP-2, chân 1 = dương.
+     Kích thước hộp pin [TẠM] theo mã mua (loại 3xAA nằm ngang thường khoảng
+     58 x 47 x 16 mm). Đặt xa vùng anten (2.3).
+ 4.4 Nguồn 5 V lab vào CN2 (chỉ dùng khi chạy đường analog cartridge).
+     Cáp XHP-2, cần lỗ cho dây ra ngoài vỏ.
+
+
+--------------------------------------------------------------------------------
+ 5. THÔNG SỐ [TẠM] CẦN ĐO TRÊN MẪU THẬT (điền vào rồi sửa CAD)
+--------------------------------------------------------------------------------
+ #   Hạng mục                                      Giá trị tạm        Đo thật
+ T1  Chiều cao header JST B2B/B6B/B8B-XH-A           7,0 mm             ______
+ T2  Chiều cao khi cắm đầu XHP (header + vỏ cái)     10–12 mm           ______
+ T3  Chiều cao nút SW1/SW2 (tới đỉnh núm)            4,3–9,5 mm         ______
+ T4  Chiều cao tụ hóa C5/C8/C10/C12                  5,4–7,7 mm         ______
+ T5  Chiều cao header J1 + nắp jumper                ≈ 8,5 / ≈ 11 mm    ______
+ T6  Mic ICS-40730 cao                               ≈ 1,0 mm           ______
+ T7  Standoff Würth có hàn không                     ?                  ______
+ T8  Board mic ICS-43434: kích thước, lỗ âm, lỗ vít  chưa có            ______
+ T9  Hộp pin 3xAA: kích thước, vị trí dây            58x47x16 (tạm)     ______
+ T10 Độ dày PCB thật (thước kẹp)                     1,6                ______
+
+
+--------------------------------------------------------------------------------
+ 6. TÓM TẮT CÁC ĐIỂM BẮT BUỘC (checklist trước khi in bản cuối)
+--------------------------------------------------------------------------------
+ [ ] Khe hở board-vỏ 0,3–0,5 mm. Gờ đỡ chỉ ở các đoạn mép trống (2.6, 3.6).
+ [ ] Có cửa USB-C (tâm x = 23,27, mép dưới Main), cửa ≥ 12,5 x 7,0 mm.
+ [ ] Bấm được SW1 (RESET) và SW2 (BOOT). Truy cập được jumper J1.
+ [ ] Vùng anten ESP32 (x 11–36, y 40–52 của Main) không có kim loại, thành
+     mỏng. Có chỗ cho đầu module nhô 5,1 mm.
+ [ ] Khoang mặt B Main đủ sâu cho CN3/U3 + đầu cắm + uốn cáp (≥ 13 mm + uốn).
+ [ ] Lỗ âm cartridge: mặt B, tâm (x_B 20,44 ; y 15,59), Ø1,5 (sau này Ø2,0).
+     Gioăng OD ≤ 4,4 mm, kín khí. Mặt F có gờ đỡ chống lực ép.
+ [ ] Cáp 8 sợi CN3-CN3 thẳng 1-1, ≤ 100 mm, đi vòng mép board. Cáp mic số riêng.
+ [ ] Thoáng khí trên U1 (AP2112) Main.
+ [ ] Các giá trị [TẠM] ở mục 5 đã đo và cập nhật.
+================================================================================
