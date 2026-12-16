@@ -6,3 +6,6 @@ CONFIG_CAPTURE_SD_GPIO=6
 # PCB v1: PCM1808 DOUT -> DIN_ANA -> GPIO21 (R7).
 CONFIG_CAPTURE_PCM1808_DIN_GPIO=21
 CONFIG_CAPTURE_PCM1808_MCLK_GPIO=8
+# PCB v1 cartridge: R1 100k x C2 22uF (tau 2.2 s) -> AFE settles < 50 mV after ~13.3 s (HV-C sim).
+# shortcut: firmware discard until R1 -> 10k on the next board spin, then back to 3500.
+CONFIG_CAPTURE_PCM1808_SETTLING_MS=14000
