@@ -16,7 +16,7 @@ Dành cho kỹ sư phần cứng trước layout và trong bring-up. Đánh dấ
 
 | # | Điểm review | Cách kiểm | Tham chiếu | KQ | Ghi chú |
 |---|---|---|---|---|---|
-| 6 | Breakout INMP441 HS1271V (J2) | Đo continuity 6 chân, hướng lắp, lỗ âm trên mẫu thật; chốt footprint/harness có khóa | D27, review D03 | | |
+| 6 | Board mic ICS-43434 (U3 trên PCB v1; trước đây breakout INMP441 HS1271V, J2) | Đo continuity 6 chân, hướng lắp, lỗ âm trên mẫu thật; chốt footprint/harness có khóa | D27, review D03 | | |
 | 7 | USB: U5 USBLC6-2SC6, 90 Ω, shield | Đối chiếu pinout với PDF ST (hiện theo symbol KiCad); ESD sát J3, GND ngắn; thử hai chiều cắm | D33, D34, USB-02 | | |
 | 8 | Đo pin 160k/51k + 100 nF → GPIO1 | Tụ sát chân ADC; V_ADC ≤ 1,4 V trong 5 ms đầu (worst 1,35 V @ 5,5 V); dòng chích khi ESP tắt; hiệu chuẩn 2 điểm | D32, D36, C07 | | |
 | 9 | I²S BCLK 1,024 MHz, R damping | Clock ngắn, mặt GND liên tục; chừa footprint 22–33 Ω; LA đo T02/T03 | SIM04, MIC-04 | | |
@@ -32,7 +32,7 @@ Dành cho kỹ sư phần cứng trước layout và trong bring-up. Đánh dấ
 | 14 | Test point | TP_VBAT, TP_3V3, TP_EN, TP_GND, TP_BCLK, TP_WS, TP_SD chạm được bằng probe | test_points_bringup.md | | |
 | 15 | UART0 J4 chỉ GND/TX/RX | Ghi rõ trên silkscreen: không nối VCC của USB-TTL | D34 | | |
 
-## Cơ khí (adapter FT-801 ↔ INMP441)
+## Cơ khí (adapter FT-801 ↔ mic số ICS-43434)
 
 | # | Điểm review | Cách kiểm | Tham chiếu | KQ | Ghi chú |
 |---|---|---|---|---|---|

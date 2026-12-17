@@ -1,5 +1,7 @@
 # Cartridge analog A1 — schematic tham chiếu
 
+> **Đã thay thế (2026-12-17):** board hiện hành là [PCB v1 Cartridge_board](../../pcb_v1/review/SUMMARY.md) (R1 = 10k). Schematic A1 này chỉ giữ làm lịch sử; không dùng để đặt mạch.
+
 **CONDITIONAL / DESIGN_ASSUMPTION**, footprint **PROVISIONAL**. Mở [project KiCad 10](cartridge_a1.kicad_pro), [PDF 4 trang A3](cartridge_a1.pdf) hoặc [netlist XML KiCad](cartridge_a1.net). Generator dùng chung hàm vẽ với project main.
 
 | Trang | Nội dung |

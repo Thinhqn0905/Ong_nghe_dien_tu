@@ -23,7 +23,7 @@ powershell.exe -NoProfile -File .\scriptsegress.ps1
 | Bước | Kiểm |
 |---|---|
 | `dsp`, `bench_v1`, `bench_v2` | DSP tổng hợp, công cụ bench host |
-| `esp_idf`, `fw_inmp441`, `fw_pcm1808`, `battery_*` | Build ESP-IDF hai preset, logic VBAT 54/54 |
+| `esp_idf`, `fw_ics43434`, `fw_pcm1808`, `battery_*` | Build ESP-IDF hai preset, logic VBAT 54/54 |
 | `schematic_v1`, `schematic_v2` | Hồi quy generator (case `rc_reset`, `v2_main`) |
 | `schematic_v3_dual`, `schematic_analog` | Main dual hiện hành và cartridge A1: ERC, netlist, PDF |
 | `adapter` | CAD adapter A-D/A-A/B2 + kiểm độc lập |

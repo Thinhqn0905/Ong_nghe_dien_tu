@@ -18,6 +18,11 @@ size_t capture_dual_encode(capture_dual_frame_t *frame, capture_dual_stream_t st
     const bool analog = stream == CAPTURE_DUAL_ANALOG;
     const uint32_t flags = samples != NULL ? (meta->settling ? DUAL_WIRE_SETTLING : 0) :
                            DUAL_WIRE_END | (failed ? DUAL_WIRE_FAILED : 0);
+#ifdef CONFIG_CAPTURE_DUAL_DIGITAL_INMP441
+    const uint8_t digital_sensor_id = CAPTURE_INMP441;
+#else
+    const uint8_t digital_sensor_id = CAPTURE_ICS43434;
+#endif
     frame->header = (capture_dual_header_t){
         .magic = {'I', '2', 'S', '5'},
         .version = DUAL_WIRE_VERSION,
@@ -33,7 +38,7 @@ size_t capture_dual_encode(capture_dual_frame_t *frame, capture_dual_stream_t st
         .read_done_us = meta->read_done_us,
         .sample_count = samples != NULL ? meta->sample_count : 0,
         .flags = flags,
-        .sensor_id = analog ? CAPTURE_ICS40730 : CAPTURE_INMP441,
+        .sensor_id = analog ? CAPTURE_ICS40730 : digital_sensor_id,
         .format = CAPTURE_PHILIPS_S24_SLOT32_STEREO,
         .slot = analog ? CONFIG_CAPTURE_PCM1808_CHANNEL : CAPTURE_LEFT,
         .representation = CAPTURE_DMA_I32LE,
@@ -45,7 +50,16 @@ size_t capture_dual_encode(capture_dual_frame_t *frame, capture_dual_stream_t st
         .usb_dropped_packets = usb_drops,
         .vbat_mv = vbat_mv,
     };
-    memcpy(frame->header.adc_mpn, analog ? "PCM1808" : "INMP441", sizeof(frame->header.adc_mpn));
+    if (analog) {
+        memcpy(frame->header.adc_mpn, "PCM1808", sizeof(frame->header.adc_mpn));
+    } else {
+#ifdef CONFIG_CAPTURE_DUAL_DIGITAL_INMP441
+        memcpy(frame->header.adc_mpn, "INMP441", sizeof(frame->header.adc_mpn));
+#else
+        static const char ics43434_mpn[8] = {'I', 'C', 'S', '4', '3', '4', '3', '4'};
+        memcpy(frame->header.adc_mpn, ics43434_mpn, 8);
+#endif
+    }
     uint32_t crc = esp_rom_crc32_le(0, (const uint8_t *)&frame->header, offsetof(capture_dual_header_t, crc));
     const size_t payload_bytes = frame->header.sample_count * sizeof(frame->samples[0]);
     if (payload_bytes != 0) {

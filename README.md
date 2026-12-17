@@ -1,6 +1,6 @@
 # Ống nghe điện tử
 
-Thu âm tim (20–500 Hz) và âm phổi (50–2.000 Hz) qua đầu nghe ALPK2 FT-801, adapter kín và hai cảm biến: **ICS-43434** (I²S số, cập nhật V4 theo `D-V4-01`; giữ tương thích legacy **INMP441**) và **ICS-40730** (analog, AFE MCP6022 + ADC PCM1808 trên cartridge A1). ESP32-S3-WROOM-1-N8R8 thu raw 16 kHz (UART/USB CDC) và truyền BLE GATT (`57E70001..0004`) tới ứng dụng .NET 8 MAUI `StethoMonitor` (nhánh/worktree `firmware` và `app` theo `D-V4-02`). [Đề bài](ong_nghe_dien_tu.md) · [Quyết định](decisions/DECISIONS.md) · [Changelog](CHANGELOG.md)
+Thu âm tim (20–500 Hz) và âm phổi (50–2.000 Hz) qua đầu nghe ALPK2 FT-801, adapter kín và hai cảm biến: **ICS-43434** (I²S số, thay INMP441 theo `D-V4-01`; INMP441 chỉ còn preset firmware legacy) và **ICS-40730** (analog, AFE MCP6022 + ADC PCM1808 trên cartridge A1). ESP32-S3-WROOM-1-N8R8 thu raw 16 kHz (USB Serial-JTAG) và truyền BLE GATT (`57E70001..0004`) tới ứng dụng .NET 8 MAUI `StethoMonitor` (nhánh/worktree `firmware` và `app` theo `D-V4-02`). [Đề bài](ong_nghe_dien_tu.md) · [Quyết định](decisions/DECISIONS.md) · [Changelog](CHANGELOG.md)
 
 **Trạng thái:** `HANDOFF_DRAFT` — chờ kỹ sư nhận hồ sơ (phiếu 16). Mọi phép đo phần cứng `PENDING_HARDWARE`. Phiên bản cũ: tag `v1-handoff`, `v2-handoff`.
 
@@ -9,24 +9,24 @@ Thu âm tim (20–500 Hz) và âm phổi (50–2.000 Hz) qua đầu nghe ALPK2 F
 ```mermaid
 flowchart LR
     ft["ALPK2 FT-801"] --> pvc["Ống PVC tự do ≤ 30 mm"] --> ad["Adapter: top A một cổng / manifold B2"]
-    ad --> dig["INMP441 · gá D"]
+    ad --> dig["ICS-43434 · board mic U3"]
     ad --> ana["ICS-40730 · gá A"] --> afe["MCP6022 ×10"] --> adc["PCM1808 slave"]
-    dig -->|"J2 = J_DIG · DIN GPIO6"| mcu["ESP32-S3"]
-    adc -->|"J7 = J_ANA · DIN GPIO21 · MCLK GPIO8"| mcu
+    dig -->|"U3 · SD GPIO6"| mcu["ESP32-S3"]
+    adc -->|"CN3 · DIN GPIO21 · MCLK GPIO8"| mcu
     mcu -->|"BCLK/WS GPIO4/5 chung"| dig
     mcu -->|"BCLK/WS GPIO4/5 chung"| adc
-    mcu -->|"UART: một luồng · USB CDC: hai luồng raw"| host["Máy tính · raw, WAV, DSP"]
+    mcu -->|"USB Serial-JTAG · BLE GATT"| host["Máy tính · raw, WAV, DSP"]
     bat["3×AA / USB → AP2112 3,3 V"] --> mcu
-    lab["5 V lab → J6 → F1 → Q2 → 5V_ANA"] --> adc
+    lab["5 V lab → CN2 → F1 → Q2 → 5V_ANA"] --> adc
 ```
 
 | Cấu hình | Lắp | Thu |
 |---|---|---|
-| A-D | Top A + INMP441 | DIGITAL_ONLY |
+| A-D | Top A + ICS-43434 | DIGITAL_ONLY |
 | A-A | Top A + ICS-40730/A1 | ANALOG_ONLY |
 | B | Manifold B2 + cả hai mic | DIGITAL_ONLY, ANALOG_ONLY hoặc DUAL_CAPTURE |
 
-Đúng 01 INMP441 + 01 ICS-40730 cho cả ba cấu hình. Lắp/tháo khi tắt nguồn. 5 V analog chạy pin chưa thiết kế (`BLOCKING_MANUFACTURING`).
+Đúng 01 ICS-43434 + 01 ICS-40730 cho cả ba cấu hình. Board hiện hành: [PCB v1](hardware/pcb_v1/review/SUMMARY.md) (R1 cartridge = 10k). Lắp/tháo khi tắt nguồn. 5 V analog chạy pin chưa thiết kế (`BLOCKING_MANUFACTURING`).
 
 ## Đọc theo vai trò
 

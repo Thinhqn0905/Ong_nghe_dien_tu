@@ -299,7 +299,7 @@ def run_dsp01(args):
         config = json.loads(config_path.read_text(encoding="utf-8"))
         dsp = config["dsp"]
         sample_rate = config["acquisition"]["sample_rate_hz"]
-        parameters.update(dsp, sensor=config["sensor"]["primary"], sample_rate_hz=sample_rate,
+        parameters.update(dsp, sensor="INMP441", sample_rate_hz=sample_rate,
                           digital_filter_derived_hz={"hpf_minus_3db": 3.7 * sample_rate / 48000,
                                                      "lpf_passband_edge": 0.423 * sample_rate,
                                                      "lpf_minus_6db": 0.5 * sample_rate})

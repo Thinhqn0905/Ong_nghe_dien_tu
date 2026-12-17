@@ -1,5 +1,7 @@
 # Schematic main V3
 
+> **Đã thay thế (2026-12-17):** board hiện hành là [PCB v1 Main_board](../../pcb_v1/review/SUMMARY.md) với mic số ICS-43434 (D-V4-01). Schematic V3 này còn sheet INMP441 và chỉ giữ làm lịch sử; không dùng để đặt mạch.
+
 Mở [main.kicad_pro](main.kicad_pro) bằng KiCad 10 hoặc đọc [PDF A3, 9 trang](main.pdf). Đây là main duy nhất cho A-D, A-A và B theo D-V3M-06. Schematic ở mức **CONDITIONAL_ELECTRICAL**. Trang gốc nối dây thật giữa 44 chân phân cấp trên 14 net.
 
 - **J2/J_DIG** B6B-XH-A(LF)(SN), XH6P bước 2,50 mm. J2.5 → GPIO6/pad 6, R4 100 kΩ và TP7 trên `I2S_SD` (DIN_DIG).

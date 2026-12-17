@@ -269,8 +269,8 @@ try {
         $step.detail = $version.Trim()
     }
     $idfStep = $steps[$steps.Count - 1]
-    foreach ($backend in @('inmp441', 'pcm1808')) {
-        $selection = if ($backend -eq 'inmp441') { 'INMP441' } else { 'ICS40730' }
+    foreach ($backend in @('ics43434', 'pcm1808')) {
+        $selection = if ($backend -eq 'ics43434') { 'ICS43434' } else { 'ICS40730' }
         Invoke-Step "fw_$backend" 'FIRMWARE_BUILD' { Invoke-Firmware $backend $selection }
         $firmwareStep = $steps[$steps.Count - 1]
         Invoke-Step "battery_$backend" 'SYNTHETIC_TEST' { Invoke-Battery $backend }

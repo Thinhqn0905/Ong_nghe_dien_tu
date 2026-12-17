@@ -1,6 +1,10 @@
 # Bàn giao phần cứng
 
-**HANDOFF_DRAFT · CONDITIONAL_ELECTRICAL · PENDING_HARDWARE.** Một main hỗ trợ A-D, A-A và B với đúng hai mic dùng chung bộ A/B. Ghi SHA tích hợp đủ 40 ký tự khi kỹ sư tiếp nhận hồ sơ. [Quyết định D-V3M-01…12](../decisions/DECISIONS.md)
+**HANDOFF_DRAFT · CONDITIONAL_ELECTRICAL · PENDING_HARDWARE.**
+
+> Cập nhật 2026-12-17: board hiện hành là [PCB v1](pcb_v1/review/SUMMARY.md) (mic số ICS-43434 trên U3, cartridge qua CN3, 5 V lab qua CN2, R1 cartridge = 10k). Các bước dưới đây mô tả thiết kế trước PCB v1 (INMP441 qua J2, J6/J7) và giữ làm lịch sử.
+
+Một main hỗ trợ A-D, A-A và B với đúng hai mic dùng chung bộ A/B. Ghi SHA tích hợp đủ 40 ký tự khi kỹ sư tiếp nhận hồ sơ. [Quyết định D-V3M-01…12](../decisions/DECISIONS.md)
 
 1. Đọc [yêu cầu](handoff/requirements.md), [kiến trúc](handoff/02_architecture.md) và [ICD](handoff/08_pin_map_icd.md). J2/J_DIG XH6P nhận INMP441 vào GPIO6. J7/J_ANA XH8P nối 1:1 với A1.J1, nhận DOUT ở J7.6 qua MAIN.R28 đến GPIO21/pad 23 và TP10. BCLK/WS dùng chung GPIO4/5. MCLK từ GPIO8 tới PCM1808.
 2. Mở [main KiCad](schematic/main/main.kicad_pro) và [PDF 9 trang](schematic/main/main.pdf), rồi [cartridge A1 KiCad](schematic/cartridge_a1/cartridge_a1.kicad_pro) và [PDF 4 trang](schematic/cartridge_a1/cartridge_a1.pdf). Đối chiếu [BOM](handoff/07_bom.csv), [mạch tham chiếu](handoff/reference_circuits.md) và [ràng buộc PCB](handoff/10_pcb_constraints.md).

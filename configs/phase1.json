@@ -1,9 +1,9 @@
 {
   "spec": "ong_nghe_dien_tu.md",
   "sensor": {
-    "primary": "INMP441",
-    "fallback": "two-pin electret (exact MPN pending)",
-    "optional_afe": "MAX4466 or MCP6002"
+    "primary": "ICS-43434",
+    "analog": "ICS-40730 + MCP6022 + PCM1808",
+    "legacy": "INMP441"
   },
   "acquisition": {
     "sample_rate_hz": 16000,

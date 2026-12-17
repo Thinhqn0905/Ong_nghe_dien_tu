@@ -16,6 +16,11 @@ enum {
     DMA_BLOCKS = 8,
     ANALOG_WARMUP = (CONFIG_CAPTURE_PCM1808_SETTLING_MS * (CAPTURE_FS_HZ / 1000)
                     + CAPTURE_PACKET_SAMPLES - 1) / CAPTURE_PACKET_SAMPLES,
+#ifdef CONFIG_CAPTURE_DUAL_DIGITAL_ICS43434
+    DIGITAL_WARMUP = CONFIG_CAPTURE_ICS43434_WARMUP_BLOCKS,
+#else
+    DIGITAL_WARMUP = 32,
+#endif
 };
 
 _Static_assert(GPIO_IS_VALID_GPIO(DIN2), "Invalid DIN2 GPIO");
@@ -200,7 +205,7 @@ esp_err_t capture_dual_read(capture_dual_stream_t stream, capture_dual_block_t *
     meta->sample_count = 0;
     meta->counters.dma_timeouts += err == ESP_ERR_TIMEOUT;
     meta->counters.short_reads += bytes != sizeof(stereo);
-    const unsigned warmup = stream == CAPTURE_DUAL_ANALOG ? ANALOG_WARMUP : 32;
+    const unsigned warmup = stream == CAPTURE_DUAL_ANALOG ? ANALOG_WARMUP : DIGITAL_WARMUP;
     meta->settling = meta->block_sequence < warmup;
     if (err != ESP_OK || bytes != sizeof(stereo) || meta->counters.dma_overflows != 0) {
         failed = true;

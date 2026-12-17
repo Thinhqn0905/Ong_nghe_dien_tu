@@ -1,6 +1,6 @@
 # Phần cứng
 
-**HANDOFF_DRAFT · CONDITIONAL_ELECTRICAL · PENDING_HARDWARE.** Một main ESP32-S3-WROOM-1-N8R8 hỗ trợ A-D (INMP441), A-A (ICS-40730/A1) và B (hai mic dùng chung manifold B2 của adapter FT-801). Cả ba cấu hình dùng chung bộ đúng 01 INMP441 và 01 ICS-40730.
+**HANDOFF_DRAFT · CONDITIONAL_ELECTRICAL · PENDING_HARDWARE.** Một main ESP32-S3-WROOM-1-N8R8 hỗ trợ A-D (ICS-43434, thay INMP441 theo D-V4-01), A-A (ICS-40730/A1) và B (hai mic dùng chung manifold B2 của adapter FT-801). Cả ba cấu hình dùng chung bộ đúng 01 ICS-43434 và 01 ICS-40730. Board hiện hành là [PCB v1](pcb_v1/review/SUMMARY.md); `schematic/main` và `schematic/cartridge_a1` là thiết kế trước PCB v1, giữ làm lịch sử.
 
 | Cần tra | Tài liệu |
 |---|---|
