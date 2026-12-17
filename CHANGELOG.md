@@ -2,6 +2,18 @@
 
 Phiên bản cũ đọc nguyên trạng qua tag: [`v1-handoff`](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/tree/v1-handoff) (`cbcb494`) · [`v2-handoff`](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/tree/v2-handoff) (`263ed2e`). Bản hiện hành chỉ giữ thiết kế V3. [Quyết định](decisions/DECISIONS.md) · [Bàn giao phần cứng](hardware/HANDOFF.md)
 
+## Tag `v1` · PCB v1 (2026-12-17)
+
+Tag `v1` là bản phát hành gắn với board **PCB v1**. Nó khác tag `v1-handoff` cũ.
+
+| Nhóm | Thay đổi và trạng thái | Quyết định |
+|---|---|---|
+| Phần cứng | Snapshot KiCad 10 Main_board + Cartridge_board kèm Gerber ([hardware/pcb_v1](hardware/pcb_v1/README.md)). Mic số ICS-43434 trên U3; cartridge ICS-40730 + MCP6022 + PCM1808 qua CN3. **R1 cartridge = 10k** (file KiCad gốc còn ghi 100k) | D-V4-01, owner 2026-12-16 |
+| Kiểm chứng | ERC/DRC, netlist ↔ BOM, ngspice/LTspice/Simscape/Simulink/Stateflow. Có 1 BUG (đã chốt sửa R1) và các RISK chưa sửa trên board (J1, cắm nóng USB, quá áp 5 V lab, ngưỡng STOP pin). Mức bằng chứng CIRCUIT_SIM/MODEL_SIM, chưa đo bench ([SUMMARY](hardware/pcb_v1/review/SUMMARY.md)) | — |
+| Cơ khí | Thông số in 3D theo PCB ([PCB_v1_co_khi_in3D.txt](hardware/pcb_v1/mech/PCB_v1_co_khi_in3D.txt)) | — |
+| Firmware | Stream qua USB Serial-JTAG, PCM1808 đọc ở GPIO21, bỏ 5 s đầu kênh analog, BLE GATT, DSP SOS. Gate D build PASS, chưa chạy trên board | nhánh `firmware` |
+| Tài liệu | INMP441 chuyển thành legacy; schematic `main`/`cartridge_a1` ghi là đã thay thế; mỗi thư mục có README hoặc mục mô tả | — |
+
 ## V2 → V3 · main dual, adapter A/B
 
 | Nhóm | Thay đổi và trạng thái | Quyết định | Merge |
