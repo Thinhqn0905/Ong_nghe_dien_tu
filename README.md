@@ -42,15 +42,22 @@ flowchart LR
 
 | Thư mục | Nội dung |
 |---|---|
-| [`hardware/`](hardware/README.md) | Schematic `main` và `cartridge_a1`, hồ sơ bàn giao, fixture bench |
-| [`mechanical/`](mechanical/README.md) | CAD adapter, mô hình âm học, G0, in 3D, phantom |
-| [`firmware/`](firmware/README.md) | Thu I²S hai backend + dual, ESP-IDF v6.1.1 |
-| [`docs/`](docs/README.md) | Đặc tả, hợp đồng đầu ra, thiết kế theo khối |
+| [`hardware/`](hardware/README.md) | **[PCB v1](hardware/pcb_v1/README.md)** (board hiện hành: KiCad, Gerber, cơ khí in 3D, kiểm chứng), schematic cũ, hồ sơ bàn giao, bench |
+| [`firmware/`](firmware/README.md) | ESP-IDF v6.1.1 [`capture_i2s`](firmware/capture_i2s/README.md): ICS-43434, PCM1808, dual, BLE, DSP; khớp PCB v1 |
+| [`app/`](app/README.md) | Ứng dụng .NET MAUI `StethoMonitor` (code ở nhánh `app`) |
+| [`mechanical/`](mechanical/README.md) | CAD adapter FT-801, mô hình âm học, G0, in 3D, phantom |
+| [`simulation/`](simulation/README.md) | LTspice, Python, MATLAB cho nguồn, AFE và DSP |
+| [`dsp/`](dsp/README.md) | Thư viện DSP Python `stetho_dsp` |
+| [`experiments/`](experiments/README.md) | Công cụ bench: đọc frame, WAV, kiểm capture |
+| [`docs/`](docs/README.md) | Đặc tả, hợp đồng đầu ra, thiết kế theo khối, kế hoạch |
 | [`decisions/`](decisions/README.md), [`requirements/`](requirements/README.md) | Quyết định kỹ thuật, truy vết yêu cầu |
-| [`simulation/`](simulation/README.md), [`dsp/`](dsp/README.md), [`experiments/`](experiments/README.md) | Python/MATLAB/LTspice, thư viện DSP, công cụ bench |
-| [`references/`](references/README.md) | Catalog nguồn; tệp tải về ở local |
+| [`configs/`](configs/README.md) | Cấu hình Phase 1 (`phase1.json`) |
+| [`references/`](references/README.md) | Catalog nguồn, dữ liệu số hóa, ghi chú; PDF tải về giữ ở local |
 | [`reports/`](reports/README.md) | Lịch sử handoff, review, bằng chứng |
 | [`scripts/`](scripts/README.md) | Kiểm workspace, hồi quy `regress.ps1` |
+| [`flow/`](flow/README.md) | Điều phối worker |
+
+Nhánh: `main` (toàn bộ), `firmware` (worktree chỉ `firmware/`), `app`, `hardware`, `mechanical`. Đầu ra mô phỏng nặng nằm ngoài git ở `E:/PROJECTS/ongnghe/temp/`.
 
 ## Chạy trên Windows
 

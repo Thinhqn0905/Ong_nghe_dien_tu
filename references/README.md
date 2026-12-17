@@ -39,3 +39,10 @@ Checkout `upstream/omes/`, commit `3818b5be59b533b6e0da007fec261e6146b47676`. RE
 - [PhysioNet a0001.wav](samples/physionet_2016/a0001.wav) đã tải, mono 2 kHz, 71.332 mẫu. SHA256 khớp danh mục chính thức. Mẫu dùng cho âm tim/replay, đường gốc giới hạn Nyquist 1 kHz. ODC-By 1.0. [PhysioNet Challenge 2016](https://physionet.org/content/challenge-2016/1.0.0/)
 - ICBHI 2017: catalog mô tả bộ âm hô hấp công bố cho nghiên cứu; máy hiện báo lỗi chứng chỉ khi tải từ máy chủ. Khi đến DSP02, nếu tải vẫn lỗi, cần người dùng cung cấp một mẫu WAV hô hấp kèm tên file gốc và thông tin dataset. [ICBHI](https://bhichallenge.med.auth.gr/)
 - Có thể bắt đầu DSP01 ngay với datasheet và tone tổng hợp theo đặc tả.
+
+## Thư mục con
+
+| Thư mục | Nội dung |
+|---|---|
+| `digitized/` | Dữ liệu số hóa từ datasheet (Fig. 5 INMP441, ghi chú bộ lọc số) |
+| `notes/` | Ghi chú đọc tài liệu R01–R04 và bộ dữ liệu phổi KAUH v3 |

@@ -12,3 +12,12 @@
 | Manifold B2, gá, hai bó dây và G0 | [Adapter FT-801](../mechanical/adapter/README.md) |
 
 Hồ sơ trước V3 có tại [tag v2-handoff](https://github.com/Thinhqn0905/Ong_nghe_dien_tu/blob/v2-handoff/hardware/README.md).
+
+## Thư mục
+
+| Thư mục | Nội dung |
+|---|---|
+| [`pcb_v1/`](pcb_v1/README.md) | **Board hiện hành**: KiCad Main_board + Cartridge_board, Gerber, thông số cơ khí, báo cáo kiểm chứng |
+| [`schematic/`](schematic) | Schematic trước PCB v1 (`main` V3, `cartridge_a1`), giữ làm lịch sử. `reset_power_notes/` là tính toán reset, nhiệt AP2112 và sai số ADC pin |
+| [`handoff/`](handoff/README.md) | Hồ sơ bàn giao: yêu cầu, kiến trúc, ICD, BOM, ngân sách nguồn |
+| [`breadboard/`](breadboard/README.md) | Đấu dây và phiếu đo bench |

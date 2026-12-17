@@ -15,3 +15,12 @@ python simulation/python/dsp01/dsp01.py
 ```
 
 Run DSP01 lưu CSV đáp tuyến/đối chiếu, đồ thị PNG/PDF và manifest. Các lệnh replay trong handoff yêu cầu WAV nguồn đã được xác minh hoặc tạo dữ liệu tổng hợp theo từng bài. Số hóa Fig. 5 là `DERIVED`. Replay, đáp tuyến và các phép kiểm thuật toán là `MODEL_SIM`. Kết quả qua mô hình trên WAV công bố chưa thay thế T04–T06 phantom. [Quy cách đầu ra](../../docs/02_output_contract.md)
+
+## Thư mục con khác
+
+| Thư mục | Nội dung |
+|---|---|
+| `fig5/` | Số hóa Fig. 5 datasheet INMP441 |
+| `ana_dsp/`, `xcheck_afe/` | DSP nhánh analog và đối chiếu AFE với MATLAB |
+| `power_v2/` | Nguồn V2: cắm ngược, đầu vào 5 V lab J6 (`run.py`) |
+| `xcheck_5v/` | Chọn và kiểm cầu chì F1 cho nhánh 5 V (`run.py`) |

@@ -27,3 +27,11 @@ py -3.10 -B simulation/matlab/run_xcheck.py
 ```
 
 Runner tạo thư mục `runs/<UTC>_DSP_MATLAB_xcheck` trong repo chính và gọi MATLAB `-batch` tại đó. MATLAB tính từ cấu hình và WAV gốc. Python chỉ mở CSV đối chiếu và các WAV replay tham chiếu sau khi MATLAB thoát. Mặc định dùng run DSP04 mới nhất. Dùng `--dsp04-run <thư-mục-run>` để cố định baseline. [Handoff DSP04 và DSP02/03](../../reports/handoff/wave3_matlab-xcheck.md)
+
+## Thư mục con
+
+| Thư mục | Nội dung |
+|---|---|
+| `dsp01/` | Đáp tuyến INMP441 (DSP01) |
+| `ana_dsp/` | `ana_dsp_check.m`: kiểm DSP nhánh analog |
+| `xcheck_afe/` | `xcheck_afe_check.m`: đối chiếu độ lợi và dải thông AFE với Python |

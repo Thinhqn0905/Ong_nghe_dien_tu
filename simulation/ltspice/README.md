@@ -124,3 +124,19 @@ không có caller cũ hoặc fixture bị thay đổi. Handoff ở `reports/hand
 Không sửa cấu hình/gate/STATUS/DECISIONS; đề xuất ở handoff. Không thêm dependency hoặc nhánh electret.
 `self-check` kiểm ASCII real/complex, parse WHEN/aggregate, từ chối thiếu `.meas`, nghiệm RC giới hạn step,
 và nội suy crossing. Run thực đối chiếu RC, đọc đủ toàn raw, kiểm SHA256 bằng bước hậu kiểm riêng.
+
+## Thư mục con
+
+| Thư mục | Nội dung |
+|---|---|
+| `tools/` | `run.py` (entry point), parser raw/log, `verify_revb.py` |
+| `models/` | Model hành vi tự viết: AP2112 (`ap2112_behavioral`, `ap2112_revb`), LM393, TLV803E |
+| `smoke_rc/` | Mạch RC kiểm cờ `-b`/`-ascii` của LTspice |
+| `sim01_ldo/` | SIM01: LDO AP2112, tải và dropout |
+| `sim02_en/` | SIM02: thời gian EN/reset (rev B, rev D) |
+| `sim03_pdn/` | SIM03: mạng phân phối nguồn 3V3 |
+| `sim04_clock/` | SIM04: tín hiệu clock I²S |
+| `sim05_sources/` | SIM05: chuyển nguồn pin/USB |
+| `power_v2/` | PWR_SIM01–03 và PWR_SIM05V_01–05: nguồn V2 và đầu vào 5 V lab (J6, F1, Q2) |
+
+Mô phỏng cho PCB v1 nằm ở [hardware/pcb_v1/review](../../hardware/pcb_v1/review/SUMMARY.md).
